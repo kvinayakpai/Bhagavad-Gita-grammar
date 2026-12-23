@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bhagavad Gita Shloka Grammar Schema",
+  "description": "Structured Pāṇinian Sanskrit grammatical analysis per chapter (grammar/chXX.json).",
+  "type": "object",
+  "required": ["chapter", "verses"],
+  "properties": {
+    "chapter": { "type": "integer", "minimum": 1, "maximum": 18 },
+    "verses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "chandas",
+          "padaccheda",
+          "anvaya",
+          "literal_meaning",
+          "words",
+          "sandhis",
+          "samasas",
+          "highlights"
+        ],
+        "properties": {
+          "speaker": {
+            "type": ["object", "null"],
+            "properties": {
+              "dev": { "type": "string" },
+              "iast": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          },
+          "chandas": {
+            "type": "object",
+            "required": ["dev", "iast", "syllables"],
+            "properties": {
+              "dev": { "type": "string" },
+              "iast": { "type": "string" },
+              "syllables": { "type": "string" }
+            }
+          },
+          "padaccheda": {
+            "type": "object",
+            "required": ["dev", "iast"],
+            "properties": {
+              "dev": { "type": "string" },
+              "iast": { "type": "string" }
+            }
+          },
+          "anvaya": {
+            "type": "object",
+            "required": ["dev", "iast"],
+            "properties": {
+              "dev": { "type": "string" },
+              "iast": { "type": "string" }
+            }
+          },
+          "literal_meaning": {
+            "type": "object",
+            "required": ["en", "kn", "hi", "dev"],
+            "properties": {
+              "en": { "type": "string" },
+              "kn": { "type": "string" },
+              "hi": { "type": "string" },
+              "dev": { "type": "string" }
+            }
+          },
+          "words": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["dev", "iast", "artha", "category", "stem_or_dhatu", "pratyaya", "context"],
+              "properties": {
+                "dev": { "type": "string" },
+                "iast": { "type": "string" },
+                "artha": {
+                  "type": "object",
+                  "required": ["en", "kn", "hi", "dev"],
+                  "properties": {
+                    "en": { "type": "string" },
+                    "kn": { "type": "string" },
+                    "hi": { "type": "string" },
+                    "dev": { "type": "string" }
+                  }
+                },
+                "category": {
+                  "type": "string",
+                  "enum": ["subanta", "tinganta", "avyaya"]
+                },
+                "subcategory": { "type": "string" },
+                "stem_or_dhatu": { "type": "string" },
+                "upasarga": { "type": ["string", "null"] },
+                "gana": { "type": ["string", "null"] },
+                "linga": {
+                  "type": ["string", "null"],
+                  "enum": ["पुंलिङ्गम् (M)", "स्त्रीलिङ्गम् (F)", "नपुंसकलिङ्गम् (N)", "त्रिलिङ्गम् (M/F/N)", null]
+                },
+                "vibhakti": {
+                  "type": ["string", "null"],
+                  "enum": [
+                    "प्रथमा (1st · Nom)",
+                    "द्वितीया (2nd · Acc)",
+                    "तृतीया (3rd · Inst)",
+                    "चतुर्थी (4th · Dat)",
+                    "पञ्चमी (5th · Abl)",
+                    "षष्ठी (6th · Gen)",
+                    "सप्तमी (7th · Loc)",
+                    "सम्बोधनम् (Voc)",
+                    null
+                  ]
+                },
+                "karaka": { "type": ["string", "null"] },
+                "vacana": {
+                  "type": ["string", "null"],
+                  "enum": ["एकवचनम् (Sg)", "द्विवचनम् (Du)", "बहुवचनम् (Pl)", null]
+                },
+                "lakara": { "type": ["string", "null"] },
+                "purusha": {
+                  "type": ["string", "null"],
+                  "enum": [
+                    "प्रथमपुरुषः (3rd)",
+                    "मध्यमपुरुषः (2nd)",
+                    "उत्तमपुरुषः (1st)",
+                    null
+                  ]
+                },
+                "pada": {
+                  "type": ["string", "null"],
+                  "enum": ["परस्मैपदम् (Parasmai)", "आत्मनेपदम् (Ātmane)", "उभयपदम् (Ubhaya)", null]
+                },
+                "prayoga": {
+                  "type": ["string", "null"],
+                  "enum": ["कर्तरि (Active)", "कर्मणि (Passive)", "भावे (Impersonal)", null]
+                },
+                "pratyaya": { "type": "string" },
+                "samasa_ref": { "type": ["string", "null"] },
+                "context": { "type": "string" }
+              }
+            }
+          },
+          "sandhis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["joined_dev", "joined_iast", "split_dev", "split_iast", "group", "type", "sutra", "rule"],
+              "properties": {
+                "joined_dev": { "type": "string" },
+                "joined_iast": { "type": "string" },
+                "split_dev": { "type": "string" },
+                "split_iast": { "type": "string" },
+                "group": {
+                  "type": "string",
+                  "enum": ["स्वरसन्धिः (Svara)", "व्यञ्जनसन्धिः (Vyañjana)", "विसर्गसन्धिः (Visarga)", "वर्णसम्मेलनम् (Join)"]
+                },
+                "type": { "type": "string" },
+                "sutra": { "type": "string" },
+                "rule": { "type": "string" },
+                "internal": { "type": "boolean" }
+              }
+            }
+          },
+          "samasas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["compound_dev", "compound_iast", "vigraha_dev", "vigraha_iast", "type", "meaning"],
+              "properties": {
+                "compound_dev": { "type": "string" },
+                "compound_iast": { "type": "string" },
+                "vigraha_dev": { "type": "string" },
+                "vigraha_iast": { "type": "string" },
+                "type": { "type": "string" },
+                "meaning": { "type": "string" },
+                "nested_notes": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "highlights": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

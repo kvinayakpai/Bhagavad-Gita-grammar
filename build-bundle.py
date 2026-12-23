@@ -19,6 +19,7 @@ viewer = read('viewer-src.html')
 data_js = read('data.js')
 bridge_js = read('bridge_data.js')
 positions_js = read('positions.js')
+grammar_js = read('grammar_data.js') if os.path.exists(os.path.join(ROOT, 'grammar_data.js')) else 'window.GITA_GRAMMAR = {}; window.GITA_GRAMMAR_META = null;'
 
 # Strip CJS module.exports tails so the bundled scripts don't reference `module`
 # in the browser (harmless, but clean).
@@ -30,6 +31,7 @@ def strip_cjs_export(s):
 data_inline = strip_cjs_export(data_js)
 bridge_inline = strip_cjs_export(bridge_js)
 positions_inline = strip_cjs_export(positions_js)
+grammar_inline = strip_cjs_export(grammar_js)
 
 # Replace the two external <script src="..."> tags with inline <script> blocks.
 def replace_tag(html, tag, inline):
@@ -63,6 +65,7 @@ for suffix, var_name, filename in lang_configs:
 bundle = replace_tag(bundle, '<script src="data.js"></script>', data_inline)
 bundle = replace_tag(bundle, '<script src="bridge_data.js"></script>', bridge_inline)
 bundle = replace_tag(bundle, '<script src="positions.js"></script>', positions_inline)
+bundle = replace_tag(bundle, '<script src="grammar_data.js"></script>', grammar_inline)
 
 # Ensure UTF-8 meta is in head (it already is, but assert).
 assert '<meta charset="utf-8"' in bundle, "missing utf-8 charset meta"
