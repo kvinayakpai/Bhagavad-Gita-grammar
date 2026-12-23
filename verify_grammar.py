@@ -4,15 +4,15 @@
 Checks:
   1. Valid JSON and required fields on every shloka in grammar/ch*.json
   2. Every verse key exists in FULL_GITA inside viewer-src.html
-  3. Every word has quad-script artha {en, kn, hi, dev}, valid category, stem_or_dhatu, pratyaya, context
+  3. Every word has quad-script artha {en, kn, hi, dev}, valid category, bilingual {en, kn} stem_or_dhatu, pratyaya, context
   4. Category-specific invariants:
        - subanta  -> linga, vibhakti, vacana required
        - tinganta -> lakara, purusha, vacana, pada, prayoga required
        - avyaya   -> subcategory required
-  5. Every sandhi has joined/split (dev + iast), group, type, sutra, rule
-  6. Every samasa has compound/vigraha (dev + iast), type, meaning
-  7. grammar_data.js exists and matches compiled verse count
-  8. viewer.html exists, ends with </html>, and inlines grammar_data.js cleanly
+  5. Every sandhi has joined/split (dev + iast), group, bilingual {en, kn} type, sutra, rule
+  6. Every samasa has compound/vigraha (dev + iast), bilingual {en, kn} type, meaning
+  7. KANNADA PURITY GUARD: every 'kn' string must contain ZERO Devanāgarī (\u0900-\u097F) and ZERO Latin/English letters (A-Za-z)
+  8. grammar_data.js exists and viewer.html inlines grammar_data.js cleanly
 
 Run: python3 verify_grammar.py
 """
@@ -23,6 +23,9 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+
+DEV_RE = re.compile(r"[\u0900-\u097F]")
+LATIN_RE = re.compile(r"[A-Za-z]")
 
 VALID_CATEGORIES = {"subanta", "tinganta", "avyaya"}
 VALID_LINGAS = {"पुंलिङ्गम् (M)", "स्त्रीलिङ्गम् (F)", "नपुंसकलिङ्गम् (N)", "त्रिलिङ्गम् (M/F/N)"}
@@ -56,6 +59,18 @@ def load_full_gita_keys():
     return set(re.findall(r"'(\d+\.\d+)'\s*:", m.group(1)))
 
 
+def check_kn_purity(text, label, errors):
+    if not isinstance(text, str) or not text.strip():
+        errors.append(f"{label}: missing or empty Kannada string")
+        return
+    m_dev = DEV_RE.search(text)
+    if m_dev:
+        errors.append(f"{label}: Devanāgarī leak '{m_dev.group(0)}' (U+{ord(m_dev.group(0)):04X}) in Kannada text: {text[:80]}")
+    m_lat = LATIN_RE.search(text)
+    if m_lat:
+        errors.append(f"{label}: Latin/English leak '{m_lat.group(0)}' in Kannada text: {text[:80]}")
+
+
 def check_quad(obj, label, errors):
     if not isinstance(obj, dict):
         errors.append(f"{label}: expected quad-script object")
@@ -64,6 +79,19 @@ def check_quad(obj, label, errors):
         val = obj.get(lang)
         if not isinstance(val, str) or not val.strip():
             errors.append(f"{label}.{lang}: missing or empty")
+    if isinstance(obj.get("kn"), str):
+        check_kn_purity(obj["kn"], f"{label}.kn", errors)
+
+
+def check_bilingual(obj, label, errors, optional=False):
+    if obj is None and optional:
+        return
+    if not isinstance(obj, dict):
+        errors.append(f"{label}: expected {{en, kn}} object")
+        return
+    if not isinstance(obj.get("en"), str) or not obj["en"].strip():
+        errors.append(f"{label}.en: missing or empty")
+    check_kn_purity(obj.get("kn"), f"{label}.kn", errors)
 
 
 def main():
@@ -105,6 +133,14 @@ def main():
                 if req not in v:
                     errors.append(f"{vk}: missing '{req}'")
 
+            if v.get("speaker"):
+                check_bilingual(v["speaker"].get("note"), f"{vk}.speaker.note", errors)
+
+            chandas = v.get("chandas", {})
+            if isinstance(chandas, dict):
+                check_kn_purity(chandas.get("kn"), f"{vk}.chandas.kn", errors)
+                check_bilingual(chandas.get("syllables"), f"{vk}.chandas.syllables", errors)
+
             check_quad(v.get("literal_meaning"), f"{vk}.literal_meaning", errors)
 
             words = v.get("words", [])
@@ -113,10 +149,17 @@ def main():
             for idx, w in enumerate(words):
                 total_words += 1
                 wlbl = f"{vk}.words[{idx}] ({w.get('dev','?')})"
-                for f in ("dev", "iast", "category", "stem_or_dhatu", "pratyaya", "context"):
+                for f in ("dev", "iast", "category"):
                     if not isinstance(w.get(f), str) or not w[f].strip():
                         errors.append(f"{wlbl}: missing/empty '{f}'")
                 check_quad(w.get("artha"), f"{wlbl}.artha", errors)
+                check_bilingual(w.get("subcategory"), f"{wlbl}.subcategory", errors)
+                check_bilingual(w.get("stem_or_dhatu"), f"{wlbl}.stem_or_dhatu", errors)
+                check_bilingual(w.get("gana"), f"{wlbl}.gana", errors, optional=True)
+                check_bilingual(w.get("karaka"), f"{wlbl}.karaka", errors, optional=True)
+                check_bilingual(w.get("lakara"), f"{wlbl}.lakara", errors, optional=True)
+                check_bilingual(w.get("pratyaya"), f"{wlbl}.pratyaya", errors)
+                check_bilingual(w.get("context"), f"{wlbl}.context", errors)
 
                 cat = w.get("category")
                 if cat not in VALID_CATEGORIES:
@@ -143,18 +186,27 @@ def main():
             for idx, s in enumerate(v.get("sandhis", [])):
                 total_sandhis += 1
                 slbl = f"{vk}.sandhis[{idx}]"
-                for f in ("joined_dev", "joined_iast", "split_dev", "split_iast", "group", "type", "sutra", "rule"):
+                for f in ("joined_dev", "joined_iast", "split_dev", "split_iast", "group"):
                     if not isinstance(s.get(f), str) or not s[f].strip():
                         errors.append(f"{slbl}: missing/empty '{f}'")
                 if s.get("group") not in VALID_SANDHI_GROUPS:
                     errors.append(f"{slbl}: invalid group {s.get('group')!r}")
+                check_bilingual(s.get("type"), f"{slbl}.type", errors)
+                check_bilingual(s.get("sutra"), f"{slbl}.sutra", errors)
+                check_bilingual(s.get("rule"), f"{slbl}.rule", errors)
 
             for idx, sm in enumerate(v.get("samasas", [])):
                 total_samasas += 1
                 mlbl = f"{vk}.samasas[{idx}]"
-                for f in ("compound_dev", "compound_iast", "vigraha_dev", "vigraha_iast", "type", "meaning"):
+                for f in ("compound_dev", "compound_iast", "vigraha_dev", "vigraha_iast"):
                     if not isinstance(sm.get(f), str) or not sm[f].strip():
                         errors.append(f"{mlbl}: missing/empty '{f}'")
+                check_bilingual(sm.get("type"), f"{mlbl}.type", errors)
+                check_bilingual(sm.get("meaning"), f"{mlbl}.meaning", errors)
+                check_bilingual(sm.get("nested_notes"), f"{mlbl}.nested_notes", errors, optional=True)
+
+            for idx, h in enumerate(v.get("highlights", [])):
+                check_bilingual(h, f"{vk}.highlights[{idx}]", errors)
 
     # Verify compiled grammar_data.js
     gdata_path = os.path.join(ROOT, "grammar_data.js")
@@ -187,7 +239,7 @@ def main():
         for e in errors:
             print("  -", e)
         sys.exit(1)
-    print("✅ ALL GRAMMAR & BUNDLE CHECKS PASSED!")
+    print("✅ ALL GRAMMAR, KANNADA PURITY & BUNDLE CHECKS PASSED!")
 
 
 if __name__ == "__main__":

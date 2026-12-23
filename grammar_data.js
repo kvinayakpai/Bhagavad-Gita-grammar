@@ -19,12 +19,19 @@ window.GITA_GRAMMAR = {
     "speaker": {
       "dev": "धृतराष्ट्र उवाच",
       "iast": "dhṛtarāṣṭra uvāca",
-      "note": "उवाच = √वच् (2P, अदादि) · लिट्-लकारः (Perfect Past) · प्रथमपुरुषः (3rd) · एकवचनम् (Sg) · परस्मैपदम् · कर्तरि — samprasāraṇa (व → उ) + reduplication (उ + उ → ऊ → उवाच, Pāṇini 6.1.15, 6.1.8)."
+      "note": {
+        "en": "उवाच = √वच् (2P, अदादि) · लिट्-लकारः (Perfect Past) · प्रथमपुरुषः (3rd) · एकवचनम् (Sg) · परस्मैपदम् · कर्तरि — samprasāraṇa (व → उ) + reduplication (उ + उ → ऊ → उवाच, Pāṇini 6.1.15, 6.1.8).",
+        "kn": "ಉವಾಚ = √ವಚ್ (೨ನೇ ಗಣ, ಅದಾದಿ, ಪರಸ್ಮೈಪದಿ) · ಲಿಟ್ ಲಕಾರ (ಪರೋಕ್ಷ ಭೂತಕಾಲ) · ಪ್ರಥಮ ಪುರುಷ · ಏಕವಚನ · ಪರಸ್ಮೈಪದ · ಕರ್ತರಿ ಪ್ರಯೋಗ — ಸಂಪ್ರಸಾರಣ (ವ → ಉ) ಮತ್ತು ದ್ವಿತ್ವದಿಂದ (ಉ + ಉ → ಊ → ಉವಾಚ, ಪಾಣಿನಿ ೬.೧.೧೫, ೬.೧.೮) ಸಿದ್ಧವಾಗಿದೆ."
+      }
     },
     "chandas": {
       "dev": "अनुष्टुप् (श्लोकः)",
+      "kn": "ಅನುಷ್ಟುಪ್ (ಶ್ಲೋಕ)",
       "iast": "Anuṣṭup (Śloka)",
-      "syllables": "32 (4 × 8)"
+      "syllables": {
+        "en": "32 (4 × 8)",
+        "kn": "೩೨ ಅಕ್ಷರಗಳು (೪ × ೮)"
+      }
     },
     "padaccheda": {
       "dev": "धर्मक्षेत्रे कुरुक्षेत्रे समवेताः युयुत्सवः । मामकाः पाण्डवाः च एव किम् अकुर्वत सञ्जय ॥",
@@ -51,21 +58,36 @@ window.GITA_GRAMMAR = {
           "dev": "धर्मस्य क्षेत्रे (पुण्यभूमौ)"
         },
         "category": "subanta",
-        "subcategory": "समस्तनाम (Compound Noun)",
-        "stem_or_dhatu": "धर्मक्षेत्र (अ-कारान्त)",
+        "subcategory": {
+          "en": "समस्तनाम (Compound Noun)",
+          "kn": "ಸಮಸ್ತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "धर्मक्षेत्र (अ-कारान्त)",
+          "kn": "ಧರ್ಮಕ್ಷೇತ್ರ (ಅ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "नपुंसकलिङ्गम् (N)",
         "vibhakti": "सप्तमी (7th · Loc)",
-        "karaka": "अधिकरणम् (Locative)",
+        "karaka": {
+          "en": "अधिकरणम् (Locative)",
+          "kn": "ಅಧಿಕರಣ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: ङि (ए)",
+        "pratyaya": {
+          "en": "सुप्: ङि (ए)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಙಿ (ಏ)"
+        },
         "samasa_ref": "धर्मक्षेत्रे",
-        "context": "Locative appositional qualifier of कुरुक्षेत्रे, characterizing Kurukṣetra as sacred ground where dharma prevails."
+        "context": {
+          "en": "Locative appositional qualifier of कुरुक्षेत्रे, characterizing Kurukṣetra as sacred ground where dharma prevails.",
+          "kn": "ಕುರುಕ್ಷೇತ್ರೇ ಎಂಬ ಪದದ ಸಪ್ತಮೀ ವಿಶೇಷಣ; ಕುರುಕ್ಷೇತ್ರವು ಧರ್ಮವು ನೆಲೆಸಿರುವ ಪುಣ್ಯಭೂಮಿ ಎಂಬುದನ್ನು ಸೂಚಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "कुरुक्षेत्रे",
@@ -77,21 +99,36 @@ window.GITA_GRAMMAR = {
           "dev": "कुरूणां क्षेत्रे (कुर्वभिहिते रणक्षेत्रे)"
         },
         "category": "subanta",
-        "subcategory": "संज्ञा-समस्तपदम् (Proper Compound Noun)",
-        "stem_or_dhatu": "कुरुक्षेत्र (अ-कारान्त)",
+        "subcategory": {
+          "en": "संज्ञा-समस्तपदम् (Proper Compound Noun)",
+          "kn": "ಸಂಜ್ಞಾ ಸಮಸ್ತಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "कुरुक्षेत्र (अ-कारान्त)",
+          "kn": "ಕುರುಕ್ಷೇತ್ರ (ಅ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "नपुंसकलिङ्गम् (N)",
         "vibhakti": "सप्तमी (7th · Loc)",
-        "karaka": "अधिकरणम् (Locative)",
+        "karaka": {
+          "en": "अधिकरणम् (Locative)",
+          "kn": "ಅಧಿಕರಣ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: ङि (ए)",
+        "pratyaya": {
+          "en": "सुप्: ङि (ए)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಙಿ (ಏ)"
+        },
         "samasa_ref": "कुरुक्षेत्रे",
-        "context": "Primary locative (अधिकरणम्) indicating the place where both armies assembled (समवेताः) and acted (अकुर्वत)."
+        "context": {
+          "en": "Primary locative (अधिकरणम्) indicating the place where both armies assembled (समवेताः) and acted (अकुर्वत).",
+          "kn": "ಸಮವೇತಾಃ (ನೆರೆದ) ಮತ್ತು ಅಕುರ್ವತ (ಮಾಡಿದರು) ಕ್ರಿಯೆಗಳ ಮುಖ್ಯ ಸ್ಥಳವನ್ನು ತೋರುವ ಅಧಿಕರಣ ಕಾರಕ."
+        }
       },
       {
         "dev": "समवेताः",
@@ -103,21 +140,39 @@ window.GITA_GRAMMAR = {
           "dev": "सङ्गताः / मिलिताः"
         },
         "category": "subanta",
-        "subcategory": "कृदन्त-विशेषणम् (Past Participle)",
-        "stem_or_dhatu": "समवेत ← √इ (इण् गतौ)",
+        "subcategory": {
+          "en": "कृदन्त-विशेषणम् (Past Participle)",
+          "kn": "ಕೃದಂತ ವಿಶೇಷಣ (ಭೂತ ಕೃದಂತ)"
+        },
+        "stem_or_dhatu": {
+          "en": "समवेत ← √इ (इण् गतौ)",
+          "kn": "ಸಮವೇತ ← √ಇ (ಇಣ್ ಗತೌ)"
+        },
         "upasarga": "सम् + अव",
-        "gana": "2P (अदादि)",
+        "gana": {
+          "en": "2P (अदादि)",
+          "kn": "೨ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಅದಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्तृ-विशेषणम् (Subject Qualifier)",
+        "karaka": {
+          "en": "कर्तृ-विशेषणम् (Subject Qualifier)",
+          "kn": "ಕರ್ತೃ ವಿಶೇಷಣ"
+        },
         "vacana": "बहुवचनम् (Pl)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: क्त (निष्ठा) + सुप्: जस् (आः)",
+        "pratyaya": {
+          "en": "कृत्: क्त (निष्ठा) + सुप्: जस् (आः)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕ್ತ (ನಿಷ್ಠಾ) + ಸುಪ್: ಜಸ್ (ಆಃ)"
+        },
         "samasa_ref": null,
-        "context": "Past participial adjective agreeing in gender, case, and number with the dual-group subjects मामकाः and पाण्डवाः (अव + इ → अवे via guṇa, Pāṇini 6.1.87)."
+        "context": {
+          "en": "Past participial adjective agreeing in gender, case, and number with the dual-group subjects मामकाः and पाण्डवाः (अव + इ → अवे via guṇa, Pāṇini 6.1.87).",
+          "kn": "ಮಾಮಕಾಃ ಮತ್ತು ಪಾಂಡವಾಃ ಎಂಬ ಕರ್ತೃಪದಗಳ ಲಿಂಗ-ವಿಭಕ್ತಿ-ವಚನಗಳಿಗೆ ಹೊಂದುವ ಭೂತಕೃದಂತ ವಿಶೇಷಣ (ಅವ + ಇ → ಅವೇ, ಗುಣಸಂಧಿ, ಪಾಣಿನಿ ೬.೧.೮೭)."
+        }
       },
       {
         "dev": "युयुत्सवः",
@@ -129,21 +184,39 @@ window.GITA_GRAMMAR = {
           "dev": "योद्धुम् इच्छवः"
         },
         "category": "subanta",
-        "subcategory": "सन्नन्त-कृदन्त-विशेषणम् (Desiderative Adj)",
-        "stem_or_dhatu": "युयुत्सु (उ-कारान्त) ← √युध् (युध सम्प्रहारे)",
+        "subcategory": {
+          "en": "सन्नन्त-कृदन्त-विशेषणम् (Desiderative Adj)",
+          "kn": "ಸನ್ನಂತ ಕೃದಂತ ವಿಶೇಷಣ (ಇಚ್ಛಾರ್ಥಕ)"
+        },
+        "stem_or_dhatu": {
+          "en": "युयुत्सु (उ-कारान्त) ← √युध् (युध सम्प्रहारे)",
+          "kn": "ಯುಯುತ್ಸು (ಉ-ಕಾರಾಂತ) ← √ಯುಧ್ (ಯುಧ ಸಂಪ್ರಹಾರೇ)"
+        },
         "upasarga": null,
-        "gana": "4Ā (दिवादि)",
+        "gana": {
+          "en": "4Ā (दिवादि)",
+          "kn": "೪ನೇ ಗಣ · ಆತ್ಮನೇಪದಿ (ದಿವಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्तृ-विशेषणम् (Subject Qualifier)",
+        "karaka": {
+          "en": "कर्तृ-विशेषणम् (Subject Qualifier)",
+          "kn": "ಕರ್ತೃ ವಿಶೇಷಣ"
+        },
         "vacana": "बहुवचनम् (Pl)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सन् (desiderative) + कृत्: उ (Pāṇini 3.2.168) + सुप्: जस् (अः)",
+        "pratyaya": {
+          "en": "सन् (desiderative) + कृत्: उ (Pāṇini 3.2.168) + सुप्: जस् (अः)",
+          "kn": "ಸನ್ (ಇಚ್ಛಾರ್ಥಕ) + ಕೃತ್: ಉ (ಪಾಣಿನಿ ೩.೨.೧೬೮) + ಸುಪ್: ಜಸ್ (ಅಃ)"
+        },
         "samasa_ref": null,
-        "context": "Desiderative (सन्नन्त) u-stem adjective modifying मामकाः and पाण्डवाः; √युध् + सन् → युयुत्स् ('desire to fight') + उ → युयुत्सु; nom. pl. युयुत्सवः."
+        "context": {
+          "en": "Desiderative (सन्नन्त) u-stem adjective modifying मामकाः and पाण्डवाः; √युध् + सन् → युयुत्स् ('desire to fight') + उ → युयुत्सु; nom. pl. युयुत्सवः.",
+          "kn": "ಮಾಮಕಾಃ ಮತ್ತು ಪಾಂಡವಾಃ ಪದಗಳನ್ನು ವಿಶೇಷಿಸುವ ಸನ್ನಂತ ಉ-ಕಾರಾಂತ ವಿಶೇಷಣ; √ಯುಧ್ + ಸನ್ → ಯುಯುತ್ಸ್ (ಯುದ್ಧ ಮಾಡಲು ಇಚ್ಛಿಸುವ) + ಉ → ಯುಯುತ್ಸು; ಪ್ರಥಮಾ ಬಹುವಚನ ಯುಯುತ್ಸವಃ."
+        }
       },
       {
         "dev": "मामकाः",
@@ -155,21 +228,36 @@ window.GITA_GRAMMAR = {
           "dev": "मदीयाः (मम पुत्राः)"
         },
         "category": "subanta",
-        "subcategory": "तद्धितान्त-नाम (Possessive Nominal)",
-        "stem_or_dhatu": "मामक ← अस्मद् (1st-person pronoun, gen. मम)",
+        "subcategory": {
+          "en": "तद्धितान्त-नाम (Possessive Nominal)",
+          "kn": "ತದ್ಧಿತಾಂತ ನಾಮಪದ (ಸ್ವಾಮ್ಯಾರ್ಥಕ)"
+        },
+        "stem_or_dhatu": {
+          "en": "मामक ← अस्मद् (1st-person pronoun, gen. मम)",
+          "kn": "ಮಾಮಕ ← ಅಸ್ಮದ್ (ಉತ್ತಮಪುರುಷ ಸರ್ವನಾಮ, ಷಷ್ಠೀ ಮಮ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "बहुवचनम् (Pl)",
         "lakara": null,
         "purusha": "उत्तमपुरुषः (1st)",
         "pada": null,
         "prayoga": null,
-        "pratyaya": "तद्धित: अण् (अस्मद् → मामक, Pāṇini 4.3.3) + सुप्: जस् (आः)",
+        "pratyaya": {
+          "en": "तद्धित: अण् (अस्मद् → मामक, Pāṇini 4.3.3) + सुप्: जस् (आः)",
+          "kn": "ತದ್ಧಿತ ಪ್ರತ್ಯಯ: ಅಣ್ (ಅಸ್ಮದ್ → ಮಾಮಕ, ಪಾಣಿನಿ ೪.೩.೩) + ಸುಪ್: ಜಸ್ (ಆಃ)"
+        },
         "samasa_ref": null,
-        "context": "Co-subject (कर्ता) of अकुर्वत. Derived from the 1st-person (उत्तमपुरुष) pronoun base अस्मद्, reflecting Dhṛtarāṣṭra's partiality ('my own' vs. 'Pāṇḍu's sons')."
+        "context": {
+          "en": "Co-subject (कर्ता) of अकुर्वत. Derived from the 1st-person (उत्तमपुरुष) pronoun base अस्मद्, reflecting Dhṛtarāṣṭra's partiality ('my own' vs. 'Pāṇḍu's sons').",
+          "kn": "ಅಕುರ್ವತ ಕ್ರಿಯೆಯ ಸಹ-ಕರ್ತೃಪದ. ಉತ್ತಮಪುರುಷ ಸರ್ವನಾಮವಾದ ಅಸ್ಮದ್ ಮೂಲದಿಂದ ಹುಟ್ಟಿದ ಈ ಪದವು ಧೃತರಾಷ್ಟ್ರನ ಮಮಕಾರ ಮತ್ತು ಪಕ್ಷಪಾತವನ್ನು ('ನನ್ನವರು' ಮತ್ತು 'ಪಾಂಡವರು') ತೋರಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "पाण्डवाः",
@@ -181,21 +269,36 @@ window.GITA_GRAMMAR = {
           "dev": "पाण्डोः अपत्यानि (पाण्डुपुत्राः)"
         },
         "category": "subanta",
-        "subcategory": "अपत्यार्थ-तद्धितान्त (Patronymic Noun)",
-        "stem_or_dhatu": "पाण्डव ← पाण्डु (उ-कारान्त)",
+        "subcategory": {
+          "en": "अपत्यार्थ-तद्धितान्त (Patronymic Noun)",
+          "kn": "ಅಪತ್ಯಾರ್ಥ ತದ್ಧಿತಾಂತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "पाण्डव ← पाण्डु (उ-कारान्त)",
+          "kn": "ಪಾಂಡವ ← ಪಾಂಡು (ಉ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "बहुवचनम् (Pl)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "तद्धित: अण् (Pāṇini 4.1.92 तस्यापत्यम्) + सुप्: जस् (आः)",
+        "pratyaya": {
+          "en": "तद्धित: अण् (Pāṇini 4.1.92 तस्यापत्यम्) + सुप्: जस् (आः)",
+          "kn": "ತದ್ಧಿತ ಪ್ರತ್ಯಯ: ಅಣ್ (ಪಾಣಿನಿ ೪.೧.೯೨ ತಸ್ಯಾಪತ್ಯಮ್) + ಸುಪ್: ಜಸ್ (ಆಃ)"
+        },
         "samasa_ref": null,
-        "context": "Co-subject (कर्ता) of अकुर्वत, joined with मामकाः by च. Formed by ādi-vṛddhi (प → पा) and guṇa/ayādi (उ → ओ → अव्)."
+        "context": {
+          "en": "Co-subject (कर्ता) of अकुर्वत, joined with मामकाः by च. Formed by ādi-vṛddhi (प → पा) and guṇa/ayādi (उ → ओ → अव्).",
+          "kn": "ಚ ಎಂಬ ಅವ್ಯಯದಿಂದ ಮಾಮಕಾಃ ಜೊತೆ ಸೇರಿರುವ ಅಕುರ್ವತ ಕ್ರಿಯೆಯ ಕರ್ತೃಪದ. ಆದಿವೃದ್ಧಿ (ಪ → ಪಾ) ಮತ್ತು ಗುಣ-ಅಯಾದಿಯಿಂದ (ಉ → ಓ → ಅವ್) ಪಾಂಡವ ರೂಪ ಸಿದ್ಧಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "च",
@@ -207,8 +310,14 @@ window.GITA_GRAMMAR = {
           "dev": "च (समुच्चये)"
         },
         "category": "avyaya",
-        "subcategory": "निपातः (Copulative Conjunction)",
-        "stem_or_dhatu": "च",
+        "subcategory": {
+          "en": "निपातः (Copulative Conjunction)",
+          "kn": "ನಿಪಾತ (ಸಮುಚ್ಚಯಾರ್ಥಕ ಅವ್ಯಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "च",
+          "kn": "ಚ"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
@@ -219,9 +328,15 @@ window.GITA_GRAMMAR = {
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "अव्ययम् (Indeclinable)",
+        "pratyaya": {
+          "en": "अव्ययम् (Indeclinable)",
+          "kn": "ಅವ್ಯಯ (ವಿಭಕ್ತಿರಹಿತ)"
+        },
         "samasa_ref": null,
-        "context": "Coordinates the two subject groups: मामकाः and पाण्डवाः (समुच्चयार्थे)."
+        "context": {
+          "en": "Coordinates the two subject groups: मामकाः and पाण्डवाः (समुच्चयार्थे).",
+          "kn": "ಮಾಮಕಾಃ ಮತ್ತು ಪಾಂಡವಾಃ ಎಂಬ ಎರಡೂ ಕರ್ತೃಪದಗಳನ್ನು ಸಮುಚ್ಚಯಾರ್ಥದಲ್ಲಿ ಜೋಡಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "एव",
@@ -233,8 +348,14 @@ window.GITA_GRAMMAR = {
           "dev": "अवधारणे (अपि च)"
         },
         "category": "avyaya",
-        "subcategory": "निपातः (Emphatic Particle)",
-        "stem_or_dhatu": "एव",
+        "subcategory": {
+          "en": "निपातः (Emphatic Particle)",
+          "kn": "ನಿಪಾತ (ಅವಧಾರಣಾರ್ಥಕ ಅವ್ಯಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "एव",
+          "kn": "ಏವ"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
@@ -245,9 +366,15 @@ window.GITA_GRAMMAR = {
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "अव्ययम् (Indeclinable)",
+        "pratyaya": {
+          "en": "अव्ययम् (Indeclinable)",
+          "kn": "ಅವ್ಯಯ (ವಿಭಕ್ತಿರಹಿತ)"
+        },
         "samasa_ref": null,
-        "context": "Emphatic particle reinforcing च ('and indeed / also'); combines with च via Vṛddhi sandhi into चैव."
+        "context": {
+          "en": "Emphatic particle reinforcing च ('and indeed / also'); combines with च via Vṛddhi sandhi into चैव.",
+          "kn": "ಚ ಪದಕ್ಕೆ ಒತ್ತು ನೀಡುವ ಅವಧಾರಣಾರ್ಥಕ ಅವ್ಯಯ; ವೃದ್ಧಿಸಂಧಿಯಿಂದ ಚ + ಏವ → ಚೈವ ಆಗುತ್ತದೆ."
+        }
       },
       {
         "dev": "किम्",
@@ -259,21 +386,36 @@ window.GITA_GRAMMAR = {
           "dev": "किम् (प्रश्नार्थे)"
         },
         "category": "subanta",
-        "subcategory": "प्रश्नवाचक-सर्वनाम (Interrogative Pronoun)",
-        "stem_or_dhatu": "किम् (म-कारान्त सर्वनाम)",
+        "subcategory": {
+          "en": "प्रश्नवाचक-सर्वनाम (Interrogative Pronoun)",
+          "kn": "ಪ್ರಶ್ನವಾಚಕ ಸರ್ವನಾಮ"
+        },
+        "stem_or_dhatu": {
+          "en": "किम् (म-कारान्त सर्वनाम)",
+          "kn": "ಕಿಮ್ (ಮ-ಕಾರಾಂತ ಸರ್ವನಾಮ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "नपुंसकलिङ्गम् (N)",
         "vibhakti": "द्वितीया (2nd · Acc)",
-        "karaka": "कर्म (Direct Object)",
+        "karaka": {
+          "en": "कर्म (Direct Object)",
+          "kn": "ಕರ್ಮ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: अम् (किम् + अम् → किम्)",
+        "pratyaya": {
+          "en": "सुप्: अम् (किम् + अम् → किम्)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಅಮ್ (ಕಿಮ್ + ಅಮ್ → ಕಿಮ್)"
+        },
         "samasa_ref": null,
-        "context": "Direct object (कर्म) of the transitive verb अकुर्वत, framing Dhṛtarāṣṭra's opening question."
+        "context": {
+          "en": "Direct object (कर्म) of the transitive verb अकुर्वत, framing Dhṛtarāṣṭra's opening question.",
+          "kn": "ಸಕರ್ಮಕ ಕ್ರಿಯಾಪದವಾದ ಅಕುರ್ವತ ಇದರ ಕರ್ಮಪದ; ಧೃತರಾಷ್ಟ್ರನ ಮೂಲ ಪ್ರಶ್ನೆಯನ್ನು ರೂಪಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "अकुर्वत",
@@ -285,21 +427,42 @@ window.GITA_GRAMMAR = {
           "dev": "अकुर्वन् / कृतवन्तः"
         },
         "category": "tinganta",
-        "subcategory": "सकर्मक-क्रियापदम् (Transitive Finite Verb)",
-        "stem_or_dhatu": "√कृ (डुकृञ् करणे)",
+        "subcategory": {
+          "en": "सकर्मक-क्रियापदम् (Transitive Finite Verb)",
+          "kn": "ಸಕರ್ಮಕ ಕ್ರಿಯಾಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "√कृ (डुकृञ् करणे)",
+          "kn": "√ಕೃ (ಡುಕೃಞ್ ಕರಣೇ)"
+        },
         "upasarga": null,
-        "gana": "8U (तनादि)",
+        "gana": {
+          "en": "8U (तनादि)",
+          "kn": "೮ನೇ ಗಣ · ಉಭಯಪದಿ (ತನಾದಿ)"
+        },
         "linga": null,
         "vibhakti": null,
-        "karaka": "क्रिया (Main Predicate)",
+        "karaka": {
+          "en": "क्रिया (Main Predicate)",
+          "kn": "ಮುಖ್ಯ ಕ್ರಿಯಾಪದ"
+        },
         "vacana": "बहुवचनम् (Pl)",
-        "lakara": "लङ् (Imperfect Past · अनद्यतनभूतः)",
+        "lakara": {
+          "en": "लङ् (Imperfect Past · अनद्यतनभूतः)",
+          "kn": "ಲಙ್ ಲಕಾರ (ಅನದ್ಯತನ ಭೂತಕಾಲ)"
+        },
         "purusha": "प्रथमपुरुषः (3rd)",
         "pada": "आत्मनेपदम् (Ātmane)",
         "prayoga": "कर्तरि (Active)",
-        "pratyaya": "आगम: अट् (अ-) + विकरण: उ (तनादि) + तिङ्: झ (अत)",
+        "pratyaya": {
+          "en": "आगम: अट् (अ-) + विकरण: उ (तनादि) + तिङ्: झ (अत)",
+          "kn": "ಆಗಮ: ಅಟ್ (ಅ-) + ವಿಕರಣ: ಉ (ತನಾದಿ) + ತಿಙ್: ಝ (ಅತ)"
+        },
         "samasa_ref": null,
-        "context": "Main predicate verb of the verse. 8th-gaṇa ubhayapada root √कृ takes Ātmanepada here (अ + कुर् + उ + अत → अकुर्वत, with उ → व् before अ), agreeing in 3rd-person plural with मामकाः पाण्डवाः च."
+        "context": {
+          "en": "Main predicate verb of the verse. 8th-gaṇa ubhayapada root √कृ takes Ātmanepada here (अ + कुर् + उ + अत → अकुर्वत, with उ → व् before अ), agreeing in 3rd-person plural with मामकाः पाण्डवाः च.",
+          "kn": "ಶ್ಲೋಕದ ಮುಖ್ಯ ಕ್ರಿಯಾಪದ. ತನಾದಿ ಗಣದ ಉಭಯಪದಿ √ಕೃ ಧಾತುವು ಇಲ್ಲಿ ಆತ್ಮನೇಪದದಲ್ಲಿ ರೂಪುಗೊಂಡಿದೆ (ಅ + ಕುರ್ + ಉ + ಅತ → ಅಕುರ್ವತ, ಅಕಾರದ ಮುಂದೆ ಉ → ವ್ ಆಗುತ್ತದೆ), ಮಾಮಕಾಃ ಮತ್ತು ಪಾಂಡವಾಃ ಕರ್ತೃಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ಪ್ರಥಮಪುರುಷ ಬಹುವಚನದಲ್ಲಿದೆ."
+        }
       },
       {
         "dev": "सञ्जय",
@@ -311,21 +474,39 @@ window.GITA_GRAMMAR = {
           "dev": "हे सञ्जय!"
         },
         "category": "subanta",
-        "subcategory": "संज्ञा (Proper Noun)",
-        "stem_or_dhatu": "सञ्जय ← सम् + √जि + अच्",
+        "subcategory": {
+          "en": "संज्ञा (Proper Noun)",
+          "kn": "ಸಂಜ್ಞಾ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "सञ्जय ← सम् + √जि + अच्",
+          "kn": "ಸಂಜಯ ← ಸಮ್ + √ಜಿ + ಅಚ್"
+        },
         "upasarga": "सम्",
-        "gana": "1P (भ्वादि)",
+        "gana": {
+          "en": "1P (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "सम्बोधनम् (Voc)",
-        "karaka": "सम्बोधनम् (Addressee)",
+        "karaka": {
+          "en": "सम्बोधनम् (Addressee)",
+          "kn": "ಸಂಬೋಧನ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: सु (सम्बोधने लोपः)",
+        "pratyaya": {
+          "en": "सुप्: सु (सम्बोधने लोपः)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಸು (ಸಂಬೋಧನೆಯಲ್ಲಿ ಲೋಪ)"
+        },
         "samasa_ref": null,
-        "context": "Vocative direct address to Dhṛtarāṣṭra's charioteer-narrator Sañjaya (literally 'he who has completely conquered')."
+        "context": {
+          "en": "Vocative direct address to Dhṛtarāṣṭra's charioteer-narrator Sañjaya (literally 'he who has completely conquered').",
+          "kn": "ಧೃತರಾಷ್ಟ್ರನು ತನ್ನ ಸಾರಥಿಯಾದ ಸಂಜಯನನ್ನು ನೇರವಾಗಿ ಕರೆಯುವ ಸಂಬೋಧನ ರೂಪ (ಸಂಪೂರ್ಣವಾಗಿ ಜಯಿಸಿದವನು ಎಂಬ ವ್ಯುತ್ಪತ್ತಿ)."
+        }
       }
     ],
     "sandhis": [
@@ -335,9 +516,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "समवेताः + युयुत्सवः",
         "split_iast": "samavetāḥ + yuyutsavaḥ",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्गलोप-सन्धिः (Visarga Elision)",
-        "sutra": "भोभगोअघोअपूर्वस्य योऽशि (8.3.17) + हलि सर्वेषाम् (8.3.22)",
-        "rule": "Visarga preceded by long आ and followed by a soft consonant (य्) becomes य् and is then elided.",
+        "type": {
+          "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
+          "kn": "ವಿಸರ್ಗಲೋಪ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "भोभगोअघोअपूर्वस्य योऽशि (8.3.17) + हलि सर्वेषाम् (8.3.22)",
+          "kn": "ಭೋಭಗೋಅಘೋಅಪೂರ್ವಸ್ಯ ಯೋಽಶಿ (೮.೩.೧೭) + ಹಲಿ ಸರ್ವೇಷಾಮ್ (೮.೩.೨೨)"
+        },
+        "rule": {
+          "en": "Visarga preceded by long आ and followed by a soft consonant (य्) becomes य् and is then elided.",
+          "kn": "ದೀರ್ಘ ಆಕಾರದ ನಂತರದ ವಿಸರ್ಗದ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ (ಯ್) ಬಂದಾಗ ವಿಸರ್ಗವು ಲೋಪವಾಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -346,9 +536,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "पाण्डवाः + च",
         "split_iast": "pāṇḍavāḥ + ca",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
-        "sutra": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
-        "rule": "Visarga before voiceless palatal च् first becomes स्, then palatalizes to श् before च्.",
+        "type": {
+          "en": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
+          "kn": "ವಿಸರ್ಗ ಸತ್ವ + ಶ್ಚುತ್ವ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
+          "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪) + ಸ್ತೋಃ ಶ್ಚುನಾ ಶ್ಚುಃ (೮.೪.೪೦)"
+        },
+        "rule": {
+          "en": "Visarga before voiceless palatal च् first becomes स्, then palatalizes to श् before च्.",
+          "kn": "ಚಕಾರದ ಮುಂದೆ ವಿಸರ್ಗವು ಮೊದಲು ಸ್ ಆಗಿ, ಶ್ಚುತ್ವ ನಿಯಮದಿಂದ ಶ್ ಆಗಿ ಪರಿವರ್ತನೆಯಾಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -357,9 +556,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "च + एव",
         "split_iast": "ca + eva",
         "group": "स्वरसन्धिः (Svara)",
-        "type": "वृद्धि-सन्धिः (Vṛddhi)",
-        "sutra": "वृद्धिरेचि (6.1.88)",
-        "rule": "अ/आ followed by ए/ऐ merges into the vṛddhi diphthong ऐ (अ + ए → ऐ).",
+        "type": {
+          "en": "वृद्धि-सन्धिः (Vṛddhi)",
+          "kn": "ವೃದ್ಧಿ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "वृद्धिरेचि (6.1.88)",
+          "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
+        },
+        "rule": {
+          "en": "अ/आ followed by ए/ऐ merges into the vṛddhi diphthong ऐ (अ + ए → ऐ).",
+          "kn": "ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದಾಗ ಎರಡೂ ಸೇರಿ ಐಕಾರ ವೃದ್ಧಿ ಆದೇಶವಾಗುತ್ತದೆ (ಅ + ಏ → ಐ)."
+        },
         "internal": false
       },
       {
@@ -368,9 +576,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "किम् + अकुर्वत",
         "split_iast": "kim + akurvata",
         "group": "वर्णसम्मेलनम् (Join)",
-        "type": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-        "sutra": "अज्झीनं परेण संयोज्यम्",
-        "rule": "Final halanta म् joins directly with the following vowel अ to form the syllable म.",
+        "type": {
+          "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
+          "kn": "ಸಂಯೋಗ / ವರ್ಣಸಮ್ಮೇಳನ"
+        },
+        "sutra": {
+          "en": "अज्झीनं परेण संयोज्यम्",
+          "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್"
+        },
+        "rule": {
+          "en": "Final halanta म् joins directly with the following vowel अ to form the syllable म.",
+          "kn": "ಅಂತ್ಯ ಹಲಂತ ಮ್ ಮುಂದಿನ ಸ್ವರವಾದ ಅ ಜೊತೆ ನೇರವಾಗಿ ಸೇರಿ 'ಮ' ಅಕ್ಷರವಾಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -379,9 +596,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "सम् + अव + इताः",
         "split_iast": "sam + ava + itāḥ",
         "group": "स्वरसन्धिः (Svara)",
-        "type": "गुण-सन्धिः (Guṇa — Internal)",
-        "sutra": "आद्गुणः (6.1.87)",
-        "rule": "Internal sandhi within the prefix-verb stem: अ (of अव) + इ (of इताः) → ए.",
+        "type": {
+          "en": "गुण-सन्धिः (Guṇa — Internal)",
+          "kn": "ಗುಣ ಸಂಧಿ (ಆಂತರಿಕ)"
+        },
+        "sutra": {
+          "en": "आद्गुणः (6.1.87)",
+          "kn": "ಆದ್ಗುಣಃ (೬.೧.೮೭)"
+        },
+        "rule": {
+          "en": "Internal sandhi within the prefix-verb stem: अ (of अव) + इ (of इताः) → ए.",
+          "kn": "ಪದದ ಒಳಗಿನ ಆಂತರಿಕ ಸಂಧಿ: ಅವ ಪದದ ಅ + ಇತಾಃ ಪದದ ಇ → ಏ."
+        },
         "internal": true
       }
     ],
@@ -391,36 +617,67 @@ window.GITA_GRAMMAR = {
         "compound_iast": "dharmakṣetre",
         "vigraha_dev": "धर्मस्य क्षेत्रम्, तस्मिन् (अथवा धर्मः एव क्षेत्रम्, तस्मिन्)",
         "vigraha_iast": "dharmasya kṣetram, tasmin (or dharmaḥ eva kṣetram, tasmin)",
-        "type": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa) / कर्मधारयः",
-        "meaning": "In the field of dharma (or: in the field that is dharma itself)",
-        "nested_notes": "Primary dissolution is Ṣaṣṭhī-tatpuruṣa (field belonging to dharma); an alternate Avadhāraṇa-pūrvapada Karmadhāraya highlights that Kurukṣetra is inherently sacred ground."
+        "type": {
+          "en": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa) / कर्मधारयः",
+          "kn": "ಷಷ್ಠೀ ತತ್ಪುರುಷ / ಕರ್ಮಧಾರಯ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "In the field of dharma (or: in the field that is dharma itself)",
+          "kn": "ಧರ್ಮದ ಕ್ಷೇತ್ರದಲ್ಲಿ (ಅಥವಾ ಧರ್ಮವೇ ಕ್ಷೇತ್ರವಾದ ತಾಣದಲ್ಲಿ)"
+        },
+        "nested_notes": {
+          "en": "Primary dissolution is Ṣaṣṭhī-tatpuruṣa (field belonging to dharma); an alternate Avadhāraṇa-pūrvapada Karmadhāraya highlights that Kurukṣetra is inherently sacred ground.",
+          "kn": "ಮುಖ್ಯ ವಿಗ್ರಹವು ಷಷ್ಠೀ ತತ್ಪುರುಷ (ಧರ್ಮಸ್ಯ ಕ್ಷೇತ್ರಮ್); ಅವಧಾರಣಪೂರ್ವಪದ ಕರ್ಮಧಾರಯವಾಗಿ (ಧರ್ಮಃ ಏವ ಕ್ಷೇತ್ರಮ್) ಕುರುಕ್ಷೇತ್ರದ ಪಾವಿತ್ರ್ಯವನ್ನು ಇನ್ನೂ ಗಾಢವಾಗಿ ತೋರುತ್ತದೆ."
+        }
       },
       {
         "compound_dev": "कुरुक्षेत्रे",
         "compound_iast": "kurukṣetre",
         "vigraha_dev": "कुरूणां क्षेत्रम्, तस्मिन् (कुरुणा कृष्टं क्षेत्रम्)",
         "vigraha_iast": "kurūṇāṁ kṣetram, tasmin",
-        "type": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
-        "meaning": "In the field of the Kurus (sacred land tilled by King Kuru)",
+        "type": {
+          "en": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
+          "kn": "ಷಷ್ಠೀ ತತ್ಪುರುಷ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "In the field of the Kurus (sacred land tilled by King Kuru)",
+          "kn": "ಕುರುಗಳ ಕ್ಷೇತ್ರದಲ್ಲಿ (ಕುರುರಾಜನು ಉತ್ತು ಪುಣ್ಯಗೊಳಿಸಿದ ಭೂಮಿಯಲ್ಲಿ)"
+        },
         "nested_notes": null
       }
     ],
     "highlights": [
-      "युयुत्सवः showcases Pāṇinian desiderative formation (सन्नन्त): √युध् + सन् → युयुत्स् ('desiring to fight') + कृत् उ (Pāṇini 3.2.168) → युयुत्सु, declined in nom. pl. like गुरु → गुरवः.",
-      "मामकाः vs. पाण्डवाः contrasts two Taddhita formations in a single breath — अस्मद् + अण् → मामक ('my own', 1st-person possessive) alongside पाण्डु + अण् → पाण्डव ('sons of Pāṇḍu', patronymic).",
-      "अकुर्वत uses Ātmanepada (instead of Parasmaipada अकुर्वन्), classically signaling action whose result reverts to the agents themselves (कर्त्रभिप्राये क्रियाफले, Pāṇini 1.3.72)."
+      {
+        "en": "युयुत्सवः showcases Pāṇinian desiderative formation (सन्नन्त): √युध् + सन् → युयुत्स् ('desiring to fight') + कृत् उ (Pāṇini 3.2.168) → युयुत्सु, declined in nom. pl. like गुरु → गुरवः.",
+        "kn": "ಯುಯುತ್ಸವಃ ಪದವು ಪಾಣಿನೀಯ ಸನ್ನಂತ (ಇಚ್ಛಾರ್ಥಕ) ರಚನೆಯ ಉತ್ತಮ ಉದಾಹರಣೆ: √ಯುಧ್ + ಸನ್ → ಯುಯುತ್ಸ್ (ಯುದ್ಧ ಮಾಡಲು ಇಚ್ಛಿಸುವ) + ಕೃತ್ ಉ (ಪಾಣಿನಿ ೩.೨.೧೬೮) → ಯುಯುತ್ಸು; ಗುರು → ಗುರವಃ ಎಂಬಂತೆ ಪ್ರಥಮಾ ಬಹುವಚನದಲ್ಲಿ ಯುಯುತ್ಸವಃ ಆಗುತ್ತದೆ."
+      },
+      {
+        "en": "मामकाः vs. पाण्डवाः contrasts two Taddhita formations in a single breath — अस्मद् + अण् → मामक ('my own', 1st-person possessive) alongside पाण्डु + अण् → पाण्डव ('sons of Pāṇḍu', patronymic).",
+        "kn": "ಮಾಮಕಾಃ ಮತ್ತು ಪಾಂಡವಾಃ ಒಂದೇ ವಾಕ್ಯದಲ್ಲಿ ಎರಡು ತದ್ಧಿತ ರಚನೆಗಳ ವ್ಯತ್ಯಾಸವನ್ನು ತೋರುತ್ತವೆ — ಅಸ್ಮದ್ + ಅಣ್ → ಮಾಮಕ (ಉತ್ತಮಪುರುಷ ಸ್ವಾಮ್ಯಾರ್ಥ) ಹಾಗೂ ಪಾಂಡು + ಅಣ್ → ಪಾಂಡವ (ಅಪತ್ಯಾರ್ಥ)."
+      },
+      {
+        "en": "अकुर्वत uses Ātmanepada (instead of Parasmaipada अकुर्वन्), classically signaling action whose result reverts to the agents themselves (कर्त्रभिप्राये क्रियाफले, Pāṇini 1.3.72).",
+        "kn": "ಅಕುರ್ವತ ಕ್ರಿಯಾಪದವು ಪರಸ್ಮೈಪದ (ಅಕುರ್ವನ್) ಬದಲು ಆತ್ಮನೇಪದದಲ್ಲಿದೆ — ಕ್ರಿಯೆಯ ಫಲವು ಕರ್ತೃಗಳಿಗೇ ಸಲ್ಲುವಾಗ ಆತ್ಮನೇಪದ ಪ್ರಯೋಗವಾಗುತ್ತದೆ (ಕರ್ತ್ರಭಿಪ್ರಾಯೇ ಕ್ರಿಯಾಫಲೇ, ಪಾಣಿನಿ ೧.೩.೭೨)."
+      }
     ]
   },
   "1.2": {
     "speaker": {
       "dev": "सञ्जय उवाच",
       "iast": "sañjaya uvāca",
-      "note": "उवाच = √वच् (2P, अदादि) · लिट्-लकारः · प्रथमपुरुषः (3rd) · एकवचनम् (Sg) · परस्मैपदम् · कर्तरि."
+      "note": {
+        "en": "उवाच = √वच् (2P, अदादि) · लिट्-लकारः · प्रथमपुरुषः (3rd) · एकवचनम् (Sg) · परस्मैपदम् · कर्तरि.",
+        "kn": "ಉವಾಚ = √ವಚ್ (೨ನೇ ಗಣ, ಅದಾದಿ) · ಲಿಟ್ ಲಕಾರ (ಪರೋಕ್ಷ ಭೂತಕಾಲ) · ಪ್ರಥಮ ಪುರುಷ · ಏಕವಚನ · ಪರಸ್ಮೈಪದ · ಕರ್ತರಿ ಪ್ರಯೋಗ."
+      }
     },
     "chandas": {
       "dev": "अनुष्टुप् (श्लोकः)",
+      "kn": "ಅನುಷ್ಟುಪ್ (ಶ್ಲೋಕ)",
       "iast": "Anuṣṭup (Śloka)",
-      "syllables": "32 (4 × 8)"
+      "syllables": {
+        "en": "32 (4 × 8)",
+        "kn": "೩೨ ಅಕ್ಷರಗಳು (೪ × ೮)"
+      }
     },
     "padaccheda": {
       "dev": "दृष्ट्वा तु पाण्डवानीकम् व्यूढम् दुर्योधनः तदा । आचार्यम् उपसङ्गम्य राजा वचनम् अब्रवीत् ॥",
@@ -447,21 +704,39 @@ window.GITA_GRAMMAR = {
           "dev": "विलोक्य"
         },
         "category": "avyaya",
-        "subcategory": "क्त्वान्त-कृदन्त-अव्ययम् (Absolutive / Gerund)",
-        "stem_or_dhatu": "√दृश् (दृशिर् प्रेक्षणे)",
+        "subcategory": {
+          "en": "क्त्वान्त-कृदन्त-अव्ययम् (Absolutive / Gerund)",
+          "kn": "ಕ್ತ್ವಾಂತ ಕೃದಂತ ಅವ್ಯಯ (ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ)"
+        },
+        "stem_or_dhatu": {
+          "en": "√दृश् (दृशिर् प्रेक्षणे)",
+          "kn": "√ದೃಶ್ (ದೃಶಿರ್ ಪ್ರೇಕ್ಷಣೇ)"
+        },
         "upasarga": null,
-        "gana": "1P (भ्वादि)",
+        "gana": {
+          "en": "1P (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": null,
         "vibhakti": null,
-        "karaka": "पूर्वकालिक-क्रिया (Prior Action)",
+        "karaka": {
+          "en": "पूर्वकालिक-क्रिया (Prior Action)",
+          "kn": "ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ"
+        },
         "vacana": null,
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: क्त्वा (Pāṇini 3.4.21 समानकर्तृकयोः पूर्वकाले)",
+        "pratyaya": {
+          "en": "कृत्: क्त्वा (Pāṇini 3.4.21 समानकर्तृकयोः पूर्वकाले)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕ್ತ್ವಾ (ಪಾಣಿನಿ ೩.೪.೨೧ ಸಮಾನಕರ್ತೃಕಯೋಃ ಪೂರ್ವಕಾಲೇ)"
+        },
         "samasa_ref": null,
-        "context": "Absolutive indicating the first completed action by the same agent (दुर्योधनः); takes पाण्डवानीकम् as its object (श् → ष् by 8.2.36; त् → ट् by 8.4.41)."
+        "context": {
+          "en": "Absolutive indicating the first completed action by the same agent (दुर्योधनः); takes पाण्डवानीकम् as its object (श् → ष् by 8.2.36; त् → ट् by 8.4.41).",
+          "kn": "ದುರ್ಯೋಧನ ಎಂಬ ಒಂದೇ ಕರ್ತೃವು ಮಾಡಿದ ಮೊದಲ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆಯನ್ನು ಸೂಚಿಸುವ ಕ್ತ್ವಾಂತ ಅವ್ಯಯ; ಪಾಂಡವಾನೀಕಮ್ ಇದರ ಕರ್ಮಪದ (ಶ್ → ಷ್ ಪಾಣಿನಿ ೮.೨.೩೬; ತ್ → ಟ್ ಷ್ಟುತ್ವ ೮.೪.೪೧)."
+        }
       },
       {
         "dev": "तु",
@@ -473,8 +748,14 @@ window.GITA_GRAMMAR = {
           "dev": "तु (अवधारणे / वाक्यप्रारम्भे)"
         },
         "category": "avyaya",
-        "subcategory": "निपातः (Particle)",
-        "stem_or_dhatu": "तु",
+        "subcategory": {
+          "en": "निपातः (Particle)",
+          "kn": "ನಿಪಾತ (ವಾಕ್ಯಾರಂಭಕ ಅವ್ಯಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "तु",
+          "kn": "ತು"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
@@ -485,9 +766,15 @@ window.GITA_GRAMMAR = {
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "अव्ययम् (Indeclinable)",
+        "pratyaya": {
+          "en": "अव्ययम् (Indeclinable)",
+          "kn": "ಅವ್ಯಯ (ವಿಭಕ್ತಿರಹಿತ)"
+        },
         "samasa_ref": null,
-        "context": "Narrative transition particle signaling Sañjaya's shift from Dhṛtarāṣṭra's question to Duryodhana's immediate reaction."
+        "context": {
+          "en": "Narrative transition particle signaling Sañjaya's shift from Dhṛtarāṣṭra's question to Duryodhana's immediate reaction.",
+          "kn": "ಧೃತರಾಷ್ಟ್ರನ ಪ್ರಶ್ನೆಯಿಂದ ಸಂಜಯನ ಉತ್ತರಕ್ಕೆ ಕಥನವನ್ನು ತಿರುಗಿಸುವ ನಿಪಾತ ಅವ್ಯಯ."
+        }
       },
       {
         "dev": "पाण्डवानीकम्",
@@ -499,21 +786,36 @@ window.GITA_GRAMMAR = {
           "dev": "पाण्डवानां सैन्यम्"
         },
         "category": "subanta",
-        "subcategory": "समस्तनाम (Compound Noun)",
-        "stem_or_dhatu": "पाण्डवानीक (अ-कारान्त)",
+        "subcategory": {
+          "en": "समस्तनाम (Compound Noun)",
+          "kn": "ಸಮಸ್ತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "पाण्डवानीक (अ-कारान्त)",
+          "kn": "ಪಾಂಡವಾನೀಕ (ಅ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "नपुंसकलिङ्गम् (N)",
         "vibhakti": "द्वितीया (2nd · Acc)",
-        "karaka": "कर्म (Direct Object)",
+        "karaka": {
+          "en": "कर्म (Direct Object)",
+          "kn": "ಕರ್ಮ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: अम्",
+        "pratyaya": {
+          "en": "सुप्: अम्",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಅಮ್"
+        },
         "samasa_ref": "पाण्डवानीकम्",
-        "context": "Direct object (कर्म) of the gerund दृष्ट्वा, modified by the participial adjective व्यूढम्."
+        "context": {
+          "en": "Direct object (कर्म) of the gerund दृष्ट्वा, modified by the participial adjective व्यूढम्.",
+          "kn": "ದೃಷ್ಟ್ವಾ ಎಂಬ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆಯ ಕರ್ಮಪದ; ವ್ಯೂಢಮ್ ಎಂಬ ಕೃದಂತ ವಿಶೇಷಣದಿಂದ ವಿಶೇಷಿಸಲ್ಪಟ್ಟಿದೆ."
+        }
       },
       {
         "dev": "व्यूढम्",
@@ -525,21 +827,39 @@ window.GITA_GRAMMAR = {
           "dev": "व्यूहरूपेण विरचितम्"
         },
         "category": "subanta",
-        "subcategory": "कृदन्त-विशेषणम् (Past Passive Participle)",
-        "stem_or_dhatu": "व्यूढ ← √वह् (वह प्रापणे)",
+        "subcategory": {
+          "en": "कृदन्त-विशेषणम् (Past Passive Participle)",
+          "kn": "ಕೃದಂತ ವಿಶೇಷಣ (ಕರ್ಮಣಿ ಭೂತಕೃದಂತ)"
+        },
+        "stem_or_dhatu": {
+          "en": "व्यूढ ← √वह् (वह प्रापणे)",
+          "kn": "ವ್ಯೂಢ ← √ವಹ್ (ವಹ ಪ್ರಾಪಣೇ)"
+        },
         "upasarga": "वि",
-        "gana": "1U (भ्वादि)",
+        "gana": {
+          "en": "1U (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಉಭಯಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": "नपुंसकलिङ्गम् (N)",
         "vibhakti": "द्वितीया (2nd · Acc)",
-        "karaka": "कर्म-विशेषणम् (Object Qualifier)",
+        "karaka": {
+          "en": "कर्म-विशेषणम् (Object Qualifier)",
+          "kn": "ಕರ್ಮ ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: क्त (निष्ठा) + सुप्: अम्",
+        "pratyaya": {
+          "en": "कृत्: क्त (निष्ठा) + सुप्: अम्",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕ್ತ (ನಿಷ್ಠಾ) + ಸುಪ್: ಅಮ್"
+        },
         "samasa_ref": null,
-        "context": "Agrees with neuter acc. sg. पाण्डवानीकम्. Formed via samprasāraṇa of √वह् + क्त → ऊढ, then yaṇ sandhi वि + ऊढ → व्यूढ."
+        "context": {
+          "en": "Agrees with neuter acc. sg. पाण्डवानीकम्. Formed via samprasāraṇa of √वह् + क्त → ऊढ, then yaṇ sandhi वि + ऊढ → व्यूढ.",
+          "kn": "ನಪುಂಸಕಲಿಂಗ ದ್ವಿತೀಯಾ ಏಕವಚನದ ಪಾಂಡವಾನೀಕಮ್ ಪದಕ್ಕೆ ಹೊಂದುವ ವಿಶೇಷಣ. √ವಹ್ + ಕ್ತ ಸಂಪ್ರಸಾರಣದಿಂದ ಊಢ ಆಗಿ, ಯಣ್ ಸಂಧಿಯಿಂದ ವಿ + ಊಢ → ವ್ಯೂಢ ಆಗುತ್ತದೆ."
+        }
       },
       {
         "dev": "दुर्योधनः",
@@ -551,21 +871,39 @@ window.GITA_GRAMMAR = {
           "dev": "दुर्योधनः (कौरवज्येष्ठः)"
         },
         "category": "subanta",
-        "subcategory": "संज्ञा (Proper Noun)",
-        "stem_or_dhatu": "दुर्योधन ← दुस् + √युध्",
+        "subcategory": {
+          "en": "संज्ञा (Proper Noun)",
+          "kn": "ಸಂಜ್ಞಾ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "दुर्योधन ← दुस् + √युध्",
+          "kn": "ದುರ್ಯೋಧನ ← ದುಸ್ + √ಯುಧ್"
+        },
         "upasarga": "दुस्",
-        "gana": "4Ā (दिवादि)",
+        "gana": {
+          "en": "4Ā (दिवादि)",
+          "kn": "೪ನೇ ಗಣ · ಆತ್ಮನೇಪದಿ (ದಿವಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: खल् / ल्युट् (दुःखेन योद्धुं शक्यः) + सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "कृत्: खल् / ल्युट् (दुःखेन योद्धुं शक्यः) + सुप्: सु (ः)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಖಲ್ / ಲ್ಯುಟ್ (ದುಃಖೇನ ಯೋದ್ಧುಂ ಶಕ್ಯಃ) + ಸುಪ್: ಸು (ಃ)"
+        },
         "samasa_ref": "दुर्योधनः",
-        "context": "Main grammatical subject (कर्ता) of both absolutives (दृष्ट्वा, उपसङ्गम्य) and the finite verb अब्रवीत्."
+        "context": {
+          "en": "Main grammatical subject (कर्ता) of both absolutives (दृष्ट्वा, उपसङ्गम्य) and the finite verb अब्रवीत्.",
+          "kn": "ದೃಷ್ಟ್ವಾ, ಉಪಸಂಗಮ್ಯ ಎಂಬ ಎರಡೂ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆಗಳ ಮತ್ತು ಅಬ್ರವೀತ್ ಮುಖ್ಯ ಕ್ರಿಯಾಪದದ ಕರ್ತೃಪದ."
+        }
       },
       {
         "dev": "तदा",
@@ -577,21 +915,36 @@ window.GITA_GRAMMAR = {
           "dev": "तस्मिन् काले"
         },
         "category": "avyaya",
-        "subcategory": "कालवाचक-क्रियाविशेषणम् (Temporal Adverb)",
-        "stem_or_dhatu": "तद् (सर्वनाम)",
+        "subcategory": {
+          "en": "कालवाचक-क्रियाविशेषणम् (Temporal Adverb)",
+          "kn": "ಕಾಲವಾಚಕ ಕ್ರಿಯಾವಿಶೇಷಣ ಅವ್ಯಯ"
+        },
+        "stem_or_dhatu": {
+          "en": "तद् (सर्वनाम)",
+          "kn": "ತದ್ (ಸರ್ವನಾಮ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
         "vibhakti": null,
-        "karaka": "कालाधिकरणम् (Time)",
+        "karaka": {
+          "en": "कालाधिकरणम् (Time)",
+          "kn": "ಕಾಲಾಧಿಕರಣ"
+        },
         "vacana": null,
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "तद्धित: दा (Pāṇini 5.3.15 सर्वैकान्यकिंयत्तदः काले दा)",
+        "pratyaya": {
+          "en": "तद्धित: दा (Pāṇini 5.3.15 सर्वैकान्यकिंयत्तदः काले दा)",
+          "kn": "ತದ್ಧಿತ ಪ್ರತ್ಯಯ: ದಾ (ಪಾಣಿನಿ ೫.೩.೧೫ ಸರ್ವೈಕಾನ್ಯಕಿಂಯತ್ತದಃ ಕಾಲೇ ದಾ)"
+        },
         "samasa_ref": null,
-        "context": "Temporal adverb modifying अब्रवीत् ('at that very moment')."
+        "context": {
+          "en": "Temporal adverb modifying अब्रवीत् ('at that very moment').",
+          "kn": "ಅಬ್ರವೀತ್ ಕ್ರಿಯೆಯ ಕಾಲವನ್ನು ಸೂಚಿಸುವ ಕಾಲವಾಚಕ ಕ್ರಿಯಾವಿಶೇಷಣ ('ಆ ಕ್ಷಣದಲ್ಲಿ')."
+        }
       },
       {
         "dev": "आचार्यम्",
@@ -603,21 +956,39 @@ window.GITA_GRAMMAR = {
           "dev": "गुरुं द्रोणाचार्यम्"
         },
         "category": "subanta",
-        "subcategory": "कृदन्त-नाम (Nominal)",
-        "stem_or_dhatu": "आचार्य ← आ + √चर् (चर गतौ)",
+        "subcategory": {
+          "en": "कृदन्त-नाम (Nominal)",
+          "kn": "ಕೃದಂತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "आचार्य ← आ + √चर् (चर गतौ)",
+          "kn": "ಆಚಾರ್ಯ ← ಆ + √ಚರ್ (ಚರ ಗತೌ)"
+        },
         "upasarga": "आङ् (आ)",
-        "gana": "1P (भ्वादि)",
+        "gana": {
+          "en": "1P (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "द्वितीया (2nd · Acc)",
-        "karaka": "कर्म (Goal / Object)",
+        "karaka": {
+          "en": "कर्म (Goal / Object)",
+          "kn": "ಕರ್ಮ ಕಾರಕ (ಗಮ್ಯಸ್ಥಾನ)"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: ण्यत् (Pāṇini 3.1.124) + सुप्: अम्",
+        "pratyaya": {
+          "en": "कृत्: ण्यत् (Pāṇini 3.1.124) + सुप्: अम्",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಣ್ಯತ್ (ಪಾಣಿನಿ ೩.೧.೧೨೪) + ಸುಪ್: ಅಮ್"
+        },
         "samasa_ref": null,
-        "context": "Accusative goal/object (कर्म) of the motion gerund उपसङ्गम्य ('approaching the teacher')."
+        "context": {
+          "en": "Accusative goal/object (कर्म) of the motion gerund उपसङ्गम्य ('approaching the teacher').",
+          "kn": "ಉಪಸಂಗಮ್ಯ ಎಂಬ ಗತ್ಯರ್ಥಕ ಅವ್ಯಯದ ಕರ್ಮಪದ ('ಆಚಾರ್ಯರ ಬಳಿಗೆ ಹೋಗಿ')."
+        }
       },
       {
         "dev": "उपसङ्गम्य",
@@ -629,21 +1000,39 @@ window.GITA_GRAMMAR = {
           "dev": "समीपं प्राप्य"
         },
         "category": "avyaya",
-        "subcategory": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
-        "stem_or_dhatu": "√गम् (गमॢँ गतौ)",
+        "subcategory": {
+          "en": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
+          "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಉಪಸರ್ಗಯುಕ್ತ)"
+        },
+        "stem_or_dhatu": {
+          "en": "√गम् (गमॢँ गतौ)",
+          "kn": "√ಗಮ್ (ಗಮೢ ಗತೌ)"
+        },
         "upasarga": "उप + सम्",
-        "gana": "1P (भ्वादि)",
+        "gana": {
+          "en": "1P (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": null,
         "vibhakti": null,
-        "karaka": "पूर्वकालिक-क्रिया (Prior Action)",
+        "karaka": {
+          "en": "पूर्वकालिक-क्रिया (Prior Action)",
+          "kn": "ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ"
+        },
         "vacana": null,
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: ल्यप् (replaces क्त्वा due to upasargas, Pāṇini 7.1.37)",
+        "pratyaya": {
+          "en": "कृत्: ल्यप् (replaces क्त्वा due to upasargas, Pāṇini 7.1.37)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಲ್ಯಪ್ (ಉಪಸರ್ಗವಿರುವುದರಿಂದ ಕ್ತ್ವಾ ಬದಲು ಲ್ಯಪ್, ಪಾಣಿನಿ ೭.೧.೩೭)"
+        },
         "samasa_ref": null,
-        "context": "Second sequential absolutive by दुर्योधनः; illustrates Pāṇini's rule that a root with an upasarga takes ल्यप् instead of क्त्वा (contrast unprefixed दृष्ट्वा vs. prefixed उपसङ्गम्य)."
+        "context": {
+          "en": "Second sequential absolutive by दुर्योधनः; illustrates Pāṇini's rule that a root with an upasarga takes ल्यप् instead of क्त्वा (contrast unprefixed दृष्ट्वा vs. prefixed उपसङ्गम्य).",
+          "kn": "ದುರ್ಯೋಧನನ ಎರಡನೆಯ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ; ಧಾತುವಿಗೆ ಉಪಸರ್ಗ ಇದ್ದಾಗ ಕ್ತ್ವಾ ಬದಲಿಗೆ ಲ್ಯಪ್ ಬರುತ್ತದೆ ಎಂಬ ಪಾಣಿನಿ ನಿಯಮದ ಸ್ಪಷ್ಟ ಉದಾಹರಣೆ (ಉಪಸರ್ಗರಹಿತ ದೃಷ್ಟ್ವಾ ಮತ್ತು ಉಪಸರ್ಗಸಹಿತ ಉಪಸಂಗಮ್ಯ ಹೋಲಿಸಿ)."
+        }
       },
       {
         "dev": "राजा",
@@ -655,21 +1044,39 @@ window.GITA_GRAMMAR = {
           "dev": "नृपः"
         },
         "category": "subanta",
-        "subcategory": "न-कारान्त-नाम (Consonant-stem Noun)",
-        "stem_or_dhatu": "राजन् (न-कारान्त) ← √राज् (राजृँ दीप्तौ)",
+        "subcategory": {
+          "en": "न-कारान्त-नाम (Consonant-stem Noun)",
+          "kn": "ನ-ಕಾರಾಂತ ವ್ಯಂಜನಾಂತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "राजन् (न-कारान्त) ← √राज् (राजृँ दीप्तौ)",
+          "kn": "ರಾಜನ್ (ನ-ಕಾರಾಂತ) ← √ರಾಜ್ (ರಾಜೃ ದೀಪ್ತೌ)"
+        },
         "upasarga": null,
-        "gana": "1U (भ्वादि)",
+        "gana": {
+          "en": "1U (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಉಭಯಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्तृ-विशेषणम् (Appositional Subject)",
+        "karaka": {
+          "en": "कर्तृ-विशेषणम् (Appositional Subject)",
+          "kn": "ಕರ್ತೃ ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: कनिन् (उणादि) + सुप्: सु (न्-लोपः, उपधादीर्घः → राजा)",
+        "pratyaya": {
+          "en": "कृत्: कनिन् (उणादि) + सुप्: सु (न्-लोपः, उपधादीर्घः → राजा)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕನಿನ್ (ಉಣಾದಿ) + ಸುಪ್: ಸು (ನ್ ಲೋಪ, ಉಪಧಾದೀರ್ಘ → ರಾಜಾ)"
+        },
         "samasa_ref": null,
-        "context": "Appositional noun qualifying दुर्योधनः — calling him 'King' (even while Dhṛtarāṣṭra still lives) subtly highlights Duryodhana's diplomatic authority and insecurity."
+        "context": {
+          "en": "Appositional noun qualifying दुर्योधनः — calling him 'King' (even while Dhṛtarāṣṭra still lives) subtly highlights Duryodhana's diplomatic authority and insecurity.",
+          "kn": "ದುರ್ಯೋಧನಃ ಪದದ ಸಮಾನಾಧಿಕರಣ ವಿಶೇಷಣ; ಧೃತರಾಷ್ಟ್ರನಿದ್ದಾಗಲೇ 'ರಾಜಾ' ಎನ್ನುವುದು ದುರ್ಯೋಧನನ ಅಧಿಕಾರದ ಹಮ್ಮು ಮತ್ತು ಒಳಗಿನ ಆತಂಕವನ್ನು ಸೂಚಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "वचनम्",
@@ -681,21 +1088,39 @@ window.GITA_GRAMMAR = {
           "dev": "वाक्यम्"
         },
         "category": "subanta",
-        "subcategory": "कृदन्त-नाम (Verbal Noun)",
-        "stem_or_dhatu": "वचन ← √वच् (वच परिभाषणे)",
+        "subcategory": {
+          "en": "कृदन्त-नाम (Verbal Noun)",
+          "kn": "ಕೃದಂತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "वचन ← √वच् (वच परिभाषणे)",
+          "kn": "ವಚನ ← √ವಚ್ (ವಚ ಪರಿಭಾಷಣೇ)"
+        },
         "upasarga": null,
-        "gana": "2P (अदादि)",
+        "gana": {
+          "en": "2P (अदादि)",
+          "kn": "೨ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಅದಾದಿ)"
+        },
         "linga": "नपुंसकलिङ्गम् (N)",
         "vibhakti": "द्वितीया (2nd · Acc)",
-        "karaka": "कर्म (Direct Object)",
+        "karaka": {
+          "en": "कर्म (Direct Object)",
+          "kn": "ಕರ್ಮ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: ल्युट् (अन) + सुप्: अम्",
+        "pratyaya": {
+          "en": "कृत्: ल्युट् (अन) + सुप्: अम्",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಲ್ಯುಟ್ (ಅನ) + ಸುಪ್: ಅಮ್"
+        },
         "samasa_ref": null,
-        "context": "Direct object (कर्म) of अब्रवीत् ('spoke [this] speech')."
+        "context": {
+          "en": "Direct object (कर्म) of अब्रवीत् ('spoke [this] speech').",
+          "kn": "ಅಬ್ರವೀತ್ ಕ್ರಿಯಾಪದದ ಕರ್ಮಪದ ('ಈ ಮಾತನ್ನು ನುಡಿದನು')."
+        }
       },
       {
         "dev": "अब्रवीत्",
@@ -707,21 +1132,42 @@ window.GITA_GRAMMAR = {
           "dev": "अवदत्"
         },
         "category": "tinganta",
-        "subcategory": "सकर्मक-क्रियापदम् (Transitive Finite Verb)",
-        "stem_or_dhatu": "√ब्रू (ब्रूञ् व्यक्तायां वाचि)",
+        "subcategory": {
+          "en": "सकर्मक-क्रियापदम् (Transitive Finite Verb)",
+          "kn": "ಸಕರ್ಮಕ ಕ್ರಿಯಾಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "√ब्रू (ब्रूञ् व्यक्तायां वाचि)",
+          "kn": "√ಬ್ರೂ (ಬ್ರೂಞ್ ವ್ಯಕ್ತಾಯಾಂ ವಾಚಿ)"
+        },
         "upasarga": null,
-        "gana": "2U (अदादि)",
+        "gana": {
+          "en": "2U (अदादि)",
+          "kn": "೨ನೇ ಗಣ · ಉಭಯಪದಿ (ಅದಾದಿ)"
+        },
         "linga": null,
         "vibhakti": null,
-        "karaka": "क्रिया (Main Predicate)",
+        "karaka": {
+          "en": "क्रिया (Main Predicate)",
+          "kn": "ಮುಖ್ಯ ಕ್ರಿಯಾಪದ"
+        },
         "vacana": "एकवचनम् (Sg)",
-        "lakara": "लङ् (Imperfect Past · अनद्यतनभूतः)",
+        "lakara": {
+          "en": "लङ् (Imperfect Past · अनद्यतनभूतः)",
+          "kn": "ಲಙ್ ಲಕಾರ (ಅನದ್ಯತನ ಭೂತಕಾಲ)"
+        },
         "purusha": "प्रथमपुरुषः (3rd)",
         "pada": "परस्मैपदम् (Parasmai)",
         "prayoga": "कर्तरि (Active)",
-        "pratyaya": "आगम: अट् (अ-) + ईट् (Pāṇini 7.3.93 ब्रुव ईट्) + तिङ्: तिप् (त्)",
+        "pratyaya": {
+          "en": "आगम: अट् (अ-) + ईट् (Pāṇini 7.3.93 ब्रुव ईट्) + तिङ्: तिप् (त्)",
+          "kn": "ಆಗಮ: ಅಟ್ (ಅ-) + ಈಟ್ (ಪಾಣಿನಿ ೭.೩.೯೩ ಬ್ರುವ ಈಟ್) + ತಿಙ್: ತಿಪ್ (ತ್)"
+        },
         "samasa_ref": null,
-        "context": "Main finite verb agreeing with singular subject राजा दुर्योधनः. Adādi (2nd gaṇa) root √ब्रू takes guṇa + special long-ī augment ईट् before a consonant-initial sārvadhātuka ending: अ + ब्रो + ई + त् → अब्रवीत्."
+        "context": {
+          "en": "Main finite verb agreeing with singular subject राजा दुर्योधनः. Adādi (2nd gaṇa) root √ब्रू takes guṇa + special long-ī augment ईट् before a consonant-initial sārvadhātuka ending: अ + ब्रो + ई + त् → अब्रवीत्.",
+          "kn": "ರಾಜಾ ದುರ್ಯೋಧನಃ ಎಂಬ ಏಕವಚನ ಕರ್ತೃವಿಗೆ ಹೊಂದುವ ಮುಖ್ಯ ಕ್ರಿಯಾಪದ. ಅದಾದಿ ಗಣದ √ಬ್ರೂ ಧಾತುವಿಗೆ ಗುಣ ಮತ್ತು ವಿಶೇಷ ಈಟ್ ಆಗಮ ಬಂದು ಅ + ಬ್ರೋ + ಈ + ತ್ → ಅಬ್ರವೀತ್ ಆಗುತ್ತದೆ."
+        }
       }
     ],
     "sandhis": [
@@ -731,9 +1177,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "पाण्डव + अनीकम्",
         "split_iast": "pāṇḍava + anīkam",
         "group": "स्वरसन्धिः (Svara)",
-        "type": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
-        "sutra": "अकः सवर्णे दीर्घः (6.1.101)",
-        "rule": "Short अ + short अ merge into long आ (पाण्डव + अनीकम् → पाण्डवानीकम्).",
+        "type": {
+          "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
+          "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ (ಆಂತರಿಕ)"
+        },
+        "sutra": {
+          "en": "अकः सवर्णे दीर्घः (6.1.101)",
+          "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
+        },
+        "rule": {
+          "en": "Short अ + short अ merge into long आ (पाण्डव + अनीकम् → पाण्डवानीकम्).",
+          "kn": "ಹ್ರಸ್ವ ಅ + ಹ್ರಸ್ವ ಅ ಸೇರಿ ದೀರ್ಘ ಆ ಆಗುತ್ತದೆ (ಪಾಂಡವ + ಅನೀಕಮ್ → ಪಾಂಡವಾನೀಕಮ್)."
+        },
         "internal": true
       },
       {
@@ -742,9 +1197,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "दुर्योधनः + तदा",
         "split_iast": "duryodhanaḥ + tadā",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्ग-सत्व-सन्धिः (Visarga to स)",
-        "sutra": "विसर्जनीयस्य सः (8.3.34)",
-        "rule": "Visarga followed by voiceless dental त् becomes स् (दुर्योधनः + तदा → दुर्योधनस्तदा).",
+        "type": {
+          "en": "विसर्ग-सत्व-सन्धिः (Visarga to स)",
+          "kn": "ವಿಸರ್ಗ ಸತ್ವ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "विसर्जनीयस्य सः (8.3.34)",
+          "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪)"
+        },
+        "rule": {
+          "en": "Visarga followed by voiceless dental त् becomes स् (दुर्योधनः + तदा → दुर्योधनस्तदा).",
+          "kn": "ದಂತ್ಯ ತಕಾರದ ಮುಂದೆ ವಿಸರ್ಗವು ಸ್ ಆಗುತ್ತದೆ (ದುರ್ಯೋಧನಃ + ತದಾ → ದುರ್ಯೋಧನಸ್ತದಾ)."
+        },
         "internal": false
       },
       {
@@ -753,9 +1217,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "आचार्यम् + उपसङ्गम्य",
         "split_iast": "ācāryam + upasaṅgamya",
         "group": "वर्णसम्मेलनम् (Join)",
-        "type": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-        "sutra": "अज्झीनं परेण संयोज्यम्",
-        "rule": "Final म् joins directly with following vowel उ → मु.",
+        "type": {
+          "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
+          "kn": "ಸಂಯೋಗ / ವರ್ಣಸಮ್ಮೇಳನ"
+        },
+        "sutra": {
+          "en": "अज्झीनं परेण संयोज्यम्",
+          "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್"
+        },
+        "rule": {
+          "en": "Final म् joins directly with following vowel उ → मु.",
+          "kn": "ಅಂತ್ಯ ಮ್ ಮುಂದಿನ ಉ ಸ್ವರದೊಡನೆ ನೇರವಾಗಿ ಸೇರಿ 'ಮು' ಆಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -764,9 +1237,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "वचनम् + अब्रवीत्",
         "split_iast": "vacanam + abravīt",
         "group": "वर्णसम्मेलनम् (Join)",
-        "type": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-        "sutra": "अज्झीनं परेण संयोज्यम्",
-        "rule": "Final म् joins directly with following vowel अ → म.",
+        "type": {
+          "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
+          "kn": "ಸಂಯೋಗ / ವರ್ಣಸಮ್ಮೇಳನ"
+        },
+        "sutra": {
+          "en": "अज्झीनं परेण संयोज्यम्",
+          "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್"
+        },
+        "rule": {
+          "en": "Final म् joins directly with following vowel अ → म.",
+          "kn": "ಅಂತ್ಯ ಮ್ ಮುಂದಿನ ಅ ಸ್ವರದೊಡನೆ ಸೇರಿ 'ಮ' ಆಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -775,9 +1257,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "वि + ऊढम्",
         "split_iast": "vi + ūḍham",
         "group": "स्वरसन्धिः (Svara)",
-        "type": "यण्-सन्धिः (Semivowel Substitution — Internal)",
-        "sutra": "इको यणचि (6.1.77)",
-        "rule": "इ before dissimilar vowel ऊ becomes य् (वि + ऊढम् → व्यूढम्).",
+        "type": {
+          "en": "यण्-सन्धिः (Semivowel Substitution — Internal)",
+          "kn": "ಯಣ್ ಸಂಧಿ (ಆಂತರಿಕ)"
+        },
+        "sutra": {
+          "en": "इको यणचि (6.1.77)",
+          "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
+        },
+        "rule": {
+          "en": "इ before dissimilar vowel ऊ becomes य् (वि + ऊढम् → व्यूढम्).",
+          "kn": "ಅಸವರ್ಣ ಸ್ವರವಾದ ಊ ಮುಂದೆ ಇಕಾರವು ಯ್ ಆಗುತ್ತದೆ (ವಿ + ಊಢಮ್ → ವ್ಯೂಢಮ್)."
+        },
         "internal": true
       },
       {
@@ -786,9 +1277,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "उप + सम् + गम्य",
         "split_iast": "upa + sam + gamya",
         "group": "व्यञ्जनसन्धिः (Vyañjana)",
-        "type": "अनुस्वार + परसवर्ण-सन्धिः (Nasal Assimilation — Internal)",
-        "sutra": "मोऽनुस्वारः (8.3.23) + अनुस्वारस्य ययि परसवर्णः (8.4.58)",
-        "rule": "म् of सम् becomes anusvāra and assimilates to velar nasal ङ् before velar ग्.",
+        "type": {
+          "en": "अनुस्वार + परसवर्ण-सन्धिः (Nasal Assimilation — Internal)",
+          "kn": "ಅನುಸ್ವಾರ + ಪರಸವರ್ಣ ಸಂಧಿ (ಆಂತರಿಕ)"
+        },
+        "sutra": {
+          "en": "मोऽनुस्वारः (8.3.23) + अनुस्वारस्य ययि परसवर्णः (8.4.58)",
+          "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩) + ಅನುಸ್ವಾರಸ್ಯ ಯಯಿ ಪರಸವರ್ಣಃ (೮.೪.೫೮)"
+        },
+        "rule": {
+          "en": "म् of सम् becomes anusvāra and assimilates to velar nasal ङ् before velar ग्.",
+          "kn": "ಸಮ್ ಪದದ ಮ್ ಅನುಸ್ವಾರವಾಗಿ, ಕಂಠ್ಯ ಗ್ ಮುಂದೆ ಕಂಠ್ಯ ಅನುನಾಸಿಕ ಙ್ ಆಗುತ್ತದೆ."
+        },
         "internal": true
       }
     ],
@@ -798,8 +1298,14 @@ window.GITA_GRAMMAR = {
         "compound_iast": "pāṇḍavānīkam",
         "vigraha_dev": "पाण्डवानाम् अनीकम्",
         "vigraha_iast": "pāṇḍavānām anīkam",
-        "type": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
-        "meaning": "The army (anīka) of the Pāṇḍavas",
+        "type": {
+          "en": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
+          "kn": "ಷಷ್ಠೀ ತತ್ಪುರುಷ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "The army (anīka) of the Pāṇḍavas",
+          "kn": "ಪಾಂಡವರ ಸೇನೆ (ಅನೀಕ)"
+        },
         "nested_notes": null
       },
       {
@@ -807,23 +1313,45 @@ window.GITA_GRAMMAR = {
         "compound_iast": "duryodhanaḥ",
         "vigraha_dev": "दुःखेन योद्धुं शक्यः (दुष्करं योधनं यस्य सः)",
         "vigraha_iast": "duḥkhena yoddhuṁ śakyaḥ",
-        "type": "प्रादि-तत्पुरुषः / बहुव्रीहिः (Prādi-tatpuruṣa / Bahuvrīhi)",
-        "meaning": "He who is difficult to fight against in battle",
-        "nested_notes": "Prefix दुस् ('hard/difficult') combined with verbal derivative योधन (from √युध्)."
+        "type": {
+          "en": "प्रादि-तत्पुरुषः / बहुव्रीहिः (Prādi-tatpuruṣa / Bahuvrīhi)",
+          "kn": "ಪ್ರಾದಿ ತತ್ಪುರುಷ / ಬಹುವ್ರೀಹಿ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "He who is difficult to fight against in battle",
+          "kn": "ಯುದ್ಧದಲ್ಲಿ ಎದುರಿಸಲು ಕಷ್ಟಸಾಧ್ಯನಾದವನು"
+        },
+        "nested_notes": {
+          "en": "Prefix दुस् ('hard/difficult') combined with verbal derivative योधन (from √युध्).",
+          "kn": "ದುಸ್ ಎಂಬ ಉಪಸರ್ಗದೊಂದಿಗೆ √ಯುಧ್ ಧಾತುವಿನ ಯೋಧನ ರೂಪ ಸೇರಿ ಸಿದ್ಧವಾಗಿದೆ."
+        }
       }
     ],
     "highlights": [
-      "Textbook contrast of Sanskrit absolutives in one verse: unprefixed दृष्ट्वा takes क्त्वा, while upasarga-prefixed उपसङ्गम्य must replace क्त्वा with ल्यप् (Pāṇini 7.1.37).",
-      "अब्रवीत् demonstrates the special 2nd-gaṇa rule ब्रुव ईट् (Pāṇini 7.3.93), inserting long ई between √ब्रू (guṇated to ब्रो → ब्रव्) and the personal ending त्.",
-      "व्यूढम् derives from वि + √वह् + क्त (not √व्यूह्), undergoing samprasāraṇa (व → उ), lengthening (→ ऊढ), and yaṇ sandhi (वि + ऊढ → व्यूढ)."
+      {
+        "en": "Textbook contrast of Sanskrit absolutives in one verse: unprefixed दृष्ट्वा takes क्त्वा, while upasarga-prefixed उपसङ्गम्य must replace क्त्वा with ल्यप् (Pāṇini 7.1.37).",
+        "kn": "ಒಂದೇ ಶ್ಲೋಕದಲ್ಲಿ ಸಂಸ್ಕೃತ ಪೂರ್ವಕಾಲಿಕ ಅವ್ಯಯಗಳ ಶಾಸ್ತ್ರೀಯ ವ್ಯತ್ಯಾಸ: ಉಪಸರ್ಗರಹಿತ ದೃಷ್ಟ್ವಾ ಕ್ತ್ವಾ ಪ್ರತ್ಯಯ ಪಡೆದರೆ, ಉಪಸರ್ಗಸಹಿತ ಉಪಸಂಗಮ್ಯ ಕ್ತ್ವಾ ಬದಲು ಲ್ಯಪ್ ಪ್ರತ್ಯಯ ಪಡೆಯುತ್ತದೆ (ಪಾಣಿನಿ ೭.೧.೩೭)."
+      },
+      {
+        "en": "अब्रवीत् demonstrates the special 2nd-gaṇa rule ब्रुव ईट् (Pāṇini 7.3.93), inserting long ई between √ब्रू (guṇated to ब्रो → ब्रव्) and the personal ending त्.",
+        "kn": "ಅಬ್ರವೀತ್ ಪದವು ಅದಾದಿ ಗಣದ ವಿಶೇಷ ನಿಯಮ 'ಬ್ರುವ ಈಟ್' (ಪಾಣಿನಿ ೭.೩.೯೩) ತೋರಿಸುತ್ತದೆ — √ಬ್ರೂ ಧಾತುವಿಗೆ ಗುಣ (ಬ್ರೋ → ಬ್ರವ್) ಮತ್ತು ದೀರ್ಘ ಈಟ್ ಆಗಮ ಸೇರಿ ಅಬ್ರವೀತ್ ಆಗುತ್ತದೆ."
+      },
+      {
+        "en": "व्यूढम् derives from वि + √वह् + क्त (not √व्यूह्), undergoing samprasāraṇa (व → उ), lengthening (→ ऊढ), and yaṇ sandhi (वि + ऊढ → व्यूढ).",
+        "kn": "ವ್ಯೂಢಮ್ ಪದವು ವಿ + √ವಹ್ + ಕ್ತ ದಿಂದ ಹುಟ್ಟಿದೆ — ಸಂಪ್ರಸಾರಣ (ವ → ಉ), ದೀರ್ಘ (→ ಊಢ) ಮತ್ತು ಯಣ್ ಸಂಧಿಯಿಂದ (ವಿ + ಊಢ → ವ್ಯೂಢ) ಸಿದ್ಧಿಸುತ್ತದೆ."
+      }
     ]
   },
   "1.3": {
     "speaker": null,
     "chandas": {
       "dev": "अनुष्टुप् (श्लोकः)",
+      "kn": "ಅನುಷ್ಟುಪ್ (ಶ್ಲೋಕ)",
       "iast": "Anuṣṭup (Śloka)",
-      "syllables": "32 (4 × 8)"
+      "syllables": {
+        "en": "32 (4 × 8)",
+        "kn": "೩೨ ಅಕ್ಷರಗಳು (೪ × ೮)"
+      }
     },
     "padaccheda": {
       "dev": "पश्य एताम् पाण्डुपुत्राणाम् आचार्य महतीम् चमूम् । व्यूढाम् द्रुपदपुत्रेण तव शिष्येण धीमता ॥",
@@ -850,21 +1378,42 @@ window.GITA_GRAMMAR = {
           "dev": "विलोकय!"
         },
         "category": "tinganta",
-        "subcategory": "सकर्मक-क्रियापदम् (Imperative Finite Verb)",
-        "stem_or_dhatu": "√दृश् (दृशिर् प्रेक्षणे · suppletive stem पश्य)",
+        "subcategory": {
+          "en": "सकर्मक-क्रियापदम् (Imperative Finite Verb)",
+          "kn": "ಸಕರ್ಮಕ ಆಜ್ಞಾರ್ಥಕ ಕ್ರಿಯಾಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "√दृश् (दृशिर् प्रेक्षणे · suppletive stem पश्य)",
+          "kn": "√ದೃಶ್ (ದೃಶಿರ್ ಪ್ರೇಕ್ಷಣೇ · ಪಶ್ಯ ಆದೇಶ)"
+        },
         "upasarga": null,
-        "gana": "1P (भ्वादि)",
+        "gana": {
+          "en": "1P (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": null,
         "vibhakti": null,
-        "karaka": "क्रिया (Main Predicate)",
+        "karaka": {
+          "en": "क्रिया (Main Predicate)",
+          "kn": "ಮುಖ್ಯ ಕ್ರಿಯಾಪದ"
+        },
         "vacana": "एकवचनम् (Sg)",
-        "lakara": "लोट् (Imperative Mood · आज्ञादिः)",
+        "lakara": {
+          "en": "लोट् (Imperative Mood · आज्ञादिः)",
+          "kn": "ಲೋಟ್ ಲಕಾರ (ಆಜ್ಞಾರ್ಥಕ)"
+        },
         "purusha": "मध्यमपुरुषः (2nd)",
         "pada": "परस्मैपदम् (Parasmai)",
         "prayoga": "कर्तरि (Active)",
-        "pratyaya": "विकरण: शप् (अ) + तिङ्: सिप् → हि (लुक् by अतो हेः 6.4.105)",
+        "pratyaya": {
+          "en": "विकरण: शप् (अ) + तिङ्: सिप् → हि (लुक् by अतो हेः 6.4.105)",
+          "kn": "ವಿಕರಣ: ಶಪ್ (ಅ) + ತಿಙ್: ಸಿಪ್ → ಹಿ (ಅತೋ ಹೇಃ ೬.೪.೧೦೫ ರಿಂದ ಲುಕ್)"
+        },
         "samasa_ref": null,
-        "context": "Main 2nd-person (मध्यमपुरुष) imperative verb with implied subject त्वम् (Droṇācārya), governing direct object चमूम्. Note suppletive stem substitution √दृश् → पश्य (Pāṇini 7.3.78)."
+        "context": {
+          "en": "Main 2nd-person (मध्यमपुरुष) imperative verb with implied subject त्वम् (Droṇācārya), governing direct object चमूम्. Note suppletive stem substitution √दृश् → पश्य (Pāṇini 7.3.78).",
+          "kn": "ಅಧ್ಯಾಹೃತ ಕರ್ತೃವಾದ 'ತ್ವಮ್' (ದ್ರೋಣಾಚಾರ್ಯ) ಗೆ ಅನ್ವಯಿಸುವ ಮಧ್ಯಮಪುರುಷ ಲೋಟ್ ಆಜ್ಞಾರ್ಥಕ ಕ್ರಿಯಾಪದ; ಚಮೂಮ್ ಇದರ ಕರ್ಮಪದ. √ದೃಶ್ ಧಾತುವಿಗೆ 'ಪಶ್ಯ' ಆದೇಶವಾಗುತ್ತದೆ (ಪಾಣಿನಿ ೭.೩.೭೮)."
+        }
       },
       {
         "dev": "एताम्",
@@ -876,21 +1425,36 @@ window.GITA_GRAMMAR = {
           "dev": "इमाम् (समीपस्थाम्)"
         },
         "category": "subanta",
-        "subcategory": "सङ्केतवाचक-सर्वनाम (Demonstrative Pronoun)",
-        "stem_or_dhatu": "एतद् (द-कारान्त सर्वनाम)",
+        "subcategory": {
+          "en": "सङ्केतवाचक-सर्वनाम (Demonstrative Pronoun)",
+          "kn": "ಸಂಕೇತವಾಚಕ ಸರ್ವನಾಮ"
+        },
+        "stem_or_dhatu": {
+          "en": "एतद् (द-कारान्त सर्वनाम)",
+          "kn": "ಏತದ್ (ದ-ಕಾರಾಂತ ಸರ್ವನಾಮ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "स्त्रीलिङ्गम् (F)",
         "vibhakti": "द्वितीया (2nd · Acc)",
-        "karaka": "कर्म-विशेषणम् (Object Qualifier)",
+        "karaka": {
+          "en": "कर्म-विशेषणम् (Object Qualifier)",
+          "kn": "ಕರ್ಮ ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: अम् (एतद् + अम् → एताम्)",
+        "pratyaya": {
+          "en": "सुप्: अम् (एतद् + अम् → एताम्)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಅಮ್ (ಏತದ್ + ಅಮ್ → ಏತಾಮ್)"
+        },
         "samasa_ref": null,
-        "context": "Feminine proximate demonstrative agreeing with चमूम्, pointing directly at the Pāṇḍava battle array standing right across the field."
+        "context": {
+          "en": "Feminine proximate demonstrative agreeing with चमूम्, pointing directly at the Pāṇḍava battle array standing right across the field.",
+          "kn": "ಸ್ತ್ರೀಲಿಂಗ ದ್ವಿತೀಯಾ ಏಕವಚನದ ಚಮೂಮ್ ಪದಕ್ಕೆ ಹೊಂದುವ ಸಮೀಪಸೂಚಕ ಸರ್ವನಾಮ; ಕಣ್ಣೆದುರೇ ನಿಂತಿರುವ ಪಾಂಡವ ಸೇನೆಯನ್ನು ತೋರಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "पाण्डुपुत्राणाम्",
@@ -902,21 +1466,36 @@ window.GITA_GRAMMAR = {
           "dev": "पाण्डोः पुत्राणाम्"
         },
         "category": "subanta",
-        "subcategory": "समस्तनाम (Compound Noun)",
-        "stem_or_dhatu": "पाण्डुपुत्र (अ-कारान्त)",
+        "subcategory": {
+          "en": "समस्तनाम (Compound Noun)",
+          "kn": "ಸಮಸ್ತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "पाण्डुपुत्र (अ-कारान्त)",
+          "kn": "ಪಾಂಡುಪುತ್ರ (ಅ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "षष्ठी (6th · Gen)",
-        "karaka": "सम्बन्धः (Possessive)",
+        "karaka": {
+          "en": "सम्बन्धः (Possessive)",
+          "kn": "ಸಂಬಂಧ (ಷಷ್ಠೀ)"
+        },
         "vacana": "बहुवचनम् (Pl)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: आम् + नुट् आगमः (आनाम् → आणाम् by णत्व 8.4.2)",
+        "pratyaya": {
+          "en": "सुप्: आम् + नुट् आगमः (आनाम् → आणाम् by णत्व 8.4.2)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಆಮ್ + ನುಟ್ ಆಗಮ (ಆನಾಮ್ → ಆಣಾಮ್, ಣತ್ವ ೮.೪.೨)"
+        },
         "samasa_ref": "पाण्डुपुत्राणाम्",
-        "context": "Genitive plural modifying चमूम् (note Bannanje's nuance: placed next to आचार्य, it also carries a barbed undertone hinting 'you are the ācārya of the Pāṇḍavas')."
+        "context": {
+          "en": "Genitive plural modifying चमूम् (note Bannanje's nuance: placed next to आचार्य, it also carries a barbed undertone hinting 'you are the ācārya of the Pāṇḍavas').",
+          "kn": "ಚಮೂಮ್ ಪದದೊಡನೆ ಸಂಬಂಧ ಹೊಂದಿದ ಷಷ್ಠೀ ಬಹುವಚನ (ಆಚಾರ್ಯ ಪದದ ಪಕ್ಕದಲ್ಲೇ ಬರುವುದರಿಂದ 'ಪಾಂಡುಪುತ್ರರ ಆಚಾರ್ಯ' ಎಂಬ ಚುಚ್ಚುಮಾತಿನ ಧ್ವನಿಯೂ ಇದೆ ಎಂದು ಬನ್ನಂಜೆ ವಿವರಿಸುತ್ತಾರೆ)."
+        }
       },
       {
         "dev": "आचार्य",
@@ -928,21 +1507,39 @@ window.GITA_GRAMMAR = {
           "dev": "हे गुरो द्रोणाचार्य!"
         },
         "category": "subanta",
-        "subcategory": "कृदन्त-नाम (Nominal)",
-        "stem_or_dhatu": "आचार्य ← आ + √चर्",
+        "subcategory": {
+          "en": "कृदन्त-नाम (Nominal)",
+          "kn": "ಕೃದಂತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "आचार्य ← आ + √चर्",
+          "kn": "ಆಚಾರ್ಯ ← ಆ + √ಚರ್"
+        },
         "upasarga": "आङ् (आ)",
-        "gana": "1P (भ्वादि)",
+        "gana": {
+          "en": "1P (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "सम्बोधनम् (Voc)",
-        "karaka": "सम्बोधनम् (Addressee)",
+        "karaka": {
+          "en": "सम्बोधनम् (Addressee)",
+          "kn": "ಸಂಬೋಧನ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: ण्यत् + सुप्: सु (सम्बोधने लोपः)",
+        "pratyaya": {
+          "en": "कृत्: ण्यत् + सुप्: सु (सम्बोधने लोपः)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಣ್ಯತ್ + ಸುಪ್: ಸು (ಸಂಬೋಧನೆಯಲ್ಲಿ ಲೋಪ)"
+        },
         "samasa_ref": null,
-        "context": "Vocative addressing Droṇācārya directly, pairing with 2nd-person imperative पश्य and possessive pronoun तव."
+        "context": {
+          "en": "Vocative addressing Droṇācārya directly, pairing with 2nd-person imperative पश्य and possessive pronoun तव.",
+          "kn": "ದ್ರೋಣಾಚಾರ್ಯರನ್ನು ನೇರವಾಗಿ ಸಂಬೋಧಿಸುವ ಪದ; ಮಧ್ಯಮಪುರುಷ ಕ್ರಿಯೆ 'ಪಶ್ಯ' ಮತ್ತು 'ತವ' ಸರ್ವನಾಮಗಳೊಡನೆ ಹೊಂದುತ್ತದೆ."
+        }
       },
       {
         "dev": "महतीम्",
@@ -954,21 +1551,36 @@ window.GITA_GRAMMAR = {
           "dev": "विशालाम् / बृहतीम्"
         },
         "category": "subanta",
-        "subcategory": "विशेषणम् (Adjective)",
-        "stem_or_dhatu": "महती (ई-कारान्त) ← महत्",
+        "subcategory": {
+          "en": "विशेषणम् (Adjective)",
+          "kn": "ಸ್ತ್ರೀಲಿಂಗ ವಿಶೇಷಣ"
+        },
+        "stem_or_dhatu": {
+          "en": "महती (ई-कारान्त) ← महत्",
+          "kn": "ಮಹತೀ (ಈ-ಕಾರಾಂತ) ← ಮಹತ್"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "स्त्रीलिङ्गम् (F)",
         "vibhakti": "द्वितीया (2nd · Acc)",
-        "karaka": "कर्म-विशेषणम् (Object Qualifier)",
+        "karaka": {
+          "en": "कर्म-विशेषणम् (Object Qualifier)",
+          "kn": "ಕರ್ಮ ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "स्त्रीप्रत्यय: ङीप् (महत् + ङीप् → महती) + सुप्: अम्",
+        "pratyaya": {
+          "en": "स्त्रीप्रत्यय: ङीप् (महत् + ङीप् → महती) + सुप्: अम्",
+          "kn": "ಸ್ತ್ರೀಪ್ರತ್ಯಯ: ಙೀಪ್ (ಮಹತ್ + ಙೀಪ್ → ಮಹತೀ) + ಸುಪ್: ಅಮ್"
+        },
         "samasa_ref": null,
-        "context": "Feminine accusative singular adjective agreeing with चमूम् ('mighty army')."
+        "context": {
+          "en": "Feminine accusative singular adjective agreeing with चमूम् ('mighty army').",
+          "kn": "ಚಮೂಮ್ ಎಂಬ ಸ್ತ್ರೀಲಿಂಗ ಕರ್ಮಪದಕ್ಕೆ ಹೊಂದುವ ವಿಶೇಷಣ ('ದೊಡ್ಡದಾದ ಸೇನೆಯನ್ನು')."
+        }
       },
       {
         "dev": "चमूम्",
@@ -980,21 +1592,36 @@ window.GITA_GRAMMAR = {
           "dev": "सेनाम्"
         },
         "category": "subanta",
-        "subcategory": "ऊ-कारान्त-नाम (Feminine Noun)",
-        "stem_or_dhatu": "चमू (ऊ-कारान्त)",
+        "subcategory": {
+          "en": "ऊ-कारान्त-नाम (Feminine Noun)",
+          "kn": "ಊ-ಕಾರಾಂತ ಸ್ತ್ರೀಲಿಂಗ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "चमू (ऊ-कारान्त)",
+          "kn": "ಚಮೂ (ಊ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "स्त्रीलिङ्गम् (F)",
         "vibhakti": "द्वितीया (2nd · Acc)",
-        "karaka": "कर्म (Direct Object)",
+        "karaka": {
+          "en": "कर्म (Direct Object)",
+          "kn": "ಕರ್ಮ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: अम्",
+        "pratyaya": {
+          "en": "सुप्: अम्",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಅಮ್"
+        },
         "samasa_ref": null,
-        "context": "Head direct object (कर्म) of पश्य, qualified by three feminine accusative modifiers: एताम्, महतीम्, and व्यूढाम्."
+        "context": {
+          "en": "Head direct object (कर्म) of पश्य, qualified by three feminine accusative modifiers: एताम्, महतीम्, and व्यूढाम्.",
+          "kn": "ಪಶ್ಯ ಕ್ರಿಯೆಯ ಮುಖ್ಯ ಕರ್ಮಪದ; ಏತಾಮ್, ಮಹತೀಮ್ ಮತ್ತು ವ್ಯೂಢಾಮ್ ಎಂಬ ಮೂರು ಸ್ತ್ರೀಲಿಂಗ ದ್ವಿತೀಯಾ ವಿಶೇಷಣಗಳು ಇದಕ್ಕೆ ಅನ್ವಯಿಸುತ್ತವೆ."
+        }
       },
       {
         "dev": "व्यूढाम्",
@@ -1006,21 +1633,39 @@ window.GITA_GRAMMAR = {
           "dev": "व्यूहरूपेण स्थापिताम्"
         },
         "category": "subanta",
-        "subcategory": "कृदन्त-विशेषणम् (Past Passive Participle)",
-        "stem_or_dhatu": "व्यूढा ← वि + √वह् (वह प्रापणे)",
+        "subcategory": {
+          "en": "कृदन्त-विशेषणम् (Past Passive Participle)",
+          "kn": "ಕೃದಂತ ವಿಶೇಷಣ (ಕರ್ಮಣಿ ಭೂತಕೃದಂತ)"
+        },
+        "stem_or_dhatu": {
+          "en": "व्यूढा ← वि + √वह् (वह प्रापणे)",
+          "kn": "ವ್ಯೂಢಾ ← ವಿ + √ವಹ್ (ವಹ ಪ್ರಾಪಣೇ)"
+        },
         "upasarga": "वि",
-        "gana": "1U (भ्वादि)",
+        "gana": {
+          "en": "1U (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಉಭಯಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": "स्त्रीलिङ्गम् (F)",
         "vibhakti": "द्वितीया (2nd · Acc)",
-        "karaka": "कर्म-विशेषणम् (Object Qualifier)",
+        "karaka": {
+          "en": "कर्म-विशेषणम् (Object Qualifier)",
+          "kn": "ಕರ್ಮ ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: क्त + स्त्रीप्रत्यय: टाप् (आ) + सुप्: अम्",
+        "pratyaya": {
+          "en": "कृत्: क्त + स्त्रीप्रत्यय: टाप् (आ) + सुप्: अम्",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕ್ತ + ಸ್ತ್ರೀಪ್ರತ್ಯಯ: ಟಾಪ್ (ಆ) + ಸುಪ್: ಅಮ್"
+        },
         "samasa_ref": null,
-        "context": "Feminine passive participle qualifying चमूम् (contrast neuter व्यूढम् with अनीकम् in 1.2); takes instrumental agent द्रुपदपुत्रेण."
+        "context": {
+          "en": "Feminine passive participle qualifying चमूम् (contrast neuter व्यूढम् with अनीकम् in 1.2); takes instrumental agent द्रुपदपुत्रेण.",
+          "kn": "ಚಮೂಮ್ ಪದಕ್ಕೆ ಹೊಂದುವ ಸ್ತ್ರೀಲಿಂಗ ಕರ್ಮಣಿ ಭೂತಕೃದಂತ (೧.೨ರಲ್ಲಿ ನಪುಂಸಕಲಿಂಗ 'ವ್ಯೂಢಮ್' ಇದ್ದದ್ದನ್ನು ಗಮನಿಸಿ); ಇದರ ಅನುಕ್ತ ಕರ್ತೃ ದ್ರುಪದಪುತ್ರೇಣ."
+        }
       },
       {
         "dev": "द्रुपदपुत्रेण",
@@ -1032,21 +1677,36 @@ window.GITA_GRAMMAR = {
           "dev": "द्रुपदस्य पुत्रेण धृष्टद्युम्नेन"
         },
         "category": "subanta",
-        "subcategory": "समस्तनाम (Compound Noun)",
-        "stem_or_dhatu": "द्रुपदपुत्र (अ-कारान्त)",
+        "subcategory": {
+          "en": "समस्तनाम (Compound Noun)",
+          "kn": "ಸಮಸ್ತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "द्रुपदपुत्र (अ-कारान्त)",
+          "kn": "ದ್ರುಪದಪುತ್ರ (ಅ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "तृतीया (3rd · Inst)",
-        "karaka": "अनुक्त-कर्ता (Passive Agent)",
+        "karaka": {
+          "en": "अनुक्त-कर्ता (Passive Agent)",
+          "kn": "ಅನುಕ್ತ ಕರ್ತೃ (ತೃತೀಯಾ)"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: टा (एन → एण by णत्व 8.4.2 after र्)",
+        "pratyaya": {
+          "en": "सुप्: टा (एन → एण by णत्व 8.4.2 after र्)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಟಾ (ಏನ → ಏಣ, ರಕಾರದ ನಂತರ ಣತ್ವ ೮.೪.೨)"
+        },
         "samasa_ref": "द्रुपदपुत्रेण",
-        "context": "Instrumental agent (अनुक्त-कर्ता, Pāṇini 2.3.18 कर्तृकरणयोस्तृतीया) of the passive participle व्यूढाम्."
+        "context": {
+          "en": "Instrumental agent (अनुक्त-कर्ता, Pāṇini 2.3.18 कर्तृकरणयोस्तृतीया) of the passive participle व्यूढाम्.",
+          "kn": "ವ್ಯೂಢಾಮ್ ಎಂಬ ಕರ್ಮಣಿ ಕೃದಂತದ ಅನುಕ್ತ ಕರ್ತೃ (ಪಾಣಿನಿ ೨.೩.೧೮ ಕರ್ತೃಕರಣಯೋಸ್ತೃತೀಯಾ)."
+        }
       },
       {
         "dev": "तव",
@@ -1058,21 +1718,36 @@ window.GITA_GRAMMAR = {
           "dev": "त्वदीयस्य (युष्मत्सम्बन्धिनः)"
         },
         "category": "subanta",
-        "subcategory": "मध्यमपुरुष-सर्वनाम (2nd-Person Pronoun)",
-        "stem_or_dhatu": "युष्मद् (2nd-person pronoun)",
+        "subcategory": {
+          "en": "मध्यमपुरुष-सर्वनाम (2nd-Person Pronoun)",
+          "kn": "ಮಧ್ಯಮಪುರುಷ ಸರ್ವನಾಮ"
+        },
+        "stem_or_dhatu": {
+          "en": "युष्मद् (2nd-person pronoun)",
+          "kn": "ಯುಷ್ಮದ್ (ಮಧ್ಯಮಪುರುಷ ಸರ್ವನಾಮ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "त्रिलिङ्गम् (M/F/N)",
         "vibhakti": "षष्ठी (6th · Gen)",
-        "karaka": "सम्बन्धः (Possessive)",
+        "karaka": {
+          "en": "सम्बन्धः (Possessive)",
+          "kn": "ಸಂಬಂಧ (ಷಷ್ಠೀ)"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": "मध्यमपुरुषः (2nd)",
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: ङस् (युष्मद् + ङस् → तव, Pāṇini 7.2.96)",
+        "pratyaya": {
+          "en": "सुप्: ङस् (युष्मद् + ङस् → तव, Pāṇini 7.2.96)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಙಸ್ (ಯುಷ್ಮದ್ + ಙಸ್ → ತವ, ಪಾಣಿನಿ ೭.೨.೯೬)"
+        },
         "samasa_ref": null,
-        "context": "2nd-person (मध्यमपुरुष) possessive pronoun modifying शिष्येण — Duryodhana's sharp psychological prod reminding Droṇa that he himself trained his sworn enemy's son."
+        "context": {
+          "en": "2nd-person (मध्यमपुरुष) possessive pronoun modifying शिष्येण — Duryodhana's sharp psychological prod reminding Droṇa that he himself trained his sworn enemy's son.",
+          "kn": "ಶಿಷ್ಯೇಣ ಪದದೊಡನೆ ಸಂಬಂಧಿಸುವ ಮಧ್ಯಮಪುರುಷ ಷಷ್ಠೀ ಸರ್ವನಾಮ — ತನ್ನ ಶತ್ರುವಿನ ಮಗನಿಗೆ ತಾನೇ ವಿದ್ಯೆ ಕಲಿಸಿದ್ದೇನೆ ಎಂಬುದನ್ನು ದ್ರೋಣರಿಗೆ ಚುಚ್ಚಿ ನೆನಪಿಸುವ ಪ್ರಯೋಗ."
+        }
       },
       {
         "dev": "शिष्येण",
@@ -1084,21 +1759,39 @@ window.GITA_GRAMMAR = {
           "dev": "अन्तेवासिना / छात्रेण"
         },
         "category": "subanta",
-        "subcategory": "कृदन्त-नाम (Gerundive Nominal)",
-        "stem_or_dhatu": "शिष्य ← √शास् (शासु अनुशिष्टौ)",
+        "subcategory": {
+          "en": "कृदन्त-नाम (Gerundive Nominal)",
+          "kn": "ಕೃದಂತ ನಾಮಪದ (ಕೃತ್ಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "शिष्य ← √शास् (शासु अनुशिष्टौ)",
+          "kn": "ಶಿಷ್ಯ ← √ಶಾಸ್ (ಶಾಸು ಅನುಶಿಷ್ಟೌ)"
+        },
         "upasarga": null,
-        "gana": "2P (अदादि)",
+        "gana": {
+          "en": "2P (अदादि)",
+          "kn": "೨ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಅದಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "तृतीया (3rd · Inst)",
-        "karaka": "अनुक्त-कर्ता-विशेषणम् (Appositional Agent)",
+        "karaka": {
+          "en": "अनुक्त-कर्ता-विशेषणम् (Appositional Agent)",
+          "kn": "ಅನುಕ್ತ ಕರ್ತೃ ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: क्यप् (Pāṇini 3.1.109 शास् + क्यप् → शिष्य) + सुप्: टा (एण)",
+        "pratyaya": {
+          "en": "कृत्: क्यप् (Pāṇini 3.1.109 शास् + क्यप् → शिष्य) + सुप्: टा (एण)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕ್ಯಪ್ (ಪಾಣಿನಿ ೩.೧.೧೦೯ ಶಾಸ್ + ಕ್ಯಪ್ → ಶಿಷ್ಯ) + ಸುಪ್: ಟಾ (ಏಣ)"
+        },
         "samasa_ref": null,
-        "context": "Appositional noun agreeing in instrumental singular with द्रुपदपुत्रेण; etymologically 'one worthy of being instructed' (शासितुं योग्यः)."
+        "context": {
+          "en": "Appositional noun agreeing in instrumental singular with द्रुपदपुत्रेण; etymologically 'one worthy of being instructed' (शासितुं योग्यः).",
+          "kn": "ದ್ರುಪದಪುತ್ರೇಣ ಪದದೊಂದಿಗೆ ತೃತೀಯಾ ಏಕವಚನದಲ್ಲಿ ಅನ್ವಯಿಸುವ ನಾಮಪದ; 'ಶಾಸನಕ್ಕೆ (ಶಿಕ್ಷಣಕ್ಕೆ) ಯೋಗ್ಯನಾದವನು' ಎಂಬ ವ್ಯುತ್ಪತ್ತಿ."
+        }
       },
       {
         "dev": "धीमता",
@@ -1110,21 +1803,36 @@ window.GITA_GRAMMAR = {
           "dev": "प्रज्ञावता / मेधाविना"
         },
         "category": "subanta",
-        "subcategory": "तद्धितान्त-विशेषणम् (Possessive Adjective)",
-        "stem_or_dhatu": "धीमत् (त-कारान्त) ← धी (intellect)",
+        "subcategory": {
+          "en": "तद्धितान्त-विशेषणम् (Possessive Adjective)",
+          "kn": "ತದ್ಧಿತಾಂತ ವಿಶೇಷಣ (ಮತ್ವರ್ಥೀಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "धीमत् (त-कारान्त) ← धी (intellect)",
+          "kn": "ಧೀಮತ್ (ತ-ಕಾರಾಂತ) ← ಧೀ (ಬುದ್ಧಿ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "तृतीया (3rd · Inst)",
-        "karaka": "अनुक्त-कर्ता-विशेषणम् (Agent Qualifier)",
+        "karaka": {
+          "en": "अनुक्त-कर्ता-विशेषणम् (Agent Qualifier)",
+          "kn": "ಅನುಕ್ತ ಕರ್ತೃ ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "तद्धित: मतुप् (Pāṇini 5.2.94) + सुप्: टा (आ)",
+        "pratyaya": {
+          "en": "तद्धित: मतुप् (Pāṇini 5.2.94) + सुप्: टा (आ)",
+          "kn": "ತದ್ಧಿತ ಪ್ರತ್ಯಯ: ಮತುಪ್ (ಪಾಣಿನಿ ೫.೨.೯೪) + ಸುಪ್: ಟಾ (ಆ)"
+        },
         "samasa_ref": null,
-        "context": "Instrumental singular adjective qualifying शिष्येण and द्रुपदपुत्रेण ('your clever disciple'). Consonant-stem धीमत् takes bare आ in Tṛtīyā sg."
+        "context": {
+          "en": "Instrumental singular adjective qualifying शिष्येण and द्रुपदपुत्रेण ('your clever disciple'). Consonant-stem धीमत् takes bare आ in Tṛtīyā sg.",
+          "kn": "ಶಿಷ್ಯೇಣ ಮತ್ತು ದ್ರುಪದಪುತ್ರೇಣ ಪದಗಳಿಗೆ ಹೊಂದುವ ತೃತೀಯಾ ಏಕವಚನ ವಿಶೇಷಣ; ತ-ಕಾರಾಂತ ಧೀಮತ್ ಶಬ್ದವು ತೃತೀಯಾ ಏಕವಚನದಲ್ಲಿ 'ಧೀಮತಾ' ಆಗುತ್ತದೆ."
+        }
       }
     ],
     "sandhis": [
@@ -1134,9 +1842,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "पश्य + एताम्",
         "split_iast": "paśya + etām",
         "group": "स्वरसन्धिः (Svara)",
-        "type": "वृद्धि-सन्धिः (Vṛddhi)",
-        "sutra": "वृद्धिरेचि (6.1.88)",
-        "rule": "अ (of पश्य) + ए (of एताम्) → ऐ (पश्यैताम्).",
+        "type": {
+          "en": "वृद्धि-सन्धिः (Vṛddhi)",
+          "kn": "ವೃದ್ಧಿ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "वृद्धिरेचि (6.1.88)",
+          "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
+        },
+        "rule": {
+          "en": "अ (of पश्य) + ए (of एताम्) → ऐ (पश्यैताम्).",
+          "kn": "ಪಶ್ಯ ಪದದ ಅ + ಏತಾಮ್ ಪದದ ಏ → ಐ (ಪಶ್ಯೈತಾಮ್)."
+        },
         "internal": false
       },
       {
@@ -1145,9 +1862,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "पाण्डुपुत्राणाम् + आचार्य",
         "split_iast": "pāṇḍuputrāṇām + ācārya",
         "group": "वर्णसम्मेलनम् (Join)",
-        "type": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-        "sutra": "अज्झीनं परेण संयोज्यम्",
-        "rule": "Final म् joins directly with initial आ of आचार्य → मा.",
+        "type": {
+          "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
+          "kn": "ಸಂಯೋಗ / ವರ್ಣಸಮ್ಮೇಳನ"
+        },
+        "sutra": {
+          "en": "अज्झीनं परेण संयोज्यम्",
+          "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್"
+        },
+        "rule": {
+          "en": "Final म् joins directly with initial आ of आचार्य → मा.",
+          "kn": "ಅಂತ್ಯ ಮ್ ಮುಂದಿನ ಆಚಾರ್ಯ ಪದದ ಆ ಸ್ವರದೊಡನೆ ನೇರವಾಗಿ ಸೇರಿ 'ಮಾ' ಆಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1156,9 +1882,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "महतीम् + चमूम्",
         "split_iast": "mahatīm + camūm",
         "group": "व्यञ्जनसन्धिः (Vyañjana)",
-        "type": "अनुस्वार-सन्धिः (Anusvāra)",
-        "sutra": "मोऽनुस्वारः (8.3.23)",
-        "rule": "Word-final म् before any consonant (च्) converts to anusvāra (ं).",
+        "type": {
+          "en": "अनुस्वार-सन्धिः (Anusvāra)",
+          "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "मोऽनुस्वारः (8.3.23)",
+          "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+        },
+        "rule": {
+          "en": "Word-final म् before any consonant (च्) converts to anusvāra (ं).",
+          "kn": "ಪದಾಂತ ಮಕಾರದ ಮುಂದೆ ವ್ಯಂಜನ (ಚ್) ಬಂದಾಗ ಮಕಾರವು ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1167,9 +1902,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "व्यूढाम् + द्रुपदपुत्रेण",
         "split_iast": "vyūḍhām + drupadaputreṇa",
         "group": "व्यञ्जनसन्धिः (Vyañjana)",
-        "type": "अनुस्वार-सन्धिः (Anusvāra)",
-        "sutra": "मोऽनुस्वारः (8.3.23)",
-        "rule": "Word-final म् before consonant द् converts to anusvāra (ं).",
+        "type": {
+          "en": "अनुस्वार-सन्धिः (Anusvāra)",
+          "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "मोऽनुस्वारः (8.3.23)",
+          "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+        },
+        "rule": {
+          "en": "Word-final म् before consonant द् converts to anusvāra (ं).",
+          "kn": "ಪದಾಂತ ಮಕಾರದ ಮುಂದೆ ದ್ ವ್ಯಂಜನ ಬಂದಾಗ ಮಕಾರವು ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+        },
         "internal": false
       }
     ],
@@ -1179,8 +1923,14 @@ window.GITA_GRAMMAR = {
         "compound_iast": "pāṇḍuputrāṇām",
         "vigraha_dev": "पाण्डोः पुत्राः, तेषाम्",
         "vigraha_iast": "pāṇḍoḥ putrāḥ, teṣām",
-        "type": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
-        "meaning": "Of the sons of Pāṇḍu",
+        "type": {
+          "en": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
+          "kn": "ಷಷ್ಠೀ ತತ್ಪುರುಷ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "Of the sons of Pāṇḍu",
+          "kn": "ಪಾಂಡುವಿನ ಮಕ್ಕಳ"
+        },
         "nested_notes": null
       },
       {
@@ -1188,23 +1938,42 @@ window.GITA_GRAMMAR = {
         "compound_iast": "drupadaputreṇa",
         "vigraha_dev": "द्रुपदस्य पुत्रः, तेन",
         "vigraha_iast": "drupadasya putraḥ, tena",
-        "type": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
-        "meaning": "By the son of Drupada (Dhṛṣṭadyumna)",
+        "type": {
+          "en": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
+          "kn": "ಷಷ್ಠೀ ತತ್ಪುರುಷ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "By the son of Drupada (Dhṛṣṭadyumna)",
+          "kn": "ದ್ರುಪದನ ಮಗನಿಂದ (ಧೃಷ್ಟದ್ಯುಮ್ನನಿಂದ)"
+        },
         "nested_notes": null
       }
     ],
     "highlights": [
-      "पश्य is our first Madhyama-puruṣa (2nd-person) Loṭ (Imperative) verb, showcasing suppletive stem replacement √दृश् → पश्य (Pāṇini 7.3.78) and elision of हि after a-stems (अतो हेः 6.4.105).",
-      "Perfect gender agreement across two parallel chains: feminine accusative singular (एताम् महतीम् व्यूढाम् चमूम्) and masculine instrumental singular (द्रुपदपुत्रेण शिष्येण धीमता).",
-      "Two classic feminine suffixes (स्त्रीप्रत्ययाः) appear side by side: ङीप् in महतीम् (महत् + ङीप्) and टाप् in व्यूढाम् (व्यूढ + टाप्)."
+      {
+        "en": "पश्य is our first Madhyama-puruṣa (2nd-person) Loṭ (Imperative) verb, showcasing suppletive stem replacement √दृश् → पश्य (Pāṇini 7.3.78) and elision of हि after a-stems (अतो हेः 6.4.105).",
+        "kn": "ಪಶ್ಯ ಮೊದಲ ಮಧ್ಯಮಪುರುಷ ಲೋಟ್ (ಆಜ್ಞಾರ್ಥಕ) ಕ್ರಿಯಾಪದ; √ದೃಶ್ ಧಾತುವಿಗೆ 'ಪಶ್ಯ' ಆದೇಶ (ಪಾಣಿನಿ ೭.೩.೭೮) ಮತ್ತು ಅ-ಕಾರಾಂತ ಅಂಗದ ಮುಂದೆ ಹಿ ಪ್ರತ್ಯಯದ ಲೋಪ (ಅತೋ ಹೇಃ ೬.೪.೧೦೫) ಇಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿದೆ."
+      },
+      {
+        "en": "Perfect gender agreement across two parallel chains: feminine accusative singular (एताम् महतीम् व्यूढाम् चमूम्) and masculine instrumental singular (द्रुपदपुत्रेण शिष्येण धीमता).",
+        "kn": "ಎರಡು ಸಮಾನಾಂತರ ವಿಶೇಷಣ-ವಿಶೇಷ್ಯ ಸರಣಿಗಳ ಸುಂದರ ಸಾಮಂಜಸ್ಯ: ಸ್ತ್ರೀಲಿಂಗ ದ್ವಿತೀಯಾ ಏಕವಚನ (ಏತಾಮ್ ಮಹತೀಮ್ ವ್ಯೂಢಾಮ್ ಚಮೂಮ್) ಮತ್ತು ಪುಂಲಿಂಗ ತೃತೀಯಾ ಏಕವಚನ (ದ್ರುಪದಪುತ್ರೇಣ ಶಿಷ್ಯೇಣ ಧೀಮತಾ)."
+      },
+      {
+        "en": "Two classic feminine suffixes (स्त्रीप्रत्ययाः) appear side by side: ङीप् in महतीम् (महत् + ङीप्) and टाप् in व्यूढाम् (व्यूढ + टाप्).",
+        "kn": "ಎರಡು ಪ್ರಮುಖ ಸ್ತ್ರೀಪ್ರತ್ಯಯಗಳು ಅಕ್ಕಪಕ್ಕದಲ್ಲೇ ಬಂದಿವೆ: ಮಹತೀಮ್ ಪದದಲ್ಲಿ ಙೀಪ್ (ಮಹತ್ + ಙೀಪ್) ಮತ್ತು ವ್ಯೂಢಾಮ್ ಪದದಲ್ಲಿ ಟಾಪ್ (ವ್ಯೂಢ + ಟಾಪ್)."
+      }
     ]
   },
   "1.4": {
     "speaker": null,
     "chandas": {
       "dev": "अनुष्टुप् (श्लोकः)",
+      "kn": "ಅನುಷ್ಟುಪ್ (ಶ್ಲೋಕ)",
       "iast": "Anuṣṭup (Śloka)",
-      "syllables": "32 (4 × 8)"
+      "syllables": {
+        "en": "32 (4 × 8)",
+        "kn": "೩೨ ಅಕ್ಷರಗಳು (೪ × ೮)"
+      }
     },
     "padaccheda": {
       "dev": "अत्र शूराः महेष्वासाः भीमार्जुनसमाः युधि । युयुधानः विराटः च द्रुपदः च महारथः ॥",
@@ -1231,21 +2000,36 @@ window.GITA_GRAMMAR = {
           "dev": "अस्मिन् (पाण्डवसैन्ये)"
         },
         "category": "avyaya",
-        "subcategory": "स्थानवाचक-क्रियाविशेषणम् (Locative Adverb)",
-        "stem_or_dhatu": "इदम् (pronoun base → अ)",
+        "subcategory": {
+          "en": "स्थानवाचक-क्रियाविशेषणम् (Locative Adverb)",
+          "kn": "ಸ್ಥಾನವಾಚಕ ಕ್ರಿಯಾವಿಶೇಷಣ ಅವ್ಯಯ"
+        },
+        "stem_or_dhatu": {
+          "en": "इदम् (pronoun base → अ)",
+          "kn": "ಇದಮ್ (ಸರ್ವನಾಮ ಮೂಲ → ಅ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
         "vibhakti": null,
-        "karaka": "अधिकरणम् (Place)",
+        "karaka": {
+          "en": "अधिकरणम् (Place)",
+          "kn": "ಸ್ಥಳಾಧಿಕರಣ"
+        },
         "vacana": null,
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "तद्धित: त्रल् (Pāṇini 5.3.10 सप्तम्यास्त्रल्)",
+        "pratyaya": {
+          "en": "तद्धित: त्रल् (Pāṇini 5.3.10 सप्तम्यास्त्रल्)",
+          "kn": "ತದ್ಧಿತ ಪ್ರತ್ಯಯ: ತ್ರಲ್ (ಪಾಣಿನಿ ೫.೩.೧೦ ಸಪ್ತಮ್ಯಾಸ್ತ್ರಲ್)"
+        },
         "samasa_ref": null,
-        "context": "Locative adverb carrying the force of सप्तमी ('in this place / in this army'), anchoring the nominal sentence whose copula [सन्ति] is understood."
+        "context": {
+          "en": "Locative adverb carrying the force of सप्तमी ('in this place / in this army'), anchoring the nominal sentence whose copula [सन्ति] is understood.",
+          "kn": "ಸಪ್ತಮೀ ವಿಭಕ್ತಿಯ ಅರ್ಥ ('ಈ ಸೇನೆಯಲ್ಲಿ') ಕೊಡುವ ಸ್ಥಾನವಾಚಕ ಅವ್ಯಯ; ಅಧ್ಯಾಹೃತ ಕ್ರಿಯೆ [ಸಂತಿ] ಗೆ ಆಧಾರವಾಗಿದೆ."
+        }
       },
       {
         "dev": "शूराः",
@@ -1257,21 +2041,39 @@ window.GITA_GRAMMAR = {
           "dev": "वीराः / विक्रान्ताः"
         },
         "category": "subanta",
-        "subcategory": "नाम / विशेषणम् (Noun / Adjective)",
-        "stem_or_dhatu": "शूर (अ-कारान्त) ← √शूर् (शूर विक्रान्तौ)",
+        "subcategory": {
+          "en": "नाम / विशेषणम् (Noun / Adjective)",
+          "kn": "ನಾಮಪದ / ವಿಶೇಷಣ"
+        },
+        "stem_or_dhatu": {
+          "en": "शूर (अ-कारान्त) ← √शूर् (शूर विक्रान्तौ)",
+          "kn": "ಶೂರ (ಅ-ಕಾರಾಂತ) ← √ಶೂರ್ (ಶೂರ ವಿಕ್ರಾಂತೌ)"
+        },
         "upasarga": null,
-        "gana": "10Ā (चुरादि)",
+        "gana": {
+          "en": "10Ā (चुरादि)",
+          "kn": "೧೦ನೇ ಗಣ · ಆತ್ಮನೇಪದಿ (ಚುರಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "बहुवचनम् (Pl)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: अच् + सुप्: जस् (आः)",
+        "pratyaya": {
+          "en": "कृत्: अच् + सुप्: जस् (आः)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಅಚ್ + ಸುಪ್: ಜಸ್ (ಆಃ)"
+        },
         "samasa_ref": null,
-        "context": "Nominative plural subject of the implied copula verb [सन्ति] ('are present')."
+        "context": {
+          "en": "Nominative plural subject of the implied copula verb [सन्ति] ('are present').",
+          "kn": "ಅಧ್ಯಾಹೃತ ಕ್ರಿಯಾಪದವಾದ [ಸಂತಿ] ('ಇದ್ದಾರೆ') ಇದರ ಪ್ರಥಮಾ ಬಹುವಚನ ಕರ್ತೃಪದ."
+        }
       },
       {
         "dev": "महेष्वासाः",
@@ -1283,21 +2085,39 @@ window.GITA_GRAMMAR = {
           "dev": "महाधनुर्धराः"
         },
         "category": "subanta",
-        "subcategory": "समस्त-विशेषणम् (Compound Adjective)",
-        "stem_or_dhatu": "महेष्वास ← महा + इषु + √अस् (असु क्षेपणे)",
+        "subcategory": {
+          "en": "समस्त-विशेषणम् (Compound Adjective)",
+          "kn": "ಸಮಸ್ತ ವಿಶೇಷಣ"
+        },
+        "stem_or_dhatu": {
+          "en": "महेष्वास ← महा + इषु + √अस् (असु क्षेपणे)",
+          "kn": "ಮಹೇಷ್ವಾಸ ← ಮಹಾ + ಇಷು + √ಅಸ್ (ಅಸು ಕ್ಷೇಪಣೇ)"
+        },
         "upasarga": null,
-        "gana": "4P (दिवादि)",
+        "gana": {
+          "en": "4P (दिवादि)",
+          "kn": "೪ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ದಿವಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्तृ-विशेषणम् (Subject Qualifier)",
+        "karaka": {
+          "en": "कर्तृ-विशेषणम् (Subject Qualifier)",
+          "kn": "ಕರ್ತೃ ವಿಶೇಷಣ"
+        },
         "vacana": "बहुवचनम् (Pl)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: अण्/घञ् (इषु + √अस् → इष्वास) + सुप्: जस् (आः)",
+        "pratyaya": {
+          "en": "कृत्: अण्/घञ् (इषु + √अस् → इष्वास) + सुप्: जस् (आः)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಅಣ್/ಘಞ್ (ಇಷು + √ಅಸ್ → ಇಷ್ವಾಸ) + ಸುಪ್: ಜಸ್ (ಆಃ)"
+        },
         "samasa_ref": "महेष्वासाः",
-        "context": "Multi-layer Bahuvrīhi compound qualifying शूराः — 'those whose bows (इष्वास = arrow-thrower) are mighty'."
+        "context": {
+          "en": "Multi-layer Bahuvrīhi compound qualifying शूराः — 'those whose bows (इष्वास = arrow-thrower) are mighty'.",
+          "kn": "ಶೂರಾಃ ಪದವನ್ನು ವಿಶೇಷಿಸುವ ಬಹುಸ್ತರಿ ಬಹುವ್ರೀಹಿ ಸಮಾಸ — 'ದೊಡ್ಡ ಬಿಲ್ಲನ್ನು (ಇಷ್ವಾಸ = ಬಾಣ ಬಿಡುವ ಸಾಧನ) ಉಳ್ಳವರು'."
+        }
       },
       {
         "dev": "भीमार्जुनसमाः",
@@ -1309,21 +2129,36 @@ window.GITA_GRAMMAR = {
           "dev": "भीमार्जुनाभ्यां तुल्याः"
         },
         "category": "subanta",
-        "subcategory": "समस्त-विशेषणम् (Nested Compound Adjective)",
-        "stem_or_dhatu": "भीमार्जुनसम (अ-कारान्त)",
+        "subcategory": {
+          "en": "समस्त-विशेषणम् (Nested Compound Adjective)",
+          "kn": "ಗರ್ಭಿತ ಸಮಸ್ತ ವಿಶೇಷಣ"
+        },
+        "stem_or_dhatu": {
+          "en": "भीमार्जुनसम (अ-कारान्त)",
+          "kn": "ಭೀಮಾರ್ಜುನಸಮ (ಅ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्तृ-विशेषणम् (Subject Qualifier)",
+        "karaka": {
+          "en": "कर्तृ-विशेषणम् (Subject Qualifier)",
+          "kn": "ಕರ್ತೃ ವಿಶೇಷಣ"
+        },
         "vacana": "बहुवचनम् (Pl)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: जस् (आः)",
+        "pratyaya": {
+          "en": "सुप्: जस् (आः)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಜಸ್ (ಆಃ)"
+        },
         "samasa_ref": "भीमार्जुनसमाः",
-        "context": "Nested compound qualifying शूराः; the word सम ('equal') characteristically governs Tṛtīyā-tatpuruṣa (Pāṇini 2.1.31)."
+        "context": {
+          "en": "Nested compound qualifying शूराः; the word सम ('equal') characteristically governs Tṛtīyā-tatpuruṣa (Pāṇini 2.1.31).",
+          "kn": "ಶೂರಾಃ ಪದದ ವಿಶೇಷಣ; 'ಸಮ' ಶಬ್ದದ ಯೋಗದಿಂದ ತೃತೀಯಾ ತತ್ಪುರುಷ ಸಮಾಸ ಸಿದ್ಧಿಸುತ್ತದೆ (ಪಾಣಿನಿ ೨.೧.೩೧)."
+        }
       },
       {
         "dev": "युधि",
@@ -1335,21 +2170,39 @@ window.GITA_GRAMMAR = {
           "dev": "युद्धे / समरे"
         },
         "category": "subanta",
-        "subcategory": "ध-कारान्त-कृदन्त-नाम (Consonant-stem Noun)",
-        "stem_or_dhatu": "युध् (ध-कारान्त) ← √युध् (युध सम्प्रहारे)",
+        "subcategory": {
+          "en": "ध-कारान्त-कृदन्त-नाम (Consonant-stem Noun)",
+          "kn": "ಧ-ಕಾರಾಂತ ಕೃದಂತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "युध् (ध-कारान्त) ← √युध् (युध सम्प्रहारे)",
+          "kn": "ಯುಧ್ (ಧ-ಕಾರಾಂತ) ← √ಯುಧ್ (ಯುಧ ಸಂಪ್ರಹಾರೇ)"
+        },
         "upasarga": null,
-        "gana": "4Ā (दिवादि)",
+        "gana": {
+          "en": "4Ā (दिवादि)",
+          "kn": "೪ನೇ ಗಣ · ಆತ್ಮನೇಪದಿ (ದಿವಾದಿ)"
+        },
         "linga": "स्त्रीलिङ्गम् (F)",
         "vibhakti": "सप्तमी (7th · Loc)",
-        "karaka": "अधिकरणम् (Locative)",
+        "karaka": {
+          "en": "अधिकरणम् (Locative)",
+          "kn": "ಅಧಿಕರಣ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: क्विप् (शून्य) + सुप्: ङि (इ)",
+        "pratyaya": {
+          "en": "कृत्: क्विप् (शून्य) + सुप्: ङि (इ)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕ್ವಿಪ್ (ಶೂನ್ಯ) + ಸುಪ್: ಙಿ (ಇ)"
+        },
         "samasa_ref": null,
-        "context": "Locative singular of the feminine root-noun युध् ('in combat'), specifying the sphere of comparison for भीमार्जुनसमाः."
+        "context": {
+          "en": "Locative singular of the feminine root-noun युध् ('in combat'), specifying the sphere of comparison for भीमार्जुनसमाः.",
+          "kn": "ಸ್ತ್ರೀಲಿಂಗ ಧ-ಕಾರಾಂತ 'ಯುಧ್' ಶಬ್ದದ ಸಪ್ತಮೀ ಏಕವಚನ; ಭೀಮಾರ್ಜುನಸಮಾಃ ಎಂಬ ಹೋಲಿಕೆಯ ಕ್ಷೇತ್ರವನ್ನು ('ಯುದ್ಧದಲ್ಲಿ') ತಿಳಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "युयुधानः",
@@ -1361,21 +2214,39 @@ window.GITA_GRAMMAR = {
           "dev": "सात्यकिः"
         },
         "category": "subanta",
-        "subcategory": "संज्ञा (Proper Noun · Participial Name)",
-        "stem_or_dhatu": "युयुधान ← √युध् (युध सम्प्रहारे)",
+        "subcategory": {
+          "en": "संज्ञा (Proper Noun · Participial Name)",
+          "kn": "ಸಂಜ್ಞಾ ನಾಮಪದ (ಕೃದಂತ ಹೆಸರು)"
+        },
+        "stem_or_dhatu": {
+          "en": "युयुधान ← √युध् (युध सम्प्रहारे)",
+          "kn": "ಯುಯುಧಾನ ← √ಯುಧ್ (ಯುಧ ಸಂಪ್ರಹಾರೇ)"
+        },
         "upasarga": null,
-        "gana": "4Ā (दिवादि)",
+        "gana": {
+          "en": "4Ā (दिवादि)",
+          "kn": "೪ನೇ ಗಣ · ಆತ್ಮನೇಪದಿ (ದಿವಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: कानच् (लिट् participle, Pāṇini 3.2.106) + सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "कृत्: कानच् (लिट् participle, Pāṇini 3.2.106) + सुप्: सु (ः)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕಾನಚ್ (ಲಿಟ್ ಕೃದಂತ, ಪಾಣಿನಿ ೩.೨.೧೦೬) + ಸುಪ್: ಸು (ಃ)"
+        },
         "samasa_ref": null,
-        "context": "First named warrior in Duryodhana's enumeration; etymologically a perfect Ātmanepada participle meaning 'one who has fought fiercely'."
+        "context": {
+          "en": "First named warrior in Duryodhana's enumeration; etymologically a perfect Ātmanepada participle meaning 'one who has fought fiercely'.",
+          "kn": "ದುರ್ಯೋಧನನ ಪಟ್ಟಿಯಲ್ಲಿ ಮೊದಲು ಉಲ್ಲೇಖಗೊಂಡ ವೀರ (ಸಾತ್ಯಕಿ); ತೀವ್ರವಾಗಿ ಹೋರಾಡಿದವನು ಎಂಬ ಅರ್ಥದ ಆತ್ಮನೇಪದ ಲಿಟ್ ಕೃದಂತ ನಾಮ."
+        }
       },
       {
         "dev": "विराटः",
@@ -1387,21 +2258,36 @@ window.GITA_GRAMMAR = {
           "dev": "मत्स्यराजः विराटः"
         },
         "category": "subanta",
-        "subcategory": "संज्ञा (Proper Noun)",
-        "stem_or_dhatu": "विराट (अ-कारान्त)",
+        "subcategory": {
+          "en": "संज्ञा (Proper Noun)",
+          "kn": "ಸಂಜ್ಞಾ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "विराट (अ-कारान्त)",
+          "kn": "ವಿರಾಟ (ಅ-ಕಾರಾಂತ)"
+        },
         "upasarga": "वि",
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "सुप्: सु (ः)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಸು (ಃ)"
+        },
         "samasa_ref": null,
-        "context": "Second named warrior in the nominative series."
+        "context": {
+          "en": "Second named warrior in the nominative series.",
+          "kn": "ಪ್ರಥಮಾ ವಿಭಕ್ತಿಯ ವೀರರ ಪಟ್ಟಿಯಲ್ಲಿ ಎರಡನೆಯ ಹೆಸರು."
+        }
       },
       {
         "dev": "च",
@@ -1413,8 +2299,14 @@ window.GITA_GRAMMAR = {
           "dev": "च (समुच्चये)"
         },
         "category": "avyaya",
-        "subcategory": "निपातः (Conjunction)",
-        "stem_or_dhatu": "च",
+        "subcategory": {
+          "en": "निपातः (Conjunction)",
+          "kn": "ನಿಪಾತ (ಸಮುಚ್ಚಯಾರ್ಥಕ ಅವ್ಯಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "च",
+          "kn": "ಚ"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
@@ -1425,9 +2317,15 @@ window.GITA_GRAMMAR = {
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "अव्ययम् (Indeclinable)",
+        "pratyaya": {
+          "en": "अव्ययम् (Indeclinable)",
+          "kn": "ಅವ್ಯಯ (ವಿಭಕ್ತಿರಹಿತ)"
+        },
         "samasa_ref": null,
-        "context": "Links युयुधानः and विराटः in Duryodhana's list."
+        "context": {
+          "en": "Links युयुधानः and विराटः in Duryodhana's list.",
+          "kn": "ಯುಯುಧಾನಃ ಮತ್ತು ವಿರಾಟಃ ಪದಗಳನ್ನು ಜೋಡಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "द्रुपदः",
@@ -1439,21 +2337,36 @@ window.GITA_GRAMMAR = {
           "dev": "पाञ्चालराजः द्रुपदः"
         },
         "category": "subanta",
-        "subcategory": "संज्ञा (Proper Noun)",
-        "stem_or_dhatu": "द्रुपद (अ-कारान्त)",
+        "subcategory": {
+          "en": "संज्ञा (Proper Noun)",
+          "kn": "ಸಂಜ್ಞಾ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "द्रुपद (अ-कारान्त)",
+          "kn": "ದ್ರುಪದ (ಅ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "सुप्: सु (ः)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಸು (ಃ)"
+        },
         "samasa_ref": null,
-        "context": "Third named warrior in the series, directly qualified by महारथः."
+        "context": {
+          "en": "Third named warrior in the series, directly qualified by महारथः.",
+          "kn": "ಪಟ್ಟಿಯಲ್ಲಿ ಮೂರನೆಯ ವೀರ; ಮಹಾರಥಃ ಎಂಬ ವಿಶೇಷಣ ನೇರವಾಗಿ ಇವನಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "च",
@@ -1465,8 +2378,14 @@ window.GITA_GRAMMAR = {
           "dev": "च (समुच्चये)"
         },
         "category": "avyaya",
-        "subcategory": "निपातः (Conjunction)",
-        "stem_or_dhatu": "च",
+        "subcategory": {
+          "en": "निपातः (Conjunction)",
+          "kn": "ನಿಪಾತ (ಸಮುಚ್ಚಯಾರ್ಥಕ ಅವ್ಯಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "च",
+          "kn": "ಚ"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
@@ -1477,9 +2396,15 @@ window.GITA_GRAMMAR = {
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "अव्ययम् (Indeclinable)",
+        "pratyaya": {
+          "en": "अव्ययम् (Indeclinable)",
+          "kn": "ಅವ್ಯಯ (ವಿಭಕ್ತಿರಹಿತ)"
+        },
         "samasa_ref": null,
-        "context": "Connects द्रुपदः to the preceding warriors."
+        "context": {
+          "en": "Connects द्रुपदः to the preceding warriors.",
+          "kn": "ದ್ರುಪದಃ ಪದವನ್ನು ಹಿಂದಿನ ವೀರರೊಂದಿಗೆ ಸೇರಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "महारथः",
@@ -1491,21 +2416,36 @@ window.GITA_GRAMMAR = {
           "dev": "महान् रथः यस्य सः (अयुतधन्वियोधः)"
         },
         "category": "subanta",
-        "subcategory": "समस्त-उपाधिः (Compound Epithet)",
-        "stem_or_dhatu": "महारथ ← महत् + रथ",
+        "subcategory": {
+          "en": "समस्त-उपाधिः (Compound Epithet)",
+          "kn": "ಸಮಸ್ತ ಉಪಾಧಿ / ವಿಶೇಷಣ"
+        },
+        "stem_or_dhatu": {
+          "en": "महारथ ← महत् + रथ",
+          "kn": "ಮಹಾರಥ ← ಮಹತ್ + ರಥ"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "विशेषणम् (Epithet)",
+        "karaka": {
+          "en": "विशेषणम् (Epithet)",
+          "kn": "ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: सु (ः) (महत् → महा by Pāṇini 6.3.46 आन्महतः समानाधिकरणजातीययोः)",
+        "pratyaya": {
+          "en": "सुप्: सु (ः) (महत् → महा by Pāṇini 6.3.46 आन्महतः समानाधिकरणजातीययोः)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಸು (ಃ) (ಮಹತ್ → ಮಹಾ, ಪಾಣಿನಿ ೬.೩.೪೬ ಆನ್ಮಹತಃ ಸಮಾನಾಧಿಕರಣಜಾತೀಯಯೋಃ)"
+        },
         "samasa_ref": "महारथः",
-        "context": "Singular epithet grammatically agreeing with द्रुपदः (and by poetic extension applying to each warrior listed)."
+        "context": {
+          "en": "Singular epithet grammatically agreeing with द्रुपदः (and by poetic extension applying to each warrior listed).",
+          "kn": "ವ್ಯಾಕರಣದಂತೆ ಏಕವಚನದಲ್ಲಿ ದ್ರುಪದಃ ಪದಕ್ಕೆ ಅನ್ವಯಿಸುವ (ಮತ್ತು ಭಾವಾರ್ಥದಲ್ಲಿ ಮೂವರಿಗೂ ಸಲ್ಲುವ) ಮಹಾರಥ ಎಂಬ ಬಿರುದು."
+        }
       }
     ],
     "sandhis": [
@@ -1515,9 +2455,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "शूराः + महेष्वासाः",
         "split_iast": "śūrāḥ + maheṣvāsāḥ",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्गलोप-सन्धिः (Visarga Elision)",
-        "sutra": "हलि सर्वेषाम् (8.3.22)",
-        "rule": "Visarga after आ is dropped before soft consonant म् (शूराः → शूरा).",
+        "type": {
+          "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
+          "kn": "ವಿಸರ್ಗಲೋಪ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "हलि सर्वेषाम् (8.3.22)",
+          "kn": "ಹಲಿ ಸರ್ವೇಷಾಮ್ (೮.೩.೨೨)"
+        },
+        "rule": {
+          "en": "Visarga after आ is dropped before soft consonant म् (शूराः → शूरा).",
+          "kn": "ಆಕಾರದ ನಂತರದ ವಿಸರ್ಗದ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಮ್ ಬಂದಾಗ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ (ಶೂರಾಃ → ಶೂರಾ)."
+        },
         "internal": false
       },
       {
@@ -1526,9 +2475,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "महेष्वासाः + भीमार्जुनसमाः",
         "split_iast": "maheṣvāsāḥ + bhīmārjunasamāḥ",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्गलोप-सन्धिः (Visarga Elision)",
-        "sutra": "हलि सर्वेषाम् (8.3.22)",
-        "rule": "Visarga after आ is dropped before soft consonant भ्.",
+        "type": {
+          "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
+          "kn": "ವಿಸರ್ಗಲೋಪ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "हलि सर्वेषाम् (8.3.22)",
+          "kn": "ಹಲಿ ಸರ್ವೇಷಾಮ್ (೮.೩.೨೨)"
+        },
+        "rule": {
+          "en": "Visarga after आ is dropped before soft consonant भ्.",
+          "kn": "ಆಕಾರದ ನಂತರದ ವಿಸರ್ಗದ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಭ್ ಬಂದಾಗ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1537,9 +2495,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "भीमार्जुनसमाः + युधि",
         "split_iast": "bhīmārjunasamāḥ + yudhi",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्गलोप-सन्धिः (Visarga Elision)",
-        "sutra": "हलि सर्वेषाम् (8.3.22)",
-        "rule": "Visarga after आ is dropped before soft consonant य्.",
+        "type": {
+          "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
+          "kn": "ವಿಸರ್ಗಲೋಪ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "हलि सर्वेषाम् (8.3.22)",
+          "kn": "ಹಲಿ ಸರ್ವೇಷಾಮ್ (೮.೩.೨೨)"
+        },
+        "rule": {
+          "en": "Visarga after आ is dropped before soft consonant य्.",
+          "kn": "ಆಕಾರದ ನಂತರದ ವಿಸರ್ಗದ ಮುಂದೆ ಯ್ ಬಂದಾಗ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1548,9 +2515,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "युयुधानः + विराटः",
         "split_iast": "yuyudhānaḥ + virāṭaḥ",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "उत्व + गुण-सन्धिः (Visarga → ओ)",
-        "sutra": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
-        "rule": "अः followed by voiced consonant व् converts to अ + उ → ओ (युयुधानः → युयुधानो).",
+        "type": {
+          "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
+          "kn": "ಉತ್ವ + ಗುಣ ಸಂಧಿ (ವಿಸರ್ಗ → ಓ)"
+        },
+        "sutra": {
+          "en": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
+          "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
+        },
+        "rule": {
+          "en": "अः followed by voiced consonant व् converts to अ + उ → ओ (युयुधानः → युयुधानो).",
+          "kn": "ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ವ್ ಬಂದಾಗ ವಿಸರ್ಗ ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ (ಯುಯುಧಾನಃ → ಯುಯುಧಾನೋ)."
+        },
         "internal": false
       },
       {
@@ -1559,9 +2535,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "विराटः + च",
         "split_iast": "virāṭaḥ + ca",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
-        "sutra": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
-        "rule": "Visarga before च् becomes स् → श्.",
+        "type": {
+          "en": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
+          "kn": "ವಿಸರ್ಗ ಸತ್ವ + ಶ್ಚುತ್ವ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
+          "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪) + ಸ್ತೋಃ ಶ್ಚುನಾ ಶ್ಚುಃ (೮.೪.೪೦)"
+        },
+        "rule": {
+          "en": "Visarga before च् becomes स् → श्.",
+          "kn": "ಚಕಾರದ ಮುಂದೆ ವಿಸರ್ಗವು ಸ್ → ಶ್ ಆಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1570,9 +2555,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "द्रुपदः + च",
         "split_iast": "drupadaḥ + ca",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
-        "sutra": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
-        "rule": "Visarga before च् becomes स् → श्.",
+        "type": {
+          "en": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
+          "kn": "ವಿಸರ್ಗ ಸತ್ವ + ಶ್ಚುತ್ವ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
+          "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪) + ಸ್ತೋಃ ಶ್ಚುನಾ ಶ್ಚುಃ (೮.೪.೪೦)"
+        },
+        "rule": {
+          "en": "Visarga before च् becomes स् → श्.",
+          "kn": "ಚಕಾರದ ಮುಂದೆ ವಿಸರ್ಗವು ಸ್ → ಶ್ ಆಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1581,9 +2575,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "महा + इषु + आसाः",
         "split_iast": "mahā + iṣu + āsāḥ",
         "group": "स्वरसन्धिः (Svara)",
-        "type": "गुण + यण्-सन्धिः (Guṇa + Yaṇ — Internal)",
-        "sutra": "आद्गुणः (6.1.87) + इको यणचि (6.1.77)",
-        "rule": "Two internal vowel sandhis: आ + इ → ए (महेषु) and उ + आ → वा (महेष्वास).",
+        "type": {
+          "en": "गुण + यण्-सन्धिः (Guṇa + Yaṇ — Internal)",
+          "kn": "ಗುಣ + ಯಣ್ ಸಂಧಿ (ಆಂತರಿಕ)"
+        },
+        "sutra": {
+          "en": "आद्गुणः (6.1.87) + इको यणचि (6.1.77)",
+          "kn": "ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
+        },
+        "rule": {
+          "en": "Two internal vowel sandhis: आ + इ → ए (महेषु) and उ + आ → वा (महेष्वास).",
+          "kn": "ಎರಡು ಆಂತರಿಕ ಸ್ವರಸಂಧಿಗಳು: ಆ + ಇ → ಏ (ಮಹೇಷು) ಮತ್ತು ಉ + ಆ → ವಾ (ಮಹೇಷ್ವಾಸ)."
+        },
         "internal": true
       },
       {
@@ -1592,9 +2595,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "भीम + अर्जुन + समाः",
         "split_iast": "bhīma + arjuna + samāḥ",
         "group": "स्वरसन्धिः (Svara)",
-        "type": "सवर्णदीर्घ-सन्धिः (Internal)",
-        "sutra": "अकः सवर्णे दीर्घः (6.1.101)",
-        "rule": "अ (of भीम) + अ (of अर्जुन) → आ (भीमार्जुन).",
+        "type": {
+          "en": "सवर्णदीर्घ-सन्धिः (Internal)",
+          "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ (ಆಂತರಿಕ)"
+        },
+        "sutra": {
+          "en": "अकः सवर्णे दीर्घः (6.1.101)",
+          "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
+        },
+        "rule": {
+          "en": "अ (of भीम) + अ (of अर्जुन) → आ (भीमार्जुन).",
+          "kn": "ಭೀಮ ಪದದ ಅ + ಅರ್ಜುನ ಪದದ ಅ → ಆ (ಭೀಮಾರ್ಜುನ)."
+        },
         "internal": true
       }
     ],
@@ -1604,41 +2616,81 @@ window.GITA_GRAMMAR = {
         "compound_iast": "maheṣvāsāḥ",
         "vigraha_dev": "इषुम् अस्यति इति इष्वासः (धनुः); महान् इष्वासः येषां ते",
         "vigraha_iast": "iṣum asyati iti iṣvāsaḥ (dhanuḥ); mahān iṣvāsaḥ yeṣāṁ te",
-        "type": "बहुव्रीहिः (Bahuvrīhi · nested)",
-        "meaning": "Those who wield mighty bows (great archers)",
-        "nested_notes": "Three-layer compound: (1) उपपद-तत्पुरुष: इषुम् अस्यति = इष्वासः ('arrow-thrower' = bow); (2) कर्मधारय: महान् इष्वासः = महेष्वासः ('mighty bow'); (3) बहुव्रीहि: महेष्वासः येषां ते ('those having mighty bows')."
+        "type": {
+          "en": "बहुव्रीहिः (Bahuvrīhi · nested)",
+          "kn": "ಬಹುವ್ರೀಹಿ ಸಮಾಸ (ಗರ್ಭಿತ)"
+        },
+        "meaning": {
+          "en": "Those who wield mighty bows (great archers)",
+          "kn": "ದೊಡ್ಡ ಬಿಲ್ಲುಗಳನ್ನು ಉಳ್ಳವರು (ಮಹಾಬಿಲ್ಲಾಳುಗಳು)"
+        },
+        "nested_notes": {
+          "en": "Three-layer compound: (1) उपपद-तत्पुरुष: इषुम् अस्यति = इष्वासः ('arrow-thrower' = bow); (2) कर्मधारय: महान् इष्वासः = महेष्वासः ('mighty bow'); (3) बहुव्रीहि: महेष्वासः येषां ते ('those having mighty bows').",
+          "kn": "ಮೂರು ಹಂತದ ಸಮಾಸ: (೧) ಉಪಪದ ತತ್ಪುರುಷ: ಇಷುಮ್ ಅಸ್ಯತಿ = ಇಷ್ವಾಸಃ (ಬಿಲ್ಲು); (೨) ಕರ್ಮಧಾರಯ: ಮಹಾನ್ ಇಷ್ವಾಸಃ = ಮಹೇಷ್ವಾಸಃ (ದೊಡ್ಡ ಬಿಲ್ಲು); (೩) ಬಹುವ್ರೀಹಿ: ಮಹೇಷ್ವಾಸಃ ಯೇಷಾಂ ತೇ (ದೊಡ್ಡ ಬಿಲ್ಲು ಉಳ್ಳವರು)."
+        }
       },
       {
         "compound_dev": "भीमार्जुनसमाः",
         "compound_iast": "bhīmārjunasamāḥ",
         "vigraha_dev": "भीमश्च अर्जुनश्च = भीमार्जुनौ; भीमार्जुनाभ्यां समाः",
         "vigraha_iast": "bhīmaśca arjunaśca = bhīmārjunau; bhīmārjunābhyāṁ samāḥ",
-        "type": "तृतीया-तत्पुरुषः (Tṛtīyā-tatpuruṣa · nested इतरेतर-द्वन्द्वः)",
-        "meaning": "Equal to Bhīma and Arjuna",
-        "nested_notes": "Inner layer: इतरेतर-द्वन्द्व (भीमश्च अर्जुनश्च). Outer layer: तृतीया-तत्पुरुष with सम (Pāṇini 2.1.31 पूर्वसदृशसमोनार्थकलहनिपुणमिश्रश्लक्ष्णैः)."
+        "type": {
+          "en": "तृतीया-तत्पुरुषः (Tṛtīyā-tatpuruṣa · nested इतरेतर-द्वन्द्वः)",
+          "kn": "ತೃತೀಯಾ ತತ್ಪುರುಷ (ಒಳಗೆ ಇತರೇತರ ದ್ವಂದ್ವ)"
+        },
+        "meaning": {
+          "en": "Equal to Bhīma and Arjuna",
+          "kn": "ಭೀಮ ಮತ್ತು ಅರ್ಜುನರಿಗೆ ಸಮಾನರಾದವರು"
+        },
+        "nested_notes": {
+          "en": "Inner layer: इतरेतर-द्वन्द्व (भीमश्च अर्जुनश्च). Outer layer: तृतीया-तत्पुरुष with सम (Pāṇini 2.1.31 पूर्वसदृशसमोनार्थकलहनिपुणमिश्रश्लक्ष्णैः).",
+          "kn": "ಒಳಗಿನ ಸ್ತರ: ಇತರೇತರ ದ್ವಂದ್ವ (ಭೀಮಶ್ಚ ಅರ್ಜುನಶ್ಚ). ಹೊರಗಿನ ಸ್ತರ: 'ಸಮ' ಪದದೊಂದಿಗೆ ತೃತೀಯಾ ತತ್ಪುರುಷ (ಪಾಣಿನಿ ೨.೧.೩೧)."
+        }
       },
       {
         "compound_dev": "महारथः",
         "compound_iast": "mahārathaḥ",
         "vigraha_dev": "महान् रथः यस्य सः",
         "vigraha_iast": "mahān rathaḥ yasya saḥ",
-        "type": "बहुव्रीहिः (Bahuvrīhi · inner कर्मधारयः)",
-        "meaning": "Great chariot-warrior",
-        "nested_notes": "महत् becomes महा before a co-referential noun in Karmadhāraya/Bahuvrīhi compounds (Pāṇini 6.3.46 आन्महतः समानाधिकरणजातीययोः)."
+        "type": {
+          "en": "बहुव्रीहिः (Bahuvrīhi · inner कर्मधारयः)",
+          "kn": "ಬಹುವ್ರೀಹಿ ಸಮಾಸ (ಒಳಗೆ ಕರ್ಮಧಾರಯ)"
+        },
+        "meaning": {
+          "en": "Great chariot-warrior",
+          "kn": "ಮಹಾರಥನು (ಹತ್ತು ಸಾವಿರ ಬಿಲ್ಲಾಳುಗಳೊಡನೆ ಒಬ್ಬನೇ ಕಾದಬಲ್ಲ ವೀರ)"
+        },
+        "nested_notes": {
+          "en": "महत् becomes महा before a co-referential noun in Karmadhāraya/Bahuvrīhi compounds (Pāṇini 6.3.46 आन्महतः समानाधिकरणजातीययोः).",
+          "kn": "ಸಮಾನಾಧಿಕರಣ ಉತ್ತರಪದದ ಮುಂದೆ 'ಮಹತ್' ಪದವು 'ಮಹಾ' ಆಗುತ್ತದೆ (ಪಾಣಿನಿ ೬.೩.೪೬ ಆನ್ಮಹತಃ ಸಮಾನಾಧಿಕರಣಜಾತೀಯಯೋಃ)."
+        }
       }
     ],
     "highlights": [
-      "Verbless nominal clause: no explicit Tiṅanta appears in 1.4 — Sanskrit naturally omits the present copula [सन्ति] (√अस्, 2P, लट्, प्रथमपुरुषः, बहुवचनम्).",
-      "Rich compound layering: महेष्वासाः nests Upapada-tatpuruṣa → Karmadhāraya → Bahuvrīhi, while भीमार्जुनसमाः nests Itaretara-dvandva inside Tṛtīyā-tatpuruṣa.",
-      "युधि (from feminine consonant-stem युध् = √युध् + क्विप्) shows a pure root-noun locative (युध् + ङि → युधि), while युयुधानः is a rare perfect participle (कानच्) from the exact same root √युध्!"
+      {
+        "en": "Verbless nominal clause: no explicit Tiṅanta appears in 1.4 — Sanskrit naturally omits the present copula [सन्ति] (√अस्, 2P, लट्, प्रथमपुरुषः, बहुवचनम्).",
+        "kn": "ಕ್ರಿಯಾಪದರಹಿತ ನಾಮವಾಕ್ಯ: ಈ ಶ್ಲೋಕದಲ್ಲಿ ಪ್ರತ್ಯಕ್ಷ ತಿಙಂತವಿಲ್ಲ — ಸಂಸ್ಕೃತದಲ್ಲಿ ವರ್ತಮಾನಕಾಲದ [ಸಂತಿ] (√ಅಸ್, ೨ನೇ ಗಣ, ಲಟ್, ಪ್ರಥಮಪುರುಷ, ಬಹುವಚನ) ಸಹಜವಾಗಿ ಅಧ್ಯಾಹೃತವಾಗುತ್ತದೆ."
+      },
+      {
+        "en": "Rich compound layering: महेष्वासाः nests Upapada-tatpuruṣa → Karmadhāraya → Bahuvrīhi, while भीमार्जुनसमाः nests Itaretara-dvandva inside Tṛtīyā-tatpuruṣa.",
+        "kn": "ಗರ್ಭಿತ ಸಮಾಸಗಳ ಸೊಗಸು: ಮಹೇಷ್ವಾಸಾಃ ಪದದಲ್ಲಿ ಉಪಪದ-ತತ್ಪುರುಷ → ಕರ್ಮಧಾರಯ → ಬಹುವ್ರೀಹಿ ಸೇರಿವೆ; ಭೀಮಾರ್ಜುನಸಮಾಃ ಪದದಲ್ಲಿ ತೃತೀಯಾ ತತ್ಪುರುಷದ ಒಳಗೆ ಇತರೇತರ ದ್ವಂದ್ವವಿದೆ."
+      },
+      {
+        "en": "युधि (from feminine consonant-stem युध् = √युध् + क्विप्) shows a pure root-noun locative (युध् + ङि → युधि), while युयुधानः is a rare perfect participle (कानच्) from the exact same root √युध्!",
+        "kn": "ಒಂದೇ √ಯುಧ್ ಧಾತುವಿನ ಎರಡು ಅಪರೂಪದ ರೂಪಗಳು ಒಂದೇ ಶ್ಲೋಕದಲ್ಲಿವೆ: ಯುಧಿ (ಕ್ವಿಪ್ ಪ್ರತ್ಯಯಾಂತ ಸ್ತ್ರೀಲಿಂಗ ಶಬ್ದದ ಸಪ್ತಮೀ ಏಕವಚನ) ಮತ್ತು ಯುಯುಧಾನಃ (ಕಾನಚ್ ಲಿಟ್ ಕೃದಂತ ನಾಮ)."
+      }
     ]
   },
   "1.5": {
     "speaker": null,
     "chandas": {
       "dev": "अनुष्टुप् (श्लोकः)",
+      "kn": "ಅನುಷ್ಟುಪ್ (ಶ್ಲೋಕ)",
       "iast": "Anuṣṭup (Śloka)",
-      "syllables": "32 (4 × 8)"
+      "syllables": {
+        "en": "32 (4 × 8)",
+        "kn": "೩೨ ಅಕ್ಷರಗಳು (೪ × ೮)"
+      }
     },
     "padaccheda": {
       "dev": "धृष्टकेतुः चेकितानः काशिराजः च वीर्यवान् । पुरुजित् कुन्तिभोजः च शैब्यः च नरपुङ्गवः ॥",
@@ -1665,21 +2717,39 @@ window.GITA_GRAMMAR = {
           "dev": "धृष्टकेतुः (चेदिराजः शिशुपालपुत्रः)"
         },
         "category": "subanta",
-        "subcategory": "समस्त-संज्ञा (Compound Proper Noun)",
-        "stem_or_dhatu": "धृष्टकेतु (उ-कारान्त) ← √धृष् + क्त + केतु",
+        "subcategory": {
+          "en": "समस्त-संज्ञा (Compound Proper Noun)",
+          "kn": "ಸಮಸ್ತ ಸಂಜ್ಞಾ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "धृष्टकेतु (उ-कारान्त) ← √धृष् + क्त + केतु",
+          "kn": "ಧೃಷ್ಟಕೇತು (ಉ-ಕಾರಾಂತ) ← √ಧೃಷ್ + ಕ್ತ + ಕೇತು"
+        },
         "upasarga": null,
-        "gana": "5P (स्वादि · √धृष्)",
+        "gana": {
+          "en": "5P (स्वादि · √धृष्)",
+          "kn": "೫ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಸ್ವಾದಿ · √ಧೃಷ್)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: क्त (धृष्ट) + सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "कृत्: क्त (धृष्ट) + सुप्: सु (ः)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕ್ತ (ಧೃಷ್ಟ) + ಸುಪ್: ಸು (ಃ)"
+        },
         "samasa_ref": "धृष्टकेतुः",
-        "context": "Continues Duryodhana's nominative enumeration of Pāṇḍava allies (implied predicate [सन्ति] carried over from 1.4)."
+        "context": {
+          "en": "Continues Duryodhana's nominative enumeration of Pāṇḍava allies (implied predicate [सन्ति] carried over from 1.4).",
+          "kn": "೧.೪ರಿಂದ ಮುಂದುವರಿಯುವ ಅಧ್ಯಾಹೃತ [ಸಂತಿ] ಕ್ರಿಯೆಗೆ ಅನ್ವಯಿಸುವ ಪಾಂಡವಪಕ್ಷದ ವೀರರ ಪ್ರಥಮಾ ವಿಭಕ್ತಿಯ ಪಟ್ಟಿ."
+        }
       },
       {
         "dev": "चेकितानः",
@@ -1691,21 +2761,39 @@ window.GITA_GRAMMAR = {
           "dev": "चेकितानः (यादववीरः)"
         },
         "category": "subanta",
-        "subcategory": "यङ्लुगन्त-संज्ञा (Intensive Participial Name)",
-        "stem_or_dhatu": "चेकितान ← √कित् (कित ज्ञाने)",
+        "subcategory": {
+          "en": "यङ्लुगन्त-संज्ञा (Intensive Participial Name)",
+          "kn": "ಯಙ್-ಲುಗಂತ ಸಂಜ್ಞಾ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "चेकितान ← √कित् (कित ज्ञाने)",
+          "kn": "ಚೇಕಿತಾನ ← √ಕಿತ್ (ಕಿತ ಜ್ಞಾನೇ)"
+        },
         "upasarga": null,
-        "gana": "3P / 10P (जुहोत्यादि / चुरादि)",
+        "gana": {
+          "en": "3P / 10P (जुहोत्यादि / चुरादि)",
+          "kn": "೩ನೇ / ೧೦ನೇ ಗಣ (ಜುಹೋತ್ಯಾದಿ / ಚುರಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "यङ्-लुक् (intensive reduplication) + कृत्: शानच् + सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "यङ्-लुक् (intensive reduplication) + कृत्: शानच् + सुप्: सु (ः)",
+          "kn": "ಯಙ್-ಲುಕ್ (ಪೌನಃಪುನ್ಯಾರ್ಥಕ) + ಕೃತ್: ಶಾನಚ್ + ಸುಪ್: ಸು (ಃ)"
+        },
         "samasa_ref": null,
-        "context": "Proper name formed from an intensive participle of √कित् ('to know/perceive intensely'), another Yādava hero fighting on the Pāṇḍava side."
+        "context": {
+          "en": "Proper name formed from an intensive participle of √कित् ('to know/perceive intensely'), another Yādava hero fighting on the Pāṇḍava side.",
+          "kn": "√ಕಿತ್ ('ತಿಳಿಯುವುದು') ಧಾತುವಿನ ಯಙ್-ಲುಗಂತ ಕೃದಂತದಿಂದ ಸಿದ್ಧವಾದ ('ಅತಿಶಯ ಚುರುಕಾದ') ಯಾದವ ವೀರನ ಹೆಸರು."
+        }
       },
       {
         "dev": "काशिराजः",
@@ -1717,21 +2805,36 @@ window.GITA_GRAMMAR = {
           "dev": "काश्याः राजा (काशिदेशाधिपः)"
         },
         "category": "subanta",
-        "subcategory": "समस्तनाम (Compound Noun)",
-        "stem_or_dhatu": "काशिराज (अ-कारान्त) ← काशि + राजन्",
+        "subcategory": {
+          "en": "समस्तनाम (Compound Noun)",
+          "kn": "ಸಮಸ್ತ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "काशिराज (अ-कारान्त) ← काशि + राजन्",
+          "kn": "ಕಾಶಿರಾಜ (ಅ-ಕಾರಾಂತ) ← ಕಾಶಿ + ರಾಜನ್"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "समासान्त: टच् (Pāṇini 5.4.91 राजन् → राज) + सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "समासान्त: टच् (Pāṇini 5.4.91 राजन् → राज) + सुप्: सु (ः)",
+          "kn": "ಸಮಾಸಾಂತ ಪ್ರತ್ಯಯ: ಟಚ್ (ಪಾಣಿನಿ ೫.೪.೯೧ ರಾಜನ್ → ರಾಜ) + ಸುಪ್: ಸು (ಃ)"
+        },
         "samasa_ref": "काशिराजः",
-        "context": "Qualified by वीर्यवान्. Note how consonant-stem राजन् becomes vowel-stem राज at the end of a Tatpuruṣa compound via the samāsānta suffix टच्."
+        "context": {
+          "en": "Qualified by वीर्यवान्. Note how consonant-stem राजन् becomes vowel-stem राज at the end of a Tatpuruṣa compound via the samāsānta suffix टच्.",
+          "kn": "ವೀರ್ಯವಾನ್ ಎಂಬ ವಿಶೇಷಣ ಹೊಂದಿರುವ ಪದ. ತತ್ಪುರುಷ ಸಮಾಸದ ಕೊನೆಯಲ್ಲಿ ನ-ಕಾರಾಂತ ರಾಜನ್ ಶಬ್ದವು ಟಚ್ ಪ್ರತ್ಯಯದಿಂದ ಅ-ಕಾರಾಂತ ರಾಜ ಆಗುತ್ತದೆ."
+        }
       },
       {
         "dev": "च",
@@ -1743,8 +2846,14 @@ window.GITA_GRAMMAR = {
           "dev": "च (समुच्चये)"
         },
         "category": "avyaya",
-        "subcategory": "निपातः (Conjunction)",
-        "stem_or_dhatu": "च",
+        "subcategory": {
+          "en": "निपातः (Conjunction)",
+          "kn": "ನಿಪಾತ (ಸಮುಚ್ಚಯಾರ್ಥಕ ಅವ್ಯಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "च",
+          "kn": "ಚ"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
@@ -1755,9 +2864,15 @@ window.GITA_GRAMMAR = {
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "अव्ययम् (Indeclinable)",
+        "pratyaya": {
+          "en": "अव्ययम् (Indeclinable)",
+          "kn": "ಅವ್ಯಯ (ವಿಭಕ್ತಿರಹಿತ)"
+        },
         "samasa_ref": null,
-        "context": "Joins काशिराजः to the preceding pair धृष्टकेतुः and चेकितानः."
+        "context": {
+          "en": "Joins काशिराजः to the preceding pair धृष्टकेतुः and चेकितानः.",
+          "kn": "ಧೃಷ್ಟಕೇತುಃ ಮತ್ತು ಚೇಕಿತಾನಃ ಪದಗಳೊಂದಿಗೆ ಕಾಶಿರಾಜಃ ಪದವನ್ನು ಸೇರಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "वीर्यवान्",
@@ -1769,21 +2884,36 @@ window.GITA_GRAMMAR = {
           "dev": "पराक्रमशाली / बलवान्"
         },
         "category": "subanta",
-        "subcategory": "तद्धितान्त-विशेषणम् (Possessive Adjective)",
-        "stem_or_dhatu": "वीर्यवत् (त-कारान्त) ← वीर्य (← वीर + यत्)",
+        "subcategory": {
+          "en": "तद्धितान्त-विशेषणम् (Possessive Adjective)",
+          "kn": "ತದ್ಧಿತಾಂತ ವಿಶೇಷಣ (ಮತ್ವರ್ಥೀಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "वीर्यवत् (त-कारान्त) ← वीर्य (← वीर + यत्)",
+          "kn": "ವೀರ್ಯವತ್ (ತ-ಕಾರಾಂತ) ← ವೀರ್ಯ (← ವೀರ + ಯತ್)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "विशेषणम् (Epithet)",
+        "karaka": {
+          "en": "विशेषणम् (Epithet)",
+          "kn": "ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "तद्धित: मतुप् (म → व, Pāṇini 8.2.9) + सुप्: सु (अत् → आन्)",
+        "pratyaya": {
+          "en": "तद्धित: मतुप् (म → व, Pāṇini 8.2.9) + सुप्: सु (अत् → आन्)",
+          "kn": "ತದ್ಧಿತ ಪ್ರತ್ಯಯ: ಮತುಪ್ (ಮ → ವ, ಪಾಣಿನಿ ೮.೨.೯) + ಸುಪ್: ಸು (ಅತ್ → ಆನ್)"
+        },
         "samasa_ref": null,
-        "context": "Possessive adjective qualifying काशिराजः. Compare धीमता (1.3, where मतुप् stays मत् after ई) vs. वीर्यवान् (here मतुप् shifts to वत् after अ/आ)."
+        "context": {
+          "en": "Possessive adjective qualifying काशिराजः. Compare धीमता (1.3, where मतुप् stays मत् after ई) vs. वीर्यवान् (here मतुप् shifts to वत् after अ/आ).",
+          "kn": "ಕಾಶಿರಾಜಃ ಪದದ ವಿಶೇಷಣ. ೧.೩ರ ಧೀಮತಾ (ಈ ಮುಂದೆ ಮತುಪ್ → ಮತ್) ಮತ್ತು ಇಲ್ಲಿನ ವೀರ್ಯವಾನ್ (ಅಕಾರದ ಮುಂದೆ ಮತುಪ್ → ವತ್) ನಡುವಿನ ವ್ಯತ್ಯಾಸ ಗಮನಾರ್ಹ."
+        }
       },
       {
         "dev": "पुरुजित्",
@@ -1795,21 +2925,39 @@ window.GITA_GRAMMAR = {
           "dev": "पुरुजित् (पुरून् जयति इति)"
         },
         "category": "subanta",
-        "subcategory": "उपपद-समस्त-संज्ञा (Root-Compound Proper Noun)",
-        "stem_or_dhatu": "पुरुजित् (त-कारान्त) ← पुरु + √जि (जि जये)",
+        "subcategory": {
+          "en": "उपपद-समस्त-संज्ञा (Root-Compound Proper Noun)",
+          "kn": "ಉಪಪದ ಸಮಸ್ತ ಸಂಜ್ಞಾ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "पुरुजित् (त-कारान्त) ← पुरु + √जि (जि जये)",
+          "kn": "ಪುರುಜಿತ್ (ತ-ಕಾರಾಂತ) ← ಪುರು + √ಜಿ (ಜಿ ಜಯೇ)"
+        },
         "upasarga": null,
-        "gana": "1P (भ्वादि)",
+        "gana": {
+          "en": "1P (भ्वादि)",
+          "kn": "೧ನೇ ಗಣ · ಪರಸ್ಮೈಪದಿ (ಭ್ವಾದಿ)"
+        },
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "कृत्: क्विप् + आगम: तुक् (त्, Pāṇini 6.1.71 ह्रस्वस्य पिति कृति तुक्) + सुप्: सु (लोपः)",
+        "pratyaya": {
+          "en": "कृत्: क्विप् + आगम: तुक् (त्, Pāṇini 6.1.71 ह्रस्वस्य पिति कृति तुक्) + सुप्: सु (लोपः)",
+          "kn": "ಕೃತ್ ಪ್ರತ್ಯಯ: ಕ್ವಿಪ್ + ಆಗಮ: ತುಕ್ (ತ್, ಪಾಣಿನಿ ೬.೧.೭೧ ಹ್ರಸ್ವಸ್ಯ ಪಿತಿ ಕೃತಿ ತುಕ್) + ಸುಪ್: ಸು (ಲೋಪ)"
+        },
         "samasa_ref": "पुरुजित्",
-        "context": "Demonstrates Pāṇini's तुक् augment rule: short-vowel-ending root √जि before zero suffix क्विप् adds त् → जित् ('conqueror')."
+        "context": {
+          "en": "Demonstrates Pāṇini's तुक् augment rule: short-vowel-ending root √जि before zero suffix क्विप् adds त् → जित् ('conqueror').",
+          "kn": "ಹ್ರಸ್ವ ಸ್ವರಾಂತ √ಜಿ ಧಾತುವಿನ ಮುಂದೆ ಕ್ವಿಪ್ ಪ್ರತ್ಯಯ ಬಂದಾಗ ತುಕ್ (ತ್) ಆಗಮ ಸೇರಿ 'ಜಿತ್' (ಗೆಲ್ಲುವವನು) ಆಗುವ ಪಾಣಿನಿ ನಿಯಮದ ಉದಾಹರಣೆ."
+        }
       },
       {
         "dev": "कुन्तिभोजः",
@@ -1821,21 +2969,36 @@ window.GITA_GRAMMAR = {
           "dev": "कुन्तिभोजः (कुन्तीदेशाधिपः)"
         },
         "category": "subanta",
-        "subcategory": "समस्त-संज्ञा (Compound Proper Noun)",
-        "stem_or_dhatu": "कुन्तिभोज (अ-कारान्त)",
+        "subcategory": {
+          "en": "समस्त-संज्ञा (Compound Proper Noun)",
+          "kn": "ಸಮಸ್ತ ಸಂಜ್ಞಾ ನಾಮಪದ"
+        },
+        "stem_or_dhatu": {
+          "en": "कुन्तिभोज (अ-कारान्त)",
+          "kn": "ಕುಂತಿಭೋಜ (ಅ-ಕಾರಾಂತ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "सुप्: सु (ः)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಸು (ಃ)"
+        },
         "samasa_ref": "कुन्तिभोजः",
-        "context": "Fifth named hero in this verse, paired with his brother पुरुजित्."
+        "context": {
+          "en": "Fifth named hero in this verse, paired with his brother पुरुजित्.",
+          "kn": "ಈ ಶ್ಲೋಕದಲ್ಲಿ ಐದನೆಯ ವೀರ; ಸಹೋದರ ಪುರುಜಿತ್ ಜೊತೆ ಉಲ್ಲೇಖಿಸಲ್ಪಟ್ಟಿದ್ದಾನೆ."
+        }
       },
       {
         "dev": "च",
@@ -1847,8 +3010,14 @@ window.GITA_GRAMMAR = {
           "dev": "च (समुच्चये)"
         },
         "category": "avyaya",
-        "subcategory": "निपातः (Conjunction)",
-        "stem_or_dhatu": "च",
+        "subcategory": {
+          "en": "निपातः (Conjunction)",
+          "kn": "ನಿಪಾತ (ಸಮುಚ್ಚಯಾರ್ಥಕ ಅವ್ಯಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "च",
+          "kn": "ಚ"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
@@ -1859,9 +3028,15 @@ window.GITA_GRAMMAR = {
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "अव्ययम् (Indeclinable)",
+        "pratyaya": {
+          "en": "अव्ययम् (Indeclinable)",
+          "kn": "ಅವ್ಯಯ (ವಿಭಕ್ತಿರಹಿತ)"
+        },
         "samasa_ref": null,
-        "context": "Joins पुरुजित् and कुन्तिभोजः."
+        "context": {
+          "en": "Joins पुरुजित् and कुन्तिभोजः.",
+          "kn": "ಪುರುಜಿತ್ ಮತ್ತು ಕುಂತಿಭೋಜಃ ಪದಗಳನ್ನು ಜೋಡಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "शैब्यः",
@@ -1873,21 +3048,36 @@ window.GITA_GRAMMAR = {
           "dev": "शिबीनां राजा शैब्यः"
         },
         "category": "subanta",
-        "subcategory": "तद्धितान्त-संज्ञा (Territorial Patronymic)",
-        "stem_or_dhatu": "शैब्य ← शिबि (देशः / जनः)",
+        "subcategory": {
+          "en": "तद्धितान्त-संज्ञा (Territorial Patronymic)",
+          "kn": "ತದ್ಧಿತಾಂತ ಸಂಜ್ಞಾ ನಾಮಪದ (ದೇಶಾಧಿಪತ್ಯಾರ್ಥ)"
+        },
+        "stem_or_dhatu": {
+          "en": "शैब्य ← शिबि (देशः / जनः)",
+          "kn": "ಶೈಬ್ಯ ← ಶಿಬಿ (ದೇಶ / ಜನಪದ)"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "कर्ता (Subject)",
+        "karaka": {
+          "en": "कर्ता (Subject)",
+          "kn": "ಕರ್ತೃ ಕಾರಕ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "तद्धित: ण्य / यञ् (आदिवृद्धि: इ → ऐ, शिबि + ण्य → शैब्य) + सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "तद्धित: ण्य / यञ् (आदिवृद्धि: इ → ऐ, शिबि + ण्य → शैब्य) + सुप्: सु (ः)",
+          "kn": "ತದ್ಧಿತ ಪ್ರತ್ಯಯ: ಣ್ಯ / ಯಞ್ (ಆದಿವೃದ್ಧಿ: ಇ → ಐ, ಶಿಬಿ + ಣ್ಯ → ಶೈಬ್ಯ) + ಸುಪ್: ಸು (ಃ)"
+        },
         "samasa_ref": null,
-        "context": "Sixth named hero in 1.5, qualified by नरपुङ्गवः; taddhita formation denoting ruler/descendant of the Śibi kingdom."
+        "context": {
+          "en": "Sixth named hero in 1.5, qualified by नरपुङ्गवः; taddhita formation denoting ruler/descendant of the Śibi kingdom.",
+          "kn": "ನರಪುಂಗವಃ ವಿಶೇಷಣ ಹೊಂದಿರುವ ಆರನೆಯ ವೀರ; ಶಿಬಿ ದೇಶದ ರಾಜ/ವಂಶಜ ಎಂಬ ಅರ್ಥದ ತದ್ಧಿತ ರೂಪ."
+        }
       },
       {
         "dev": "च",
@@ -1899,8 +3089,14 @@ window.GITA_GRAMMAR = {
           "dev": "च (समुच्चये)"
         },
         "category": "avyaya",
-        "subcategory": "निपातः (Conjunction)",
-        "stem_or_dhatu": "च",
+        "subcategory": {
+          "en": "निपातः (Conjunction)",
+          "kn": "ನಿಪಾತ (ಸಮುಚ್ಚಯಾರ್ಥಕ ಅವ್ಯಯ)"
+        },
+        "stem_or_dhatu": {
+          "en": "च",
+          "kn": "ಚ"
+        },
         "upasarga": null,
         "gana": null,
         "linga": null,
@@ -1911,9 +3107,15 @@ window.GITA_GRAMMAR = {
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "अव्ययम् (Indeclinable)",
+        "pratyaya": {
+          "en": "अव्ययम् (Indeclinable)",
+          "kn": "ಅವ್ಯಯ (ವಿಭಕ್ತಿರಹಿತ)"
+        },
         "samasa_ref": null,
-        "context": "Adds शैब्यः to the list."
+        "context": {
+          "en": "Adds शैब्यः to the list.",
+          "kn": "ಶೈಬ್ಯಃ ಪದವನ್ನು ಪಟ್ಟಿಗೆ ಸೇರಿಸುತ್ತದೆ."
+        }
       },
       {
         "dev": "नरपुङ्गवः",
@@ -1925,21 +3127,36 @@ window.GITA_GRAMMAR = {
           "dev": "नरेषु श्रेष्ठः (पुङ्गव इव नरः)"
         },
         "category": "subanta",
-        "subcategory": "समस्त-उपाधिः (Metaphorical Compound Epithet)",
-        "stem_or_dhatu": "नरपुङ्गव ← नर + पुङ्गव",
+        "subcategory": {
+          "en": "समस्त-उपाधिः (Metaphorical Compound Epithet)",
+          "kn": "ಸಮಸ್ತ ಉಪಾಧಿ / ವಿಶೇಷಣ"
+        },
+        "stem_or_dhatu": {
+          "en": "नरपुङ्गव ← नर + पुङ्गव",
+          "kn": "ನರಪುಂಗವ ← ನರ + ಪುಂಗವ"
+        },
         "upasarga": null,
         "gana": null,
         "linga": "पुंलिङ्गम् (M)",
         "vibhakti": "प्रथमा (1st · Nom)",
-        "karaka": "विशेषणम् (Epithet)",
+        "karaka": {
+          "en": "विशेषणम् (Epithet)",
+          "kn": "ವಿಶೇಷಣ"
+        },
         "vacana": "एकवचनम् (Sg)",
         "lakara": null,
         "purusha": null,
         "pada": null,
         "prayoga": null,
-        "pratyaya": "सुप्: सु (ः)",
+        "pratyaya": {
+          "en": "सुप्: सु (ः)",
+          "kn": "ಸುಪ್ ಪ್ರತ್ಯಯ: ಸು (ಃ)"
+        },
         "samasa_ref": "नरपुङ्गवः",
-        "context": "Honorific epithet qualifying शैब्यः; classic Sanskrit idiom using पुङ्गव ('bull') to express pre-eminence among men."
+        "context": {
+          "en": "Honorific epithet qualifying शैब्यः; classic Sanskrit idiom using पुङ्गव ('bull') to express pre-eminence among men.",
+          "kn": "ಶೈಬ್ಯಃ ಪದದ ಗೌರವ ವಿಶೇಷಣ; ಸಂಸ್ಕೃತದಲ್ಲಿ 'ಪುಂಗವ' (ವೃಷಭ) ಪದವನ್ನು ಉತ್ತರಪದವಾಗಿ ಬಳಸಿ ಶ್ರೇಷ್ಠತೆಯನ್ನು ಸೂಚಿಸುವ ರೂಢಿ."
+        }
       }
     ],
     "sandhis": [
@@ -1949,9 +3166,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "धृष्टकेतुः + चेकितानः",
         "split_iast": "dhṛṣṭaketuḥ + cekitānaḥ",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
-        "sutra": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
-        "rule": "Visarga followed by palatal च् becomes स् → श्.",
+        "type": {
+          "en": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
+          "kn": "ವಿಸರ್ಗ ಸತ್ವ + ಶ್ಚುತ್ವ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
+          "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪) + ಸ್ತೋಃ ಶ್ಚುನಾ ಶ್ಚುಃ (೮.೪.೪೦)"
+        },
+        "rule": {
+          "en": "Visarga followed by palatal च् becomes स् → श्.",
+          "kn": "ತಾಲವ್ಯ ಚಕಾರದ ಮುಂದೆ ವಿಸರ್ಗವು ಸ್ → ಶ್ ಆಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1960,9 +3186,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "काशिराजः + च",
         "split_iast": "kāśirājaḥ + ca",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
-        "sutra": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
-        "rule": "Visarga before च् becomes स् → श्.",
+        "type": {
+          "en": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
+          "kn": "ವಿಸರ್ಗ ಸತ್ವ + ಶ್ಚುತ್ವ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
+          "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪) + ಸ್ತೋಃ ಶ್ಚುನಾ ಶ್ಚುಃ (೮.೪.೪೦)"
+        },
+        "rule": {
+          "en": "Visarga before च् becomes स् → श्.",
+          "kn": "ಚಕಾರದ ಮುಂದೆ ವಿಸರ್ಗವು ಸ್ → ಶ್ ಆಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1971,9 +3206,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "पुरुजित् + कुन्तिभोजः",
         "split_iast": "purujit + kuntibhojaḥ",
         "group": "व्यञ्जनसन्धिः (Vyañjana)",
-        "type": "चर्त्व-सन्धिः / संयोगः (Voiceless Assimilation)",
-        "sutra": "खरि च (8.4.55)",
-        "rule": "Final dental stop त् remains voiceless त् before voiceless velar क्.",
+        "type": {
+          "en": "चर्त्व-सन्धिः / संयोगः (Voiceless Assimilation)",
+          "kn": "ಚರ್ತ್ವ ಸಂಧಿ / ಸಂಯೋಗ"
+        },
+        "sutra": {
+          "en": "खरि च (8.4.55)",
+          "kn": "ಖರಿ ಚ (೮.೪.೫೫)"
+        },
+        "rule": {
+          "en": "Final dental stop त् remains voiceless त् before voiceless velar क्.",
+          "kn": "ಕರ್ಕಶ ಕಕಾರದ ಮುಂದೆ ದಂತ್ಯ ತ್ ಕರ್ಕಶ ತಕಾರವಾಗಿಯೇ ಉಳಿಯುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1982,9 +3226,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "कुन्तिभोजः + च",
         "split_iast": "kuntibhojaḥ + ca",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
-        "sutra": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
-        "rule": "Visarga before च् becomes स् → श्.",
+        "type": {
+          "en": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
+          "kn": "ವಿಸರ್ಗ ಸತ್ವ + ಶ್ಚುತ್ವ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
+          "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪) + ಸ್ತೋಃ ಶ್ಚುನಾ ಶ್ಚುಃ (೮.೪.೪೦)"
+        },
+        "rule": {
+          "en": "Visarga before च् becomes स् → श्.",
+          "kn": "ಚಕಾರದ ಮುಂದೆ ವಿಸರ್ಗವು ಸ್ → ಶ್ ಆಗುತ್ತದೆ."
+        },
         "internal": false
       },
       {
@@ -1993,9 +3246,18 @@ window.GITA_GRAMMAR = {
         "split_dev": "शैब्यः + च",
         "split_iast": "śaibyaḥ + ca",
         "group": "विसर्गसन्धिः (Visarga)",
-        "type": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
-        "sutra": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
-        "rule": "Visarga before च् becomes स् → श्.",
+        "type": {
+          "en": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Satva + Palatalization)",
+          "kn": "ವಿಸರ್ಗ ಸತ್ವ + ಶ್ಚುತ್ವ ಸಂಧಿ"
+        },
+        "sutra": {
+          "en": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
+          "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪) + ಸ್ತೋಃ ಶ್ಚುನಾ ಶ್ಚುಃ (೮.೪.೪೦)"
+        },
+        "rule": {
+          "en": "Visarga before च् becomes स् → श्.",
+          "kn": "ಚಕಾರದ ಮುಂದೆ ವಿಸರ್ಗವು ಸ್ → ಶ್ ಆಗುತ್ತದೆ."
+        },
         "internal": false
       }
     ],
@@ -2005,8 +3267,14 @@ window.GITA_GRAMMAR = {
         "compound_iast": "dhṛṣṭaketuḥ",
         "vigraha_dev": "धृष्टः (प्रगल्भः) केतुः (ध्वजः) यस्य सः",
         "vigraha_iast": "dhṛṣṭaḥ ketuḥ yasya saḥ",
-        "type": "बहुव्रीहिः (Bahuvrīhi)",
-        "meaning": "He whose banner is bold / fearless",
+        "type": {
+          "en": "बहुव्रीहिः (Bahuvrīhi)",
+          "kn": "ಬಹುವ್ರೀಹಿ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "He whose banner is bold / fearless",
+          "kn": "ಧೈರ್ಯಶಾಲಿಯಾದ ಧ್ವಜವನ್ನು ಉಳ್ಳವನು"
+        },
         "nested_notes": null
       },
       {
@@ -2014,26 +3282,50 @@ window.GITA_GRAMMAR = {
         "compound_iast": "kāśirājaḥ",
         "vigraha_dev": "काशेः (काश्याः) राजा",
         "vigraha_iast": "kāśeḥ (kāśyāḥ) rājā",
-        "type": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
-        "meaning": "The king of Kāśī",
-        "nested_notes": "Undergoes samāsānta टच् (Pāṇini 5.4.91 राजाहःसखिभ्यष्टच्), converting राजन् → राज."
+        "type": {
+          "en": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
+          "kn": "ಷಷ್ಠೀ ತತ್ಪುರುಷ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "The king of Kāśī",
+          "kn": "ಕಾಶಿಯ ದೊರೆ"
+        },
+        "nested_notes": {
+          "en": "Undergoes samāsānta टच् (Pāṇini 5.4.91 राजाहःसखिभ्यष्टच्), converting राजन् → राज.",
+          "kn": "ಸಮಾಸಾಂತ ಟಚ್ ಪ್ರತ್ಯಯದಿಂದ (ಪಾಣಿನಿ ೫.೪.೯೧ ರಾಜಾಹಃಸಖಿಭ್ಯಷ್ಟಚ್) ರಾಜನ್ → ರಾಜ ಆಗುತ್ತದೆ."
+        }
       },
       {
         "compound_dev": "पुरुजित्",
         "compound_iast": "purujit",
         "vigraha_dev": "पुरून् (बहून्) जयति इति",
         "vigraha_iast": "purūn jayati iti",
-        "type": "उपपद-तत्पुरुषः (Upapada-tatpuruṣa)",
-        "meaning": "Conqueror of many",
-        "nested_notes": "Root √जि takes zero suffix क्विप् with तुक् augment (त्) after short vowel इ (Pāṇini 6.1.71)."
+        "type": {
+          "en": "उपपद-तत्पुरुषः (Upapada-tatpuruṣa)",
+          "kn": "ಉಪಪದ ತತ್ಪುರುಷ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "Conqueror of many",
+          "kn": "ಅನೇಕರನ್ನು ಜಯಿಸುವವನು"
+        },
+        "nested_notes": {
+          "en": "Root √जि takes zero suffix क्विप् with तुक् augment (त्) after short vowel इ (Pāṇini 6.1.71).",
+          "kn": "√ಜಿ ಧಾತುವಿಗೆ ಕ್ವಿಪ್ ಪ್ರತ್ಯಯ ಬಂದು ಹ್ರಸ್ವ ಇಕಾರದ ನಂತರ ತುಕ್ (ತ್) ಆಗಮ ಸೇರುತ್ತದೆ (ಪಾಣಿನಿ ೬.೧.೭೧)."
+        }
       },
       {
         "compound_dev": "कुन्तिभोजः",
         "compound_iast": "kuntibhojaḥ",
         "vigraha_dev": "कुन्तीनां भोजः (राजा)",
         "vigraha_iast": "kuntīnāṁ bhojaḥ",
-        "type": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
-        "meaning": "The Bhoja ruler of the Kunti people",
+        "type": {
+          "en": "षष्ठी-तत्पुरुषः (Ṣaṣṭhī-tatpuruṣa)",
+          "kn": "ಷಷ್ಠೀ ತತ್ಪುರುಷ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "The Bhoja ruler of the Kunti people",
+          "kn": "ಕುಂತಿ ಜನಪದದ ಭೋಜ ರಾಜ"
+        },
         "nested_notes": null
       },
       {
@@ -2041,15 +3333,33 @@ window.GITA_GRAMMAR = {
         "compound_iast": "narapuṅgavaḥ",
         "vigraha_dev": "नरः पुङ्गवः (वृषभः) इव",
         "vigraha_iast": "naraḥ puṅgavaḥ iva",
-        "type": "उपमित-कर्मधारयः (Upamita-karmadhāraya)",
-        "meaning": "Bull among men / pre-eminent warrior",
-        "nested_notes": "Formed under Pāṇini 2.1.56 (उपमितं व्याघ्रादिभिः सामान्याप्रयोगे), where the standard of comparison (पुङ्गव, 'bull') stands second to denote excellence."
+        "type": {
+          "en": "उपमित-कर्मधारयः (Upamita-karmadhāraya)",
+          "kn": "ಉಪಮಿತ ಕರ್ಮಧಾರಯ ಸಮಾಸ"
+        },
+        "meaning": {
+          "en": "Bull among men / pre-eminent warrior",
+          "kn": "ಮನುಷ್ಯರಲ್ಲಿ ಶ್ರೇಷ್ಠನಾದವನು (ಗಂಡುಗಲಿ)"
+        },
+        "nested_notes": {
+          "en": "Formed under Pāṇini 2.1.56 (उपमितं व्याघ्रादिभिः सामान्याप्रयोगे), where the standard of comparison (पुङ्गव, 'bull') stands second to denote excellence.",
+          "kn": "ಪಾಣಿನಿ ೨.೧.೫೬ (ಉಪಮಿತಂ ವ್ಯಾಘ್ರಾದಿಭಿಃ ಸಾಮಾನ್ಯಾಪ್ರಯೋಗೇ) ಸೂತ್ರದಂತೆ ಉಪಮಾನವಾದ 'ಪುಂಗವ' (ವೃಷಭ) ಉತ್ತರಪದವಾಗಿ ಶ್ರೇಷ್ಠತೆಯನ್ನು ಸೂಚಿಸುತ್ತದೆ."
+        }
       }
     ],
     "highlights": [
-      "Showcase of 5 distinct Samāsa patterns in a single verse: Bahuvrīhi (धृष्टकेतुः), Ṣaṣṭhī-tatpuruṣa with samāsānta टच् (काशिराजः), Upapada-tatpuruṣa with क्विप्+तुक् (पुरुजित्), Ṣaṣṭhī-tatpuruṣa (कुन्तिभोजः), and Upamita-karmadhāraya (नरपुङ्गवः).",
-      "Possessive मतुप् alternation across our pilot verses: धी + मतुप् → धीमत् (1.3, stays म्) vs. वीर्य + मतुप् → वीर्यवत् (1.5, changes to व् after अ, Pāṇini 8.2.9).",
-      "Fourfold repetition of Visarga-satva + Ścutva sandhi (ः + च → श्च) gives the verse a brisk, rhythmic martial cadence as Duryodhana ticks off his opponents."
+      {
+        "en": "Showcase of 5 distinct Samāsa patterns in a single verse: Bahuvrīhi (धृष्टकेतुः), Ṣaṣṭhī-tatpuruṣa with samāsānta टच् (काशिराजः), Upapada-tatpuruṣa with क्विप्+तुक् (पुरुजित्), Ṣaṣṭhī-tatpuruṣa (कुन्तिभोजः), and Upamita-karmadhāraya (नरपुङ्गवः).",
+        "kn": "ಒಂದೇ ಶ್ಲೋಕದಲ್ಲಿ ಐದು ವಿಭಿನ್ನ ಸಮಾಸ ಪ್ರಕಾರಗಳು: ಬಹುವ್ರೀಹಿ (ಧೃಷ್ಟಕೇತುಃ), ಸಮಾಸಾಂತ ಟಚ್ ಸಹಿತ ಷಷ್ಠೀ ತತ್ಪುರುಷ (ಕಾಶಿರಾಜಃ), ಕ್ವಿಪ್+ತುಕ್ ಸಹಿತ ಉಪಪದ ತತ್ಪುರುಷ (ಪುರುಜಿತ್), ಷಷ್ಠೀ ತತ್ಪುರುಷ (ಕುಂತಿಭೋಜಃ) ಮತ್ತು ಉಪಮಿತ ಕರ್ಮಧಾರಯ (ನರಪುಂಗವಃ)."
+      },
+      {
+        "en": "Possessive मतुप् alternation across our pilot verses: धी + मतुप् → धीमत् (1.3, stays म्) vs. वीर्य + मतुप् → वीर्यवत् (1.5, changes to व् after अ, Pāṇini 8.2.9).",
+        "kn": "ಮತುಪ್ ಪ್ರತ್ಯಯದ ರೂಪಭೇದ: ೧.೩ರಲ್ಲಿ ಧೀ + ಮತುಪ್ → ಧೀಮತ್ (ಮಕಾರ ಉಳಿಯುತ್ತದೆ), ಆದರೆ ೧.೫ರಲ್ಲಿ ವೀರ್ಯ + ಮತುಪ್ → ವೀರ್ಯವತ್ (ಅಕಾರದ ನಂತರ ಮ → ವ ಆಗುತ್ತದೆ, ಪಾಣಿನಿ ೮.೨.೯)."
+      },
+      {
+        "en": "Fourfold repetition of Visarga-satva + Ścutva sandhi (ः + च → श्च) gives the verse a brisk, rhythmic martial cadence as Duryodhana ticks off his opponents.",
+        "kn": "ವಿಸರ್ಗ ಸತ್ವ + ಶ್ಚುತ್ವ ಸಂಧಿ (ಃ + ಚ → ಶ್ಚ) ನಾಲ್ಕು ಬಾರಿ ಪುನರಾವರ್ತನೆಯಾಗಿ, ಎದುರಾಳಿ ವೀರರ ಹೆಸರುಗಳನ್ನು ಎಣಿಸುವ ದುರ್ಯೋಧನನ ಮಾತಿಗೆ ತ್ವರಿತ ಯುದ್ಧಲಯವನ್ನು ನೀಡುತ್ತದೆ."
+      }
     ]
   }
 };
