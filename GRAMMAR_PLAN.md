@@ -2,7 +2,7 @@
 
 **Repository:** `kvinayakpai/Bhagavad-Gita-grammar` (cloned from `kvinayakpai/Bhagavadgita` — *Tatva Jalam*)  
 **Scope:** Full Pāṇinian Sanskrit grammatical analysis for all **702 shlokas** across **18 chapters**, integrated natively into the quad-script (`EN`, `देव`, `हिंदी`, `ಕನ್ನಡ`) offline-capable *Tatva Jalam* viewer.  
-**Current Milestone:** **Chapter 15 (*Puruṣottama-yoga*, 20/20)** + **Chapter 16 (*Daivāsura-sampad-vibhāga-yoga*, 24/24)** + **Chapter 1 Pilot (1.1–1.5, 5/47)** · 49 / 702 analyzed · 100% Kannada-script purity enabled on the Kannada view.
+**Current Milestone:** **Ch 15 (20/20)** + **Ch 16 (24/24)** + **Ch 17 (*Śraddhā-traya-vibhāga-yoga*, 28/28)** + **Ch 1 Pilot (1.1–1.5, 5/47)** · 77 / 702 analyzed · 100% Kannada-script purity enabled on the Kannada view.
 
 ---
 
@@ -78,12 +78,13 @@ Two complementary entry points, styled natively in *Tatva Jalam*'s warm parchmen
 |---|---|---:|---|
 | **Phase 0 (Pilot)** | Architecture, schema, UI (inline + Grammar tab), build/verify scripts, **100% Kannada purity**, **BG 1.1 – 1.5** | **5** | Complete & reviewed |
 | **Phase 1a** | **Chapter 15 (*Puruṣottama-yoga*, 15.1 – 15.20)** | **20** | Complete (20/20) |
-| **Phase 1b** | **Chapter 16 (*Daivāsura-sampad-vibhāga-yoga*, 16.1 – 16.24)** | **24** | Complete (24/24) — awaiting user review |
+| **Phase 1b** | **Chapter 16 (*Daivāsura-sampad-vibhāga-yoga*, 16.1 – 16.24)** | **24** | Complete (24/24) |
+| **Phase 1c** | **Chapter 17 (*Śraddhā-traya-vibhāga-yoga*, 17.1 – 17.28)** | **28** | Complete (28/28) — awaiting user review |
 | **Phase 2** | Complete Chapter 1 (*Arjuna-viṣāda-yoga*, 1.6 – 1.47) | 42 | Queued |
 | **Phase 3** | Chapters 2 – 4 (*Sāṅkhya*, *Karma*, *Jñāna-karma-sannyāsa*) | 157 | Automated schema + Pāṇinian verb/compound audit |
 | **Phase 4** | Chapters 5 – 8 (*Karma-sannyāsa*, *Dhyāna*, *Vijñāna*, *Akṣara-brahma*) | 134 | Schema + metre audit |
 | **Phase 5** | Chapters 9 – 12 (*Rāja-vidyā*, *Vibhūti*, *Viśvarūpa*, *Bhakti*) | 151 | Full *Triṣṭup*/*Upajāti* Chandas audit |
-| **Phase 6** | Chapters 13 – 14 (*Kṣetra*, *Guṇa-traya*) & 17 – 18 (*Śraddhā-traya*, *Mokṣa-sannyāsa*) | 169 | Full 702/702 coverage verification, GitHub Pages deploy |
+| **Phase 6** | Chapters 13 – 14 (*Kṣetra*, *Guṇa-traya*) & 18 (*Mokṣa-sannyāsa*) | 141 | Full 702/702 coverage verification, GitHub Pages deploy |
 | **Total** | **All 18 Chapters** | **702** | 100% pass in `verify_grammar.py` + `build-bundle.py` |
 
 ---
