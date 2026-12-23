@@ -2532,8 +2532,8 @@ const state = {
   focusId: null,
   q: '',
   showAllGrammar: false,
-  grammarCh: 1,
-  grammarVerse: '1.1',
+  grammarCh: 15,
+  grammarVerse: '15.1',
   grammarSelectedWord: -1,
   grammarFilter: { cat: '', vibhakti: '', purusha: '', samasa: '', sandhi: '' }
 };
@@ -3717,7 +3717,7 @@ function renderGrammar() {
 
   const versePillsHtml = chKeys.length
     ? chKeys.map(k => `<button type="button" class="gr-v-pill${k === curKey ? ' active' : ''}" onclick="setGrammarVerse('${k}', -1)">${escapeHtml(fmtVerseRef(k))}</button>`).join('')
-    : `<span style="font-size:12.5px;color:var(--ink-fade)">${escapeHtml(isKn ? `ಅಧ್ಯಾಯ ${fmtNum(curCh)} ರ ವ್ಯಾಕರಣ ವಿಶ್ಲೇಷಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.` : `Chapter ${curCh} is queued for rollout after pilot review.`)}</span>`;
+    : `<span style="font-size:12.5px;color:var(--ink-fade)">${escapeHtml(isKn ? `ಅಧ್ಯಾಯ ${fmtNum(curCh)} ರ ವ್ಯಾಕರಣ ವಿಶ್ಲೇಷಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.` : `Chapter ${curCh} is queued in the grammar rollout.`)}</span>`;
 
   // Collect filter options dynamically across analyzed verses
   const vibhaktis = new Set(), purushas = new Set(), samasaMap = new Map(), sandhiTypes = new Set();
@@ -3807,9 +3807,21 @@ function renderGrammar() {
       `<option value="${escapeHtml(k)}"${f.samasa === k ? ' selected' : ''}>${escapeHtml(isKn ? knLbl : k)}</option>`
     ).join('');
 
-  const progressText = isKn
-    ? `${fmtNum(allAnalyzed.length)} / ${fmtNum(totalShlokas)} ${UI('grAnalyzed')} · ಪ್ರಾಯೋಗಿಕ: ಅಧ್ಯಾಯ ೧ (೧.೧–೧.೫)`
-    : `${allAnalyzed.length} / ${totalShlokas} ${UI('grAnalyzed')} · Pilot: Ch 1 (1.1–1.5)`;
+  const coverageParts = [];
+  for (let ch = 1; ch <= 18; ch++) {
+    const done = chAnalyzed[ch] || 0;
+    const tot = chTotals[ch] || 0;
+    if (!done) continue;
+    if (done === tot) {
+      coverageParts.push(isKn ? `ಅ. ${fmtNum(ch)} (ಪೂರ್ಣ)` : `Ch ${ch} (Full)`);
+    } else {
+      const ks = allAnalyzed.filter(k => parseInt(k.split('.')[0], 10) === ch);
+      const minV = ks[0], maxV = ks[ks.length - 1];
+      const rng = minV === maxV ? minV : `${minV}–${maxV}`;
+      coverageParts.push(isKn ? `ಅ. ${fmtNum(ch)} (${toKnDigits(rng)})` : `Ch ${ch} (${rng})`);
+    }
+  }
+  const progressText = `${fmtNum(allAnalyzed.length)} / ${fmtNum(totalShlokas)} ${UI('grAnalyzed')}${coverageParts.length ? ' · ' + coverageParts.join(', ') : ''}`;
 
   root.innerHTML = `
     <div class="gr-banner">

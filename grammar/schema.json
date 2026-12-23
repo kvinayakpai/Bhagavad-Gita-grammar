@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Bhagavad Gita Shloka Grammar Schema",
-  "description": "Structured Pāṇinian Sanskrit grammatical analysis per chapter (grammar/chXX.json).",
+  "description": "Structured Pāṇinian Sanskrit grammatical analysis per chapter (grammar/chXX.json) with bilingual {en, kn} grammar metadata and 100% Kannada-script purity on all 'kn' fields.",
   "type": "object",
   "required": ["chapter", "verses"],
   "properties": {
@@ -26,16 +26,17 @@
             "properties": {
               "dev": { "type": "string" },
               "iast": { "type": "string" },
-              "note": { "type": "string" }
+              "note": { "$ref": "#/$defs/bilingual" }
             }
           },
           "chandas": {
             "type": "object",
-            "required": ["dev", "iast", "syllables"],
+            "required": ["dev", "kn", "iast", "syllables"],
             "properties": {
               "dev": { "type": "string" },
+              "kn": { "type": "string" },
               "iast": { "type": "string" },
-              "syllables": { "type": "string" }
+              "syllables": { "$ref": "#/$defs/bilingual" }
             }
           },
           "padaccheda": {
@@ -54,43 +55,25 @@
               "iast": { "type": "string" }
             }
           },
-          "literal_meaning": {
-            "type": "object",
-            "required": ["en", "kn", "hi", "dev"],
-            "properties": {
-              "en": { "type": "string" },
-              "kn": { "type": "string" },
-              "hi": { "type": "string" },
-              "dev": { "type": "string" }
-            }
-          },
+          "literal_meaning": { "$ref": "#/$defs/quad" },
           "words": {
             "type": "array",
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["dev", "iast", "artha", "category", "stem_or_dhatu", "pratyaya", "context"],
+              "required": ["dev", "iast", "artha", "category", "subcategory", "stem_or_dhatu", "pratyaya", "context"],
               "properties": {
                 "dev": { "type": "string" },
                 "iast": { "type": "string" },
-                "artha": {
-                  "type": "object",
-                  "required": ["en", "kn", "hi", "dev"],
-                  "properties": {
-                    "en": { "type": "string" },
-                    "kn": { "type": "string" },
-                    "hi": { "type": "string" },
-                    "dev": { "type": "string" }
-                  }
-                },
+                "artha": { "$ref": "#/$defs/quad" },
                 "category": {
                   "type": "string",
                   "enum": ["subanta", "tinganta", "avyaya"]
                 },
-                "subcategory": { "type": "string" },
-                "stem_or_dhatu": { "type": "string" },
+                "subcategory": { "$ref": "#/$defs/bilingual" },
+                "stem_or_dhatu": { "$ref": "#/$defs/bilingual" },
                 "upasarga": { "type": ["string", "null"] },
-                "gana": { "type": ["string", "null"] },
+                "gana": { "oneOf": [{ "$ref": "#/$defs/bilingual" }, { "type": "null" }] },
                 "linga": {
                   "type": ["string", "null"],
                   "enum": ["पुंलिङ्गम् (M)", "स्त्रीलिङ्गम् (F)", "नपुंसकलिङ्गम् (N)", "त्रिलिङ्गम् (M/F/N)", null]
@@ -109,12 +92,12 @@
                     null
                   ]
                 },
-                "karaka": { "type": ["string", "null"] },
+                "karaka": { "oneOf": [{ "$ref": "#/$defs/bilingual" }, { "type": "null" }] },
                 "vacana": {
                   "type": ["string", "null"],
                   "enum": ["एकवचनम् (Sg)", "द्विवचनम् (Du)", "बहुवचनम् (Pl)", null]
                 },
-                "lakara": { "type": ["string", "null"] },
+                "lakara": { "oneOf": [{ "$ref": "#/$defs/bilingual" }, { "type": "null" }] },
                 "purusha": {
                   "type": ["string", "null"],
                   "enum": [
@@ -132,9 +115,9 @@
                   "type": ["string", "null"],
                   "enum": ["कर्तरि (Active)", "कर्मणि (Passive)", "भावे (Impersonal)", null]
                 },
-                "pratyaya": { "type": "string" },
+                "pratyaya": { "$ref": "#/$defs/bilingual" },
                 "samasa_ref": { "type": ["string", "null"] },
-                "context": { "type": "string" }
+                "context": { "$ref": "#/$defs/bilingual" }
               }
             }
           },
@@ -152,9 +135,9 @@
                   "type": "string",
                   "enum": ["स्वरसन्धिः (Svara)", "व्यञ्जनसन्धिः (Vyañjana)", "विसर्गसन्धिः (Visarga)", "वर्णसम्मेलनम् (Join)"]
                 },
-                "type": { "type": "string" },
-                "sutra": { "type": "string" },
-                "rule": { "type": "string" },
+                "type": { "$ref": "#/$defs/bilingual" },
+                "sutra": { "$ref": "#/$defs/bilingual" },
+                "rule": { "$ref": "#/$defs/bilingual" },
                 "internal": { "type": "boolean" }
               }
             }
@@ -169,17 +152,37 @@
                 "compound_iast": { "type": "string" },
                 "vigraha_dev": { "type": "string" },
                 "vigraha_iast": { "type": "string" },
-                "type": { "type": "string" },
-                "meaning": { "type": "string" },
-                "nested_notes": { "type": ["string", "null"] }
+                "type": { "$ref": "#/$defs/bilingual" },
+                "meaning": { "$ref": "#/$defs/bilingual" },
+                "nested_notes": { "oneOf": [{ "$ref": "#/$defs/bilingual" }, { "type": "null" }] }
               }
             }
           },
           "highlights": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": { "$ref": "#/$defs/bilingual" }
           }
         }
+      }
+    }
+  },
+  "$defs": {
+    "bilingual": {
+      "type": "object",
+      "required": ["en", "kn"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "kn": { "type": "string", "minLength": 1 }
+      }
+    },
+    "quad": {
+      "type": "object",
+      "required": ["en", "kn", "hi", "dev"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "kn": { "type": "string", "minLength": 1 },
+        "hi": { "type": "string", "minLength": 1 },
+        "dev": { "type": "string", "minLength": 1 }
       }
     }
   }

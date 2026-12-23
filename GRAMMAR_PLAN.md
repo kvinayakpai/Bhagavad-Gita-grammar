@@ -2,7 +2,7 @@
 
 **Repository:** `kvinayakpai/Bhagavad-Gita-grammar` (cloned from `kvinayakpai/Bhagavadgita` — *Tatva Jalam*)  
 **Scope:** Full Pāṇinian Sanskrit grammatical analysis for all **702 shlokas** across **18 chapters**, integrated natively into the quad-script (`EN`, `देव`, `हिंदी`, `ಕನ್ನಡ`) offline-capable *Tatva Jalam* viewer.  
-**Current Milestone:** **Pilot — Chapter 1, Shlokas 1.1 – 1.5** (awaiting review & go-ahead before full rollout).
+**Current Milestone:** **Chapter 15 (*Puruṣottama-yoga*, 15.1–15.20 Complete — 20/20)** + **Chapter 1 Pilot (1.1–1.5 — 5/47)** · 25 / 702 analyzed · 100% Kannada-script purity enabled on the Kannada view.
 
 ---
 
@@ -45,7 +45,7 @@ Bhagavad-Gita-grammar/
 1. **Scalable authoring & review:** Editing `grammar/ch01.json` (47 verses) is fast and produces clean git diffs instead of touching a single 5 MB file.
 2. **Strict automated QA:** `verify_grammar.py` validates every verse against `grammar/schema.json` before `grammar_data.js` is generated.
 3. **Zero runtime overhead / 100% offline:** `build-bundle.py` inlines `grammar_data.js` into `viewer.html`, preserving single-file offline portability on phones and GitHub Pages.
-4. **Full 4-script synchronization:** Sanskrit fields are stored canonically in Devanāgarī (`dev`) + IAST (`iast`); Kannada script (`kn`) is automatically generated using the viewer's existing `devToKn()` transliterator, while meanings (`artha`, `meaning`) carry quad-script `{en, kn, hi, dev}` values so switching `EN | देव | हिंदी | ಕನ್ನಡ` updates the entire grammar experience seamlessly.
+4. **Full 4-script synchronization & 100% Kannada purity:** Sanskrit fields are stored canonically in Devanāgarī (`dev`) + IAST (`iast`); grammar metadata fields (`subcategory`, `stem_or_dhatu`, `gana`, `karaka`, `lakara`, `pratyaya`, `context`, sandhi `type`/`sutra`/`rule`, samāsa `type`/`meaning`/`nested_notes`, `highlights`, `chandas`) carry bilingual `{en, kn}` values with zero Devanāgarī and zero Latin characters inside any `kn` string (enforced by `verify_grammar.py`), while meanings (`artha`, `literal_meaning`) carry quad-script `{en, kn, hi, dev}` values.
 
 ---
 
@@ -54,12 +54,12 @@ Bhagavad-Gita-grammar/
 Two complementary entry points, styled natively in *Tatva Jalam*'s warm parchment-and-ink manuscript palette:
 
 ### A. Inline inside the existing **Chapters** view
-- Every shloka card (`BG 1.1`, etc.) retains its verse text, Bannanje commentary button, and concept chips, and gains a **`Grammar ▾` (`व्याकरणम् ▾`)** toggle button whenever grammar data exists for that verse.
+- Every shloka card (`BG 1.1`, `BG 15.1`, etc.) retains its verse text, Bannanje commentary button, and concept chips, and gains a **`Grammar ▾` (`व्याकरणम् ▾`)** toggle button whenever grammar data exists for that verse.
 - Clicking it expands the compact structured grammar drawer (Padaccheda, Anvaya, Word-by-Word table, Sandhi, Samāsa, Highlights) right under the verse, plus a link to open it full-screen in the Grammar Explorer.
 - The chapter controls bar gains a global **Show Grammar** toggle alongside Commentary.
 
 ### B. Dedicated **Grammar (`व्याकरणम्`)** Tab
-- **Chapter & Verse Selector:** Chapter pills (1–18 with live coverage badge, e.g., `1 · 5/47`), verse dropdown, and Prev / Next verse buttons.
+- **Chapter & Verse Selector:** Chapter pills (1–18 with live coverage badge, e.g., `Ch 15 · 20/20`), verse pills, and Prev / Next verse buttons.
 - **Interactive Shloka & Padaccheda Ribbon:** Displays the shloka with speaker and *Chandas* badge, plus color-coded clickable word chips:
   - **Indigo** — *Subanta* (nouns, adjectives, pronouns, participles)
   - **Terracotta / Rust** — *Tiṅanta* (finite verbs)
@@ -68,21 +68,21 @@ Two complementary entry points, styled natively in *Tatva Jalam*'s warm parchmen
 - **Anvaya & Literal Meaning Box:** Prose order + grammatical translation side by side.
 - **Word-by-Word Breakdown (*Pada-Artha & Pada-Paricaya*):** Detailed table/card layout displaying every word's meaning, root/stem, *Vibhakti* + *Kāraka*, *Liṅga*, *Vacana*, *Lakāra*, *Puruṣa* (*Prathama* / *Madhyama* / *Uttama*), *Pada*, *Prayoga*, *Pratyaya*, and syntactic context.
 - **Sandhi & Samāsa Panels:** Dedicated structured cards with Pāṇini sūtra references and nested compound vigraha-vākyas.
-- **Cross-Verse Grammar Filter:** Filter analyzed shlokas by *Pada-Bheda*, *Vibhakti*, *Puruṣa* (*Uttama* / *Madhyama* / *Prathama*), *Lakāra*, *Samāsa* type, or *Sandhi* type, allowing learners to study all occurrences of e.g. *Loṭ Madhyama-puruṣa* or *Bahuvrīhi* across the Gītā.
+- **Cross-Verse Grammar Filter:** Filter analyzed shlokas by *Pada-Bheda*, *Vibhakti*, *Puruṣa* (*Uttama* / *Madhyama* / *Prathama*), *Samāsa* type, or *Sandhi* group, allowing learners to study all occurrences of e.g. *Uttama-puruṣa*, *Madhyama-puruṣa*, or *Bahuvrīhi* across analyzed chapters.
 
 ---
 
 ## 4. Phased Rollout Plan (All 702 Shlokas)
 
-| Phase | Scope | Verses | Verification Gate |
+| Phase | Scope | Verses | Status / Gate |
 |---|---|---:|---|
-| **Phase 0 (Current Pilot)** | Architecture, schema, UI (inline + Grammar tab), build/verify scripts, **BG 1.1 – 1.5** | **5** | User review & go-ahead on depth, schema, terminology, and UI |
-| **Phase 1** | Complete Chapter 1 (*Arjuna-viṣāda-yoga*, 1.6 – 1.47) | 42 | `verify_grammar.py` + spot-check of all *Tiṅanta*, *Sandhi*, *Samāsa* |
-| **Phase 2** | Chapters 2 – 4 (*Sāṅkhya*, *Karma*, *Jñāna-karma-sannyāsa*) | 157 | Automated schema + Pāṇinian verb/compound audit (heavy *Uttama*/*Madhyama-puruṣa* coverage) |
-| **Phase 3** | Chapters 5 – 8 (*Karma-sannyāsa*, *Dhyāna*, *Vijñāna*, *Akṣara-brahma*) | 134 | Schema + metre audit (introduction of non-*Anuṣṭup* verses) |
-| **Phase 4** | Chapters 9 – 12 (*Rāja-vidyā*, *Vibhūti*, *Viśvarūpa*, *Bhakti*) | 151 | Full *Triṣṭup*/*Upajāti* Chandas audit (Ch 11 *Viśvarūpa* metres) |
-| **Phase 5** | Chapters 13 – 15 (*Kṣetra*, *Guṇa-traya*, *Puruṣottama*) | 83 | Schema + philosophical compound (*tatpuruṣa*/*bahuvrīhi*) check |
-| **Phase 6** | Chapters 16 – 18 (*Daivāsura*, *Śraddhā-traya*, *Mokṣa-sannyāsa*) | 130 | Full 702/702 coverage verification, cross-verse index QA, GitHub Pages deploy |
+| **Phase 0 (Pilot)** | Architecture, schema, UI (inline + Grammar tab), build/verify scripts, **100% Kannada purity**, **BG 1.1 – 1.5** | **5** | Complete & reviewed |
+| **Phase 1 (Re-prioritized First)** | **Chapter 15 (*Puruṣottama-yoga*, 15.1 – 15.20)** | **20** | Complete (20/20) — awaiting user review |
+| **Phase 2** | Complete Chapter 1 (*Arjuna-viṣāda-yoga*, 1.6 – 1.47) | 42 | Pending next go-ahead |
+| **Phase 3** | Chapters 2 – 4 (*Sāṅkhya*, *Karma*, *Jñāna-karma-sannyāsa*) | 157 | Automated schema + Pāṇinian verb/compound audit |
+| **Phase 4** | Chapters 5 – 8 (*Karma-sannyāsa*, *Dhyāna*, *Vijñāna*, *Akṣara-brahma*) | 134 | Schema + metre audit |
+| **Phase 5** | Chapters 9 – 12 (*Rāja-vidyā*, *Vibhūti*, *Viśvarūpa*, *Bhakti*) | 151 | Full *Triṣṭup*/*Upajāti* Chandas audit |
+| **Phase 6** | Chapters 13 – 14 (*Kṣetra*, *Guṇa-traya*) & 16 – 18 (*Daivāsura*, *Śraddhā-traya*, *Mokṣa-sannyāsa*) | 193 | Full 702/702 coverage verification, GitHub Pages deploy |
 | **Total** | **All 18 Chapters** | **702** | 100% pass in `verify_grammar.py` + `build-bundle.py` |
 
 ---
