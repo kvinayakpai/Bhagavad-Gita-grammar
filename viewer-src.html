@@ -3464,7 +3464,7 @@ function buildGrammarDetailHtml(key, opts) {
     return `<div class="gr-info-card"><div class="gr-info-text">${escapeHtml(emptyMsg)}</div></div>`;
   }
   const prefix = (inline ? 'grinline-' : 'grfull-') + key.replace('.', '_');
-  const devVerse = FULL_GITA[key] || '';
+  const devVerse = (FULL_GITA[key] && FULL_GITA[key].trim()) ? FULL_GITA[key] : (g.padaccheda ? g.padaccheda.dev : '');
   const mainVerse = isKn ? devToKn(devVerse) : devVerse;
   const iastVerse = devToIast(devVerse);
   const showIast = (state.lang === 'en');
@@ -3821,7 +3821,9 @@ function renderGrammar() {
       coverageParts.push(isKn ? `ಅ. ${fmtNum(ch)} (${toKnDigits(rng)})` : `Ch ${ch} (${rng})`);
     }
   }
-  const progressText = `${fmtNum(allAnalyzed.length)} / ${fmtNum(totalShlokas)} ${UI('grAnalyzed')}${coverageParts.length ? ' · ' + coverageParts.join(', ') : ''}`;
+  const progressText = (allAnalyzed.length === totalShlokas)
+    ? `${fmtNum(allAnalyzed.length)} / ${fmtNum(totalShlokas)} ${UI('grAnalyzed')} · ${isKn ? 'ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳು (ಪೂರ್ಣ)' : 'All 18 Chapters (Full)'}`
+    : `${fmtNum(allAnalyzed.length)} / ${fmtNum(totalShlokas)} ${UI('grAnalyzed')}${coverageParts.length ? ' · ' + coverageParts.join(', ') : ''}`;
 
   root.innerHTML = `
     <div class="gr-banner">

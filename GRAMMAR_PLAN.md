@@ -2,7 +2,7 @@
 
 **Repository:** `kvinayakpai/Bhagavad-Gita-grammar` (cloned from `kvinayakpai/Bhagavadgita` — *Tatva Jalam*)  
 **Scope:** Full Pāṇinian Sanskrit grammatical analysis for all **702 shlokas** across **18 chapters**, integrated natively into the quad-script (`EN`, `देव`, `हिंदी`, `ಕನ್ನಡ`) offline-capable *Tatva Jalam* viewer.  
-**Current Milestone:** **Ch 15 (20/20)** + **Ch 16 (24/24)** + **Ch 17 (28/28)** + **Ch 18 (*Mokṣa-sannyāsa-yoga*, 78/78)** + **Ch 1 Pilot (1.1–1.5, 5/47)** · 155 / 702 analyzed · 100% Kannada-script purity enabled on the Kannada view.
+**Current Milestone:** **Ch 1 (47/47)** + **Ch 2 (72/72)** + **Ch 3 (43/43)** + **Ch 15–18 (150/150)** · 312 / 702 analyzed · 100% Kannada-script purity enabled on the Kannada view.
 
 ---
 
@@ -80,12 +80,13 @@ Two complementary entry points, styled natively in *Tatva Jalam*'s warm parchmen
 | **Phase 1a** | **Chapter 15 (*Puruṣottama-yoga*, 15.1 – 15.20)** | **20** | Complete (20/20) |
 | **Phase 1b** | **Chapter 16 (*Daivāsura-sampad-vibhāga-yoga*, 16.1 – 16.24)** | **24** | Complete (24/24) |
 | **Phase 1c** | **Chapter 17 (*Śraddhā-traya-vibhāga-yoga*, 17.1 – 17.28)** | **28** | Complete (28/28) |
-| **Phase 1d** | **Chapter 18 (*Mokṣa-sannyāsa-yoga*, 18.1 – 18.78)** | **78** | Complete (78/78) — awaiting user review |
-| **Phase 2** | Complete Chapter 1 (*Arjuna-viṣāda-yoga*, 1.6 – 1.47) | 42 | Queued |
-| **Phase 3** | Chapters 2 – 4 (*Sāṅkhya*, *Karma*, *Jñāna-karma-sannyāsa*) | 157 | Automated schema + Pāṇinian verb/compound audit |
-| **Phase 4** | Chapters 5 – 8 (*Karma-sannyāsa*, *Dhyāna*, *Vijñāna*, *Akṣara-brahma*) | 134 | Schema + metre audit |
-| **Phase 5** | Chapters 9 – 12 (*Rāja-vidyā*, *Vibhūti*, *Viśvarūpa*, *Bhakti*) | 151 | Full *Triṣṭup*/*Upajāti* Chandas audit |
-| **Phase 6** | Chapters 13 – 14 (*Kṣetra*, *Guṇa-traya*) | 63 | Full 702/702 coverage verification, GitHub Pages deploy |
+| **Phase 1d** | **Chapter 18 (*Mokṣa-sannyāsa-yoga*, 18.1 – 18.78)** | **78** | Complete (78/78) |
+| **Phase 2** | **Complete Chapter 1 (*Arjuna-viṣāda-yoga*, 1.6 – 1.47)** | **42** | Complete (47/47) |
+| **Phase 3a** | **Chapter 2 (*Sāṅkhya-yoga*, 2.1 – 2.72) & Chapter 3 (*Karma-yoga*, 3.1 – 3.43)** | **115** | Complete (72/72 + 43/43) |
+| **Phase 3b** | Chapter 4 (*Jñāna-karma-sannyāsa-yoga*, 4.1 – 4.42) | 42 | In progress (Wave 2) |
+| **Phase 4** | Chapters 5 – 8 (*Karma-sannyāsa*, *Dhyāna*, *Vijñāna*, *Akṣara-brahma*) | 134 | Queued |
+| **Phase 5** | Chapters 9 – 12 (*Rāja-vidyā*, *Vibhūti*, *Viśvarūpa*, *Bhakti*) | 151 | Queued |
+| **Phase 6** | Chapters 13 – 14 (*Kṣetra*, *Guṇa-traya*) | 63 | Queued |
 | **Total** | **All 18 Chapters** | **702** | 100% pass in `verify_grammar.py` + `build-bundle.py` |
 
 ---
