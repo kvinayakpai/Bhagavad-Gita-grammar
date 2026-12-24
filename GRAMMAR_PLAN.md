@@ -86,8 +86,8 @@ Two complementary entry points, styled natively in *Tatva Jalam*'s warm parchmen
 | **Phase 3b** | **Chapter 4 (*Jñāna-karma-sannyāsa-yoga*, 4.1 – 4.42)** | **42** | Complete (42/42) |
 | **Phase 4** | **Chapters 5 – 7 (*Karma-sannyāsa*, *Dhyāna*, *Jñāna-vijñāna*)** | **106** | Complete (29/29 + 47/47 + 30/30) |
 | **Phase 5** | **Chapters 8 – 11 (*Akṣara-brahma*, *Rāja-vidyā*, *Vibhūti*, *Viśvarūpa*)** | **159** | Complete (28/28 + 34/34 + 42/42 + 55/55) |
-| **Phase 6** | Chapters 12 – 14 (*Bhakti*, *Kṣetra*, *Guṇa-traya*) | 83 | In progress (Wave 4) |
-| **Total** | **All 18 Chapters** | **702** | 100% pass in `verify_grammar.py` + `build-bundle.py` |
+| **Phase 6** | **Chapters 12 – 14 (*Bhakti*, *Kṣetra*, *Guṇa-traya*)** | **83** | Complete (20/20 + 36/36 + 27/27) |
+| **Total** | **All 18 Chapters** | **702** | **702 / 702 Complete** · 100% pass in `verify_grammar.py` + `audit_viewer.js` |
 
 ---
 
