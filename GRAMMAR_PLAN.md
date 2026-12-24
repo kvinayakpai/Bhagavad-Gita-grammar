@@ -2,7 +2,7 @@
 
 **Repository:** `kvinayakpai/Bhagavad-Gita-grammar` (cloned from `kvinayakpai/Bhagavadgita` — *Tatva Jalam*)  
 **Scope:** Full Pāṇinian Sanskrit grammatical analysis for all **702 shlokas** across **18 chapters**, integrated natively into the quad-script (`EN`, `देव`, `हिंदी`, `ಕನ್ನಡ`) offline-capable *Tatva Jalam* viewer.  
-**Current Milestone:** **Ch 1 (47/47)** + **Ch 2 (72/72)** + **Ch 3 (43/43)** + **Ch 15–18 (150/150)** · 312 / 702 analyzed · 100% Kannada-script purity enabled on the Kannada view.
+**Current Milestone:** **Ch 1–7 (310/310)** + **Ch 15–18 (150/150)** · 460 / 702 analyzed · 100% Kannada-script purity enabled on the Kannada view.
 
 ---
 
@@ -83,10 +83,10 @@ Two complementary entry points, styled natively in *Tatva Jalam*'s warm parchmen
 | **Phase 1d** | **Chapter 18 (*Mokṣa-sannyāsa-yoga*, 18.1 – 18.78)** | **78** | Complete (78/78) |
 | **Phase 2** | **Complete Chapter 1 (*Arjuna-viṣāda-yoga*, 1.6 – 1.47)** | **42** | Complete (47/47) |
 | **Phase 3a** | **Chapter 2 (*Sāṅkhya-yoga*, 2.1 – 2.72) & Chapter 3 (*Karma-yoga*, 3.1 – 3.43)** | **115** | Complete (72/72 + 43/43) |
-| **Phase 3b** | Chapter 4 (*Jñāna-karma-sannyāsa-yoga*, 4.1 – 4.42) | 42 | In progress (Wave 2) |
-| **Phase 4** | Chapters 5 – 8 (*Karma-sannyāsa*, *Dhyāna*, *Vijñāna*, *Akṣara-brahma*) | 134 | Queued |
-| **Phase 5** | Chapters 9 – 12 (*Rāja-vidyā*, *Vibhūti*, *Viśvarūpa*, *Bhakti*) | 151 | Queued |
-| **Phase 6** | Chapters 13 – 14 (*Kṣetra*, *Guṇa-traya*) | 63 | Queued |
+| **Phase 3b** | **Chapter 4 (*Jñāna-karma-sannyāsa-yoga*, 4.1 – 4.42)** | **42** | Complete (42/42) |
+| **Phase 4** | **Chapters 5 – 7 (*Karma-sannyāsa*, *Dhyāna*, *Jñāna-vijñāna*)** | **106** | Complete (29/29 + 47/47 + 30/30) |
+| **Phase 5** | Chapters 8 – 11 (*Akṣara-brahma*, *Rāja-vidyā*, *Vibhūti*, *Viśvarūpa*) | 159 | In progress (Wave 3) |
+| **Phase 6** | Chapters 12 – 14 (*Bhakti*, *Kṣetra*, *Guṇa-traya*) | 83 | Queued |
 | **Total** | **All 18 Chapters** | **702** | 100% pass in `verify_grammar.py` + `build-bundle.py` |
 
 ---
