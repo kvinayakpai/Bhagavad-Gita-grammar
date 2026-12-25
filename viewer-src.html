@@ -1778,6 +1778,114 @@ body.lang-kn .sl-meaning {
 .gr-smap-chip strong { font-size: 13px; color: var(--ink); line-height: 1.25; }
 .gr-smap-chip small { font-size: 11px; color: var(--ink-fade); line-height: 1.2; }
 .gr-smap-chip.avyaya { border-color: #b7dcc6; }
+
+/* ============ WORD DECLENSION / CONJUGATION CHARTS (ŚABDA-RŪPA / DHĀTU-RŪPA) ============ */
+.gr-word-card.clickable { cursor: pointer; transition: border-color .12s, box-shadow .12s; }
+.gr-word-card.clickable:hover { border-color: var(--rust); }
+.gr-word-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.gr-chart-btn {
+  border: 1px solid var(--rule);
+  background: #fffdf8;
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gr-chart-btn:hover { border-color: var(--rust); color: var(--ink); }
+.gr-chart-box {
+  margin-top: 10px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--gr-subanta);
+}
+.gr-chart-box.tinganta { border-top-color: var(--gr-tinganta); }
+.gr-chart-box.avyaya { border-top-color: var(--gr-avyaya); }
+.gr-chart-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.gr-chart-gseg button { padding: 3px 9px; font-size: 11.5px; }
+.gr-chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gr-chart-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.gr-chart-tbl th, .gr-chart-tbl td {
+  border: 1px solid var(--rule-soft);
+  padding: 6px 7px;
+  text-align: center;
+  vertical-align: middle;
+}
+.gr-chart-tbl thead th {
+  background: #f5ede0;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.gr-chart-tbl th.gr-row-hd {
+  background: #faf5eb;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+.gr-chart-tbl td {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 500;
+}
+.gr-chart-tbl td .gr-ch-iast {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-fade);
+  font-weight: 400;
+}
+.gr-chart-tbl td.active.subanta {
+  background: var(--gr-subanta-bg);
+  color: var(--gr-subanta);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2px var(--gr-subanta);
+}
+.gr-chart-tbl td.active.tinganta {
+  background: var(--gr-tinganta-bg);
+  color: var(--gr-tinganta);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2px var(--gr-tinganta);
+}
+.gr-avy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.gr-avy-cell {
+  background: var(--gr-avyaya-bg);
+  border: 1px solid #b7dcc6;
+  border-radius: 8px;
+  padding: 7px 8px;
+  text-align: center;
+}
+.gr-avy-cell small { display: block; font-size: 10.5px; color: var(--gr-avyaya); font-weight: 700; }
+.gr-avy-cell strong { display: block; font-size: 14px; color: var(--ink); margin-top: 2px; }
+.gr-chart-note { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
 </style>
 </head>
 <body class="lang-en">
@@ -1837,6 +1945,7 @@ body.lang-kn .sl-meaning {
 <script src="positions.js"></script>
 <script src="grammar/manifest.js"></script>
 <script src="learn_grammar.js"></script>
+<script src="word_charts.js"></script>
 <script>
 const FULL_GITA = {
   '1.1': `धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |
@@ -4642,7 +4751,12 @@ function buildGrammarDetailHtml(key, opts) {
     }
 
     const hiCls = (!inline && state.grammarSelectedWord === i) ? ' highlight' : '';
-    return `<div class="gr-word-card ${w.category}${hiCls}" id="${prefix}-word-${i}">
+    const chOpen = (typeof window.isWordChartOpen === 'function') && window.isWordChartOpen(key, i);
+    const chBtnLbl = (typeof window.wordChartBtnLabel === 'function') ? window.wordChartBtnLabel(w, chOpen) : '';
+    const chBody = (chOpen && typeof window.buildWordChartHtml === 'function')
+      ? window.buildWordChartHtml(key, i, w, window.getWordChartGender(key, i))
+      : '';
+    return `<div class="gr-word-card clickable ${w.category}${hiCls}" id="${prefix}-word-${i}" onclick="toggleWordChart('${key}', ${i}, event)">
       <div class="gr-word-top">
         <div class="gr-word-form">
           <span class="gr-word-num">${escapeHtml(fmtNum(i + 1))}.</span>
@@ -4654,6 +4768,10 @@ function buildGrammarDetailHtml(key, opts) {
       <div class="gr-word-artha"><span class="lbl">${escapeHtml(grLbl('padaArtha'))}</span>${escapeHtml(getActive(w.artha))}</div>
       ${tagsBlock}
       ${isBeginner ? '' : `<div class="gr-word-ctx">${escapeHtml(grField(w.context))}</div>`}
+      <div class="gr-word-foot">
+        <button type="button" class="gr-chart-btn" id="${prefix}-chbtn-${i}" onclick="toggleWordChart('${key}', ${i}, event)">${escapeHtml(chBtnLbl)}</button>
+      </div>
+      <div id="${prefix}-chart-${i}">${chBody}</div>
     </div>`;
   }).join('');
 
