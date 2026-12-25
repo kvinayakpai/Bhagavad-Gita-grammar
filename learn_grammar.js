@@ -534,8 +534,15 @@
       </g>
     `).join('');
 
+    const mobileNodes = spokes.map(sp => `
+      <div class="lr-mwheel-node" style="border-color:${sp.color}">
+        <div class="lr-mw-role" style="color:${sp.color}">${escapeHtml(sp.n)} · ${escapeHtml(sp.q)}</div>
+        <div class="lr-mw-word">${escapeHtml(sp.ex)}</div>
+      </div>
+    `).join('');
+
     return `
-      <div class="lr-svg-wrap">
+      <div class="lr-svg-wrap lr-desktop-svg">
         <svg viewBox="0 0 680 330" class="lr-svg" role="img" aria-label="${escapeHtml(T({
           en: 'Vibhakti and Karaka hub-and-spoke diagram around the Verb',
           dev: 'क्रियापदं परितः अष्टविभक्ति-चक्रचित्रम्',
@@ -548,6 +555,14 @@
           <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="11" fill="#6b5a48">${escapeHtml(centerSub)}</text>
           ${nodes}
         </svg>
+      </div>
+      <div class="lr-svg-wrap lr-mobile-diagram">
+        <div class="lr-mwheel-hub">
+          <strong>${escapeHtml(centerTitle)}</strong>
+          <small>${escapeHtml(centerSub)}</small>
+        </div>
+        <div class="lr-mwheel-stem"></div>
+        <div class="lr-mwheel-grid">${mobileNodes}</div>
       </div>`;
   }
 
@@ -1086,8 +1101,13 @@
   ];
 
   function renderBg65Svg() {
+    const v1Sub = T({ en: 'Verb 1 · Vidhiliṅ ("should lift")', dev: 'क्रिया १ · विधिलिङ् (उद्धरेत्)', hi: 'क्रिया १ · विधिलिङ् (उठाए)', kn: 'ಕ್ರಿಯೆ ೧ · ವಿಧಿಲಿಙ್ (ಮೇಲೆತ್ತಬೇಕು)' });
+    const v2Sub = T({ en: 'Verb 2 · Vidhiliṅ ("should degrade")', dev: 'क्रिया २ · विधिलिङ् (अवसादयेत्)', hi: 'क्रिया २ · विधिलिङ् (गिराए)', kn: 'ಕ್ರಿಯೆ ೨ · ವಿಧಿಲಿಙ್ (ಕುಗ್ಗಿಸಬೇಕು)' });
+    const nInst = T({ en: '3rd Inst · "by the self"', dev: '३ करणम् · «स्वेनैव»', hi: '३ करण · «अपने द्वारा»', kn: '೩ನೇ ಕರಣ · «ತನ್ನಿಂದಲೇ»' });
+    const nObj = T({ en: '2nd Obj · "oneself"', dev: '२ कर्म · «आत्मानम्»', hi: '२ कर्म · «स्वयं को»', kn: '೨ನೇ ಕರ್ಮ · «ತನ್ನನ್ನು»' });
+    const nNeg = T({ en: 'Avyaya · "not"', dev: 'अव्ययम् · «न»', hi: 'अव्यय · «नहीं»', kn: 'ಅವ್ಯಯ · «ಬೇಡ»' });
     return `
-      <div class="lr-svg-wrap">
+      <div class="lr-svg-wrap lr-desktop-svg">
         <svg viewBox="0 0 680 220" class="lr-svg" role="img" aria-label="${escapeHtml(T({
           en: 'Visual sentence diagram of BG 6.5',
           dev: 'भ.गी. ६.५ श्लोकस्य वाक्यरचनाचित्रम्',
@@ -1101,28 +1121,60 @@
 
           <rect x="120" y="24" width="180" height="52" rx="10" fill="#faeee9" stroke="#9e3a1a" stroke-width="2"/>
           <text x="210" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#9e3a1a">${escapeHtml(sktMain('उद्धरेत्'))}</text>
-          <text x="210" y="64" text-anchor="middle" font-size="11" fill="#6b5a48">${escapeHtml(T({ en: 'Verb 1 · Vidhiliṅ ("should lift")', dev: 'क्रिया १ · विधिलिङ् (उद्धरेत्)', hi: 'क्रिया १ · विधिलिङ् (उठाए)', kn: 'ಕ್ರಿಯೆ ೧ · ವಿಧಿಲಿಙ್ (ಮೇಲೆತ್ತಬೇಕು)' }))}</text>
+          <text x="210" y="64" text-anchor="middle" font-size="11" fill="#6b5a48">${escapeHtml(v1Sub)}</text>
 
           <rect x="420" y="24" width="180" height="52" rx="10" fill="#faeee9" stroke="#9e3a1a" stroke-width="2"/>
           <text x="510" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#9e3a1a">${escapeHtml(sktMain('अवसादयेत्'))}</text>
-          <text x="510" y="64" text-anchor="middle" font-size="11" fill="#6b5a48">${escapeHtml(T({ en: 'Verb 2 · Vidhiliṅ ("should degrade")', dev: 'क्रिया २ · विधिलिङ् (अवसादयेत्)', hi: 'क्रिया २ · विधिलिङ् (गिराए)', kn: 'ಕ್ರಿಯೆ ೨ · ವಿಧಿಲಿಙ್ (ಕುಗ್ಗಿಸಬೇಕು)' }))}</text>
+          <text x="510" y="64" text-anchor="middle" font-size="11" fill="#6b5a48">${escapeHtml(v2Sub)}</text>
 
           <rect x="35" y="145" width="170" height="54" rx="10" fill="#edf2fa" stroke="#2b4a7a" stroke-width="1.6"/>
           <text x="120" y="167" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2b4a7a">${escapeHtml(sktMain('आत्मना'))}</text>
-          <text x="120" y="186" text-anchor="middle" font-size="11" fill="#4b5563">${escapeHtml(T({ en: '3rd Inst · "by the self"', dev: '३ करणम् · «स्वेनैव»', hi: '३ करण · «अपने द्वारा»', kn: '೩ನೇ ಕರಣ · «ತನ್ನಿಂದಲೇ»' }))}</text>
+          <text x="120" y="186" text-anchor="middle" font-size="11" fill="#4b5563">${escapeHtml(nInst)}</text>
 
           <rect x="220" y="145" width="160" height="54" rx="10" fill="#edf2fa" stroke="#2b4a7a" stroke-width="1.6"/>
           <text x="300" y="167" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2b4a7a">${escapeHtml(sktMain('आत्मानम्'))}</text>
-          <text x="300" y="186" text-anchor="middle" font-size="11" fill="#4b5563">${escapeHtml(T({ en: '2nd Obj · "oneself"', dev: '२ कर्म · «आत्मानम्»', hi: '२ कर्म · «स्वयं को»', kn: '೨ನೇ ಕರ್ಮ · «ತನ್ನನ್ನು»' }))}</text>
+          <text x="300" y="186" text-anchor="middle" font-size="11" fill="#4b5563">${escapeHtml(nObj)}</text>
 
           <rect x="392" y="145" width="84" height="54" rx="10" fill="#eaf5ee" stroke="#2e6b4a" stroke-width="1.6"/>
           <text x="434" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#2e6b4a">${escapeHtml(sktMain('न'))}</text>
-          <text x="434" y="186" text-anchor="middle" font-size="11" fill="#2e6b4a">${escapeHtml(T({ en: 'Avyaya · "not"', dev: 'अव्ययम् · «न»', hi: 'अव्यय · «नहीं»', kn: 'ಅವ್ಯಯ · «ಬೇಡ»' }))}</text>
+          <text x="434" y="186" text-anchor="middle" font-size="11" fill="#2e6b4a">${escapeHtml(nNeg)}</text>
 
           <rect x="492" y="145" width="170" height="54" rx="10" fill="#edf2fa" stroke="#2b4a7a" stroke-width="1.6"/>
           <text x="577" y="167" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2b4a7a">${escapeHtml(sktMain('आत्मानम्'))}</text>
-          <text x="577" y="186" text-anchor="middle" font-size="11" fill="#4b5563">${escapeHtml(T({ en: '2nd Obj · "oneself"', dev: '२ कर्म · «आत्मानम्»', hi: '२ कर्म · «स्वयं को»', kn: '೨ನೇ ಕರ್ಮ · «ತನ್ನನ್ನು»' }))}</text>
+          <text x="577" y="186" text-anchor="middle" font-size="11" fill="#4b5563">${escapeHtml(nObj)}</text>
         </svg>
+      </div>
+      <div class="lr-svg-wrap lr-mobile-diagram">
+        <div class="lr-mwheel-hub">
+          <strong>${escapeHtml(sktMain('उद्धरेत्'))}</strong>
+          <small>${escapeHtml(v1Sub)}</small>
+        </div>
+        <div class="lr-mwheel-stem"></div>
+        <div class="lr-mwheel-grid" style="margin-bottom:14px">
+          <div class="lr-mwheel-node" style="border-color:#2b4a7a">
+            <div class="lr-mw-role" style="color:#2b4a7a">${escapeHtml(nInst)}</div>
+            <div class="lr-mw-word">${escapeHtml(sktMain('आत्मना'))}</div>
+          </div>
+          <div class="lr-mwheel-node" style="border-color:#2b4a7a">
+            <div class="lr-mw-role" style="color:#2b4a7a">${escapeHtml(nObj)}</div>
+            <div class="lr-mw-word">${escapeHtml(sktMain('आत्मानम्'))}</div>
+          </div>
+        </div>
+        <div class="lr-mwheel-hub">
+          <strong>${escapeHtml(sktMain('अवसादयेत्'))}</strong>
+          <small>${escapeHtml(v2Sub)}</small>
+        </div>
+        <div class="lr-mwheel-stem"></div>
+        <div class="lr-mwheel-grid">
+          <div class="lr-mwheel-node" style="border-color:#2e6b4a">
+            <div class="lr-mw-role" style="color:#2e6b4a">${escapeHtml(nNeg)}</div>
+            <div class="lr-mw-word">${escapeHtml(sktMain('न'))}</div>
+          </div>
+          <div class="lr-mwheel-node" style="border-color:#2b4a7a">
+            <div class="lr-mw-role" style="color:#2b4a7a">${escapeHtml(nObj)}</div>
+            <div class="lr-mw-word">${escapeHtml(sktMain('आत्मानम्'))}</div>
+          </div>
+        </div>
       </div>`;
   }
 
