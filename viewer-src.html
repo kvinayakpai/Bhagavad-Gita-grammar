@@ -3571,15 +3571,23 @@ function devToKn(str) {
 function toKnDigits(s) {
   return String(s).replace(/[0-9]/g, d => '೦೧೨೩೪೫೬೭೮೯'[d]);
 }
+function toDevDigits(s) {
+  return String(s).replace(/[0-9]/g, d => '०१२३४५६७८९'[d]);
+}
 function fmtNum(n) {
-  return state.lang === 'kn' ? toKnDigits(n) : String(n);
+  if (state.lang === 'kn') return toKnDigits(n);
+  if (state.lang === 'dev' || state.lang === 'hi') return toDevDigits(n);
+  return String(n);
 }
 function fmtVerseRef(key) {
-  return state.lang === 'kn' ? ('ಭ.ಗೀ. ' + toKnDigits(key)) : ('BG ' + key);
+  if (state.lang === 'kn') return 'ಭ.ಗೀ. ' + toKnDigits(key);
+  if (state.lang === 'dev' || state.lang === 'hi') return 'भ.गी. ' + toDevDigits(key);
+  return 'BG ' + key;
 }
 function fmtRefsKn(refsStr) {
-  if (state.lang !== 'kn') return refsStr || '';
-  return toKnDigits(String(refsStr || '').replace(/\bBG\b/g, 'ಭ.ಗೀ.'));
+  if (state.lang === 'kn') return toKnDigits(String(refsStr || '').replace(/\bBG\b/g, 'ಭ.ಗೀ.'));
+  if (state.lang === 'dev' || state.lang === 'hi') return toDevDigits(String(refsStr || '').replace(/\bBG\b/g, 'भ.गी.'));
+  return refsStr || '';
 }
 
 function devToIast(str) {
@@ -3976,6 +3984,9 @@ function grEnum(val) {
   if (state.lang === 'kn') {
     if (GR_ENUM_KN[val]) return GR_ENUM_KN[val];
     return toKnDigits(devToKn(val));
+  }
+  if (state.lang === 'dev' || state.lang === 'hi') {
+    return toDevDigits(String(val).replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '').trim());
   }
   return val;
 }
