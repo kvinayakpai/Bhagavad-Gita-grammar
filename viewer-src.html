@@ -1043,6 +1043,61 @@ body.lang-kn .sl-meaning {
   margin-bottom: 6px;
 }
 .gr-highlights li:last-child { margin-bottom: 0; }
+.gr-loading {
+  background: var(--paper);
+  border: 1px dashed var(--rule);
+  border-radius: 10px;
+  padding: 18px 16px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 10px 0;
+}
+.gr-loading-err {
+  color: #9e2a2b;
+  border-color: #d9a1a1;
+}
+.gr-editorial {
+  margin-top: 22px;
+  background: var(--paper);
+  border: 1px solid var(--rule-soft);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.gr-editorial summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gr-editorial summary::-webkit-details-marker { display: none; }
+.gr-editorial summary::after {
+  content: '▾';
+  font-size: 12px;
+  color: var(--ink-fade);
+}
+.gr-editorial[open] summary::after { content: '▴'; }
+.gr-editorial-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.gr-editorial-body ul {
+  margin: 6px 0 0 0;
+  padding-left: 18px;
+}
+.gr-editorial-body li {
+  margin-bottom: 6px;
+}
+.gr-editorial-body li:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body class="lang-en">
@@ -1098,7 +1153,7 @@ body.lang-kn .sl-meaning {
 <script src="data.js"></script>
 <script src="bridge_data.js"></script>
 <script src="positions.js"></script>
-<script src="grammar_data.js"></script>
+<script src="grammar/manifest.js"></script>
 <script>
 const FULL_GITA = {
   '1.1': `धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |
@@ -3203,7 +3258,9 @@ function renderChapters() {
   const showAllGr = state.showAllGrammar || false;
   const grCollapsedClass = showAllGr ? '' : ' collapsed';
   const grToggleText = showAllGr ? UI('hideGrammar') : UI('showGrammar');
-  const grammarStore = (typeof window !== 'undefined' && window.GITA_GRAMMAR) ? window.GITA_GRAMMAR : {};
+  if (showAllGr && sel > 0 && !isGrammarChapterLoaded(sel)) {
+    ensureGrammarChapter(sel).then(() => { if (state.view === 'chapters' && state.chapterSel === sel) renderChapters(); });
+  }
 
   const shlokaCards = verseKeys.map(key => {
     const [chS, vS] = key.split('.');
@@ -3228,7 +3285,7 @@ function renderChapters() {
     } else if (state.lang === 'dev' && typeof BANNANJE_VERSE_MEANINGS_DEV !== 'undefined' && BANNANJE_VERSE_MEANINGS_DEV !== null) {
       meaning = BANNANJE_VERSE_MEANINGS_DEV[key] || '';
     }
-    const hasGrammar = Boolean(grammarStore[key]);
+    const hasGrammar = hasGrammarKey(key);
     const actionButtons = [
       meaning ? `<button class="sl-toggle-btn sl-commentary-btn" onclick="toggleCommentary('${key}')" id="btn-${key}">${toggleText}</button>` : '',
       hasGrammar ? `<button class="sl-toggle-btn sl-grammar-btn" onclick="toggleGrammarPanel('${key}')" id="grbtn-${key}">${grToggleText}</button>` : ''
@@ -3254,7 +3311,7 @@ function renderChapters() {
     </div>`;
   }).join('');
 
-  const chHasGrammar = verseKeys.some(k => Boolean(grammarStore[k]));
+  const chHasGrammar = verseKeys.some(k => hasGrammarKey(k));
   const shlokaSection = sel === 0 ? '' : (shlokaCards
     ? `<div class="ch-section-hd">${isKn ? 'ಶ್ಲೋಕಗಳು' : 'Shlokas'} (${fmtNum(verseKeys.length)})</div>${shlokaCards}`
     : `<p style="color:var(--ink-fade);font-size:14px;padding:6px 0">${isKn ? 'ಈ ಅಧ್ಯಾಯದಲ್ಲಿ ಶ್ಲೋಕಗಳಿಲ್ಲ.' : 'No shlokas for this chapter.'}</p>`);
@@ -3303,10 +3360,22 @@ window.toggleGrammarPanel = function(key) {
   const btn = document.getElementById('grbtn-' + key);
   if (el && btn) {
     const collapsed = el.classList.toggle('collapsed');
-    if (!collapsed && !el.innerHTML.trim()) {
-      el.innerHTML = buildGrammarDetailHtml(key, { inline: true });
-    }
     btn.innerHTML = collapsed ? UI('showGrammar') : UI('hideGrammar');
+    if (!collapsed && (!el.innerHTML.trim() || el.querySelector('.gr-loading'))) {
+      const ch = parseInt(key.split('.')[0], 10) || 1;
+      el.innerHTML = buildGrammarDetailHtml(key, { inline: true });
+      if (!isGrammarChapterLoaded(ch)) {
+        ensureGrammarChapter(ch).then(() => {
+          const panel = document.getElementById('grpanel-' + key);
+          if (panel && !panel.classList.contains('collapsed')) {
+            panel.innerHTML = buildGrammarDetailHtml(key, { inline: true });
+          }
+        }).catch(() => {
+          const panel = document.getElementById('grpanel-' + key);
+          if (panel) panel.innerHTML = buildGrammarLoadErrorHtml(ch);
+        });
+      }
+    }
   }
 };
 
@@ -3318,16 +3387,25 @@ window.toggleGlobalGrammar = function() {
     gbtn.classList.toggle('active', show);
     gbtn.textContent = show ? UI('grammarAllOff') : UI('grammarAllOn');
   }
-  document.querySelectorAll('.sl-grammar-panel').forEach(el => {
-    el.classList.toggle('collapsed', !show);
-    if (show && !el.innerHTML.trim()) {
-      const k = el.id.replace(/^grpanel-/, '');
-      el.innerHTML = buildGrammarDetailHtml(k, { inline: true });
-    }
-  });
-  document.querySelectorAll('.sl-grammar-btn').forEach(btn => {
-    btn.innerHTML = show ? UI('hideGrammar') : UI('showGrammar');
-  });
+  const ch = state.chapterSel || 1;
+  const fillAll = () => {
+    document.querySelectorAll('.sl-grammar-panel').forEach(el => {
+      el.classList.toggle('collapsed', !show);
+      if (show) {
+        const k = el.id.replace(/^grpanel-/, '');
+        el.innerHTML = buildGrammarDetailHtml(k, { inline: true });
+      }
+    });
+    document.querySelectorAll('.sl-grammar-btn').forEach(btn => {
+      btn.innerHTML = show ? UI('hideGrammar') : UI('showGrammar');
+    });
+  };
+  fillAll();
+  if (show && ch > 0 && !isGrammarChapterLoaded(ch)) {
+    ensureGrammarChapter(ch).then(() => {
+      if (state.showAllGrammar && state.chapterSel === ch) fillAll();
+    });
+  }
 };
 
 window.setGlobalCommentary = function(show) {
@@ -3452,12 +3530,163 @@ window.selectGrammarWord = function(prefix, idx) {
   if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 
+const _grammarLoadPromises = {};
+const _grammarLoadResolvers = {};
+let _grammarMetaKeySet = null;
+let _grammarFilterLoading = false;
+
+window.__registerGrammarChapter = function(ch, verses) {
+  window.GITA_GRAMMAR = window.GITA_GRAMMAR || {};
+  window.GITA_GRAMMAR_LOADED = window.GITA_GRAMMAR_LOADED || {};
+  if (verses && typeof verses === 'object') {
+    Object.assign(window.GITA_GRAMMAR, verses);
+  }
+  window.GITA_GRAMMAR_LOADED[ch] = true;
+  if (_grammarLoadResolvers[ch]) {
+    _grammarLoadResolvers[ch].resolve();
+    delete _grammarLoadResolvers[ch];
+  }
+};
+
+function allGrammarKeys() {
+  const meta = (typeof window !== 'undefined' && window.GITA_GRAMMAR_META) ? window.GITA_GRAMMAR_META : null;
+  if (meta && Array.isArray(meta.keys) && meta.keys.length) return meta.keys;
+  const gStore = (typeof window !== 'undefined' && window.GITA_GRAMMAR) ? window.GITA_GRAMMAR : {};
+  return Object.keys(gStore).sort((a, b) => {
+    const [ca, va] = a.split('.').map(Number);
+    const [cb, vb] = b.split('.').map(Number);
+    return ca - cb || va - vb;
+  });
+}
+
+function hasGrammarKey(key) {
+  if (typeof window !== 'undefined' && window.GITA_GRAMMAR && window.GITA_GRAMMAR[key]) return true;
+  const meta = (typeof window !== 'undefined' && window.GITA_GRAMMAR_META) ? window.GITA_GRAMMAR_META : null;
+  if (meta && Array.isArray(meta.keys)) {
+    if (!_grammarMetaKeySet) _grammarMetaKeySet = new Set(meta.keys);
+    return _grammarMetaKeySet.has(key);
+  }
+  return false;
+}
+
+function isGrammarChapterLoaded(ch) {
+  if (typeof window !== 'undefined' && window.GITA_GRAMMAR_LOADED && window.GITA_GRAMMAR_LOADED[ch]) return true;
+  const meta = (typeof window !== 'undefined' && window.GITA_GRAMMAR_META) ? window.GITA_GRAMMAR_META : null;
+  const gStore = (typeof window !== 'undefined' && window.GITA_GRAMMAR) ? window.GITA_GRAMMAR : {};
+  if (meta && meta.chapter_keys && meta.chapter_keys[String(ch)]) {
+    const ks = meta.chapter_keys[String(ch)];
+    return ks.length > 0 && Boolean(gStore[ks[0]]);
+  }
+  return Object.keys(gStore).some(k => parseInt(k.split('.')[0], 10) === ch);
+}
+
+function areAllGrammarChaptersLoaded() {
+  const meta = (typeof window !== 'undefined' && window.GITA_GRAMMAR_META) ? window.GITA_GRAMMAR_META : null;
+  const chList = (meta && meta.chapters) ? Object.keys(meta.chapters).map(Number) : [];
+  if (!chList.length) return true;
+  return chList.every(ch => isGrammarChapterLoaded(ch));
+}
+
+function loadedGrammarChapterCount() {
+  const meta = (typeof window !== 'undefined' && window.GITA_GRAMMAR_META) ? window.GITA_GRAMMAR_META : null;
+  const chList = (meta && meta.chapters) ? Object.keys(meta.chapters).map(Number) : [];
+  return chList.filter(ch => isGrammarChapterLoaded(ch)).length;
+}
+
+function ensureGrammarChapter(ch) {
+  ch = parseInt(ch, 10);
+  if (!ch || ch < 1 || ch > 18) return Promise.resolve();
+  if (isGrammarChapterLoaded(ch)) return Promise.resolve();
+  if (_grammarLoadPromises[ch]) return _grammarLoadPromises[ch];
+  if (typeof document === 'undefined' || !document.head) return Promise.resolve();
+
+  const pad = ch < 10 ? ('0' + ch) : String(ch);
+  _grammarLoadPromises[ch] = new Promise((resolve, reject) => {
+    _grammarLoadResolvers[ch] = { resolve, reject };
+    const s = document.createElement('script');
+    s.src = 'grammar/ch' + pad + '.js';
+    s.async = true;
+    s.onload = () => {
+      if (_grammarLoadResolvers[ch]) {
+        window.GITA_GRAMMAR_LOADED = window.GITA_GRAMMAR_LOADED || {};
+        window.GITA_GRAMMAR_LOADED[ch] = true;
+        _grammarLoadResolvers[ch].resolve();
+        delete _grammarLoadResolvers[ch];
+      }
+    };
+    s.onerror = () => {
+      delete _grammarLoadPromises[ch];
+      if (_grammarLoadResolvers[ch]) {
+        _grammarLoadResolvers[ch].reject(new Error('Failed to load grammar/ch' + pad + '.js'));
+        delete _grammarLoadResolvers[ch];
+      }
+    };
+    document.head.appendChild(s);
+  });
+  return _grammarLoadPromises[ch];
+}
+
+function ensureAllGrammarChapters(onProgress) {
+  const meta = (typeof window !== 'undefined' && window.GITA_GRAMMAR_META) ? window.GITA_GRAMMAR_META : null;
+  const chList = (meta && meta.chapters) ? Object.keys(meta.chapters).map(Number).sort((a, b) => a - b) : [];
+  const pending = chList.filter(ch => !isGrammarChapterLoaded(ch));
+  if (!pending.length) return Promise.resolve();
+  return Promise.all(pending.map(ch =>
+    ensureGrammarChapter(ch).then(() => { if (onProgress) onProgress(); })
+  ));
+}
+
+function buildGrammarLoadErrorHtml(ch) {
+  const isKn = state.lang === 'kn';
+  const msg = isKn
+    ? `ಅಧ್ಯಾಯ ${fmtNum(ch)} ರ ವ್ಯಾಕರಣ ದತ್ತಾಂಶವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮರುಪ್ರಯತ್ನಿಸಿ.`
+    : `Could not load Chapter ${ch} grammar data. Please check your connection and try again.`;
+  return `<div class="gr-loading gr-loading-err">${escapeHtml(msg)}</div>`;
+}
+
+function buildEditorialNotesHtml() {
+  const isKn = state.lang === 'kn';
+  if (isKn) {
+    return `
+      <details class="gr-editorial">
+        <summary>ಸಂಪಾದಕೀಯ ಮತ್ತು ಪಾಠಭೇದ ಟಿಪ್ಪಣಿಗಳು</summary>
+        <div class="gr-editorial-body">
+          <ul>
+            <li><strong>ಮೂಲಪಾಠದ ಅಕ್ಷರಶುದ್ಧಿ:</strong> ಪ್ರದರ್ಶಿತ ಮೂಲಶ್ಲೋಕಗಳಲ್ಲಿನ ಕೆಲವು ಮುದ್ರಣಭೇದಗಳನ್ನು ವ್ಯಾಕರಣ ವಿಶ್ಲೇಷಣೆಯಲ್ಲಿ ಪ್ರಮಾಣಿತ ಪಾಠದಂತೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ೫.೮ (ಶ್ರೃಣ್ವನ್ → ಶೃಣ್ವನ್; ಸ್ಪೃಶಂಜಿಘ್ರನ್ → ಸ್ಪೃಶನ್ + ಜಿಘ್ರನ್), ೮.೩ (ಅಧ್ಯಾತ್ಮನುಚ್ಯತೇ → ಅಧ್ಯಾತ್ಮಮುಚ್ಯತೇ), ೧೧.೧೭ ಮತ್ತು ೧೧.೩೩ (ಸಮಂತಾತ್ದೀಪ್ತ, ತಸ್ಮಾದ್ತ್ವಮುತ್ತಿಷ್ಠ), ೧೫.೧೦ (ಉತ್ ಕ್ರಾಮಂತಂ → ಉತ್ಕ್ರಾಮಂತಮ್) ಮತ್ತು ೧೫.೧೩ (ಪ್ರುಷ್ಣಾಮಿ → ಪುಷ್ಣಾಮಿ).</li>
+            <li><strong>ಅಧ್ಯಾಯ ೧೩ ರ ಶ್ಲೋಕ ಸಂಖ್ಯೆ (೧೩.೦–೧೩.೩೫):</strong> ಮಾಧ್ವ ಮತ್ತು ಬನ್ನಂಜೆ ಗೋವಿಂದಾಚಾರ್ಯರ ಪರಂಪರೆಯಂತೆ ೧೩.೦ (ಪ್ರಕೃತಿಂ ಪುರುಷಂ ಚೈವ) ಸೇರಿಸಲಾಗಿದೆ; ಮೂಲಪಾಠದಲ್ಲಿ ೧೩.೬ ರಲ್ಲಿ ಒಟ್ಟಾಗಿರುವ ೧೩.೫ ಮತ್ತು ೧೩.೬ ಶ್ಲೋಕಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ವಿಶ್ಲೇಷಿಸಲಾಗಿದೆ; ೧೩.೩೫ ಅನ್ನು ಪಾಠಾಂತರ ಸೂಚಿಯಾಗಿ ಇರಿಸಲಾಗಿದೆ (ಒಟ್ಟು ೭೦೨ ನಮೂದುಗಳು).</li>
+            <li><strong>ವಕ್ತೃ ಟಿಪ್ಪಣಿಗಳು:</strong> ೧೪.೧ ರಲ್ಲಿ ಮೂಲಪಾಠದಲ್ಲಿ ಬಿಟ್ಟುಹೋಗಿರುವ ಶ್ರೀಭಗವಾನುವಾಚ ಎಂಬುದನ್ನು ಸೇರಿಸಲಾಗಿದೆ; ೧.೨೧ ಮತ್ತು ೧.೨೮ ರಲ್ಲಿ ಸಂಜಯನ ವಾಕ್ಯದ ನಂತರ ಉತ್ತರಾರ್ಧದಲ್ಲಿ ಅರ್ಜುನನ ಮಾತು ಆರಂಭವಾಗುವುದರಿಂದ ಅರ್ಜುನ ಉವಾಚ (ಉತ್ತರಾರ್ಧೇ) ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ.</li>
+            <li><strong>ಸಂಧಿ ಮತ್ತು ವ್ಯಾಖ್ಯಾನ ವಿಧಾನ:</strong> ಕೇವಲ ನೈಜ ಪಾಣಿನೀಯ ಧ್ವನಿಪರಿವರ್ತನೆಯ ಸಂಧಿಗಳನ್ನು ಮಾತ್ರ (ಸ್ವರ, ವ್ಯಂಜನ, ವಿಸರ್ಗ — ಪ್ರತಿ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಒಂದು ಸಂಧಿ) ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ; ಧ್ವನಿಬದಲಾವಣೆ ಇಲ್ಲದ ವರ್ಣಸಮ್ಮೇಳನಗಳನ್ನು ಪದಚ್ಛೇದದಲ್ಲೇ ತೋರಿಸಲಾಗಿದೆ. ಅಧ್ಯಾಯ ೧೧ ರ ೧೧.೪೧, ೧೧.೪೪, ೧೧.೪೮, ೧೧.೫೪ ರಲ್ಲಿನ ಮಹಾಭಾರತ ಪ್ರಯೋಗಗಳನ್ನು ಆರ್ಷ ಸಂಧಿ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ. ಅರ್ಥಗಳು ಬನ್ನಂಜೆ ಗೋವಿಂದಾಚಾರ್ಯರ ಮಾಧ್ವ ವ್ಯಾಖ್ಯಾನವನ್ನು ಅನುಸರಿಸುತ್ತವೆ.</li>
+          </ul>
+        </div>
+      </details>`;
+  }
+  return `
+    <details class="gr-editorial">
+      <summary>Editorial &amp; Textual Notes (Source Normalizations, Ch 13 Numbering &amp; Methodology)</summary>
+      <div class="gr-editorial-body">
+        <ul>
+          <li><strong>Source-text orthographic normalizations:</strong> Where the embedded verse text contains minor scribal/encoding variants, the grammar analyzes the canonical reading — <strong>5.8</strong> (श्रृण्वन् → शृण्वन्; स्पृशंजिघ्रन् → स्पृशन् + जिघ्रन्), <strong>8.3</strong> (अध्यात्मनुच्यते → अध्यात्ममुच्यते), <strong>11.17 &amp; 11.33</strong> (समन्तात्दीप्त, तस्माद्त्वमुत्तिष्ठ), <strong>15.10</strong> (उत् क्रामंतं → उत्क्रामन्तम्), and <strong>15.13</strong> (प्रुष्णामि → पुष्णामि).</li>
+          <li><strong>Chapter 13 numbering (13.0–13.35):</strong> Following the Madhva / Bannanje Govindacharya edition used here, <strong>13.0</strong> (प्रकृतिं पुरुषं चैव…) is included, <strong>13.5</strong> and <strong>13.6</strong> (combined under 13.6 in the source text) are analyzed as separate verses, and <strong>13.35</strong> is kept as a recension alias to 13.34 (702 total indexed entries).</li>
+          <li><strong>Speaker attributions:</strong> <strong>14.1</strong> annotates श्रीभगवानुवाच even though omitted in the source string; <strong>1.21</strong> and <strong>1.28</strong> are marked अर्जुन उवाच (उत्तरार्धे) because Sañjaya's narration transitions into Arjuna's speech in the second half of the verse.</li>
+          <li><strong>Sandhi &amp; commentary scope:</strong> Only genuine Pāṇinian phonetic sandhis (Svara, Vyañjana, Visarga — one junction per card) are listed; pure no-change orthographic joins appear directly in Padaccheda. Epic/Mahābhārata contractions in Ch 11 (<strong>11.41</strong>, <strong>11.44</strong>, <strong>11.48</strong>, <strong>11.54</strong>) are labelled Ārṣa-sandhi. Word meanings follow Bannanje Govindacharya's Madhva commentary; grammar entries are machine-generated with automated validation and remain open to scholarly review.</li>
+        </ul>
+      </div>
+    </details>`;
+}
+
 function buildGrammarDetailHtml(key, opts) {
   const inline = Boolean(opts && opts.inline);
   const gStore = (typeof window !== 'undefined' && window.GITA_GRAMMAR) ? window.GITA_GRAMMAR : {};
   const g = gStore[key];
   const isKn = state.lang === 'kn';
   if (!g) {
+    const ch = parseInt(key.split('.')[0], 10) || 1;
+    if (hasGrammarKey(key)) {
+      const loadMsg = isKn
+        ? `ಅಧ್ಯಾಯ ${fmtNum(ch)} ರ ವ್ಯಾಕರಣವನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…`
+        : `Loading Chapter ${ch} grammar…`;
+      return `<div class="gr-loading">${escapeHtml(loadMsg)}</div>`;
+    }
     const emptyMsg = isKn
       ? `${fmtVerseRef(key)} ಶ್ಲೋಕದ ವ್ಯಾಕರಣ ವಿಶ್ಲೇಷಣೆಯನ್ನು ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.`
       : `Grammatical analysis for BG ${key} is queued in the rollout plan (see GRAMMAR_PLAN.md).`;
@@ -3639,9 +3868,7 @@ function buildGrammarDetailHtml(key, opts) {
 window.setGrammarCh = function(ch) {
   state.grammarCh = ch;
   state.grammarSelectedWord = -1;
-  const gStore = window.GITA_GRAMMAR || {};
-  const chKeys = Object.keys(gStore).filter(k => parseInt(k.split('.')[0], 10) === ch)
-    .sort((a, b) => parseInt(a.split('.')[1], 10) - parseInt(b.split('.')[1], 10));
+  const chKeys = allGrammarKeys().filter(k => parseInt(k.split('.')[0], 10) === ch);
   if (chKeys.length) state.grammarVerse = chKeys[0];
   else state.grammarVerse = ch + '.1';
   renderGrammar();
@@ -3675,11 +3902,8 @@ function renderGrammar() {
   const isKn = (state.lang === 'kn');
   const showIast = (state.lang === 'en');
   const gStore = (typeof window !== 'undefined' && window.GITA_GRAMMAR) ? window.GITA_GRAMMAR : {};
-  const allAnalyzed = Object.keys(gStore).sort((a, b) => {
-    const [ca, va] = a.split('.').map(Number);
-    const [cb, vb] = b.split('.').map(Number);
-    return ca - cb || va - vb;
-  });
+  const meta = (typeof window !== 'undefined' && window.GITA_GRAMMAR_META) ? window.GITA_GRAMMAR_META : null;
+  const allAnalyzed = allGrammarKeys();
   const totalShlokas = Object.keys(FULL_GITA).length;
 
   // Chapter coverage counts
@@ -3702,6 +3926,16 @@ function renderGrammar() {
     state.grammarVerse = curKey;
   }
 
+  // Trigger lazy load for the active chapter if not yet cached
+  if (!isGrammarChapterLoaded(curCh) && chKeys.length) {
+    ensureGrammarChapter(curCh).then(() => {
+      if (state.view === 'grammar' && state.grammarCh === curCh) renderGrammar();
+    }).catch(() => {
+      const errSlot = document.getElementById('gr-detail-slot');
+      if (errSlot) errSlot.innerHTML = buildGrammarLoadErrorHtml(curCh);
+    });
+  }
+
   const chStripHtml = Array.from({ length: 18 }, (_, idx) => {
     const ch = idx + 1;
     const done = chAnalyzed[ch] || 0;
@@ -3719,83 +3953,113 @@ function renderGrammar() {
     ? chKeys.map(k => `<button type="button" class="gr-v-pill${k === curKey ? ' active' : ''}" onclick="setGrammarVerse('${k}', -1)">${escapeHtml(fmtVerseRef(k))}</button>`).join('')
     : `<span style="font-size:12.5px;color:var(--ink-fade)">${escapeHtml(isKn ? `ಅಧ್ಯಾಯ ${fmtNum(curCh)} ರ ವ್ಯಾಕರಣ ವಿಶ್ಲೇಷಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.` : `Chapter ${curCh} is queued in the grammar rollout.`)}</span>`;
 
-  // Collect filter options dynamically across analyzed verses
+  // Collect filter options from manifest (instant) or fallback to loaded verses
   const vibhaktis = new Set(), purushas = new Set(), samasaMap = new Map(), sandhiTypes = new Set();
-  allAnalyzed.forEach(k => {
-    const g = gStore[k];
-    (g.words || []).forEach(w => {
-      if (w.vibhakti) vibhaktis.add(w.vibhakti);
-      if (w.purusha) purushas.add(w.purusha);
-    });
-    (g.samasas || []).forEach(s => {
-      const enKey = (typeof s.type === 'object' ? s.type.en : s.type).split('(')[0].trim();
-      const knLbl = (typeof s.type === 'object' ? s.type.kn : devToKn(s.type)).split('(')[0].trim();
+  if (meta && meta.filter_options) {
+    (meta.filter_options.vibhaktis || []).forEach(v => vibhaktis.add(v));
+    (meta.filter_options.purushas || []).forEach(p => purushas.add(p));
+    (meta.filter_options.samasa_types || []).forEach(([enKey, knLbl]) => {
       if (!samasaMap.has(enKey)) samasaMap.set(enKey, knLbl);
     });
-    (g.sandhis || []).forEach(s => sandhiTypes.add(s.group));
-  });
+    (meta.filter_options.sandhi_groups || []).forEach(s => sandhiTypes.add(s));
+  } else {
+    allAnalyzed.forEach(k => {
+      const g = gStore[k];
+      if (!g) return;
+      (g.words || []).forEach(w => {
+        if (w.vibhakti) vibhaktis.add(w.vibhakti);
+        if (w.purusha) purushas.add(w.purusha);
+      });
+      (g.samasas || []).forEach(s => {
+        const enKey = (typeof s.type === 'object' ? s.type.en : s.type).split('(')[0].trim();
+        const knLbl = (typeof s.type === 'object' ? s.type.kn : devToKn(s.type)).split('(')[0].trim();
+        if (!samasaMap.has(enKey)) samasaMap.set(enKey, knLbl);
+      });
+      (g.sandhis || []).forEach(s => sandhiTypes.add(s.group));
+    });
+  }
 
   const f = state.grammarFilter;
   const hasFilter = Boolean(f.cat || f.vibhakti || f.purusha || f.samasa || f.sandhi);
   let filterResultsHtml = '';
   if (hasFilter) {
-    const matches = [];
-    allAnalyzed.forEach(k => {
-      const g = gStore[k];
-      if (f.cat || f.vibhakti || f.purusha) {
-        (g.words || []).forEach((w, idx) => {
-          if (f.cat && w.category !== f.cat) return;
-          if (f.vibhakti && w.vibhakti !== f.vibhakti) return;
-          if (f.purusha && w.purusha !== f.purusha) return;
-          matches.push({
-            key: k,
-            wordIdx: idx,
-            label: showIast ? `${formatSanskritActive(w.dev, w.iast)} (${w.iast})` : formatSanskritActive(w.dev, w.iast),
-            meta: [grEnum(w.vibhakti), grField(w.lakara), grEnum(w.purusha), grField(w.pratyaya)].filter(Boolean).join(' · '),
-            gloss: getActive(w.artha)
+    if (!areAllGrammarChaptersLoaded()) {
+      const loadedCnt = loadedGrammarChapterCount();
+      const loadTxt = isKn
+        ? `ವ್ಯಾಕರಣ ಶೋಧನೆಗಾಗಿ ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ… (${fmtNum(loadedCnt)}/೧೮)`
+        : `Loading all 18 chapters for cross-chapter grammar search… (${loadedCnt}/18)`;
+      filterResultsHtml = `<div class="gr-loading">${escapeHtml(loadTxt)}</div>`;
+      if (!_grammarFilterLoading) {
+        _grammarFilterLoading = true;
+        ensureAllGrammarChapters(() => {
+          if (state.view === 'grammar') renderGrammar();
+        }).then(() => {
+          _grammarFilterLoading = false;
+          if (state.view === 'grammar') renderGrammar();
+        }).catch(() => {
+          _grammarFilterLoading = false;
+        });
+      }
+    } else {
+      const matches = [];
+      allAnalyzed.forEach(k => {
+        const g = gStore[k];
+        if (!g) return;
+        if (f.cat || f.vibhakti || f.purusha) {
+          (g.words || []).forEach((w, idx) => {
+            if (f.cat && w.category !== f.cat) return;
+            if (f.vibhakti && w.vibhakti !== f.vibhakti) return;
+            if (f.purusha && w.purusha !== f.purusha) return;
+            matches.push({
+              key: k,
+              wordIdx: idx,
+              label: showIast ? `${formatSanskritActive(w.dev, w.iast)} (${w.iast})` : formatSanskritActive(w.dev, w.iast),
+              meta: [grEnum(w.vibhakti), grField(w.lakara), grEnum(w.purusha), grField(w.pratyaya)].filter(Boolean).join(' · '),
+              gloss: getActive(w.artha)
+            });
           });
-        });
-      }
-      if (f.samasa) {
-        (g.samasas || []).forEach(sm => {
-          const smEn = (typeof sm.type === 'object' ? sm.type.en : sm.type).split('(')[0].trim();
-          if (smEn === f.samasa) {
-            matches.push({
-              key: k,
-              wordIdx: -1,
-              label: showIast ? `${formatSanskritActive(sm.compound_dev, sm.compound_iast)} (${sm.compound_iast})` : formatSanskritActive(sm.compound_dev, sm.compound_iast),
-              meta: `${grLbl('samasa')}: ${grField(sm.type)}`,
-              gloss: grField(sm.meaning)
-            });
-          }
-        });
-      }
-      if (f.sandhi) {
-        (g.sandhis || []).forEach(sn => {
-          if (sn.group === f.sandhi) {
-            matches.push({
-              key: k,
-              wordIdx: -1,
-              label: `${formatSanskritActive(sn.joined_dev, sn.joined_iast)} = ${formatSanskritActive(sn.split_dev, sn.split_iast)}`,
-              meta: `${grField(sn.type)} · ${grField(sn.sutra)}`,
-              gloss: grField(sn.rule)
-            });
-          }
-        });
-      }
-    });
-    const matchHd = isKn ? 'ಹೊಂದುವ ವ್ಯಾಕರಣ ಉದಾಹರಣೆಗಳು' : 'Matching Grammar Occurrences';
-    const noMatchTxt = isKn ? 'ಪ್ರಸ್ತುತ ವಿಶ್ಲೇಷಿಸಿದ ಶ್ಲೋಕಗಳಲ್ಲಿ ಯಾವುದೂ ಸಿಗಲಿಲ್ಲ.' : 'No matches across currently analyzed verses.';
-    filterResultsHtml = `<div class="gr-filter-results">
-      <div class="gr-sec-hd"><span>${escapeHtml(matchHd)}</span><span>${escapeHtml(fmtNum(matches.length))}</span></div>
-      ${matches.length ? matches.map(m => `
-        <div class="gr-filter-match" onclick="setGrammarVerse('${m.key}', ${m.wordIdx})">
-          <span class="gr-ref-badge">${escapeHtml(fmtVerseRef(m.key))}</span>
-          <strong>${escapeHtml(m.label)}</strong>
-          <span style="font-size:12px;color:var(--ink-soft)">— ${escapeHtml(m.gloss)}</span>
-          <span style="font-size:11px;color:var(--ink-fade);margin-left:auto">${escapeHtml(m.meta)}</span>
-        </div>`).join('') : `<div style="font-size:13px;color:var(--ink-fade)">${escapeHtml(noMatchTxt)}</div>`}
-    </div>`;
+        }
+        if (f.samasa) {
+          (g.samasas || []).forEach(sm => {
+            const smEn = (typeof sm.type === 'object' ? sm.type.en : sm.type).split('(')[0].trim();
+            if (smEn === f.samasa) {
+              matches.push({
+                key: k,
+                wordIdx: -1,
+                label: showIast ? `${formatSanskritActive(sm.compound_dev, sm.compound_iast)} (${sm.compound_iast})` : formatSanskritActive(sm.compound_dev, sm.compound_iast),
+                meta: `${grLbl('samasa')}: ${grField(sm.type)}`,
+                gloss: grField(sm.meaning)
+              });
+            }
+          });
+        }
+        if (f.sandhi) {
+          (g.sandhis || []).forEach(sn => {
+            if (sn.group === f.sandhi) {
+              matches.push({
+                key: k,
+                wordIdx: -1,
+                label: `${formatSanskritActive(sn.joined_dev, sn.joined_iast)} = ${formatSanskritActive(sn.split_dev, sn.split_iast)}`,
+                meta: `${grField(sn.type)} · ${grField(sn.sutra)}`,
+                gloss: grField(sn.rule)
+              });
+            }
+          });
+        }
+      });
+      const matchHd = isKn ? 'ಹೊಂದುವ ವ್ಯಾಕರಣ ಉದಾಹರಣೆಗಳು' : 'Matching Grammar Occurrences';
+      const noMatchTxt = isKn ? 'ಪ್ರಸ್ತುತ ವಿಶ್ಲೇಷಿಸಿದ ಶ್ಲೋಕಗಳಲ್ಲಿ ಯಾವುದೂ ಸಿಗಲಿಲ್ಲ.' : 'No matches across currently analyzed verses.';
+      filterResultsHtml = `<div class="gr-filter-results">
+        <div class="gr-sec-hd"><span>${escapeHtml(matchHd)}</span><span>${escapeHtml(fmtNum(matches.length))}</span></div>
+        ${matches.length ? matches.map(m => `
+          <div class="gr-filter-match" onclick="setGrammarVerse('${m.key}', ${m.wordIdx})">
+            <span class="gr-ref-badge">${escapeHtml(fmtVerseRef(m.key))}</span>
+            <strong>${escapeHtml(m.label)}</strong>
+            <span style="font-size:12px;color:var(--ink-soft)">— ${escapeHtml(m.gloss)}</span>
+            <span style="font-size:11px;color:var(--ink-fade);margin-left:auto">${escapeHtml(m.meta)}</span>
+          </div>`).join('') : `<div style="font-size:13px;color:var(--ink-fade)">${escapeHtml(noMatchTxt)}</div>`}
+      </div>`;
+    }
   }
 
   const mkEnumOpts = (arr, cur, placeholder) =>
@@ -3868,7 +4132,8 @@ function renderGrammar() {
     </div>
 
     ${filterResultsHtml}
-    ${buildGrammarDetailHtml(curKey, { inline: false })}
+    <div id="gr-detail-slot">${buildGrammarDetailHtml(curKey, { inline: false })}</div>
+    ${buildEditorialNotesHtml()}
   `;
 }
 
@@ -4747,7 +5012,9 @@ function render(){
   else if (state.view==='chat') renderChat();
   else if (state.view==='bridge') renderBridge();
   const f = document.getElementById('stats');
-  const grCnt = (typeof window !== 'undefined' && window.GITA_GRAMMAR) ? Object.keys(window.GITA_GRAMMAR).length : 0;
+  const grCnt = (typeof window !== 'undefined' && window.GITA_GRAMMAR_META && window.GITA_GRAMMAR_META.total_analyzed)
+    ? window.GITA_GRAMMAR_META.total_analyzed
+    : ((typeof window !== 'undefined' && window.GITA_GRAMMAR) ? Object.keys(window.GITA_GRAMMAR).length : 0);
   if (f) {
     const ver = state.lang === 'kn' ? 'ಆವೃತ್ತಿ ೪' : 'v4';
     f.textContent = `${ver} · ${fmtNum(NODES.length)} ${UI('concepts')} · ${fmtNum(EDGES.length)} ${UI('relations')} · ${fmtNum(Object.keys(FULL_GITA).length)} ${UI('shlokas')} · ${fmtNum(grCnt)} ${UI('navGrammar').toLowerCase()} · ${fmtNum(TIERS.length)} ${UI('tiers')}`;

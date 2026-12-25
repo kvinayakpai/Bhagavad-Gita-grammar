@@ -209,14 +209,18 @@ def main():
             for idx, h in enumerate(v.get("highlights", [])):
                 check_bilingual(h, f"{vk}.highlights[{idx}]", errors)
 
-    # Verify compiled grammar_data.js
-    gdata_path = os.path.join(ROOT, "grammar_data.js")
-    if not os.path.exists(gdata_path):
-        errors.append("grammar_data.js missing — run python3 build_grammar.py")
+    # Verify compiled grammar/manifest.js and per-chapter grammar/chNN.js chunks
+    manifest_path = os.path.join(ROOT, "grammar", "manifest.js")
+    if not os.path.exists(manifest_path):
+        errors.append("grammar/manifest.js missing — run python3 build_grammar.py")
     else:
-        gtxt = open(gdata_path, encoding="utf-8").read()
-        if "window.GITA_GRAMMAR =" not in gtxt:
-            errors.append("grammar_data.js missing window.GITA_GRAMMAR assignment")
+        mtxt = open(manifest_path, encoding="utf-8").read()
+        if "window.GITA_GRAMMAR_META =" not in mtxt:
+            errors.append("grammar/manifest.js missing window.GITA_GRAMMAR_META assignment")
+    for ch in range(1, 19):
+        chunk_path = os.path.join(ROOT, "grammar", f"ch{ch:02d}.js")
+        if not os.path.exists(chunk_path):
+            errors.append(f"grammar/ch{ch:02d}.js missing — run python3 build_grammar.py")
 
     # Verify bundled viewer.html
     vhtml_path = os.path.join(ROOT, "viewer.html")
@@ -226,8 +230,8 @@ def main():
         vtxt = open(vhtml_path, encoding="utf-8").read()
         if not vtxt.strip().endswith("</html>"):
             errors.append("viewer.html does not end with </html>")
-        if "/* === inlined from grammar_data.js === */" not in vtxt:
-            errors.append("viewer.html does not inline grammar_data.js")
+        if "/* === inlined from grammar/manifest.js === */" not in vtxt:
+            errors.append("viewer.html does not inline grammar/manifest.js")
         if vtxt.count("<script") != vtxt.count("</script>"):
             errors.append("viewer.html has mismatched <script> tags")
 
