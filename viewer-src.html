@@ -3758,8 +3758,8 @@ function renderGrammar() {
       }
       if (f.samasa) {
         (g.samasas || []).forEach(sm => {
-          const smEn = typeof sm.type === 'object' ? sm.type.en : sm.type;
-          if (smEn.indexOf(f.samasa) !== -1) {
+          const smEn = (typeof sm.type === 'object' ? sm.type.en : sm.type).split('(')[0].trim();
+          if (smEn === f.samasa) {
             matches.push({
               key: k,
               wordIdx: -1,

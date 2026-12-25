@@ -661,30 +661,30 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "किं तद्ब्रह्म",
-          "joined_iast": "kiṃ tadbrahma",
-          "split_dev": "किम् तत् ब्रह्म",
-          "split_iast": "kim tat brahma",
+          "joined_dev": "किं तत्",
+          "joined_iast": "kiṃ tat",
+          "split_dev": "किम् + तत्",
+          "split_iast": "kim + tat",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "किम् तत् ब्रह्म → किं तद्ब्रह्म: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಕಿಮ್ ತತ್ ಬ್ರಹ್ಮ → ಕಿಂ ತದ್ಬ್ರಹ್ಮ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "किम् + तत् → किं तत्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಕಿಮ್ + ತತ್ → ಕಿಂ ತತ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "तद्ब्रह्म",
           "joined_iast": "tadbrahma",
-          "split_dev": "तत् ब्रह्म",
-          "split_iast": "tat brahma",
+          "split_dev": "तत् + ब्रह्म",
+          "split_iast": "tat + brahma",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "जश्त्व-सन्धिः (Voicing)",
@@ -695,88 +695,108 @@
             "kn": "ಝಲಾಂ ಜಶೋಽಂತೇ (೮.೨.೩೯) + ಝಲಾಂ ಜಶ್ ಝಶಿ (೮.೪.೫೩)"
           },
           "rule": {
-            "en": "तत् ब्रह्म → तद्ब्रह्म: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
-            "kn": "ತತ್ ಬ್ರಹ್ಮ → ತದ್ಬ್ರಹ್ಮ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
+            "en": "तत् + ब्रह्म → तद्ब्रह्म: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
+            "kn": "ತತ್ + ಬ್ರಹ್ಮ → ತದ್ಬ್ರಹ್ಮ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "किमध्यात्मं",
-          "joined_iast": "kimadhyātmaṃ",
-          "split_dev": "किम् अध्यात्मम्",
-          "split_iast": "kim adhyātmam",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "किम् अध्यात्मम् → किमध्यात्मं: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಕಿಮ್ ಅಧ್ಯಾತ್ಮಮ್ → ಕಿಮಧ್ಯಾತ್ಮಂ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "किं कर्म",
-          "joined_iast": "kiṃ karma",
-          "split_dev": "किम् कर्म",
-          "split_iast": "kim karma",
+          "joined_dev": "अध्यात्मं किम्",
+          "joined_iast": "adhyātmaṃ kim",
+          "split_dev": "अध्यात्मम् + किम्",
+          "split_iast": "adhyātmam + kim",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "किम् कर्म → किं कर्म: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಕಿಮ್ ಕರ್ಮ → ಕಿಂ ಕರ್ಮ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "अध्यात्मम् + किम् → अध्यात्मं किम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಅಧ್ಯಾತ್ಮಮ್ + ಕಿಮ್ → ಅಧ್ಯಾತ್ಮಂ ಕಿಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "प्रोक्तमधिदैवं",
-          "joined_iast": "proktamadhidaivaṃ",
-          "split_dev": "प्रोक्तम् अधिदैवम्",
-          "split_iast": "proktam adhidaivam",
-          "group": "वर्णसम्मेलनम् (Join)",
+          "joined_dev": "किं कर्म",
+          "joined_iast": "kiṃ karma",
+          "split_dev": "किम् + कर्म",
+          "split_iast": "kim + karma",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "प्रोक्तम् अधिदैवम् → प्रोक्तमधिदैवं: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಪ್ರೋಕ್ತಮ್ ಅಧಿದೈವಮ್ → ಪ್ರೋಕ್ತಮಧಿದೈವಂ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
+            "en": "किम् + कर्म → किं कर्म: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಕಿಮ್ + ಕರ್ಮ → ಕಿಂ ಕರ್ಮ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "किमुच्यते",
-          "joined_iast": "kimucyate",
-          "split_dev": "किम् उच्यते",
-          "split_iast": "kim ucyate",
-          "group": "वर्णसम्मेलनम् (Join)",
+          "joined_dev": "अधिभूतं च",
+          "joined_iast": "adhibhūtaṃ ca",
+          "split_dev": "अधिभूतम् + च",
+          "split_iast": "adhibhūtam + ca",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "किम् उच्यते → किमुच्यते: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಕಿಮ್ ಉಚ್ಯತೇ → ಕಿಮುಚ್ಯತೇ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
+            "en": "अधिभूतम् + च → अधिभूतं च: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಅಧಿಭೂತಮ್ + ಚ → ಅಧಿಭೂತಂ ಚ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "किं प्रोक्तम्",
+          "joined_iast": "kiṃ proktam",
+          "split_dev": "किम् + प्रोक्तम्",
+          "split_iast": "kim + proktam",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "किम् + प्रोक्तम् → किं प्रोक्तम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಕಿಮ್ + ಪ್ರೋಕ್ತಮ್ → ಕಿಂ ಪ್ರೋಕ್ತಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "अधिदैवं किम्",
+          "joined_iast": "adhidaivaṃ kim",
+          "split_dev": "अधिदैवम् + किम्",
+          "split_iast": "adhidaivam + kim",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "अधिदैवम् + किम् → अधिदैवं किम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಅಧಿದೈವಮ್ + ಕಿಮ್ → ಅಧಿದೈವಂ ಕಿಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -1054,8 +1074,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "तद्धित-तसिल्-अव्ययम् (Indeclinable in तसिल्)",
-            "kn": "ತದ್ಧಿತ ತಸಿಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
+            "en": "तद्धित-त्रल्-अव्ययम् (Locative Indeclinable in त्रल्)",
+            "kn": "ತದ್ಧಿತ ತ್ರಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
           },
           "stem_or_dhatu": {
             "en": "इदम्",
@@ -1465,10 +1485,30 @@
       ],
       "sandhis": [
         {
+          "joined_dev": "कथं कः",
+          "joined_iast": "kathaṃ kaḥ",
+          "split_dev": "कथम् + कः",
+          "split_iast": "katham + kaḥ",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "कथम् + कः → कथं कः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಕಥಮ್ + ಕಃ → ಕಥಂ ಕಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
           "joined_dev": "कोऽत्र",
           "joined_iast": "ko'tra",
-          "split_dev": "कः अत्र",
-          "split_iast": "kaḥ atra",
+          "split_dev": "कः + अत्र",
+          "split_iast": "kaḥ + atra",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण + पूर्वरूप-सन्धिः (अः + अ → ओऽ)",
@@ -1479,16 +1519,16 @@
             "kn": "ಅತೋ ರೋರಪ್ಲುತಾದಪ್ಲುತೇ (೬.೧.೧೧೩) + ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "कः अत्र → कोऽत्र: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
-            "kn": "ಕಃ ಅತ್ರ → ಕೋಽತ್ರ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
+            "en": "कः + अत्र → कोऽत्र: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
+            "kn": "ಕಃ + ಅತ್ರ → ಕೋಽತ್ರ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "देहेऽस्मिन्",
           "joined_iast": "dehe'smin",
-          "split_dev": "देहे अस्मिन्",
-          "split_iast": "dehe asmin",
+          "split_dev": "देहे + अस्मिन्",
+          "split_iast": "dehe + asmin",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "पूर्वरूप-सन्धिः (Pūrvarūpa)",
@@ -1499,36 +1539,36 @@
             "kn": "ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "देहे अस्मिन् → देहेऽस्मिन्: Word-final ए/ओ followed by short अ absorbs अ, marked by avagraha ऽ.",
-            "kn": "ದೇಹೇ ಅಸ್ಮಿನ್ → ದೇಹೇಽಸ್ಮಿನ್: ಪದಾಂತದ ಏ/ಓ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ಆ ಅ ಲೋಪವಾಗಿ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆ ಉಳಿಯುತ್ತದೆ."
+            "en": "देहे + अस्मिन् → देहेऽस्मिन्: Word-final ए/ओ followed by short अ absorbs अ, marked by avagraha ऽ.",
+            "kn": "ದೇಹೇ + ಅಸ್ಮಿನ್ → ದೇಹೇಽಸ್ಮಿನ್: ಪದಾಂತದ ಏ/ಓ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ಆ ಅ ಲೋಪವಾಗಿ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆ ಉಳಿಯುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "अस्मिन्मधुसूदन",
-          "joined_iast": "asminmadhusūdana",
-          "split_dev": "अस्मिन् मधुसूदन",
-          "split_iast": "asmin madhusūdana",
-          "group": "वर्णसम्मेलनम् (Join)",
+          "joined_dev": "कथं ज्ञेयः",
+          "joined_iast": "kathaṃ jñeyaḥ",
+          "split_dev": "कथम् + ज्ञेयः",
+          "split_iast": "katham + jñeyaḥ",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "अस्मिन् मधुसूदन → अस्मिन्मधुसूदन: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಅಸ್ಮಿನ್ ಮಧುಸೂದನ → ಅಸ್ಮಿನ್ಮಧುಸೂದನ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
+            "en": "कथम् + ज्ञेयः → कथं ज्ञेयः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಕಥಮ್ + ಜ್ಞೇಯಃ → ಕಥಂ ಜ್ಞೇಯಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "ज्ञेयोऽसि",
           "joined_iast": "jñeyo'si",
-          "split_dev": "ज्ञेयः असि",
-          "split_iast": "jñeyaḥ asi",
+          "split_dev": "ज्ञेयः + असि",
+          "split_iast": "jñeyaḥ + asi",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण + पूर्वरूप-सन्धिः (अः + अ → ओऽ)",
@@ -1539,8 +1579,8 @@
             "kn": "ಅತೋ ರೋರಪ್ಲುತಾದಪ್ಲುತೇ (೬.೧.೧೧೩) + ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "ज्ञेयः असि → ज्ञेयोऽसि: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
-            "kn": "ಜ್ಞೇಯಃ ಅಸಿ → ಜ್ಞೇಯೋಽಸಿ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
+            "en": "ज्ञेयः + असि → ज्ञेयोऽसि: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
+            "kn": "ಜ್ಞೇಯಃ + ಅಸಿ → ಜ್ಞೇಯೋಽಸಿ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -2072,10 +2112,50 @@
       ],
       "sandhis": [
         {
+          "joined_dev": "अक्षरं ब्रह्म",
+          "joined_iast": "akṣaraṃ brahma",
+          "split_dev": "अक्षरम् + ब्रह्म",
+          "split_iast": "akṣaram + brahma",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "अक्षरम् + ब्रह्म → अक्षरं ब्रह्म: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಅಕ್ಷರಮ್ + ಬ್ರಹ್ಮ → ಅಕ್ಷರಂ ಬ್ರಹ್ಮ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "परमं स्वभावः",
+          "joined_iast": "paramaṃ svabhāvaḥ",
+          "split_dev": "परमम् + स्वभावः",
+          "split_iast": "paramam + svabhāvaḥ",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "परमम् + स्वभावः → परमं स्वभावः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪರಮಮ್ + ಸ್ವಭಾವಃ → ಪರಮಂ ಸ್ವಭಾವಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
           "joined_dev": "स्वभावोऽध्यात्मम्",
           "joined_iast": "svabhāvo'dhyātmam",
-          "split_dev": "स्वभावः अध्यात्मम्",
-          "split_iast": "svabhāvaḥ adhyātmam",
+          "split_dev": "स्वभावः + अध्यात्मम्",
+          "split_iast": "svabhāvaḥ + adhyātmam",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण + पूर्वरूप-सन्धिः (अः + अ → ओऽ)",
@@ -2086,28 +2166,28 @@
             "kn": "ಅತೋ ರೋರಪ್ಲುತಾದಪ್ಲುತೇ (೬.೧.೧೧೩) + ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "स्वभावः अध्यात्मम् → स्वभावोऽध्यात्मम्: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
-            "kn": "ಸ್ವಭಾವಃ ಅಧ್ಯಾತ್ಮಮ್ → ಸ್ವಭಾವೋಽಧ್ಯಾತ್ಮಮ್: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
+            "en": "स्वभावः + अध्यात्मम् → स्वभावोऽध्यात्मम्: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
+            "kn": "ಸ್ವಭಾವಃ + ಅಧ್ಯಾತ್ಮಮ್ → ಸ್ವಭಾವೋಽಧ್ಯಾತ್ಮಮ್: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "अध्यात्ममुच्यते",
-          "joined_iast": "adhyātmamucyate",
-          "split_dev": "अध्यात्मम् उच्यते",
-          "split_iast": "adhyātmam ucyate",
-          "group": "वर्णसम्मेलनम् (Join)",
+          "joined_dev": "भूतभावोद्भवकरो विसर्गः",
+          "joined_iast": "bhūtabhāvodbhavakaro visargaḥ",
+          "split_dev": "भूतभावोद्भवकरः + विसर्गः",
+          "split_iast": "bhūtabhāvodbhavakaraḥ + visargaḥ",
+          "group": "विसर्गसन्धिः (Visarga)",
           "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
+            "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
+            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ ಸಂಧಿ"
           },
           "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
+            "en": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
+            "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "अध्यात्मम् उच्यते → अध्यात्ममुच्यते: Final consonant joins the following vowel directly in continuous recitation; no sound changes. (Note: the source text has the variant typo स्वभावोऽध्यात्मनुच्यते; the canonical reading is म् + उ → मु.)",
-            "kn": "ಅಧ್ಯಾತ್ಮಮ್ ಉಚ್ಯತೇ → ಅಧ್ಯಾತ್ಮಮುಚ್ಯತೇ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ. (ಗಮನಿಸಿ: ಮೂಲ ಪಾಠದಲ್ಲಿ ‘ಸ್ವಭಾವೋಽಧ್ಯಾತ್ಮನುಚ್ಯತೇ’ ಎಂಬ ಮುದ್ರಣದೋಷವಿದ್ದು, ಪ್ರಮಾಣಿತ ಪಾಠವು ಮ್ + ಉ → ಮು ಆಗಿದೆ.)"
+            "en": "भूतभावोद्भवकरः + विसर्गः → भूतभावोद्भवकरो विसर्गः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಭೂತಭಾವೋದ್ಭವಕರಃ + ವಿಸರ್ಗಃ → ಭೂತಭಾವೋದ್ಭವಕರೋ ವಿಸರ್ಗಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -2130,26 +2210,6 @@
             "kn": "ಭೂತಭಾವ + ಉದ್ಭವಕರಃ → ಭೂತಭಾವೋದ್ಭವಕರಃ: ಅ/ಆ ಮುಂದೆ ಇ/ಈ ಬಂದರೆ ಏ; ಉ/ಊ ಬಂದರೆ ಓ; ಋ ಬಂದರೆ ಅರ್ ಆಗುತ್ತದೆ."
           },
           "internal": true
-        },
-        {
-          "joined_dev": "भूतभावोद्भवकरो विसर्गः",
-          "joined_iast": "bhūtabhāvodbhavakaro visargaḥ",
-          "split_dev": "भूतभावोद्भवकरः विसर्गः",
-          "split_iast": "bhūtabhāvodbhavakaraḥ visargaḥ",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
-            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
-            "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
-          },
-          "rule": {
-            "en": "भूतभावोद्भवकरः विसर्गः → भूतभावोद्भवकरो विसर्गः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಭೂತಭಾವೋದ್ಭವಕರಃ ವಿಸರ್ಗಃ → ಭೂತಭಾವೋದ್ಭವಕರೋ ವಿಸರ್ಗಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
-          },
-          "internal": false
         }
       ],
       "samasas": [
@@ -2655,8 +2715,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "तद्धित-तसिल्-अव्ययम् (Indeclinable in तसिल्)",
-            "kn": "ತದ್ಧಿತ ತಸಿಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
+            "en": "तद्धित-त्रल्-अव्ययम् (Locative Indeclinable in त्रल्)",
+            "kn": "ತದ್ಧಿತ ತ್ರಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
           },
           "stem_or_dhatu": {
             "en": "इदम्",
@@ -2811,30 +2871,30 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "अधिभूतं क्षरो",
-          "joined_iast": "adhibhūtaṃ kṣaro",
-          "split_dev": "अधिभूतम् क्षरः",
-          "split_iast": "adhibhūtam kṣaraḥ",
+          "joined_dev": "अधिभूतं क्षरः",
+          "joined_iast": "adhibhūtaṃ kṣaraḥ",
+          "split_dev": "अधिभूतम् + क्षरः",
+          "split_iast": "adhibhūtam + kṣaraḥ",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "अधिभूतम् क्षरः → अधिभूतं क्षरो: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಅಧಿಭೂತಮ್ ಕ್ಷರಃ → ಅಧಿಭೂತಂ ಕ್ಷರೋ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "अधिभूतम् + क्षरः → अधिभूतं क्षरः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಅಧಿಭೂತಮ್ + ಕ್ಷರಃ → ಅಧಿಭೂತಂ ಕ್ಷರಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "क्षरो भावः",
           "joined_iast": "kṣaro bhāvaḥ",
-          "split_dev": "क्षरः भावः",
-          "split_iast": "kṣaraḥ bhāvaḥ",
+          "split_dev": "क्षरः + भावः",
+          "split_iast": "kṣaraḥ + bhāvaḥ",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -2845,36 +2905,36 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "क्षरः भावः → क्षरो भावः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಕ್ಷರಃ ಭಾವಃ → ಕ್ಷರೋ ಭಾವಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "क्षरः + भावः → क्षरो भावः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಕ್ಷರಃ + ಭಾವಃ → ಕ್ಷರೋ ಭಾವಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "पुरुषश्चाधिदैवतम्",
-          "joined_iast": "puruṣaścādhidaivatam",
-          "split_dev": "पुरुषः च अधिदैवतम्",
-          "split_iast": "puruṣaḥ ca adhidaivatam",
+          "joined_dev": "पुरुषश्च",
+          "joined_iast": "puruṣaśca",
+          "split_dev": "पुरुषः + च",
+          "split_iast": "puruṣaḥ + ca",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्ग-सत्व + श्चुत्व-सन्धिः (Visarga → श्)",
-            "kn": "ವಿಸರ್ಗ ಸತ್ವ-ಶ್ಚುತ್ವ ಸಂಧಿ"
+            "kn": "ವಿಸರ್ಗ ಸತ್ವ + ಶ್ಚುತ್ವ ಸಂಧಿ (ವಿಸರ್ಗ → ಶ್)"
           },
           "sutra": {
             "en": "विसर्जनीयस्य सः (8.3.34) + स्तोः श्चुना श्चुः (8.4.40)",
             "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪) + ಸ್ತೋಃ ಶ್ಚುನಾ ಶ್ಚುಃ (೮.೪.೪೦)"
           },
           "rule": {
-            "en": "पुरुषः च अधिदैवतम् → पुरुषश्चाधिदैवतम्: Visarga before च/छ becomes स्, which assimilates to palatal श्. Combined with सवर्णदीर्घ: च + अधिदैवतम् → चाधिदैवतम् (6.1.101).",
-            "kn": "ಪುರುಷಃ ಚ ಅಧಿದೈವತಮ್ → ಪುರುಷಶ್ಚಾಧಿದೈವತಮ್: ಚ/ಛ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗಿ, ತಾಲವ್ಯ ವ್ಯಂಜನದ ಸಂಪರ್ಕದಿಂದ ಶ್ ಆಗುತ್ತದೆ. ಸವರ್ಣದೀರ್ಘದೊಡನೆ: ಚ + ಅಧಿದೈವತಮ್ → ಚಾಧಿದೈವತಮ್ (೬.೧.೧೦೧)."
+            "en": "पुरुषः + च → पुरुषश्च: Visarga before च्/छ् or श् becomes स्, which palatalizes to श्.",
+            "kn": "ಪುರುಷಃ + ಚ → ಪುರುಷಶ್ಚ: ಚ್/ಛ್ ಅಥವಾ ಶ್ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗಿ, ಶ್ಚುತ್ವದಿಂದ ಶ್ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "चाधिदैवतम्",
           "joined_iast": "cādhidaivatam",
-          "split_dev": "च अधिदैवतम्",
-          "split_iast": "ca adhidaivatam",
+          "split_dev": "च + अधिदैवतम्",
+          "split_iast": "ca + adhidaivatam",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -2885,16 +2945,16 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "च अधिदैवतम् → चाधिदैवतम्: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಚ ಅಧಿದೈವತಮ್ → ಚಾಧಿದೈವತಮ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "च + अधिदैवतम् → चाधिदैवतम्: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಚ + ಅಧಿದೈವತಮ್ → ಚಾಧಿದೈವತಮ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "अधियज्ञोऽहम्",
           "joined_iast": "adhiyajño'ham",
-          "split_dev": "अधियज्ञः अहम्",
-          "split_iast": "adhiyajñaḥ aham",
+          "split_dev": "अधियज्ञः + अहम्",
+          "split_iast": "adhiyajñaḥ + aham",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण + पूर्वरूप-सन्धिः (अः + अ → ओऽ)",
@@ -2905,36 +2965,16 @@
             "kn": "ಅತೋ ರೋರಪ್ಲುತಾದಪ್ಲುತೇ (೬.೧.೧೧೩) + ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "अधियज्ञः अहम् → अधियज्ञोऽहम्: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
-            "kn": "ಅಧಿಯಜ್ಞಃ ಅಹಮ್ → ಅಧಿಯಜ್ಞೋಽಹಮ್: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "अहमेवात्र",
-          "joined_iast": "ahamevātra",
-          "split_dev": "अहम् एव अत्र",
-          "split_iast": "aham eva atra",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "अहम् एव अत्र → अहमेवात्र: Final consonant joins the following vowel directly in continuous recitation; no sound changes. Combined with सवर्णदीर्घ: एव + अत्र → एवात्र (6.1.101).",
-            "kn": "ಅಹಮ್ ಏವ ಅತ್ರ → ಅಹಮೇವಾತ್ರ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ. ಸವರ್ಣದೀರ್ಘದೊಡನೆ: ಏವ + ಅತ್ರ → ಏವಾತ್ರ (೬.೧.೧೦೧)."
+            "en": "अधियज्ञः + अहम् → अधियज्ञोऽहम्: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
+            "kn": "ಅಧಿಯಜ್ಞಃ + ಅಹಮ್ → ಅಧಿಯಜ್ಞೋಽಹಮ್: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "एवात्र",
           "joined_iast": "evātra",
-          "split_dev": "एव अत्र",
-          "split_iast": "eva atra",
+          "split_dev": "एव + अत्र",
+          "split_iast": "eva + atra",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -2945,16 +2985,36 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "एव अत्र → एवात्र: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಏವ ಅತ್ರ → ಏವಾತ್ರ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "एव + अत्र → एवात्र: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಏವ + ಅತ್ರ → ಏವಾತ್ರ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "देहभृत्",
-          "joined_iast": "dehabhṛt",
-          "split_dev": "देह + भृ + त्",
-          "split_iast": "deha + bhṛ + t",
+          "joined_dev": "देहभृतां वर",
+          "joined_iast": "dehabhṛtāṃ vara",
+          "split_dev": "देहभृताम् + वर",
+          "split_iast": "dehabhṛtām + vara",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "देहभृताम् + वर → देहभृतां वर: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ದೇಹಭೃತಾಮ್ + ವರ → ದೇಹಭೃತಾಂ ವರ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "भृत्",
+          "joined_iast": "bhṛt",
+          "split_dev": "भृ + तुक्",
+          "split_iast": "bhṛ + tuk",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "तुक्-आगमः (त् Augment)",
@@ -2965,8 +3025,8 @@
             "kn": "ಹ್ರಸ್ವಸ್ಯ ಪಿತಿ ಕೃತಿ ತುಕ್ (೬.೧.೭೧)"
           },
           "rule": {
-            "en": "देह + भृ + त् → देहभृत्: A short vowel root before a पित् kṛt suffix (like क्विप्) takes the augment त् (तुक्).",
-            "kn": "ದೇಹ + ಭೃ + ತ್ → ದೇಹಭೃತ್: ಹ್ರಸ್ವ ಸ್ವರಾಂತ ಧಾತುವಿನ ಮುಂದೆ ಪಿತ್ ಕೃತ್ ಪ್ರತ್ಯಯ (ಕ್ವಿಪ್) ಬಂದರೆ ತ್ (ತುಕ್) ಆಗಮವಾಗುತ್ತದೆ."
+            "en": "भृ + तुक् → भृत्: A short vowel root before a पित् kṛt suffix (like क्विप्) takes the augment त् (तुक्).",
+            "kn": "ಭೃ + ತುಕ್ → ಭೃತ್: ಹ್ರಸ್ವ ಸ್ವರಾಂತ ಧಾತುವಿನ ಮುಂದೆ ಪಿತ್ ಕೃತ್ ಪ್ರತ್ಯಯ (ಕ್ವಿಪ್) ಬಂದರೆ ತ್ (ತುಕ್) ಆಗಮವಾಗುತ್ತದೆ."
           },
           "internal": true
         }
@@ -3679,8 +3739,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "तद्धित-तसिल्-अव्ययम् (Indeclinable in तसिल्)",
-            "kn": "ತದ್ಧಿತ ತಸಿಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
+            "en": "तद्धित-त्रल्-अव्ययम् (Locative Indeclinable in त्रल्)",
+            "kn": "ತದ್ಧಿತ ತ್ರಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
           },
           "stem_or_dhatu": {
             "en": "इदम्",
@@ -3756,70 +3816,10 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "मामेव",
-          "joined_iast": "māmeva",
-          "split_dev": "माम् एव",
-          "split_iast": "mām eva",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "माम् एव → मामेव: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಮಾಮ್ ಏವ → ಮಾಮೇವ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "स्मरन्मुक्त्वा",
-          "joined_iast": "smaranmuktvā",
-          "split_dev": "स्मरन् मुक्त्वा",
-          "split_iast": "smaran muktvā",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "स्मरन् मुक्त्वा → स्मरन्मुक्त्वा: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಸ್ಮರನ್ ಮುಕ್ತ್ವಾ → ಸ್ಮರನ್ಮುಕ್ತ್ವಾ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "यः प्रयाति",
-          "joined_iast": "yaḥ prayāti",
-          "split_dev": "यः प्रयाति",
-          "split_iast": "yaḥ prayāti",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "जिह्वामूलीय / उपध्मानीय / विसर्ग-स्थिति (Visarga before क/ख/प/फ)",
-            "kn": "ವಿಸರ್ಗ ಸ್ಥಿತಿ (ಕ/ಖ/ಪ/ಫ ಮುಂದೆ)"
-          },
-          "sutra": {
-            "en": "कुप्वोः ≍क≍पौ च (8.3.37)",
-            "kn": "ಕುಪ್ವೋಃ ≍ಕ≍ಪೌ ಚ (೮.೩.೩೭)"
-          },
-          "rule": {
-            "en": "यः प्रयाति → यः प्रयाति: Before voiceless velars (क/ख) or labials (प/फ), the visarga remains (or takes jihvāmūlīya/upadhmānīya).",
-            "kn": "ಯಃ ಪ್ರಯಾತಿ → ಯಃ ಪ್ರಯಾತಿ: ಕ/ಖ ಅಥವಾ ಪ/ಫ ಮುಂದೆ ವಿಸರ್ಗವು ಬದಲಾಗದೆ ಉಳಿಯುತ್ತದೆ (ಅಥವಾ ಜಿಹ್ವಾಮೂಲೀಯ/ಉಪಧ್ಮಾನೀಯವಾಗುತ್ತದೆ)."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "स मद्भावं",
-          "joined_iast": "sa madbhāvaṃ",
-          "split_dev": "सः मद्भावम्",
-          "split_iast": "saḥ madbhāvam",
+          "joined_dev": "स मद्भावम्",
+          "joined_iast": "sa madbhāvam",
+          "split_dev": "सः + मद्भावम्",
+          "split_iast": "saḥ + madbhāvam",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "सु-लोप-सन्धिः (Elision of Visarga in सः)",
@@ -3830,36 +3830,36 @@
             "kn": "ಏತತ್ತದೋಃ ಸುಲೋಪೋಽಕೋರನಞ್ಸಮಾಸೇ ಹಲಿ (೬.೧.೧೩೨)"
           },
           "rule": {
-            "en": "सः मद्भावम् → स मद्भावं: The visarga (सु) of सः/एषः is dropped before a consonant. Combined with अनुस्वार: मद्भावम् → मद्भावं before य् (8.3.23).",
-            "kn": "ಸಃ ಮದ್ಭಾವಮ್ → ಸ ಮದ್ಭಾವಂ: ವ್ಯಂಜನದ ಮುಂದೆ ಸಃ/ಏಷಃ ಪದಗಳ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ. ಅನುಸ್ವಾರದೊಡನೆ: ಯ್ ಮುಂದೆ ಮದ್ಭಾವಮ್ → ಮದ್ಭಾವಂ (೮.೩.೨೩)."
+            "en": "सः + मद्भावम् → स मद्भावम्: The visarga (सु) of सः/एषः is dropped before a consonant.",
+            "kn": "ಸಃ + ಮದ್ಭಾವಮ್ → ಸ ಮದ್ಭಾವಮ್: ವ್ಯಂಜನದ ಮುಂದೆ ಸಃ/ಏಷಃ ಪದಗಳ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "मद्भावं याति",
           "joined_iast": "madbhāvaṃ yāti",
-          "split_dev": "मद्भावम् याति",
-          "split_iast": "madbhāvam yāti",
+          "split_dev": "मद्भावम् + याति",
+          "split_iast": "madbhāvam + yāti",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "मद्भावम् याति → मद्भावं याति: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಮದ್ಭಾವಮ್ ಯಾತಿ → ಮದ್ಭಾವಂ ಯಾತಿ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "मद्भावम् + याति → मद्भावं याति: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಮದ್ಭಾವಮ್ + ಯಾತಿ → ಮದ್ಭಾವಂ ಯಾತಿ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "नास्ति",
           "joined_iast": "nāsti",
-          "split_dev": "न अस्ति",
-          "split_iast": "na asti",
+          "split_dev": "न + अस्ति",
+          "split_iast": "na + asti",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -3870,16 +3870,16 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "न अस्ति → नास्ति: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ನ ಅಸ್ತಿ → ನಾಸ್ತಿ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "न + अस्ति → नास्ति: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ನ + ಅಸ್ತಿ → ನಾಸ್ತಿ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "अस्त्यत्र",
           "joined_iast": "astyatra",
-          "split_dev": "अस्ति अत्र",
-          "split_iast": "asti atra",
+          "split_dev": "अस्ति + अत्र",
+          "split_iast": "asti + atra",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -3890,8 +3890,8 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "अस्ति अत्र → अस्त्यत्र: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ಅಸ್ತಿ ಅತ್ರ → ಅಸ್ತ್ಯತ್ರ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "अस्ति + अत्र → अस्त्यत्र: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಅಸ್ತಿ + ಅತ್ರ → ಅಸ್ತ್ಯತ್ರ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
         },
@@ -4662,30 +4662,50 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "यं यं",
-          "joined_iast": "yaṃ yaṃ",
-          "split_dev": "यम् यम्",
-          "split_iast": "yam yam",
+          "joined_dev": "यं यम्",
+          "joined_iast": "yaṃ yam",
+          "split_dev": "यम् + यम्",
+          "split_iast": "yam + yam",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "यम् यम् → यं यं: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಯಮ್ ಯಮ್ → ಯಂ ಯಂ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "यम् + यम् → यं यम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಯಮ್ + ಯಮ್ → ಯಂ ಯಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "यं वा",
+          "joined_iast": "yaṃ vā",
+          "split_dev": "यम् + वा",
+          "split_iast": "yam + vā",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "यम् + वा → यं वा: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಯಮ್ + ವಾ → ಯಂ ವಾ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "वापि",
           "joined_iast": "vāpi",
-          "split_dev": "वा अपि",
-          "split_iast": "vā api",
+          "split_dev": "वा + अपि",
+          "split_iast": "vā + api",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -4696,36 +4716,36 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "वा अपि → वापि: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ವಾ ಅಪಿ → ವಾಪಿ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "वा + अपि → वापि: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ವಾ + ಅಪಿ → ವಾಪಿ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "स्मरन्भावं",
-          "joined_iast": "smaranbhāvaṃ",
-          "split_dev": "स्मरन् भावम्",
-          "split_iast": "smaran bhāvam",
-          "group": "वर्णसम्मेलनम् (Join)",
+          "joined_dev": "भावं त्यजति",
+          "joined_iast": "bhāvaṃ tyajati",
+          "split_dev": "भावम् + त्यजति",
+          "split_iast": "bhāvam + tyajati",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "स्मरन् भावम् → स्मरन्भावं: Final consonant joins the following vowel directly in continuous recitation; no sound changes. Combined with अनुस्वार: भावम् → भावं before त् (8.3.23).",
-            "kn": "ಸ್ಮರನ್ ಭಾವಮ್ → ಸ್ಮರನ್ಭಾವಂ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ. ಅನುಸ್ವಾರದೊಡನೆ: ತ್ ಮುಂದೆ ಭಾವಮ್ → ಭಾವಂ (೮.೩.೨೩)."
+            "en": "भावम् + त्यजति → भावं त्यजति: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಭಾವಮ್ + ತ್ಯಜತಿ → ಭಾವಂ ತ್ಯಜತಿ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "त्यजत्यन्ते",
           "joined_iast": "tyajatyante",
-          "split_dev": "त्यजति अन्ते",
-          "split_iast": "tyajati ante",
+          "split_dev": "त्यजति + अन्ते",
+          "split_iast": "tyajati + ante",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -4736,36 +4756,36 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "त्यजति अन्ते → त्यजत्यन्ते: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ತ್ಯಜತಿ ಅಂತೇ → ತ್ಯಜತ್ಯಂತೇ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "त्यजति + अन्ते → त्यजत्यन्ते: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ತ್ಯಜತಿ + ಅಂತೇ → ತ್ಯಜತ್ಯಂತೇ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "तं तम्",
           "joined_iast": "taṃ tam",
-          "split_dev": "तम् तम्",
-          "split_iast": "tam tam",
+          "split_dev": "तम् + तम्",
+          "split_iast": "tam + tam",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "तम् तम् → तं तम्: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ತಮ್ ತಮ್ → ತಂ ತಮ್: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "तम् + तम् → तं तम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ತಮ್ + ತಮ್ → ತಂ ತಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "एवैति",
           "joined_iast": "evaiti",
-          "split_dev": "एव एति",
-          "split_iast": "eva eti",
+          "split_dev": "एव + एति",
+          "split_iast": "eva + eti",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "वृद्धि-सन्धिः (Vṛddhi)",
@@ -4776,8 +4796,8 @@
             "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
           },
           "rule": {
-            "en": "एव एति → एवैति: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
-            "kn": "ಏವ ಏತಿ → ಏವೈತಿ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
+            "en": "एव + एति → एवैति: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
+            "kn": "ಏವ + ಏತಿ → ಏವೈತಿ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -5413,50 +5433,10 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "तस्मात्सर्वेषु",
-          "joined_iast": "tasmātsarveṣu",
-          "split_dev": "तस्मात् सर्वेषु",
-          "split_iast": "tasmāt sarveṣu",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "तस्मात् सर्वेषु → तस्मात्सर्वेषु: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ತಸ್ಮಾತ್ ಸರ್ವೇಷು → ತಸ್ಮಾತ್ಸರ್ವೇಷು: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "मामनुस्मर",
-          "joined_iast": "māmanusmara",
-          "split_dev": "माम् अनुस्मर",
-          "split_iast": "mām anusmara",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "माम् अनुस्मर → मामनुस्मर: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಮಾಮ್ ಅನುಸ್ಮರ → ಮಾಮನುಸ್ಮರ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "मय्यर्पित",
-          "joined_iast": "mayyarpita",
-          "split_dev": "मयि अर्पित",
-          "split_iast": "mayi arpita",
+          "joined_dev": "मय्यर्पितमनोबुद्धिः",
+          "joined_iast": "mayyarpitamanobuddhiḥ",
+          "split_dev": "मयि + अर्पितमनोबुद्धिः",
+          "split_iast": "mayi + arpitamanobuddhiḥ",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -5467,36 +5447,16 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "मयि अर्पित → मय्यर्पित: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ಮಯಿ ಅರ್ಪಿತ → ಮಯ್ಯರ್ಪಿತ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "मयि + अर्पितमनोबुद्धिः → मय्यर्पितमनोबुद्धिः: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಮಯಿ + ಅರ್ಪಿತಮನೋಬುದ್ಧಿಃ → ಮಯ್ಯರ್ಪಿತಮನೋಬುದ್ಧಿಃ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "अर्पितमनोबुद्धिः",
-          "joined_iast": "arpitamanobuddhiḥ",
-          "split_dev": "अर्पित + मनः + बुद्धिः",
-          "split_iast": "arpita + manaḥ + buddhiḥ",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
-            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
-            "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
-          },
-          "rule": {
-            "en": "अर्पित + मनः + बुद्धिः → अर्पितमनोबुद्धिः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಅರ್ಪಿತ + ಮನಃ + ಬುದ್ಧಿಃ → ಅರ್ಪಿತಮನೋಬುದ್ಧಿಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
-          },
-          "internal": true
-        },
-        {
           "joined_dev": "अर्पितमनोबुद्धिर्माम्",
           "joined_iast": "arpitamanobuddhirmām",
-          "split_dev": "अर्पितमनोबुद्धिः माम्",
-          "split_iast": "arpitamanobuddhiḥ mām",
+          "split_dev": "अर्पितमनोबुद्धिः + माम्",
+          "split_iast": "arpitamanobuddhiḥ + mām",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्ग-रेफ-सन्धिः (Visarga → र्)",
@@ -5507,16 +5467,16 @@
             "kn": "ಸಸಜುಷೋ ರುಃ (೮.೨.೬೬)"
           },
           "rule": {
-            "en": "अर्पितमनोबुद्धिः माम् → अर्पितमनोबुद्धिर्माम्: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
-            "kn": "ಅರ್ಪಿತಮನೋಬುದ್ಧಿಃ ಮಾಮ್ → ಅರ್ಪಿತಮನೋಬುದ್ಧಿರ್ಮಾಮ್: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
+            "en": "अर्पितमनोबुद्धिः + माम् → अर्पितमनोबुद्धिर्माम्: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
+            "kn": "ಅರ್ಪಿತಮನೋಬುದ್ಧಿಃ + ಮಾಮ್ → ಅರ್ಪಿತಮನೋಬುದ್ಧಿರ್ಮಾಮ್: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "मामेवैष्यसि",
-          "joined_iast": "māmevaiṣyasi",
-          "split_dev": "माम् एव एष्यसि",
-          "split_iast": "mām eva eṣyasi",
+          "joined_dev": "एवैष्यसि",
+          "joined_iast": "evaiṣyasi",
+          "split_dev": "एव + एष्यसि",
+          "split_iast": "eva + eṣyasi",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "वृद्धि-सन्धिः (Vṛddhi)",
@@ -5527,16 +5487,16 @@
             "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
           },
           "rule": {
-            "en": "माम् एव एष्यसि → मामेवैष्यसि: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ. Combined with वर्णसम्मेलन: माम् + एव → मामेव; एव + एष्यसि → एवैष्यसि (6.1.88).",
-            "kn": "ಮಾಮ್ ಏವ ಏಷ್ಯಸಿ → ಮಾಮೇವೈಷ್ಯಸಿ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ. ವರ್ಣಸಮ್ಮೇಳನದೊಡನೆ: ಮಾಮ್ + ಏವ → ಮಾಮೇವ; ಏವ + ಏಷ್ಯಸಿ → ಏವೈಷ್ಯಸಿ (೬.೧.೮೮)."
+            "en": "एव + एष्यसि → एवैष्यसि: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
+            "kn": "ಏವ + ಏಷ್ಯಸಿ → ಏವೈಷ್ಯಸಿ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "एष्यस्यसंशयः",
           "joined_iast": "eṣyasyasaṃśayaḥ",
-          "split_dev": "एष्यसि असंशयः",
-          "split_iast": "eṣyasi asaṃśayaḥ",
+          "split_dev": "एष्यसि + असंशयः",
+          "split_iast": "eṣyasi + asaṃśayaḥ",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -5547,10 +5507,30 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "एष्यसि असंशयः → एष्यस्यसंशयः: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ಏಷ್ಯಸಿ ಅಸಂಶಯಃ → ಏಷ್ಯಸ್ಯಸಂಶಯಃ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "एष्यसि + असंशयः → एष्यस्यसंशयः: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಏಷ್ಯಸಿ + ಅಸಂಶಯಃ → ಏಷ್ಯಸ್ಯಸಂಶಯಃ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
+        },
+        {
+          "joined_dev": "मनोबुद्धिः",
+          "joined_iast": "manobuddhiḥ",
+          "split_dev": "मनः + बुद्धिः",
+          "split_iast": "manaḥ + buddhiḥ",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
+            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
+            "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
+          },
+          "rule": {
+            "en": "मनः + बुद्धिः → मनोबुद्धिः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಮನಃ + ಬುದ್ಧಿಃ → ಮನೋಬುದ್ಧಿಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+          },
+          "internal": true
         }
       ],
       "samasas": [
@@ -6049,8 +6029,8 @@
         {
           "joined_dev": "नान्यगामिना",
           "joined_iast": "nānyagāminā",
-          "split_dev": "न अन्यगामिना",
-          "split_iast": "na anyagāminā",
+          "split_dev": "न + अन्यगामिना",
+          "split_iast": "na + anyagāminā",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -6061,16 +6041,76 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "न अन्यगामिना → नान्यगामिना: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ನ ಅನ್ಯಗಾಮಿನಾ → ನಾನ್ಯಗಾಮಿನಾ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "न + अन्यगामिना → नान्यगामिना: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ನ + ಅನ್ಯಗಾಮಿನಾ → ನಾನ್ಯಗಾಮಿನಾ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "परमं पुरुषम्",
+          "joined_iast": "paramaṃ puruṣam",
+          "split_dev": "परमम् + पुरुषम्",
+          "split_iast": "paramam + puruṣam",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "परमम् + पुरुषम् → परमं पुरुषम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪರಮಮ್ + ಪುರುಷಮ್ → ಪರಮಂ ಪುರುಷಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "पुरुषं दिव्यम्",
+          "joined_iast": "puruṣaṃ divyam",
+          "split_dev": "पुरुषम् + दिव्यम्",
+          "split_iast": "puruṣam + divyam",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "पुरुषम् + दिव्यम् → पुरुषं दिव्यम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪುರುಷಮ್ + ದಿವ್ಯಮ್ → ಪುರುಷಂ ದಿವ್ಯಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "दिव्यं याति",
+          "joined_iast": "divyaṃ yāti",
+          "split_dev": "दिव्यम् + याति",
+          "split_iast": "divyam + yāti",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "दिव्यम् + याति → दिव्यं याति: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ದಿವ್ಯಮ್ + ಯಾತಿ → ದಿವ್ಯಂ ಯಾತಿ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "पार्थानुचिन्तयन्",
           "joined_iast": "pārthānucintayan",
-          "split_dev": "पार्थ अनुचिन्तयन्",
-          "split_iast": "pārtha anucintayan",
+          "split_dev": "पार्थ + अनुचिन्तयन्",
+          "split_iast": "pārtha + anucintayan",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -6081,30 +6121,10 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "पार्थ अनुचिन्तयन् → पार्थानुचिन्तयन्: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಪಾರ್ಥ ಅನುಚಿಂತಯನ್ → ಪಾರ್ಥಾನುಚಿಂತಯನ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "पार्थ + अनुचिन्तयन् → पार्थानुचिन्तयन्: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಪಾರ್ಥ + ಅನುಚಿಂತಯನ್ → ಪಾರ್ಥಾನುಚಿಂತಯನ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
-        },
-        {
-          "joined_dev": "अभ्यासयोगयुक्तेन",
-          "joined_iast": "abhyāsayogayuktena",
-          "split_dev": "अभ्यास + योग + युक्तेन",
-          "split_iast": "abhyāsa + yoga + yuktena",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "अभ्यास + योग + युक्तेन → अभ्यासयोगयुक्तेन: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಅಭ್ಯಾಸ + ಯೋಗ + ಯುಕ್ತೇನ → ಅಭ್ಯಾಸಯೋಗಯುಕ್ತೇನ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": true
         }
       ],
       "samasas": [
@@ -6727,10 +6747,30 @@
       ],
       "sandhis": [
         {
+          "joined_dev": "कविं पुराणम्",
+          "joined_iast": "kaviṃ purāṇam",
+          "split_dev": "कविम् + पुराणम्",
+          "split_iast": "kavim + purāṇam",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "कविम् + पुराणम् → कविं पुराणम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಕವಿಮ್ + ಪುರಾಣಮ್ → ಕವಿಂ ಪುರಾಣಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
           "joined_dev": "अणोरणीयांसम्",
           "joined_iast": "aṇoraṇīyāṃsam",
-          "split_dev": "अणोः अणीयांसम्",
-          "split_iast": "aṇoḥ aṇīyāṃsam",
+          "split_dev": "अणोः + अणीयांसम्",
+          "split_iast": "aṇoḥ + aṇīyāṃsam",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्ग-रेफ-सन्धिः (Visarga → र्)",
@@ -6741,16 +6781,16 @@
             "kn": "ಸಸಜುಷೋ ರುಃ (೮.೨.೬೬)"
           },
           "rule": {
-            "en": "अणोः अणीयांसम् → अणोरणीयांसम्: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
-            "kn": "ಅಣೋಃ ಅಣೀಯಾಂಸಮ್ → ಅಣೋರಣೀಯಾಂಸಮ್: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
+            "en": "अणोः + अणीयांसम् → अणोरणीयांसम्: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
+            "kn": "ಅಣೋಃ + ಅಣೀಯಾಂಸಮ್ → ಅಣೋರಣೀಯಾಂಸಮ್: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "अनुस्मरेद्यः",
           "joined_iast": "anusmaredyaḥ",
-          "split_dev": "अनुस्मरेत् यः",
-          "split_iast": "anusmaret yaḥ",
+          "split_dev": "अनुस्मरेत् + यः",
+          "split_iast": "anusmaret + yaḥ",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "जश्त्व-सन्धिः (Voicing)",
@@ -6761,8 +6801,28 @@
             "kn": "ಝಲಾಂ ಜಶೋಽಂತೇ (೮.೨.೩೯) + ಝಲಾಂ ಜಶ್ ಝಶಿ (೮.೪.೫೩)"
           },
           "rule": {
-            "en": "अनुस्मरेत् यः → अनुस्मरेद्यः: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
-            "kn": "ಅನುಸ್ಮರೇತ್ ಯಃ → ಅನುಸ್ಮರೇದ್ಯಃ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
+            "en": "अनुस्मरेत् + यः → अनुस्मरेद्यः: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
+            "kn": "ಅನುಸ್ಮರೇತ್ + ಯಃ → ಅನುಸ್ಮರೇದ್ಯಃ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "आदित्यवर्णं तमसः",
+          "joined_iast": "ādityavarṇaṃ tamasaḥ",
+          "split_dev": "आदित्यवर्णम् + तमसः",
+          "split_iast": "ādityavarṇam + tamasaḥ",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "आदित्यवर्णम् + तमसः → आदित्यवर्णं तमसः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಆದಿತ್ಯವರ್ಣಮ್ + ತಮಸಃ → ಆದಿತ್ಯವರ್ಣಂ ತಮಸಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -7331,7 +7391,7 @@
           "category": "avyaya",
           "subcategory": {
             "en": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
-            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಉಪಸರ್ಗಸಹಿತ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ)"
+            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಪೂರ್ವಕಾಲಿಕ)"
           },
           "stem_or_dhatu": {
             "en": "√विश्",
@@ -7664,8 +7724,8 @@
         {
           "joined_dev": "मनसाचलेन",
           "joined_iast": "manasācalena",
-          "split_dev": "मनसा अचलेन",
-          "split_iast": "manasā acalena",
+          "split_dev": "मनसा + अचलेन",
+          "split_iast": "manasā + acalena",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -7676,16 +7736,16 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "मनसा अचलेन → मनसाचलेन: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಮನಸಾ ಅಚಲೇನ → ಮನಸಾಚಲೇನ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "मनसा + अचलेन → मनसाचलेन: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಮನಸಾ + ಅಚಲೇನ → ಮನಸಾಚಲೇನ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "युक्तो योगबलेन",
           "joined_iast": "yukto yogabalena",
-          "split_dev": "युक्तः योगबलेन",
-          "split_iast": "yuktaḥ yogabalena",
+          "split_dev": "युक्तः + योगबलेन",
+          "split_iast": "yuktaḥ + yogabalena",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -7696,16 +7756,16 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "युक्तः योगबलेन → युक्तो योगबलेन: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಯುಕ್ತಃ ಯೋಗಬಲೇನ → ಯುಕ್ತೋ ಯೋಗಬಲೇನ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "युक्तः + योगबलेन → युक्तो योगबलेन: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಯುಕ್ತಃ + ಯೋಗಬಲೇನ → ಯುಕ್ತೋ ಯೋಗಬಲೇನ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "चैव",
           "joined_iast": "caiva",
-          "split_dev": "च एव",
-          "split_iast": "ca eva",
+          "split_dev": "च + एव",
+          "split_iast": "ca + eva",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "वृद्धि-सन्धिः (Vṛddhi)",
@@ -7716,16 +7776,16 @@
             "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
           },
           "rule": {
-            "en": "च एव → चैव: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
-            "kn": "ಚ ಏವ → ಚೈವ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
+            "en": "च + एव → चैव: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
+            "kn": "ಚ + ಏವ → ಚೈವ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "भ्रुवोर्मध्ये",
           "joined_iast": "bhruvormadhye",
-          "split_dev": "भ्रुवोः मध्ये",
-          "split_iast": "bhruvoḥ madhye",
+          "split_dev": "भ्रुवोः + मध्ये",
+          "split_iast": "bhruvoḥ + madhye",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्ग-रेफ-सन्धिः (Visarga → र्)",
@@ -7736,16 +7796,16 @@
             "kn": "ಸಸಜುಷೋ ರುಃ (೮.೨.೬೬)"
           },
           "rule": {
-            "en": "भ्रुवोः मध्ये → भ्रुवोर्मध्ये: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
-            "kn": "ಭ್ರುವೋಃ ಮಧ್ಯೇ → ಭ್ರುವೋರ್ಮಧ್ಯೇ: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
+            "en": "भ्रुवोः + मध्ये → भ्रुवोर्मध्ये: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
+            "kn": "ಭ್ರುವೋಃ + ಮಧ್ಯೇ → ಭ್ರುವೋರ್ಮಧ್ಯೇ: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "सम्यक्स",
-          "joined_iast": "samyaksa",
-          "split_dev": "सम्यक् सः",
-          "split_iast": "samyak saḥ",
+          "joined_dev": "स तम्",
+          "joined_iast": "sa tam",
+          "split_dev": "सः + तम्",
+          "split_iast": "saḥ + tam",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "सु-लोप-सन्धिः (Elision of Visarga in सः)",
@@ -7756,8 +7816,48 @@
             "kn": "ಏತತ್ತದೋಃ ಸುಲೋಪೋಽಕೋರನಞ್ಸಮಾಸೇ ಹಲಿ (೬.೧.೧೩೨)"
           },
           "rule": {
-            "en": "सम्यक् सः → सम्यक्स: The visarga (सु) of सः/एषः is dropped before a consonant. Combined with वर्णसम्मेलन: सम्यक् + सः → सम्यक्सः, then सु-लोप (6.1.132) → सम्यक्स तं.",
-            "kn": "ಸಮ್ಯಕ್ ಸಃ → ಸಮ್ಯಕ್ಸ: ವ್ಯಂಜನದ ಮುಂದೆ ಸಃ/ಏಷಃ ಪದಗಳ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ. ವರ್ಣಸಮ್ಮೇಳನ ಹಾಗೂ ಸು-ಲೋಪ (೬.೧.೧೩೨): ಸಮ್ಯಕ್ + ಸಃ → ಸಮ್ಯಕ್ಸ ತಂ."
+            "en": "सः + तम् → स तम्: The visarga (सु) of सः/एषः is dropped before a consonant.",
+            "kn": "ಸಃ + ತಮ್ → ಸ ತಮ್: ವ್ಯಂಜನದ ಮುಂದೆ ಸಃ/ಏಷಃ ಪದಗಳ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "तं परम्",
+          "joined_iast": "taṃ param",
+          "split_dev": "तम् + परम्",
+          "split_iast": "tam + param",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "तम् + परम् → तं परम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ತಮ್ + ಪರಮ್ → ತಂ ಪರಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "परं पुरुषम्",
+          "joined_iast": "paraṃ puruṣam",
+          "split_dev": "परम् + पुरुषम्",
+          "split_iast": "param + puruṣam",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "परम् + पुरुषम् → परं पुरुषम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪರಮ್ + ಪುರುಷಮ್ → ಪರಂ ಪುರುಷಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -8602,10 +8702,10 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "यदक्षरं",
-          "joined_iast": "yadakṣaraṃ",
-          "split_dev": "यत् अक्षरम्",
-          "split_iast": "yat akṣaram",
+          "joined_dev": "यदक्षरम्",
+          "joined_iast": "yadakṣaram",
+          "split_dev": "यत् + अक्षरम्",
+          "split_iast": "yat + akṣaram",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "जश्त्व-सन्धिः (Voicing)",
@@ -8616,16 +8716,36 @@
             "kn": "ಝಲಾಂ ಜಶೋಽಂತೇ (೮.೨.೩೯) + ಝಲಾಂ ಜಶ್ ಝಶಿ (೮.೪.೫೩)"
           },
           "rule": {
-            "en": "यत् अक्षरम् → यदक्षरं: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
-            "kn": "ಯತ್ ಅಕ್ಷರಮ್ → ಯದಕ್ಷರಂ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
+            "en": "यत् + अक्षरम् → यदक्षरम्: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
+            "kn": "ಯತ್ + ಅಕ್ಷರಮ್ → ಯದಕ್ಷರಮ್: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "अक्षरं वेदविदः",
+          "joined_iast": "akṣaraṃ vedavidaḥ",
+          "split_dev": "अक्षरम् + वेदविदः",
+          "split_iast": "akṣaram + vedavidaḥ",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "अक्षरम् + वेदविदः → अक्षरं वेदविदः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಅಕ್ಷರಮ್ + ವೇದವಿದಃ → ಅಕ್ಷರಂ ವೇದವಿದಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "वेदविदो वदन्ति",
           "joined_iast": "vedavido vadanti",
-          "split_dev": "वेदविदः वदन्ति",
-          "split_iast": "vedavidaḥ vadanti",
+          "split_dev": "वेदविदः + वदन्ति",
+          "split_iast": "vedavidaḥ + vadanti",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -8636,16 +8756,16 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "वेदविदः वदन्ति → वेदविदो वदन्ति: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ವೇದವಿದಃ ವದಂತಿ → ವೇದವಿದೋ ವದಂತಿ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "वेदविदः + वदन्ति → वेदविदो वदन्ति: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ವೇದವಿದಃ + ವದಂತಿ → ವೇದವಿದೋ ವದಂತಿ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "यद्यतयो",
-          "joined_iast": "yadyatayo",
-          "split_dev": "यत् यतयः",
-          "split_iast": "yat yatayaḥ",
+          "joined_dev": "यद्यतयः",
+          "joined_iast": "yadyatayaḥ",
+          "split_dev": "यत् + यतयः",
+          "split_iast": "yat + yatayaḥ",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "जश्त्व-सन्धिः (Voicing)",
@@ -8656,16 +8776,16 @@
             "kn": "ಝಲಾಂ ಜಶೋಽಂತೇ (೮.೨.೩೯) + ಝಲಾಂ ಜಶ್ ಝಶಿ (೮.೪.೫೩)"
           },
           "rule": {
-            "en": "यत् यतयः → यद्यतयो: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant. Combined with उत्व-गुण: यतयः + वीतरागाः → यतयो वीतरागाः (6.1.114).",
-            "kn": "ಯತ್ ಯತಯಃ → ಯದ್ಯತಯೋ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ. ಉತ್ವ-ಗುಣದೊಡನೆ: ಯತಯಃ + ವೀತರಾಗಾಃ → ಯತಯೋ ವೀತರಾಗಾಃ (೬.೧.೧೧೪)."
+            "en": "यत् + यतयः → यद्यतयः: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
+            "kn": "ಯತ್ + ಯತಯಃ → ಯದ್ಯತಯಃ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "यतयो वीतरागाः",
           "joined_iast": "yatayo vītarāgāḥ",
-          "split_dev": "यतयः वीतरागाः",
-          "split_iast": "yatayaḥ vītarāgāḥ",
+          "split_dev": "यतयः + वीतरागाः",
+          "split_iast": "yatayaḥ + vītarāgāḥ",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -8676,16 +8796,16 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "यतयः वीतरागाः → यतयो वीतरागाः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಯತಯಃ ವೀತರಾಗಾಃ → ಯತಯೋ ವೀತರಾಗಾಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "यतयः + वीतरागाः → यतयो वीतरागाः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಯತಯಃ + ವೀತರಾಗಾಃ → ಯತಯೋ ವೀತರಾಗಾಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "यदिच्छन्तो",
-          "joined_iast": "yadicchanto",
-          "split_dev": "यत् इच्छन्तः",
-          "split_iast": "yat icchantaḥ",
+          "joined_dev": "यदिच्छन्तः",
+          "joined_iast": "yadicchantaḥ",
+          "split_dev": "यत् + इच्छन्तः",
+          "split_iast": "yat + icchantaḥ",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "जश्त्व-सन्धिः (Voicing)",
@@ -8696,16 +8816,16 @@
             "kn": "ಝಲಾಂ ಜಶೋಽಂತೇ (೮.೨.೩೯) + ಝಲಾಂ ಜಶ್ ಝಶಿ (೮.೪.೫೩)"
           },
           "rule": {
-            "en": "यत् इच्छन्तः → यदिच्छन्तो: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant. Combined with उत्व-गुण: इच्छन्तः + ब्रह्मचर्यम् → इच्छन्तो ब्रह्मचर्यम् (6.1.114).",
-            "kn": "ಯತ್ ಇಚ್ಛಂತಃ → ಯದಿಚ್ಛಂತೋ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ. ಉತ್ವ-ಗುಣದೊಡನೆ: ಇಚ್ಛಂತಃ + ಬ್ರಹ್ಮಚರ್ಯಮ್ → ಇಚ್ಛಂತೋ ಬ್ರಹ್ಮಚರ್ಯಮ್ (೬.೧.೧೧೪)."
+            "en": "यत् + इच्छन्तः → यदिच्छन्तः: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
+            "kn": "ಯತ್ + ಇಚ್ಛಂತಃ → ಯದಿಚ್ಛಂತಃ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "इच्छन्तो ब्रह्मचर्यं",
-          "joined_iast": "icchanto brahmacaryaṃ",
-          "split_dev": "इच्छन्तः ब्रह्मचर्यम्",
-          "split_iast": "icchantaḥ brahmacaryam",
+          "joined_dev": "इच्छन्तो ब्रह्मचर्यम्",
+          "joined_iast": "icchanto brahmacaryam",
+          "split_dev": "इच्छन्तः + ब्रह्मचर्यम्",
+          "split_iast": "icchantaḥ + brahmacaryam",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -8716,28 +8836,48 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "इच्छन्तः ब्रह्मचर्यम् → इच्छन्तो ब्रह्मचर्यं: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಇಚ್ಛಂತಃ ಬ್ರಹ್ಮಚರ್ಯಮ್ → ಇಚ್ಛಂತೋ ಬ್ರಹ್ಮಚರ್ಯಂ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "इच्छन्तः + ब्रह्मचर्यम् → इच्छन्तो ब्रह्मचर्यम्: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಇಚ್ಛಂತಃ + ಬ್ರಹ್ಮಚರ್ಯಮ್ → ಇಚ್ಛಂತೋ ಬ್ರಹ್ಮಚರ್ಯಮ್: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "तत्ते",
-          "joined_iast": "tatte",
-          "split_dev": "तत् ते",
-          "split_iast": "tat te",
-          "group": "वर्णसम्मेलनम् (Join)",
+          "joined_dev": "ब्रह्मचर्यं चरन्ति",
+          "joined_iast": "brahmacaryaṃ caranti",
+          "split_dev": "ब्रह्मचर्यम् + चरन्ति",
+          "split_iast": "brahmacaryam + caranti",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "तत् ते → तत्ते: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ತತ್ ತೇ → ತತ್ತೇ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
+            "en": "ब्रह्मचर्यम् + चरन्ति → ब्रह्मचर्यं चरन्ति: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಬ್ರಹ್ಮಚರ್ಯಮ್ + ಚರಂತಿ → ಬ್ರಹ್ಮಚರ್ಯಂ ಚರಂತಿ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "पदं सङ्ग्रहेण",
+          "joined_iast": "padaṃ saṅgraheṇa",
+          "split_dev": "पदम् + सङ्ग्रहेण",
+          "split_iast": "padam + saṅgraheṇa",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "पदम् + सङ्ग्रहेण → पदं सङ्ग्रहेण: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪದಮ್ + ಸಂಗ್ರಹೇಣ → ಪದಂ ಸಂಗ್ರಹೇಣ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -8914,7 +9054,7 @@
           "category": "avyaya",
           "subcategory": {
             "en": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
-            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಉಪಸರ್ಗಸಹಿತ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ)"
+            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಪೂರ್ವಕಾಲಿಕ)"
           },
           "stem_or_dhatu": {
             "en": "√यम्",
@@ -9040,7 +9180,7 @@
           "category": "avyaya",
           "subcategory": {
             "en": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
-            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಉಪಸರ್ಗಸಹಿತ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ)"
+            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಪೂರ್ವಕಾಲಿಕ)"
           },
           "stem_or_dhatu": {
             "en": "√रुध्",
@@ -9166,7 +9306,7 @@
           "category": "avyaya",
           "subcategory": {
             "en": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
-            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಉಪಸರ್ಗಸಹಿತ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ)"
+            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಪೂರ್ವಕಾಲಿಕ)"
           },
           "stem_or_dhatu": {
             "en": "√धा",
@@ -9370,8 +9510,8 @@
         {
           "joined_dev": "मनो हृदि",
           "joined_iast": "mano hṛdi",
-          "split_dev": "मनः हृदि",
-          "split_iast": "manaḥ hṛdi",
+          "split_dev": "मनः + हृदि",
+          "split_iast": "manaḥ + hṛdi",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -9382,16 +9522,16 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "मनः हृदि → मनो हृदि: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಮನಃ ಹೃದಿ → ಮನೋ ಹೃದಿ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "मनः + हृदि → मनो हृदि: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಮನಃ + ಹೃದಿ → ಮನೋ ಹೃದಿ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "मूर्ध्न्याधाय",
           "joined_iast": "mūrdhnyādhāya",
-          "split_dev": "मूर्ध्नि आधाय",
-          "split_iast": "mūrdhni ādhāya",
+          "split_dev": "मूर्ध्नि + आधाय",
+          "split_iast": "mūrdhni + ādhāya",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -9402,16 +9542,16 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "मूर्ध्नि आधाय → मूर्ध्न्याधाय: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ಮೂರ್ಧ್ನಿ ಆಧಾಯ → ಮೂರ್ಧ್ನ್ಯಾಧಾಯ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "मूर्ध्नि + आधाय → मूर्ध्न्याधाय: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಮೂರ್ಧ್ನಿ + ಆಧಾಯ → ಮೂರ್ಧ್ನ್ಯಾಧಾಯ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "आधायात्मनः",
           "joined_iast": "ādhāyātmanaḥ",
-          "split_dev": "आधाय आत्मनः",
-          "split_iast": "ādhāya ātmanaḥ",
+          "split_dev": "आधाय + आत्मनः",
+          "split_iast": "ādhāya + ātmanaḥ",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -9422,16 +9562,16 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "आधाय आत्मनः → आधायात्मनः: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಆಧಾಯ ಆತ್ಮನಃ → ಆಧಾಯಾತ್ಮನಃ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "आधाय + आत्मनः → आधायात्मनः: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಆಧಾಯ + ಆತ್ಮನಃ → ಆಧಾಯಾತ್ಮನಃ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "आस्थितो योगधारणाम्",
           "joined_iast": "āsthito yogadhāraṇām",
-          "split_dev": "आस्थितः योगधारणाम्",
-          "split_iast": "āsthitaḥ yogadhāraṇām",
+          "split_dev": "आस्थितः + योगधारणाम्",
+          "split_iast": "āsthitaḥ + yogadhāraṇām",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -9442,8 +9582,8 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "आस्थितः योगधारणाम् → आस्थितो योगधारणाम्: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಆಸ್ಥಿತಃ ಯೋಗಧಾರಣಾಮ್ → ಆಸ್ಥಿತೋ ಯೋಗಧಾರಣಾಮ್: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "आस्थितः + योगधारणाम् → आस्थितो योगधारणाम्: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಆಸ್ಥಿತಃ + ಯೋಗಧಾರಣಾಮ್ → ಆಸ್ಥಿತೋ ಯೋಗಧಾರಣಾಮ್: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         }
@@ -10159,10 +10299,10 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "ओमित्येकाक्षरं",
-          "joined_iast": "omityekākṣaraṃ",
-          "split_dev": "ओम् इति एकाक्षरम्",
-          "split_iast": "om iti ekākṣaram",
+          "joined_dev": "इत्येकाक्षरम्",
+          "joined_iast": "ityekākṣaram",
+          "split_dev": "इति + एकाक्षरम्",
+          "split_iast": "iti + ekākṣaram",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -10173,8 +10313,88 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "ओम् इति एकाक्षरम् → ओमित्येकाक्षरं: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively. Combined with वर्णसम्मेलन (ओम् + इति → ओमिति) and यण्-सन्धि (इति + एकाक्षरम् → इत्येकाक्षरम्, 6.1.77).",
-            "kn": "ಓಮ್ ಇತಿ ಏಕಾಕ್ಷರಮ್ → ಓಮಿತ್ಯೇಕಾಕ್ಷರಂ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ. ವರ್ಣಸಮ್ಮೇಳನ (ಓಮ್ + ಇತಿ → ಓಮಿತಿ) ಮತ್ತು ಯಣ್ ಸಂಧಿ (ಇತಿ + ಏಕಾಕ್ಷರಮ್ → ಇತ್ಯೇಕಾಕ್ಷರಮ್, ೬.೧.೭೭)."
+            "en": "इति + एकाक्षरम् → इत्येकाक्षरम्: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಇತಿ + ಏಕಾಕ್ಷರಮ್ → ಇತ್ಯೇಕಾಕ್ಷರಮ್: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "एकाक्षरं ब्रह्म",
+          "joined_iast": "ekākṣaraṃ brahma",
+          "split_dev": "एकाक्षरम् + ब्रह्म",
+          "split_iast": "ekākṣaram + brahma",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "एकाक्षरम् + ब्रह्म → एकाक्षरं ब्रह्म: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಏಕಾಕ್ಷರಮ್ + ಬ್ರಹ್ಮ → ಏಕಾಕ್ಷರಂ ಬ್ರಹ್ಮ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "देहं सः",
+          "joined_iast": "dehaṃ saḥ",
+          "split_dev": "देहम् + सः",
+          "split_iast": "deham + saḥ",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "देहम् + सः → देहं सः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ದೇಹಮ್ + ಸಃ → ದೇಹಂ ಸಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "स याति",
+          "joined_iast": "sa yāti",
+          "split_dev": "सः + याति",
+          "split_iast": "saḥ + yāti",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "सु-लोप-सन्धिः (Elision of Visarga in सः)",
+            "kn": "ಸು-ಲೋಪ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "एतत्तदोः सुलोपोऽकोरनञ्समासे हलि (6.1.132)",
+            "kn": "ಏತತ್ತದೋಃ ಸುಲೋಪೋಽಕೋರನಞ್ಸಮಾಸೇ ಹಲಿ (೬.೧.೧೩೨)"
+          },
+          "rule": {
+            "en": "सः + याति → स याति: The visarga (सु) of सः/एषः is dropped before a consonant.",
+            "kn": "ಸಃ + ಯಾತಿ → ಸ ಯಾತಿ: ವ್ಯಂಜನದ ಮುಂದೆ ಸಃ/ಏಷಃ ಪದಗಳ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "परमां गतिम्",
+          "joined_iast": "paramāṃ gatim",
+          "split_dev": "परमाम् + गतिम्",
+          "split_iast": "paramām + gatim",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "परमाम् + गतिम् → परमां गतिम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪರಮಾಮ್ + ಗತಿಮ್ → ಪರಮಾಂ ಗತಿಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -10217,106 +10437,6 @@
             "kn": "ವಿ + ಆಹರನ್ → ವ್ಯಾಹರನ್: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": true
-        },
-        {
-          "joined_dev": "व्याहरन्मामनुस्मरन्",
-          "joined_iast": "vyāharanmāmanusmaran",
-          "split_dev": "व्याहरन् माम् अनुस्मरन्",
-          "split_iast": "vyāharan mām anusmaran",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "व्याहरन् माम् अनुस्मरन् → व्याहरन्मामनुस्मरन्: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ವ್ಯಾಹರನ್ ಮಾಮ್ ಅನುಸ್ಮರನ್ → ವ್ಯಾಹರನ್ಮಾಮನುಸ್ಮರನ್: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "यः प्रयाति",
-          "joined_iast": "yaḥ prayāti",
-          "split_dev": "यः प्रयाति",
-          "split_iast": "yaḥ prayāti",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "जिह्वामूलीय / उपध्मानीय / विसर्ग-स्थिति (Visarga before क/ख/प/फ)",
-            "kn": "ವಿಸರ್ಗ ಸ್ಥಿತಿ (ಕ/ಖ/ಪ/ಫ ಮುಂದೆ)"
-          },
-          "sutra": {
-            "en": "कुप्वोः ≍क≍पौ च (8.3.37)",
-            "kn": "ಕುಪ್ವೋಃ ≍ಕ≍ಪೌ ಚ (೮.೩.೩೭)"
-          },
-          "rule": {
-            "en": "यः प्रयाति → यः प्रयाति: Before voiceless velars (क/ख) or labials (प/फ), the visarga remains (or takes jihvāmūlīya/upadhmānīya).",
-            "kn": "ಯಃ ಪ್ರಯಾತಿ → ಯಃ ಪ್ರಯಾತಿ: ಕ/ಖ ಅಥವಾ ಪ/ಫ ಮುಂದೆ ವಿಸರ್ಗವು ಬದಲಾಗದೆ ಉಳಿಯುತ್ತದೆ (ಅಥವಾ ಜಿಹ್ವಾಮೂಲೀಯ/ಉಪಧ್ಮಾನೀಯವಾಗುತ್ತದೆ)."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "त्यजन्देहं",
-          "joined_iast": "tyajandehaṃ",
-          "split_dev": "त्यजन् देहम्",
-          "split_iast": "tyajan deham",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "त्यजन् देहम् → त्यजन्देहं: Final consonant joins the following vowel directly in continuous recitation; no sound changes. Combined with अनुस्वार: देहम् → देहं before स् (8.3.23).",
-            "kn": "ತ್ಯಜನ್ ದೇಹಮ್ → ತ್ಯಜಂದೇಹಂ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ. ಅನುಸ್ವಾರದೊಡನೆ: ಸ್ ಮುಂದೆ ದೇಹಮ್ → ದೇಹಂ (೮.೩.೨೩)."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "स याति",
-          "joined_iast": "sa yāti",
-          "split_dev": "सः याति",
-          "split_iast": "saḥ yāti",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "सु-लोप-सन्धिः (Elision of Visarga in सः)",
-            "kn": "ಸು-ಲೋಪ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "एतत्तदोः सुलोपोऽकोरनञ्समासे हलि (6.1.132)",
-            "kn": "ಏತತ್ತದೋಃ ಸುಲೋಪೋಽಕೋರನಞ್ಸಮಾಸೇ ಹಲಿ (೬.೧.೧೩೨)"
-          },
-          "rule": {
-            "en": "सः याति → स याति: The visarga (सु) of सः/एषः is dropped before a consonant.",
-            "kn": "ಸಃ ಯಾತಿ → ಸ ಯಾತಿ: ವ್ಯಂಜನದ ಮುಂದೆ ಸಃ/ಏಷಃ ಪದಗಳ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "परमां गतिम्",
-          "joined_iast": "paramāṃ gatim",
-          "split_dev": "परमाम् गतिम्",
-          "split_iast": "paramām gatim",
-          "group": "व्यञ्जनसन्धिः (Vyañjana)",
-          "type": {
-            "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "मोऽनुस्वारः (8.3.23)",
-            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
-          },
-          "rule": {
-            "en": "परमाम् गतिम् → परमां गतिम्: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಪರಮಾಮ್ ಗತಿಮ್ → ಪರಮಾಂ ಗತಿಮ್: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
         }
       ],
       "samasas": [
@@ -10880,30 +11000,30 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "सततं यो",
-          "joined_iast": "satataṃ yo",
-          "split_dev": "सततम् यः",
-          "split_iast": "satatam yaḥ",
+          "joined_dev": "सततं यः",
+          "joined_iast": "satataṃ yaḥ",
+          "split_dev": "सततम् + यः",
+          "split_iast": "satatam + yaḥ",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "सततम् यः → सततं यो: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಸತತಮ್ ಯಃ → ಸತತಂ ಯೋ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "सततम् + यः → सततं यः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಸತತಮ್ + ಯಃ → ಸತತಂ ಯಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "यो मां",
-          "joined_iast": "yo māṃ",
-          "split_dev": "यः माम्",
-          "split_iast": "yaḥ mām",
+          "joined_dev": "यो माम्",
+          "joined_iast": "yo mām",
+          "split_dev": "यः + माम्",
+          "split_iast": "yaḥ + mām",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -10914,16 +11034,36 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "यः माम् → यो मां: Final अः before a voiced consonant becomes उ, then अ + उ → ओ. Combined with अनुस्वार: माम् → मां before स् (8.3.23).",
-            "kn": "ಯಃ ಮಾಮ್ → ಯೋ ಮಾಂ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ. ಅನುಸ್ವಾರದೊಡನೆ: ಸ್ ಮುಂದೆ ಮಾಮ್ → ಮಾಂ (೮.೩.೨೩)."
+            "en": "यः + माम् → यो माम्: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಯಃ + ಮಾಮ್ → ಯೋ ಮಾಮ್: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "तस्याहं",
-          "joined_iast": "tasyāhaṃ",
-          "split_dev": "तस्य अहम्",
-          "split_iast": "tasya aham",
+          "joined_dev": "मां स्मरति",
+          "joined_iast": "māṃ smarati",
+          "split_dev": "माम् + स्मरति",
+          "split_iast": "mām + smarati",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "माम् + स्मरति → मां स्मरति: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಮಾಮ್ + ಸ್ಮರತಿ → ಮಾಂ ಸ್ಮರತಿ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "तस्याहम्",
+          "joined_iast": "tasyāham",
+          "split_dev": "तस्य + अहम्",
+          "split_iast": "tasya + aham",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -10934,50 +11074,30 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "तस्य अहम् → तस्याहं: A simple vowel followed by a homogeneous vowel merges into the long vowel. Combined with अनुस्वार: अहम् → अहं before स् (8.3.23).",
-            "kn": "ತಸ್ಯ ಅಹಮ್ → ತಸ್ಯಾಹಂ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ. ಅನುಸ್ವಾರದೊಡನೆ: ಸ್ ಮುಂದೆ ಅಹಮ್ → ಅಹಂ (೮.೩.೨೩)."
+            "en": "तस्य + अहम् → तस्याहम्: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ತಸ್ಯ + ಅಹಮ್ → ತಸ್ಯಾಹಮ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "अहं सुलभः",
           "joined_iast": "ahaṃ sulabhaḥ",
-          "split_dev": "अहम् सुलभः",
-          "split_iast": "aham sulabhaḥ",
+          "split_dev": "अहम् + सुलभः",
+          "split_iast": "aham + sulabhaḥ",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "अहम् सुलभः → अहं सुलभः: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಅಹಮ್ ಸುಲಭಃ → ಅಹಂ ಸುಲಭಃ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "अहम् + सुलभः → अहं सुलभः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಅಹಮ್ + ಸುಲಭಃ → ಅಹಂ ಸುಲಭಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
-        },
-        {
-          "joined_dev": "अनन्यचेताः",
-          "joined_iast": "ananyacetāḥ",
-          "split_dev": "अनन्य + चेतस् + सु",
-          "split_iast": "ananya + cetas + su",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "विसर्ग-स्थिति (Visarga Retained)",
-            "kn": "ವಿಸರ್ಗ ಸ್ಥಿತಿ"
-          },
-          "sutra": {
-            "en": "वा शरि (8.3.36)",
-            "kn": "ವಾ ಶರಿ (೮.೩.೩೬)"
-          },
-          "rule": {
-            "en": "अनन्य + चेतस् + सु → अनन्यचेताः: Before a sibilant (श/ष/स) the visarga may optionally remain unchanged.",
-            "kn": "ಅನನ್ಯ + ಚೇತಸ್ + ಸು → ಅನನ್ಯಚೇತಾಃ: ಶ/ಷ/ಸ ಮುಂದೆ ವಿಸರ್ಗ ವಿಕಲ್ಪದಿಂದ ಬದಲಾಗದೆ ಉಳಿಯಬಹುದು."
-          },
-          "internal": true
         }
       ],
       "samasas": [
@@ -11105,7 +11225,7 @@
           "category": "avyaya",
           "subcategory": {
             "en": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
-            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಉಪಸರ್ಗಸಹಿತ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ)"
+            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಪೂರ್ವಕಾಲಿಕ)"
           },
           "stem_or_dhatu": {
             "en": "√इ",
@@ -11521,30 +11641,70 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "मामुपेत्य",
-          "joined_iast": "māmupetya",
-          "split_dev": "माम् उपेत्य",
-          "split_iast": "mām upetya",
-          "group": "वर्णसम्मेलनम् (Join)",
+          "joined_dev": "नाप्नुवन्ति",
+          "joined_iast": "nāpnuvanti",
+          "split_dev": "न + आप्नुवन्ति",
+          "split_iast": "na + āpnuvanti",
+          "group": "स्वरसन्धिः (Svara)",
           "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
+            "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
+            "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ"
           },
           "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
+            "en": "अकः सवर्णे दीर्घः (6.1.101)",
+            "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "माम् उपेत्य → मामुपेत्य: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಮಾಮ್ ಉಪೇತ್ಯ → ಮಾಮುಪೇತ್ಯ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
+            "en": "न + आप्नुवन्ति → नाप्नुवन्ति: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ನ + ಆಪ್ನುವಂತಿ → ನಾಪ್ನುವಂತಿ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "संसिद्धिं परमाम्",
+          "joined_iast": "saṃsiddhiṃ paramām",
+          "split_dev": "संसिद्धिम् + परमाम्",
+          "split_iast": "saṃsiddhim + paramām",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "संसिद्धिम् + परमाम् → संसिद्धिं परमाम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಸಂಸಿದ್ಧಿಮ್ + ಪರಮಾಮ್ → ಸಂಸಿದ್ಧಿಂ ಪರಮಾಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "परमां गताः",
+          "joined_iast": "paramāṃ gatāḥ",
+          "split_dev": "परमाम् + गताः",
+          "split_iast": "paramām + gatāḥ",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "परमाम् + गताः → परमां गताः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪರಮಾಮ್ + ಗತಾಃ → ಪರಮಾಂ ಗತಾಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "उपेत्य",
           "joined_iast": "upetya",
-          "split_dev": "उप + इ + त्य",
-          "split_iast": "upa + i + tya",
+          "split_dev": "उप + इत्य",
+          "split_iast": "upa + itya",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "गुण-सन्धिः (Guṇa)",
@@ -11555,8 +11715,8 @@
             "kn": "ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "उप + इ + त्य → उपेत्य: अ/आ + इ/ई → ए; अ/आ + उ/ऊ → ओ; अ/आ + ऋ → अर्. तुक्-आगम (6.1.71) inserts त् after short इ before ल्यप् (इत्य), then गुण: उप + इत्य → उपेत्य (6.1.87).",
-            "kn": "ಉಪ + ಇ + ತ್ಯ → ಉಪೇತ್ಯ: ಅ/ಆ ಮುಂದೆ ಇ/ಈ ಬಂದರೆ ಏ; ಉ/ಊ ಬಂದರೆ ಓ; ಋ ಬಂದರೆ ಅರ್ ಆಗುತ್ತದೆ. ಹ್ರಸ್ವ ಇ-ಕಾರದ ಮುಂದೆ ಲ್ಯಪ್ ಬರುವಾಗ ತುಕ್ ಆಗಮ (೬.೧.೭೧), ನಂತರ ಉಪ + ಇತ್ಯ → ಉಪೇತ್ಯ (ಗುಣ ೬.೧.೮೭)."
+            "en": "उप + इत्य → उपेत्य: अ/आ + इ/ई → ए; अ/आ + उ/ऊ → ओ; अ/आ + ऋ → अर्.",
+            "kn": "ಉಪ + ಇತ್ಯ → ಉಪೇತ್ಯ: ಅ/ಆ ಮುಂದೆ ಇ/ಈ ಬಂದರೆ ಏ; ಉ/ಊ ಬಂದರೆ ಓ; ಋ ಬಂದರೆ ಅರ್ ಆಗುತ್ತದೆ."
           },
           "internal": true
         },
@@ -11581,26 +11741,6 @@
           "internal": true
         },
         {
-          "joined_dev": "नाप्नुवन्ति",
-          "joined_iast": "nāpnuvanti",
-          "split_dev": "न आप्नुवन्ति",
-          "split_iast": "na āpnuvanti",
-          "group": "स्वरसन्धिः (Svara)",
-          "type": {
-            "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
-            "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "अकः सवर्णे दीर्घः (6.1.101)",
-            "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
-          },
-          "rule": {
-            "en": "न आप्नुवन्ति → नाप्नुवन्ति: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ನ ಆಪ್ನುವಂತಿ → ನಾಪ್ನುವಂತಿ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
           "joined_dev": "महात्मानः",
           "joined_iast": "mahātmānaḥ",
           "split_dev": "महत् + आत्मानः",
@@ -11619,26 +11759,6 @@
             "kn": "ಮಹತ್ + ಆತ್ಮಾನಃ → ಮಹಾತ್ಮಾನಃ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ. ಕರ್ಮಧಾರಯದಲ್ಲಿ ಮಹತ್ → ಮಹಾ ಆದೇಶ (೬.೩.೪೬), ನಂತರ ಸವರ್ಣದೀರ್ಘ ಆ + ಆ → ಆ."
           },
           "internal": true
-        },
-        {
-          "joined_dev": "परमां गताः",
-          "joined_iast": "paramāṃ gatāḥ",
-          "split_dev": "परमाम् गताः",
-          "split_iast": "paramām gatāḥ",
-          "group": "व्यञ्जनसन्धिः (Vyañjana)",
-          "type": {
-            "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "मोऽनुस्वारः (8.3.23)",
-            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
-          },
-          "rule": {
-            "en": "परमाम् गताः → परमां गताः: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಪರಮಾಮ್ ಗತಾಃ → ಪರಮಾಂ ಗತಾಃ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
         }
       ],
       "samasas": [
@@ -11957,7 +12077,7 @@
           "category": "avyaya",
           "subcategory": {
             "en": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
-            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಉಪಸರ್ಗಸಹಿತ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ)"
+            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಪೂರ್ವಕಾಲಿಕ)"
           },
           "stem_or_dhatu": {
             "en": "√इ",
@@ -12000,8 +12120,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "निपातः (Disjunctive Particle)",
-            "kn": "ನಿಪಾತ (ವಿಕಲ್ಪಾರ್ಥಕ ಅವ್ಯಯ)"
+            "en": "निपातः (Adversative / Contrastive Particle)",
+            "kn": "ನಿಪಾತ (ವಿರೋಧಾರ್ಥಕ / ಭೇದಾರ್ಥಕ ಅವ್ಯಯ)"
           },
           "stem_or_dhatu": {
             "en": "तु",
@@ -12205,8 +12325,8 @@
         {
           "joined_dev": "आब्रह्मभुवनाल्लोकाः",
           "joined_iast": "ābrahmabhuvanāllokāḥ",
-          "split_dev": "आब्रह्मभुवनात् लोकाः",
-          "split_iast": "ābrahmabhuvanāt lokāḥ",
+          "split_dev": "आब्रह्मभुवनात् + लोकाः",
+          "split_iast": "ābrahmabhuvanāt + lokāḥ",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुनासिक-लत्व-सन्धिः (न् + ल् → ँल्ल्)",
@@ -12217,16 +12337,16 @@
             "kn": "ತೋರ್ಲಿ (೮.೪.೬೦) + ಅತ್ರಾನುನಾಸಿಕಃ ಪೂರ್ವಸ್ಯ ತು ವಾ (೮.೩.೨)"
           },
           "rule": {
-            "en": "आब्रह्मभुवनात् लोकाः → आब्रह्मभुवनाल्लोकाः: Final न् before ल् assimilates to nasalized ल् (ँल्), yielding double ल्ल with preceding nasalization. Specifically त् + ल् → ल्ल by तोर्लि (8.4.60) (non-nasal stop, so no nasalization).",
-            "kn": "ಆಬ್ರಹ್ಮಭುವನಾತ್ ಲೋಕಾಃ → ಆಬ್ರಹ್ಮಭುವನಾಲ್ಲೋಕಾಃ: ಪದಾಂತದ ನ್ ಮುಂದೆ ಲ್ ಬಂದಾಗ ಅನುನಾಸಿಕ ಲಕಾರವಾಗಿ (ಁಲ್ಲ್) ಮಾರ್ಪಡುತ್ತದೆ. ತೋರ್ಲಿ (೮.೪.೬೦) ಸೂತ್ರದಿಂದ ತ್ + ಲ್ → ಲ್ಲ."
+            "en": "आब्रह्मभुवनात् + लोकाः → आब्रह्मभुवनाल्लोकाः: Final न् before ल् assimilates to nasalized ल् (ँल्), yielding double ल्ल with preceding nasalization.",
+            "kn": "ಆಬ್ರಹ್ಮಭುವನಾತ್ + ಲೋಕಾಃ → ಆಬ್ರಹ್ಮಭುವನಾಲ್ಲೋಕಾಃ: ಪದಾಂತದ ನ್ ಮುಂದೆ ಲ್ ಬಂದಾಗ ಅನುನಾಸಿಕ ಲಕಾರವಾಗಿ (ಁಲ್ಲ್) ಮಾರ್ಪಡುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "पुनरावर्तिनोऽर्जुन",
           "joined_iast": "punarāvartino'rjuna",
-          "split_dev": "पुनरावर्तिनः अर्जुन",
-          "split_iast": "punarāvartinaḥ arjuna",
+          "split_dev": "पुनरावर्तिनः + अर्जुन",
+          "split_iast": "punarāvartinaḥ + arjuna",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण + पूर्वरूप-सन्धिः (अः + अ → ओऽ)",
@@ -12237,28 +12357,8 @@
             "kn": "ಅತೋ ರೋರಪ್ಲುತಾದಪ್ಲುತೇ (೬.೧.೧೧೩) + ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "पुनरावर्तिनः अर्जुन → पुनरावर्तिनोऽर्जुन: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
-            "kn": "ಪುನರಾವರ್ತಿನಃ ಅರ್ಜುನ → ಪುನರಾವರ್ತಿನೋಽರ್ಜುನ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "मामुपेत्य",
-          "joined_iast": "māmupetya",
-          "split_dev": "माम् उपेत्य",
-          "split_iast": "mām upetya",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "माम् उपेत्य → मामुपेत्य: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಮಾಮ್ ಉಪೇತ್ಯ → ಮಾಮುಪೇತ್ಯ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
+            "en": "पुनरावर्तिनः + अर्जुन → पुनरावर्तिनोऽर्जुन: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
+            "kn": "ಪುನರಾವರ್ತಿನಃ + ಅರ್ಜುನ → ಪುನರಾವರ್ತಿನೋಽರ್ಜುನ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
           },
           "internal": false
         }
@@ -12769,50 +12869,30 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "सहस्रयुगपर्यन्तमहः",
-          "joined_iast": "sahasrayugaparyantamahaḥ",
-          "split_dev": "सहस्रयुगपर्यन्तम् अहः",
-          "split_iast": "sahasrayugaparyantam ahaḥ",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "सहस्रयुगपर्यन्तम् अहः → सहस्रयुगपर्यन्तमहः: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಸಹಸ್ರಯುಗಪರ್ಯಂತಮ್ ಅಹಃ → ಸಹಸ್ರಯುಗಪರ್ಯಂತಮಹಃ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "अहर्यद्ब्रह्मणो",
-          "joined_iast": "aharyadbrahmaṇo",
-          "split_dev": "अहः यत् ब्रह्मणः",
-          "split_iast": "ahaḥ yat brahmaṇaḥ",
+          "joined_dev": "अहर्यत्",
+          "joined_iast": "aharyat",
+          "split_dev": "अहः + यत्",
+          "split_iast": "ahaḥ + yat",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
-            "en": "विसर्ग-रेफ-सन्धिः (Visarga → र्)",
-            "kn": "ವಿಸರ್ಗ ರೇಫ ಸಂಧಿ"
+            "en": "अहन्-रेफादेश-सन्धिः (अहः/अहन् → अहर्)",
+            "kn": "ಅಹನ್-ರೇಫಾದೇಶ ಸಂಧಿ (ಅಹಃ/ಅಹನ್ → ಅಹರ್)"
           },
           "sutra": {
-            "en": "ससजुषो रुः (8.2.66)",
-            "kn": "ಸಸಜುಷೋ ರುಃ (೮.೨.೬೬)"
+            "en": "रोऽसुपि (8.2.69)",
+            "kn": "ರೋಽಸುಪಿ (೮.೨.೬೯)"
           },
           "rule": {
-            "en": "अहः यत् ब्रह्मणः → अहर्यद्ब्रह्मणो: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्. Combined with जश्त्व (यत् + ब्रह्मणः → यद्ब्रह्मणः, 8.2.39) and उत्व-गुण (ब्रह्मणः + विदुः → ब्रह्मणो विदुः, 6.1.114).",
-            "kn": "ಅಹಃ ಯತ್ ಬ್ರಹ್ಮಣಃ → ಅಹರ್ಯದ್ಬ್ರಹ್ಮಣೋ: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ. ಜಶ್ತ್ವ (ಯತ್ + ಬ್ರಹ್ಮಣಃ → ಯದ್ಬ್ರಹ್ಮಣಃ) ಮತ್ತು ಉತ್ವ-ಗುಣ (ಬ್ರಹ್ಮಣಃ + ವಿದುಃ → ಬ್ರಹ್ಮಣೋ ವಿದುಃ)."
+            "en": "अहः + यत् → अहर्यत्: The stem अहन् takes र्-substitution (अहर्) before non-case endings and voiced sounds.",
+            "kn": "ಅಹಃ + ಯತ್ → ಅಹರ್ಯತ್: ಅಹನ್ ಶಬ್ದಕ್ಕೆ ರೇಫಾದೇಶವಾಗಿ (ಅಹರ್) ಮುಂದಿನ ಘೋಷಾಕ್ಷರ ಅಥವಾ ಸ್ವರದೊಡನೆ ಸೇರುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "यद्ब्रह्मणः",
           "joined_iast": "yadbrahmaṇaḥ",
-          "split_dev": "यत् ब्रह्मणः",
-          "split_iast": "yat brahmaṇaḥ",
+          "split_dev": "यत् + ब्रह्मणः",
+          "split_iast": "yat + brahmaṇaḥ",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "जश्त्व-सन्धिः (Voicing)",
@@ -12823,16 +12903,16 @@
             "kn": "ಝಲಾಂ ಜಶೋಽಂತೇ (೮.೨.೩೯) + ಝಲಾಂ ಜಶ್ ಝಶಿ (೮.೪.೫೩)"
           },
           "rule": {
-            "en": "यत् ब्रह्मणः → यद्ब्रह्मणः: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
-            "kn": "ಯತ್ ಬ್ರಹ್ಮಣಃ → ಯದ್ಬ್ರಹ್ಮಣಃ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
+            "en": "यत् + ब्रह्मणः → यद्ब्रह्मणः: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
+            "kn": "ಯತ್ + ಬ್ರಹ್ಮಣಃ → ಯದ್ಬ್ರಹ್ಮಣಃ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "ब्रह्मणो विदुः",
           "joined_iast": "brahmaṇo viduḥ",
-          "split_dev": "ब्रह्मणः विदुः",
-          "split_iast": "brahmaṇaḥ viduḥ",
+          "split_dev": "ब्रह्मणः + विदुः",
+          "split_iast": "brahmaṇaḥ + viduḥ",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -12843,16 +12923,56 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "ब्रह्मणः विदुः → ब्रह्मणो विदुः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಬ್ರಹ್ಮಣಃ ವಿದುಃ → ಬ್ರಹ್ಮಣೋ ವಿದುಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "ब्रह्मणः + विदुः → ब्रह्मणो विदुः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಬ್ರಹ್ಮಣಃ + ವಿದುಃ → ಬ್ರಹ್ಮಣೋ ವಿದುಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "तेऽहोरात्रविदो",
-          "joined_iast": "te'horātravido",
-          "split_dev": "ते अहोरात्रविदः",
-          "split_iast": "te ahorātravidaḥ",
+          "joined_dev": "रात्रिं युगसहस्रान्ताम्",
+          "joined_iast": "rātriṃ yugasahasrāntām",
+          "split_dev": "रात्रिम् + युगसहस्रान्ताम्",
+          "split_iast": "rātrim + yugasahasrāntām",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "रात्रिम् + युगसहस्रान्ताम् → रात्रिं युगसहस्रान्ताम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ರಾತ್ರಿಮ್ + ಯುಗಸಹಸ್ರಾಂತಾಮ್ → ರಾತ್ರಿಂ ಯುಗಸಹಸ್ರಾಂತಾಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "युगसहस्रान्तां ते",
+          "joined_iast": "yugasahasrāntāṃ te",
+          "split_dev": "युगसहस्रान्ताम् + ते",
+          "split_iast": "yugasahasrāntām + te",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "युगसहस्रान्ताम् + ते → युगसहस्रान्तां ते: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಯುಗಸಹಸ್ರಾಂತಾಮ್ + ತೇ → ಯುಗಸಹಸ್ರಾಂತಾಂ ತೇ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "तेऽहोरात्रविदः",
+          "joined_iast": "te'horātravidaḥ",
+          "split_dev": "ते + अहोरात्रविदः",
+          "split_iast": "te + ahorātravidaḥ",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "पूर्वरूप-सन्धिः (Pūrvarūpa)",
@@ -12863,16 +12983,16 @@
             "kn": "ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "ते अहोरात्रविदः → तेऽहोरात्रविदो: Word-final ए/ओ followed by short अ absorbs अ, marked by avagraha ऽ. Combined with उत्व-गुण: अहोरात्रविदः + जनाः → अहोरात्रविदो जनाः (6.1.114).",
-            "kn": "ತೇ ಅಹೋರಾತ್ರವಿದಃ → ತೇಽಹೋರಾತ್ರವಿದೋ: ಪದಾಂತದ ಏ/ಓ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ಆ ಅ ಲೋಪವಾಗಿ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆ ಉಳಿಯುತ್ತದೆ. ಉತ್ವ-ಗುಣದೊಡನೆ: ಅಹೋರಾತ್ರವಿದಃ + ಜನಾಃ → ಅಹೋರಾತ್ರವಿದೋ ಜನಾಃ."
+            "en": "ते + अहोरात्रविदः → तेऽहोरात्रविदः: Word-final ए/ओ followed by short अ absorbs अ, marked by avagraha ऽ.",
+            "kn": "ತೇ + ಅಹೋರಾತ್ರವಿದಃ → ತೇಽಹೋರಾತ್ರವಿದಃ: ಪದಾಂತದ ಏ/ಓ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ಆ ಅ ಲೋಪವಾಗಿ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆ ಉಳಿಯುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "अहोरात्रविदो जनाः",
           "joined_iast": "ahorātravido janāḥ",
-          "split_dev": "अहोरात्रविदः जनाः",
-          "split_iast": "ahorātravidaḥ janāḥ",
+          "split_dev": "अहोरात्रविदः + जनाः",
+          "split_iast": "ahorātravidaḥ + janāḥ",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -12883,8 +13003,8 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "अहोरात्रविदः जनाः → अहोरात्रविदो जनाः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಅಹೋರಾತ್ರವಿದಃ ಜನಾಃ → ಅಹೋರಾತ್ರವಿದೋ ಜನಾಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "अहोरात्रविदः + जनाः → अहोरात्रविदो जनाः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಅಹೋರಾತ್ರವಿದಃ + ಜನಾಃ → ಅಹೋರಾತ್ರವಿದೋ ಜನಾಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         }
@@ -13289,8 +13409,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "तद्धित-तसिल्-अव्ययम् (Indeclinable in तसिल्)",
-            "kn": "ತದ್ಧಿತ ತಸಿಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
+            "en": "तद्धित-त्रल्-अव्ययम् (Locative Indeclinable in त्रल्)",
+            "kn": "ತದ್ಧಿತ ತ್ರಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
           },
           "stem_or_dhatu": {
             "en": "तद्",
@@ -13406,8 +13526,8 @@
         {
           "joined_dev": "अव्यक्ताद्व्यक्तयः",
           "joined_iast": "avyaktādvyaktayaḥ",
-          "split_dev": "अव्यक्तात् व्यक्तयः",
-          "split_iast": "avyaktāt vyaktayaḥ",
+          "split_dev": "अव्यक्तात् + व्यक्तयः",
+          "split_iast": "avyaktāt + vyaktayaḥ",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "जश्त्व-सन्धिः (Voicing)",
@@ -13418,16 +13538,16 @@
             "kn": "ಝಲಾಂ ಜಶೋಽಂತೇ (೮.೨.೩೯) + ಝಲಾಂ ಜಶ್ ಝಶಿ (೮.೪.೫೩)"
           },
           "rule": {
-            "en": "अव्यक्तात् व्यक्तयः → अव्यक्ताद्व्यक्तयः: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
-            "kn": "ಅವ್ಯಕ್ತಾತ್ ವ್ಯಕ್ತಯಃ → ಅವ್ಯಕ್ತಾದ್ವ್ಯಕ್ತಯಃ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
+            "en": "अव्यक्तात् + व्यक्तयः → अव्यक्ताद्व्यक्तयः: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
+            "kn": "ಅವ್ಯಕ್ತಾತ್ + ವ್ಯಕ್ತಯಃ → ಅವ್ಯಕ್ತಾದ್ವ್ಯಕ್ತಯಃ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "प्रभवन्त्यहरागमे",
           "joined_iast": "prabhavantyaharāgame",
-          "split_dev": "प्रभवन्ति अहरागमे",
-          "split_iast": "prabhavanti aharāgame",
+          "split_dev": "प्रभवन्ति + अहरागमे",
+          "split_iast": "prabhavanti + aharāgame",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -13438,8 +13558,48 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "प्रभवन्ति अहरागमे → प्रभवन्त्यहरागमे: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ಪ್ರಭವಂತಿ ಅಹರಾಗಮೇ → ಪ್ರಭವಂತ್ಯಹರಾಗಮೇ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "प्रभवन्ति + अहरागमे → प्रभवन्त्यहरागमे: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಪ್ರಭವಂತಿ + ಅಹರಾಗಮೇ → ಪ್ರಭವಂತ್ಯಹರಾಗಮೇ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "तत्रैव",
+          "joined_iast": "tatraiva",
+          "split_dev": "तत्र + एव",
+          "split_iast": "tatra + eva",
+          "group": "स्वरसन्धिः (Svara)",
+          "type": {
+            "en": "वृद्धि-सन्धिः (Vṛddhi)",
+            "kn": "ವೃದ್ಧಿ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "वृद्धिरेचि (6.1.88)",
+            "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
+          },
+          "rule": {
+            "en": "तत्र + एव → तत्रैव: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
+            "kn": "ತತ್ರ + ಏವ → ತತ್ರೈವ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "एवाव्यक्तसंज्ञके",
+          "joined_iast": "evāvyaktasaṃjñake",
+          "split_dev": "एव + अव्यक्तसंज्ञके",
+          "split_iast": "eva + avyaktasaṃjñake",
+          "group": "स्वरसन्धिः (Svara)",
+          "type": {
+            "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
+            "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "अकः सवर्णे दीर्घः (6.1.101)",
+            "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
+          },
+          "rule": {
+            "en": "एव + अव्यक्तसंज्ञके → एवाव्यक्तसंज्ञके: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಏವ + ಅವ್ಯಕ್ತಸಂಜ್ಞಕೇ → ಏವಾವ್ಯಕ್ತಸಂಜ್ಞಕೇ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -13450,16 +13610,16 @@
           "split_iast": "ahan + āgame",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
-            "en": "विसर्ग-रेफ-सन्धिः (Visarga → र्)",
-            "kn": "ವಿಸರ್ಗ ರೇಫ ಸಂಧಿ"
+            "en": "अहन्-रेफादेश-सन्धिः (अहः/अहन् → अहर्)",
+            "kn": "ಅಹನ್-ರೇಫಾದೇಶ ಸಂಧಿ (ಅಹಃ/ಅಹನ್ → ಅಹರ್)"
           },
           "sutra": {
-            "en": "ससजुषो रुः (8.2.66)",
-            "kn": "ಸಸಜುಷೋ ರುಃ (೮.೨.೬೬)"
+            "en": "रोऽसुपि (8.2.69)",
+            "kn": "ರೋಽಸುಪಿ (೮.೨.೬೯)"
           },
           "rule": {
-            "en": "अहन् + आगमे → अहरागमे: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्. अहन् takes रु (र्) before आगम by रोऽसुपि (8.2.69): अहर् + आगमे → अहरागमे.",
-            "kn": "ಅಹನ್ + ಆಗಮೇ → ಅಹರಾಗಮೇ: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ. ‘ರೋಽಸುಪಿ’ (೮.೨.೬೯) ಸೂತ್ರದಿಂದ ಅಹನ್ → ಅಹರ್ + ಆಗಮೇ → ಅಹರಾಗಮೇ."
+            "en": "अहन् + आगमे → अहरागमे: The stem अहन् takes र्-substitution (अहर्) before non-case endings and voiced sounds.",
+            "kn": "ಅಹನ್ + ಆಗಮೇ → ಅಹರಾಗಮೇ: ಅಹನ್ ಶಬ್ದಕ್ಕೆ ರೇಫಾದೇಶವಾಗಿ (ಅಹರ್) ಮುಂದಿನ ಘೋಷಾಕ್ಷರ ಅಥವಾ ಸ್ವರದೊಡನೆ ಸೇರುತ್ತದೆ."
           },
           "internal": true
         },
@@ -13482,46 +13642,6 @@
             "kn": "ರಾತ್ರಿ + ಆಗಮೇ → ರಾತ್ರ್ಯಾಗಮೇ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": true
-        },
-        {
-          "joined_dev": "तत्रैव",
-          "joined_iast": "tatraiva",
-          "split_dev": "तत्र एव",
-          "split_iast": "tatra eva",
-          "group": "स्वरसन्धिः (Svara)",
-          "type": {
-            "en": "वृद्धि-सन्धिः (Vṛddhi)",
-            "kn": "ವೃದ್ಧಿ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "वृद्धिरेचि (6.1.88)",
-            "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
-          },
-          "rule": {
-            "en": "तत्र एव → तत्रैव: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
-            "kn": "ತತ್ರ ಏವ → ತತ್ರೈವ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "एवाव्यक्तसंज्ञके",
-          "joined_iast": "evāvyaktasaṃjñake",
-          "split_dev": "एव अव्यक्तसंज्ञके",
-          "split_iast": "eva avyaktasaṃjñake",
-          "group": "स्वरसन्धिः (Svara)",
-          "type": {
-            "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
-            "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "अकः सवर्णे दीर्घः (6.1.101)",
-            "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
-          },
-          "rule": {
-            "en": "एव अव्यक्तसंज्ञके → एवाव्यक्तसंज्ञके: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಏವ ಅವ್ಯಕ್ತಸಂಜ್ಞಕೇ → ಏವಾವ್ಯಕ್ತಸಂಜ್ಞಕೇ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
         }
       ],
       "samasas": [
@@ -14138,28 +14258,28 @@
         {
           "joined_dev": "स एव",
           "joined_iast": "sa eva",
-          "split_dev": "सः एव",
-          "split_iast": "saḥ eva",
+          "split_dev": "सः + एव",
+          "split_iast": "saḥ + eva",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
-            "en": "सु-लोप-सन्धिः (Elision of Visarga in सः)",
-            "kn": "ಸು-ಲೋಪ ಸಂಧಿ"
+            "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
+            "kn": "ವಿಸರ್ಗ ಲೋಪ ಸಂಧಿ"
           },
           "sutra": {
-            "en": "एतत्तदोः सुलोपोऽकोरनञ्समासे हलि (6.1.132)",
-            "kn": "ಏತತ್ತದೋಃ ಸುಲೋಪೋಽಕೋರನಞ್ಸಮಾಸೇ ಹಲಿ (೬.೧.೧೩೨)"
+            "en": "भोभगोअघोअपूर्वस्य योऽशि (8.3.17) + लोपः शाकल्यस्य (8.3.19)",
+            "kn": "ಭೋಭಗೋಅಘೋಅಪೂರ್ವಸ್ಯ ಯೋಽಶಿ (೮.೩.೧೭) + ಲೋಪಃ ಶಾಕಲ್ಯಸ್ಯ (೮.೩.೧೯)"
           },
           "rule": {
-            "en": "सः एव → स एव: The visarga (सु) of सः/एषः is dropped before a consonant.",
-            "kn": "ಸಃ ಏವ → ಸ ಏವ: ವ್ಯಂಜನದ ಮುಂದೆ ಸಃ/ಏಷಃ ಪದಗಳ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
+            "en": "सः + एव → स एव: Final अः/आः before a vowel (other than short अ) drops the visarga.",
+            "kn": "ಸಃ + ಏವ → ಸ ಏವ: ಅಃ/ಆಃ ನಂತರ (ಹ್ರಸ್ವ ಅ ಹೊರತಾದ) ಸ್ವರ ಬಂದಾಗ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "एवायम्",
           "joined_iast": "evāyam",
-          "split_dev": "एव अयम्",
-          "split_iast": "eva ayam",
+          "split_dev": "एव + अयम्",
+          "split_iast": "eva + ayam",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -14170,16 +14290,36 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "एव अयम् → एवायम्: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಏವ ಅಯಮ್ → ಏವಾಯಮ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "एव + अयम् → एवायम्: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಏವ + ಅಯಮ್ → ಏವಾಯಮ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "अयं भूत्वा",
+          "joined_iast": "ayaṃ bhūtvā",
+          "split_dev": "अयम् + भूत्वा",
+          "split_iast": "ayam + bhūtvā",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "अयम् + भूत्वा → अयं भूत्वा: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಅಯಮ್ + ಭೂತ್ವಾ → ಅಯಂ ಭೂತ್ವಾ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "रात्र्यागमेऽवशः",
           "joined_iast": "rātryāgame'vaśaḥ",
-          "split_dev": "रात्र्यागमे अवशः",
-          "split_iast": "rātryāgame avaśaḥ",
+          "split_dev": "रात्र्यागमे + अवशः",
+          "split_iast": "rātryāgame + avaśaḥ",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "पूर्वरूप-सन्धिः (Pūrvarūpa)",
@@ -14190,16 +14330,16 @@
             "kn": "ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "रात्र्यागमे अवशः → रात्र्यागमेऽवशः: Word-final ए/ओ followed by short अ absorbs अ, marked by avagraha ऽ.",
-            "kn": "ರಾತ್ರ್ಯಾಗಮೇ ಅವಶಃ → ರಾತ್ರ್ಯಾಗಮೇಽವಶಃ: ಪದಾಂತದ ಏ/ಓ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ಆ ಅ ಲೋಪವಾಗಿ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆ ಉಳಿಯುತ್ತದೆ."
+            "en": "रात्र्यागमे + अवशः → रात्र्यागमेऽवशः: Word-final ए/ओ followed by short अ absorbs अ, marked by avagraha ऽ.",
+            "kn": "ರಾತ್ರ್ಯಾಗಮೇ + ಅವಶಃ → ರಾತ್ರ್ಯಾಗಮೇಽವಶಃ: ಪದಾಂತದ ಏ/ಓ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ಆ ಅ ಲೋಪವಾಗಿ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆ ಉಳಿಯುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "प्रभवत्यहरागमे",
           "joined_iast": "prabhavatyaharāgame",
-          "split_dev": "प्रभवति अहरागमे",
-          "split_iast": "prabhavati aharāgame",
+          "split_dev": "प्रभवति + अहरागमे",
+          "split_iast": "prabhavati + aharāgame",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -14210,8 +14350,8 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "प्रभवति अहरागमे → प्रभवत्यहरागमे: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ಪ್ರಭವತಿ ಅಹರಾಗಮೇ → ಪ್ರಭವತ್ಯಹರಾಗಮೇ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "प्रभवति + अहरागमे → प्रभवत्यहरागमे: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಪ್ರಭವತಿ + ಅಹರಾಗಮೇ → ಪ್ರಭವತ್ಯಹರಾಗಮೇ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
         }
@@ -14408,8 +14548,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "निपातः (Disjunctive Particle)",
-            "kn": "ನಿಪಾತ (ವಿಕಲ್ಪಾರ್ಥಕ ಅವ್ಯಯ)"
+            "en": "निपातः (Adversative / Contrastive Particle)",
+            "kn": "ನಿಪಾತ (ವಿರೋಧಾರ್ಥಕ / ಭೇದಾರ್ಥಕ ಅವ್ಯಯ)"
           },
           "stem_or_dhatu": {
             "en": "तु",
@@ -14945,30 +15085,30 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "परस्तस्मात्तु",
-          "joined_iast": "parastasmāttu",
-          "split_dev": "परः तस्मात् तु",
-          "split_iast": "paraḥ tasmāt tu",
+          "joined_dev": "परस्तस्मात्",
+          "joined_iast": "parastasmāt",
+          "split_dev": "परः + तस्मात्",
+          "split_iast": "paraḥ + tasmāt",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्ग-सत्व-सन्धिः (Visarga → स्)",
-            "kn": "ವಿಸರ್ಗ ಸತ್ವ ಸಂಧಿ"
+            "kn": "ವಿಸರ್ಗ ಸತ್ವ ಸಂಧಿ (ವಿಸರ್ಗ → ಸ್)"
           },
           "sutra": {
             "en": "विसर्जनीयस्य सः (8.3.34)",
             "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪)"
           },
           "rule": {
-            "en": "परः तस्मात् तु → परस्तस्मात्तु: Visarga before a voiceless dental (त/थ) becomes स्.",
-            "kn": "ಪರಃ ತಸ್ಮಾತ್ ತು → ಪರಸ್ತಸ್ಮಾತ್ತು: ತ/ಥ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗುತ್ತದೆ."
+            "en": "परः + तस्मात् → परस्तस्मात्: Visarga before voiceless dentals (त्/थ्) or स् becomes स्.",
+            "kn": "ಪರಃ + ತಸ್ಮಾತ್ → ಪರಸ್ತಸ್ಮಾತ್: ತ್/ಥ್ ಅಥವಾ ಸ್ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "भावोऽन्योऽव्यक्तोऽव्यक्तात्सनातनः",
-          "joined_iast": "bhāvo'nyo'vyakto'vyaktātsanātanaḥ",
-          "split_dev": "भावः अन्यः अव्यक्तः अव्यक्तात् सनातनः",
-          "split_iast": "bhāvaḥ anyaḥ avyaktaḥ avyaktāt sanātanaḥ",
+          "joined_dev": "भावोऽन्यः",
+          "joined_iast": "bhāvo'nyaḥ",
+          "split_dev": "भावः + अन्यः",
+          "split_iast": "bhāvaḥ + anyaḥ",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण + पूर्वरूप-सन्धिः (अः + अ → ओऽ)",
@@ -14979,28 +15119,68 @@
             "kn": "ಅತೋ ರೋರಪ್ಲುತಾದಪ್ಲುತೇ (೬.೧.೧೧೩) + ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "भावः अन्यः अव्यक्तः अव्यक्तात् सनातनः → भावोऽन्योऽव्यक्तोऽव्यक्तात्सनातनः: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ. Three consecutive उत्व-गुण-पूर्वरूप sandhis: भावः+अन्यः → भावोऽन्यः, अन्यः+अव्यक्तः → अन्योऽव्यक्तः, अव्यक्तः+अव्यक्तात् → अव्यक्तोऽव्यक्तात् (6.1.113, 6.1.109).",
-            "kn": "ಭಾವಃ ಅನ್ಯಃ ಅವ್ಯಕ್ತಃ ಅವ್ಯಕ್ತಾತ್ ಸನಾತನಃ → ಭಾವೋಽನ್ಯೋಽವ್ಯಕ್ತೋಽವ್ಯಕ್ತಾತ್ಸನಾತನಃ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ. ಸತತ ಮೂರು ಉತ್ವ-ಗುಣ-ಪೂರ್ವರೂಪ ಸಂಧಿಗಳು: ಭಾವೋಽನ್ಯೋಽವ್ಯಕ್ತೋಽವ್ಯಕ್ತಾತ್ (೬.೧.೧೧೩, ೬.೧.೧೦೯)."
+            "en": "भावः + अन्यः → भावोऽन्यः: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
+            "kn": "ಭಾವಃ + ಅನ್ಯಃ → ಭಾವೋಽನ್ಯಃ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "यः स",
-          "joined_iast": "yaḥ sa",
-          "split_dev": "यः सः",
-          "split_iast": "yaḥ saḥ",
+          "joined_dev": "अन्योऽव्यक्तः",
+          "joined_iast": "anyo'vyaktaḥ",
+          "split_dev": "अन्यः + अव्यक्तः",
+          "split_iast": "anyaḥ + avyaktaḥ",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
-            "en": "विसर्ग-स्थिति (Visarga Retained)",
-            "kn": "ವಿಸರ್ಗ ಸ್ಥಿತಿ"
+            "en": "उत्व + गुण + पूर्वरूप-सन्धिः (अः + अ → ओऽ)",
+            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ-ಪೂರ್ವರೂಪ ಸಂಧಿ"
           },
           "sutra": {
-            "en": "वा शरि (8.3.36)",
-            "kn": "ವಾ ಶರಿ (೮.೩.೩೬)"
+            "en": "अतो रोरप्लुतादप्लुते (6.1.113) + आद्गुणः (6.1.87) + एङः पदान्तादति (6.1.109)",
+            "kn": "ಅತೋ ರೋರಪ್ಲುತಾದಪ್ಲುತೇ (೬.೧.೧೧೩) + ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "यः सः → यः स: Before a sibilant (श/ष/स) the visarga may optionally remain unchanged.",
-            "kn": "ಯಃ ಸಃ → ಯಃ ಸ: ಶ/ಷ/ಸ ಮುಂದೆ ವಿಸರ್ಗ ವಿಕಲ್ಪದಿಂದ ಬದಲಾಗದೆ ಉಳಿಯಬಹುದು."
+            "en": "अन्यः + अव्यक्तः → अन्योऽव्यक्तः: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
+            "kn": "ಅನ್ಯಃ + ಅವ್ಯಕ್ತಃ → ಅನ್ಯೋಽವ್ಯಕ್ತಃ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "अव्यक्तोऽव्यक्तात्",
+          "joined_iast": "avyakto'vyaktāt",
+          "split_dev": "अव्यक्तः + अव्यक्तात्",
+          "split_iast": "avyaktaḥ + avyaktāt",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "उत्व + गुण + पूर्वरूप-सन्धिः (अः + अ → ओऽ)",
+            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ-ಪೂರ್ವರೂಪ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "अतो रोरप्लुतादप्लुते (6.1.113) + आद्गुणः (6.1.87) + एङः पदान्तादति (6.1.109)",
+            "kn": "ಅತೋ ರೋರಪ್ಲುತಾದಪ್ಲುತೇ (೬.೧.೧೧೩) + ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
+          },
+          "rule": {
+            "en": "अव्यक्तः + अव्यक्तात् → अव्यक्तोऽव्यक्तात्: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
+            "kn": "ಅವ್ಯಕ್ತಃ + ಅವ್ಯಕ್ತಾತ್ → ಅವ್ಯಕ್ತೋಽವ್ಯಕ್ತಾತ್: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "स सर्वेषु",
+          "joined_iast": "sa sarveṣu",
+          "split_dev": "सः + सर्वेषु",
+          "split_iast": "saḥ + sarveṣu",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "सु-लोप-सन्धिः (Elision of Visarga in सः)",
+            "kn": "ಸು-ಲೋಪ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "एतत्तदोः सुलोपोऽकोरनञ्समासे हलि (6.1.132)",
+            "kn": "ಏತತ್ತದೋಃ ಸುಲೋಪೋಽಕೋರನಞ್ಸಮಾಸೇ ಹಲಿ (೬.೧.೧೩೨)"
+          },
+          "rule": {
+            "en": "सः + सर्वेषु → स सर्वेषु: The visarga (सु) of सः/एषः is dropped before a consonant.",
+            "kn": "ಸಃ + ಸರ್ವೇಷು → ಸ ಸರ್ವೇಷು: ವ್ಯಂಜನದ ಮುಂದೆ ಸಃ/ಏಷಃ ಪದಗಳ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
           },
           "internal": false
         }
@@ -15467,7 +15647,7 @@
           "category": "avyaya",
           "subcategory": {
             "en": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
-            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಉಪಸರ್ಗಸಹಿತ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ)"
+            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಪೂರ್ವಕಾಲಿಕ)"
           },
           "stem_or_dhatu": {
             "en": "√आप्",
@@ -15757,10 +15937,10 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "अव्यक्तोऽक्षर",
-          "joined_iast": "avyakto'kṣara",
-          "split_dev": "अव्यक्तः अक्षरः",
-          "split_iast": "avyaktaḥ akṣaraḥ",
+          "joined_dev": "अव्यक्तोऽक्षरः",
+          "joined_iast": "avyakto'kṣaraḥ",
+          "split_dev": "अव्यक्तः + अक्षरः",
+          "split_iast": "avyaktaḥ + akṣaraḥ",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण + पूर्वरूप-सन्धिः (अः + अ → ओऽ)",
@@ -15771,16 +15951,16 @@
             "kn": "ಅತೋ ರೋರಪ್ಲುತಾದಪ್ಲುತೇ (೬.೧.೧೧೩) + ಆದ್ಗುಣಃ (೬.೧.೮೭) + ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)"
           },
           "rule": {
-            "en": "अव्यक्तः अक्षरः → अव्यक्तोऽक्षर: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
-            "kn": "ಅವ್ಯಕ್ತಃ ಅಕ್ಷರಃ → ಅವ್ಯಕ್ತೋಽಕ್ಷರ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
+            "en": "अव्यक्तः + अक्षरः → अव्यक्तोऽक्षरः: Final अः before short अ becomes ओ and absorbs अ as avagraha ऽ.",
+            "kn": "ಅವ್ಯಕ್ತಃ + ಅಕ್ಷರಃ → ಅವ್ಯಕ್ತೋಽಕ್ಷರಃ: ಅಃ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದರೆ ವಿಸರ್ಗವು ಓ ಆಗಿ, ಮುಂದಿನ ಅ ಅವಗ್ರಹ (ಽ) ಚಿಹ್ನೆಯಾಗಿ ಲೀನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "अक्षर इति",
           "joined_iast": "akṣara iti",
-          "split_dev": "अक्षरः इति",
-          "split_iast": "akṣaraḥ iti",
+          "split_dev": "अक्षरः + इति",
+          "split_iast": "akṣaraḥ + iti",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
@@ -15791,16 +15971,16 @@
             "kn": "ಭೋಭಗೋಅಘೋಅಪೂರ್ವಸ್ಯ ಯೋಽಶಿ (೮.೩.೧೭) + ಲೋಪಃ ಶಾಕಲ್ಯಸ್ಯ (೮.೩.೧೯)"
           },
           "rule": {
-            "en": "अक्षरः इति → अक्षर इति: Final अः/आः before a vowel (other than short अ) drops the visarga.",
-            "kn": "ಅಕ್ಷರಃ ಇತಿ → ಅಕ್ಷರ ಇತಿ: ಅಃ/ಆಃ ನಂತರ (ಹ್ರಸ್ವ ಅ ಹೊರತಾದ) ಸ್ವರ ಬಂದಾಗ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
+            "en": "अक्षरः + इति → अक्षर इति: Final अः/आः before a vowel (other than short अ) drops the visarga.",
+            "kn": "ಅಕ್ಷರಃ + ಇತಿ → ಅಕ್ಷರ ಇತಿ: ಅಃ/ಆಃ ನಂತರ (ಹ್ರಸ್ವ ಅ ಹೊರತಾದ) ಸ್ವರ ಬಂದಾಗ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "इत्युक्तस्तम्",
-          "joined_iast": "ityuktastam",
-          "split_dev": "इति उक्तः तम्",
-          "split_iast": "iti uktaḥ tam",
+          "joined_dev": "इत्युक्तः",
+          "joined_iast": "ityuktaḥ",
+          "split_dev": "इति + उक्तः",
+          "split_iast": "iti + uktaḥ",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -15811,76 +15991,76 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "इति उक्तः तम् → इत्युक्तस्तम्: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively. Combined with विसर्ग-सत्व: उक्तः + तम् → उक्तस्तम् (8.3.34).",
-            "kn": "ಇತಿ ಉಕ್ತಃ ತಮ್ → ಇತ್ಯುಕ್ತಸ್ತಮ್: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ. ವಿಸರ್ಗ ಸತ್ವದೊಡನೆ: ಉಕ್ತಃ + ತಮ್ → ಉಕ್ತಸ್ತಮ್ (೮.೩.೩೪)."
+            "en": "इति + उक्तः → इत्युक्तः: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಇತಿ + ಉಕ್ತಃ → ಇತ್ಯುಕ್ತಃ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "उक्तस्तम्",
           "joined_iast": "uktastam",
-          "split_dev": "उक्तः तम्",
-          "split_iast": "uktaḥ tam",
+          "split_dev": "उक्तः + तम्",
+          "split_iast": "uktaḥ + tam",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्ग-सत्व-सन्धिः (Visarga → स्)",
-            "kn": "ವಿಸರ್ಗ ಸತ್ವ ಸಂಧಿ"
+            "kn": "ವಿಸರ್ಗ ಸತ್ವ ಸಂಧಿ (ವಿಸರ್ಗ → ಸ್)"
           },
           "sutra": {
             "en": "विसर्जनीयस्य सः (8.3.34)",
             "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪)"
           },
           "rule": {
-            "en": "उक्तः तम् → उक्तस्तम्: Visarga before a voiceless dental (त/थ) becomes स्.",
-            "kn": "ಉಕ್ತಃ ತಮ್ → ಉಕ್ತಸ್ತಮ್: ತ/ಥ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗುತ್ತದೆ."
+            "en": "उक्तः + तम् → उक्तस्तम्: Visarga before voiceless dentals (त्/थ्) or स् becomes स्.",
+            "kn": "ಉಕ್ತಃ + ತಮ್ → ಉಕ್ತಸ್ತಮ್: ತ್/ಥ್ ಅಥವಾ ಸ್ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "परमां गतिम्",
           "joined_iast": "paramāṃ gatim",
-          "split_dev": "परमाम् गतिम्",
-          "split_iast": "paramām gatim",
+          "split_dev": "परमाम् + गतिम्",
+          "split_iast": "paramām + gatim",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "परमाम् गतिम् → परमां गतिम्: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಪರಮಾಮ್ ಗತಿಮ್ → ಪರಮಾಂ ಗತಿಮ್: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "परमाम् + गतिम् → परमां गतिम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪರಮಾಮ್ + ಗತಿಮ್ → ಪರಮಾಂ ಗತಿಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "यं प्राप्य",
           "joined_iast": "yaṃ prāpya",
-          "split_dev": "यम् प्राप्य",
-          "split_iast": "yam prāpya",
+          "split_dev": "यम् + प्राप्य",
+          "split_iast": "yam + prāpya",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "यम् प्राप्य → यं प्राप्य: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಯಮ್ ಪ್ರಾಪ್ಯ → ಯಂ ಪ್ರಾಪ್ಯ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "यम् + प्राप्य → यं प्राप्य: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಯಮ್ + ಪ್ರಾಪ್ಯ → ಯಂ ಪ್ರಾಪ್ಯ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "तद्धाम",
           "joined_iast": "taddhāma",
-          "split_dev": "तत् धाम",
-          "split_iast": "tat dhāma",
+          "split_dev": "तत् + धाम",
+          "split_iast": "tat + dhāma",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "जश्त्व-सन्धिः (Voicing)",
@@ -15891,28 +16071,28 @@
             "kn": "ಝಲಾಂ ಜಶೋಽಂತೇ (೮.೨.೩೯) + ಝಲಾಂ ಜಶ್ ಝಶಿ (೮.೪.೫೩)"
           },
           "rule": {
-            "en": "तत् धाम → तद्धाम: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
-            "kn": "ತತ್ ಧಾಮ → ತದ್ಧಾಮ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
+            "en": "तत् + धाम → तद्धाम: Final voiceless stop becomes the voiced unaspirated stop of its class before a vowel or voiced consonant.",
+            "kn": "ತತ್ + ಧಾಮ → ತದ್ಧಾಮ: ಪದಾಂತದ ಕಠಿಣ ವ್ಯಂಜನವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ತನ್ನ ವರ್ಗದ ಮೃದು ವ್ಯಂಜನವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "परमं मम",
           "joined_iast": "paramaṃ mama",
-          "split_dev": "परमम् मम",
-          "split_iast": "paramam mama",
+          "split_dev": "परमम् + मम",
+          "split_iast": "paramam + mama",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "परमम् मम → परमं मम: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಪರಮಮ್ ಮಮ → ಪರಮಂ ಮಮ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "परमम् + मम → परमं मम: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪರಮಮ್ + ಮಮ → ಪರಮಂ ಮಮ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         }
@@ -16249,8 +16429,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "निपातः (Disjunctive Particle)",
-            "kn": "ನಿಪಾತ (ವಿಕಲ್ಪಾರ್ಥಕ ಅವ್ಯಯ)"
+            "en": "निपातः (Adversative / Contrastive Particle)",
+            "kn": "ನಿಪಾತ (ವಿರೋಧಾರ್ಥಕ / ಭೇದಾರ್ಥಕ ಅವ್ಯಯ)"
           },
           "stem_or_dhatu": {
             "en": "तु",
@@ -16613,30 +16793,50 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "लभ्यस्त्वनन्यया",
-          "joined_iast": "labhyastvananyayā",
-          "split_dev": "लभ्यः तु अनन्यया",
-          "split_iast": "labhyaḥ tu ananyayā",
+          "joined_dev": "स परः",
+          "joined_iast": "sa paraḥ",
+          "split_dev": "सः + परः",
+          "split_iast": "saḥ + paraḥ",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "सु-लोप-सन्धिः (Elision of Visarga in सः)",
+            "kn": "ಸು-ಲೋಪ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "एतत्तदोः सुलोपोऽकोरनञ्समासे हलि (6.1.132)",
+            "kn": "ಏತತ್ತದೋಃ ಸುಲೋಪೋಽಕೋರನಞ್ಸಮಾಸೇ ಹಲಿ (೬.೧.೧೩೨)"
+          },
+          "rule": {
+            "en": "सः + परः → स परः: The visarga (सु) of सः/एषः is dropped before a consonant.",
+            "kn": "ಸಃ + ಪರಃ → ಸ ಪರಃ: ವ್ಯಂಜನದ ಮುಂದೆ ಸಃ/ಏಷಃ ಪದಗಳ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "लभ्यस्तु",
+          "joined_iast": "labhyastu",
+          "split_dev": "लभ्यः + तु",
+          "split_iast": "labhyaḥ + tu",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्ग-सत्व-सन्धिः (Visarga → स्)",
-            "kn": "ವಿಸರ್ಗ ಸತ್ವ ಸಂಧಿ"
+            "kn": "ವಿಸರ್ಗ ಸತ್ವ ಸಂಧಿ (ವಿಸರ್ಗ → ಸ್)"
           },
           "sutra": {
             "en": "विसर्जनीयस्य सः (8.3.34)",
             "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪)"
           },
           "rule": {
-            "en": "लभ्यः तु अनन्यया → लभ्यस्त्वनन्यया: Visarga before a voiceless dental (त/थ) becomes स्. Combined with यण्-सन्धि: तु + अनन्यया → त्वनन्यया (6.1.77).",
-            "kn": "ಲಭ್ಯಃ ತು ಅನನ್ಯಯಾ → ಲಭ್ಯಸ್ತ್ವನನ್ಯಯಾ: ತ/ಥ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗುತ್ತದೆ. ಯಣ್ ಸಂಧಿಯೊಡನೆ: ತು + ಅನನ್ಯಯಾ → ತ್ವನನ್ಯಯಾ (೬.೧.೭೭)."
+            "en": "लभ्यः + तु → लभ्यस्तु: Visarga before voiceless dentals (त्/थ्) or स् becomes स्.",
+            "kn": "ಲಭ್ಯಃ + ತು → ಲಭ್ಯಸ್ತು: ತ್/ಥ್ ಅಥವಾ ಸ್ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "त्वनन्यया",
           "joined_iast": "tvananyayā",
-          "split_dev": "तु अनन्यया",
-          "split_iast": "tu ananyayā",
+          "split_dev": "तु + अनन्यया",
+          "split_iast": "tu + ananyayā",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -16647,16 +16847,16 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "तु अनन्यया → त्वनन्यया: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ತು ಅನನ್ಯಯಾ → ತ್ವನನ್ಯಯಾ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "तु + अनन्यया → त्वनन्यया: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ತು + ಅನನ್ಯಯಾ → ತ್ವನನ್ಯಯಾ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "यस्यान्तःस्थानि",
           "joined_iast": "yasyāntaḥsthāni",
-          "split_dev": "यस्य अन्तःस्थानि",
-          "split_iast": "yasya antaḥsthāni",
+          "split_dev": "यस्य + अन्तःस्थानि",
+          "split_iast": "yasya + antaḥsthāni",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -16667,48 +16867,28 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "यस्य अन्तःस्थानि → यस्यान्तःस्थानि: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಯಸ್ಯ ಅಂತಃಸ್ಥಾನಿ → ಯಸ್ಯಾಂತಃಸ್ಥಾನಿ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "सर्वमिदं",
-          "joined_iast": "sarvamidaṃ",
-          "split_dev": "सर्वम् इदम्",
-          "split_iast": "sarvam idam",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "सर्वम् इदम् → सर्वमिदं: Final consonant joins the following vowel directly in continuous recitation; no sound changes. Combined with अनुस्वार: इदम् → इदं before त् (8.3.23).",
-            "kn": "ಸರ್ವಮ್ ಇದಮ್ → ಸರ್ವಮಿದಂ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ. ಅನುಸ್ವಾರದೊಡನೆ: ತ್ ಮುಂದೆ ಇದಮ್ → ಇದಂ (೮.೩.೨೩)."
+            "en": "यस्य + अन्तःस्थानि → यस्यान्तःस्थानि: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಯಸ್ಯ + ಅಂತಃಸ್ಥಾನಿ → ಯಸ್ಯಾಂತಃಸ್ಥಾನಿ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "इदं ततम्",
           "joined_iast": "idaṃ tatam",
-          "split_dev": "इदम् ततम्",
-          "split_iast": "idam tatam",
+          "split_dev": "इदम् + ततम्",
+          "split_iast": "idam + tatam",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "इदम् ततम् → इदं ततम्: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಇದಮ್ ತತಮ್ → ಇದಂ ತತಮ್: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "इदम् + ततम् → इदं ततम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಇದಮ್ + ತತಮ್ → ಇದಂ ತತಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         }
@@ -16793,8 +16973,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "तद्धित-तसिल्-अव्ययम् (Indeclinable in तसिल्)",
-            "kn": "ತದ್ಧಿತ ತಸಿಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
+            "en": "तद्धित-त्रल्-अव्ययम् (Locative Indeclinable in त्रल्)",
+            "kn": "ತದ್ಧಿತ ತ್ರಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
           },
           "stem_or_dhatu": {
             "en": "यद्",
@@ -16875,8 +17055,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "निपातः (Disjunctive Particle)",
-            "kn": "ನಿಪಾತ (ವಿಕಲ್ಪಾರ್ಥಕ ಅವ್ಯಯ)"
+            "en": "निपातः (Adversative / Contrastive Particle)",
+            "kn": "ನಿಪಾತ (ವಿರೋಧಾರ್ಥಕ / ಭೇದಾರ್ಥಕ ಅವ್ಯಯ)"
           },
           "stem_or_dhatu": {
             "en": "तु",
@@ -17379,8 +17559,8 @@
         {
           "joined_dev": "त्वनावृत्तिम्",
           "joined_iast": "tvanāvṛttim",
-          "split_dev": "तु अनावृत्तिम्",
-          "split_iast": "tu anāvṛttim",
+          "split_dev": "तु + अनावृत्तिम्",
+          "split_iast": "tu + anāvṛttim",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -17391,16 +17571,36 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "तु अनावृत्तिम् → त्वनावृत्तिम्: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ತು ಅನಾವೃತ್ತಿಮ್ → ತ್ವನಾವೃತ್ತಿಮ್: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "तु + अनावृत्तिम् → त्वनावृत्तिम्: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ತು + ಅನಾವೃತ್ತಿಮ್ → ತ್ವನಾವೃತ್ತಿಮ್: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "आवृत्तिं च",
+          "joined_iast": "āvṛttiṃ ca",
+          "split_dev": "आवृत्तिम् + च",
+          "split_iast": "āvṛttim + ca",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "आवृत्तिम् + च → आवृत्तिं च: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಆವೃತ್ತಿಮ್ + ಚ → ಆವೃತ್ತಿಂ ಚ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "चैव",
           "joined_iast": "caiva",
-          "split_dev": "च एव",
-          "split_iast": "ca eva",
+          "split_dev": "च + एव",
+          "split_iast": "ca + eva",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "वृद्धि-सन्धिः (Vṛddhi)",
@@ -17411,28 +17611,68 @@
             "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
           },
           "rule": {
-            "en": "च एव → चैव: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
-            "kn": "ಚ ಏವ → ಚೈವ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
+            "en": "च + एव → चैव: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
+            "kn": "ಚ + ಏವ → ಚೈವ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "तं कालं",
-          "joined_iast": "taṃ kālaṃ",
-          "split_dev": "तम् कालम्",
-          "split_iast": "tam kālam",
+          "joined_dev": "प्रयाता यान्ति",
+          "joined_iast": "prayātā yānti",
+          "split_dev": "प्रयाताः + यान्ति",
+          "split_iast": "prayātāḥ + yānti",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
+            "kn": "ವಿಸರ್ಗ ಲೋಪ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "भोभगोअघोअपूर्वस्य योऽशि (8.3.17) + हलि सर्वेषाम् (8.3.22)",
+            "kn": "ಭೋಭಗೋಅಘೋಅಪೂರ್ವಸ್ಯ ಯೋಽಶಿ (೮.೩.೧೭) + ಹಲಿ ಸರ್ವೇಷಾಮ್ (೮.೩.೨೨)"
+          },
+          "rule": {
+            "en": "प्रयाताः + यान्ति → प्रयाता यान्ति: Final आः before a voiced consonant drops the visarga (via य्).",
+            "kn": "ಪ್ರಯಾತಾಃ + ಯಾಂತಿ → ಪ್ರಯಾತಾ ಯಾಂತಿ: ಆಃ ನಂತರ ಮೃದು ವ್ಯಂಜನ ಬಂದಾಗ ವಿಸರ್ಗವು (ಯ್ ಮೂಲಕ) ಲೋಪವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "तं कालम्",
+          "joined_iast": "taṃ kālam",
+          "split_dev": "तम् + कालम्",
+          "split_iast": "tam + kālam",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "तम् कालम् → तं कालं: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ತಮ್ ಕಾಲಮ್ → ತಂ ಕಾಲಂ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "तम् + कालम् → तं कालम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ತಮ್ + ಕಾಲಮ್ → ತಂ ಕಾಲಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "कालं वक्ष्यामि",
+          "joined_iast": "kālaṃ vakṣyāmi",
+          "split_dev": "कालम् + वक्ष्यामि",
+          "split_iast": "kālam + vakṣyāmi",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "कालम् + वक्ष्यामि → कालं वक्ष्यामि: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಕಾಲಮ್ + ವಕ್ಷ್ಯಾಮಿ → ಕಾಲಂ ವಕ್ಷ್ಯಾಮಿ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -17783,8 +18023,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "तद्धित-तसिल्-अव्ययम् (Indeclinable in तसिल्)",
-            "kn": "ತದ್ಧಿತ ತಸಿಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
+            "en": "तद्धित-त्रल्-अव्ययम् (Locative Indeclinable in त्रल्)",
+            "kn": "ತದ್ಧಿತ ತ್ರಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
           },
           "stem_or_dhatu": {
             "en": "तद्",
@@ -18030,10 +18270,10 @@
       ],
       "sandhis": [
         {
-          "joined_dev": "अग्निर्ज्योतिरहः",
-          "joined_iast": "agnirjyotirahaḥ",
-          "split_dev": "अग्निः ज्योतिः अहः",
-          "split_iast": "agniḥ jyotiḥ ahaḥ",
+          "joined_dev": "अग्निर्ज्योतिः",
+          "joined_iast": "agnirjyotiḥ",
+          "split_dev": "अग्निः + ज्योतिः",
+          "split_iast": "agniḥ + jyotiḥ",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्ग-रेफ-सन्धिः (Visarga → र्)",
@@ -18044,8 +18284,88 @@
             "kn": "ಸಸಜುಷೋ ರುಃ (೮.೨.೬೬)"
           },
           "rule": {
-            "en": "अग्निः ज्योतिः अहः → अग्निर्ज्योतिरहः: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्. Two consecutive रेफ-सन्धिस (8.2.66): अग्निः+ज्योतिः → अग्निर्ज्योतिः, ज्योतिः+अहः → ज्योतिरहः.",
-            "kn": "ಅಗ್ನಿಃ ಜ್ಯೋತಿಃ ಅಹಃ → ಅಗ್ನಿರ್ಜ್ಯೋತಿರಹಃ: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ. ಸತತ ಎರಡು ವಿಸರ್ಗ-ರೇಫ ಸಂಧಿಗಳು (೮.೨.೬೬): ಅಗ್ನಿರ್ಜ್ಯೋತಿಃ, ಜ್ಯೋತಿರಹಃ."
+            "en": "अग्निः + ज्योतिः → अग्निर्ज्योतिः: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
+            "kn": "ಅಗ್ನಿಃ + ಜ್ಯೋತಿಃ → ಅಗ್ನಿರ್ಜ್ಯೋತಿಃ: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "ज्योतिरहः",
+          "joined_iast": "jyotirahaḥ",
+          "split_dev": "ज्योतिः + अहः",
+          "split_iast": "jyotiḥ + ahaḥ",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "विसर्ग-रेफ-सन्धिः (Visarga → र्)",
+            "kn": "ವಿಸರ್ಗ ರೇಫ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "ससजुषो रुः (8.2.66)",
+            "kn": "ಸಸಜುಷೋ ರುಃ (೮.೨.೬೬)"
+          },
+          "rule": {
+            "en": "ज्योतिः + अहः → ज्योतिरहः: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
+            "kn": "ಜ್ಯೋತಿಃ + ಅಹಃ → ಜ್ಯೋತಿರಹಃ: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "षण्मासा उत्तरायणम्",
+          "joined_iast": "ṣaṇmāsā uttarāyaṇam",
+          "split_dev": "षण्मासाः + उत्तरायणम्",
+          "split_iast": "ṣaṇmāsāḥ + uttarāyaṇam",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
+            "kn": "ವಿಸರ್ಗ ಲೋಪ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "भोभगोअघोअपूर्वस्य योऽशि (8.3.17) + लोपः शाकल्यस्य (8.3.19)",
+            "kn": "ಭೋಭಗೋಅಘೋಅಪೂರ್ವಸ್ಯ ಯೋಽಶಿ (೮.೩.೧೭) + ಲೋಪಃ ಶಾಕಲ್ಯಸ್ಯ (೮.೩.೧೯)"
+          },
+          "rule": {
+            "en": "षण्मासाः + उत्तरायणम् → षण्मासा उत्तरायणम्: Final अः/आः before a vowel (other than short अ) drops the visarga.",
+            "kn": "ಷಣ್ಮಾಸಾಃ + ಉತ್ತರಾಯಣಮ್ → ಷಣ್ಮಾಸಾ ಉತ್ತರಾಯಣಮ್: ಅಃ/ಆಃ ನಂತರ (ಹ್ರಸ್ವ ಅ ಹೊರತಾದ) ಸ್ವರ ಬಂದಾಗ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "प्रयाता गच्छन्ति",
+          "joined_iast": "prayātā gacchanti",
+          "split_dev": "प्रयाताः + गच्छन्ति",
+          "split_iast": "prayātāḥ + gacchanti",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
+            "kn": "ವಿಸರ್ಗ ಲೋಪ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "भोभगोअघोअपूर्वस्य योऽशि (8.3.17) + हलि सर्वेषाम् (8.3.22)",
+            "kn": "ಭೋಭಗೋಅಘೋಅಪೂರ್ವಸ್ಯ ಯೋಽಶಿ (೮.೩.೧೭) + ಹಲಿ ಸರ್ವೇಷಾಮ್ (೮.೩.೨೨)"
+          },
+          "rule": {
+            "en": "प्रयाताः + गच्छन्ति → प्रयाता गच्छन्ति: Final आः before a voiced consonant drops the visarga (via य्).",
+            "kn": "ಪ್ರಯಾತಾಃ + ಗಚ್ಛಂತಿ → ಪ್ರಯಾತಾ ಗಚ್ಛಂತಿ: ಆಃ ನಂತರ ಮೃದು ವ್ಯಂಜನ ಬಂದಾಗ ವಿಸರ್ಗವು (ಯ್ ಮೂಲಕ) ಲೋಪವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "ब्रह्मविदो जनाः",
+          "joined_iast": "brahmavido janāḥ",
+          "split_dev": "ब्रह्मविदः + जनाः",
+          "split_iast": "brahmavidaḥ + janāḥ",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
+            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
+            "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
+          },
+          "rule": {
+            "en": "ब्रह्मविदः + जनाः → ब्रह्मविदो जनाः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಬ್ರಹ್ಮವಿದಃ + ಜನಾಃ → ಬ್ರಹ್ಮವಿದೋ ಜನಾಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -18070,26 +18390,6 @@
           "internal": true
         },
         {
-          "joined_dev": "षण्मासा उत्तरायणम्",
-          "joined_iast": "ṣaṇmāsā uttarāyaṇam",
-          "split_dev": "षण्मासाः उत्तरायणम्",
-          "split_iast": "ṣaṇmāsāḥ uttarāyaṇam",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
-            "kn": "ವಿಸರ್ಗ ಲೋಪ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "भोभगोअघोअपूर्वस्य योऽशि (8.3.17) + लोपः शाकल्यस्य (8.3.19)",
-            "kn": "ಭೋಭಗೋಅಘೋಅಪೂರ್ವಸ್ಯ ಯೋಽಶಿ (೮.೩.೧೭) + ಲೋಪಃ ಶಾಕಲ್ಯಸ್ಯ (೮.೩.೧೯)"
-          },
-          "rule": {
-            "en": "षण्मासाः उत्तरायणम् → षण्मासा उत्तरायणम्: Final अः/आः before a vowel (other than short अ) drops the visarga.",
-            "kn": "ಷಣ್ಮಾಸಾಃ ಉತ್ತರಾಯಣಮ್ → ಷಣ್ಮಾಸಾ ಉತ್ತರಾಯಣಮ್: ಅಃ/ಆಃ ನಂತರ (ಹ್ರಸ್ವ ಅ ಹೊರತಾದ) ಸ್ವರ ಬಂದಾಗ ವಿಸರ್ಗ ಲೋಪವಾಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
           "joined_dev": "उत्तरायणम्",
           "joined_iast": "uttarāyaṇam",
           "split_dev": "उत्तर + अयनम्",
@@ -18108,26 +18408,6 @@
             "kn": "ಉತ್ತರ + ಅಯನಮ್ → ಉತ್ತರಾಯಣಮ್: ಒಂದೇ ಪದದಲ್ಲಿ ರ/ಷ/ಋ ನಂತರದ ನ್ ಅಕ್ಷರವು ಣ್ ಆಗುತ್ತದೆ. ಸವರ್ಣದೀರ್ಘ (ಉತ್ತರ + ಅಯನ → ಉತ್ತರಾಯನ) ಮತ್ತು ರ್-ಸಂಯೋಗದಿಂದ ನ್ → ಣ್ ಣತ್ವ (೮.೪.೩)."
           },
           "internal": true
-        },
-        {
-          "joined_dev": "ब्रह्मविदो जनाः",
-          "joined_iast": "brahmavido janāḥ",
-          "split_dev": "ब्रह्मविदः जनाः",
-          "split_iast": "brahmavidaḥ janāḥ",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
-            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
-            "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
-          },
-          "rule": {
-            "en": "ब्रह्मविदः जनाः → ब्रह्मविदो जनाः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಬ್ರಹ್ಮವಿದಃ ಜನಾಃ → ಬ್ರಹ್ಮವಿದೋ ಜನಾಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
-          },
-          "internal": false
         }
       ],
       "samasas": [
@@ -18471,8 +18751,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "तद्धित-तसिल्-अव्ययम् (Indeclinable in तसिल्)",
-            "kn": "ತದ್ಧಿತ ತಸಿಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
+            "en": "तद्धित-त्रल्-अव्ययम् (Locative Indeclinable in त्रल्)",
+            "kn": "ತದ್ಧಿತ ತ್ರಲ್ ಪ್ರತ್ಯಯಾಂತ ಅವ್ಯಯ"
           },
           "stem_or_dhatu": {
             "en": "तद्",
@@ -18636,7 +18916,7 @@
           "category": "avyaya",
           "subcategory": {
             "en": "ल्यबन्त-कृदन्त-अव्ययम् (Prefixed Absolutive)",
-            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಉಪಸರ್ಗಸಹಿತ ಪೂರ್ವಕಾಲಿಕ ಕ್ರಿಯೆ)"
+            "kn": "ಲ್ಯಬಂತ ಕೃದಂತ ಅವ್ಯಯ (ಪೂರ್ವಕಾಲಿಕ)"
           },
           "stem_or_dhatu": {
             "en": "√आप्",
@@ -18720,8 +19000,8 @@
         {
           "joined_dev": "धूमो रात्रिः",
           "joined_iast": "dhūmo rātriḥ",
-          "split_dev": "धूमः रात्रिः",
-          "split_iast": "dhūmaḥ rātriḥ",
+          "split_dev": "धूमः + रात्रिः",
+          "split_iast": "dhūmaḥ + rātriḥ",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
@@ -18732,36 +19012,36 @@
             "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "धूमः रात्रिः → धूमो रात्रिः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಧೂಮಃ ರಾತ್ರಿಃ → ಧೂಮೋ ರಾತ್ರಿಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+            "en": "धूमः + रात्रिः → धूमो रात्रिः: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಧೂಮಃ + ರಾತ್ರಿಃ → ಧೂಮೋ ರಾತ್ರಿಃ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "रात्रिस्तथा",
           "joined_iast": "rātristathā",
-          "split_dev": "रात्रिः तथा",
-          "split_iast": "rātriḥ tathā",
+          "split_dev": "रात्रिः + तथा",
+          "split_iast": "rātriḥ + tathā",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्ग-सत्व-सन्धिः (Visarga → स्)",
-            "kn": "ವಿಸರ್ಗ ಸತ್ವ ಸಂಧಿ"
+            "kn": "ವಿಸರ್ಗ ಸತ್ವ ಸಂಧಿ (ವಿಸರ್ಗ → ಸ್)"
           },
           "sutra": {
             "en": "विसर्जनीयस्य सः (8.3.34)",
             "kn": "ವಿಸರ್ಜನೀಯಸ್ಯ ಸಃ (೮.೩.೩೪)"
           },
           "rule": {
-            "en": "रात्रिः तथा → रात्रिस्तथा: Visarga before a voiceless dental (त/थ) becomes स्.",
-            "kn": "ರಾತ್ರಿಃ ತಥಾ → ರಾತ್ರಿಸ್ತಥಾ: ತ/ಥ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗುತ್ತದೆ."
+            "en": "रात्रिः + तथा → रात्रिस्तथा: Visarga before voiceless dentals (त्/थ्) or स् becomes स्.",
+            "kn": "ರಾತ್ರಿಃ + ತಥಾ → ರಾತ್ರಿಸ್ತಥಾ: ತ್/ಥ್ ಅಥವಾ ಸ್ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "षण्मासा दक्षिणायनम्",
           "joined_iast": "ṣaṇmāsā dakṣiṇāyanam",
-          "split_dev": "षण्मासाः दक्षिणायनम्",
-          "split_iast": "ṣaṇmāsāḥ dakṣiṇāyanam",
+          "split_dev": "षण्मासाः + दक्षिणायनम्",
+          "split_iast": "ṣaṇmāsāḥ + dakṣiṇāyanam",
           "group": "विसर्गसन्धिः (Visarga)",
           "type": {
             "en": "विसर्गलोप-सन्धिः (Visarga Elision)",
@@ -18772,8 +19052,48 @@
             "kn": "ಭೋಭಗೋಅಘೋಅಪೂರ್ವಸ್ಯ ಯೋಽಶಿ (೮.೩.೧೭) + ಹಲಿ ಸರ್ವೇಷಾಮ್ (೮.೩.೨೨)"
           },
           "rule": {
-            "en": "षण्मासाः दक्षिणायनम् → षण्मासा दक्षिणायनम्: Final आः before a voiced consonant drops the visarga (via य्).",
-            "kn": "ಷಣ್ಮಾಸಾಃ ದಕ್ಷಿಣಾಯನಮ್ → ಷಣ್ಮಾಸಾ ದಕ್ಷಿಣಾಯನಮ್: ಆಃ ನಂತರ ಮೃದು ವ್ಯಂಜನ ಬಂದಾಗ ವಿಸರ್ಗವು (ಯ್ ಮೂಲಕ) ಲೋಪವಾಗುತ್ತದೆ."
+            "en": "षण्मासाः + दक्षिणायनम् → षण्मासा दक्षिणायनम्: Final आः before a voiced consonant drops the visarga (via य्).",
+            "kn": "ಷಣ್ಮಾಸಾಃ + ದಕ್ಷಿಣಾಯನಮ್ → ಷಣ್ಮಾಸಾ ದಕ್ಷಿಣಾಯನಮ್: ಆಃ ನಂತರ ಮೃದು ವ್ಯಂಜನ ಬಂದಾಗ ವಿಸರ್ಗವು (ಯ್ ಮೂಲಕ) ಲೋಪವಾಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "चान्द्रमसं ज्योतिः",
+          "joined_iast": "cāndramasaṃ jyotiḥ",
+          "split_dev": "चान्द्रमसम् + ज्योतिः",
+          "split_iast": "cāndramasam + jyotiḥ",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "चान्द्रमसम् + ज्योतिः → चान्द्रमसं ज्योतिः: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಚಾಂದ್ರಮಸಮ್ + ಜ್ಯೋತಿಃ → ಚಾಂದ್ರಮಸಂ ಜ್ಯೋತಿಃ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "ज्योतिर्योगी",
+          "joined_iast": "jyotiryogī",
+          "split_dev": "ज्योतिः + योगी",
+          "split_iast": "jyotiḥ + yogī",
+          "group": "विसर्गसन्धिः (Visarga)",
+          "type": {
+            "en": "विसर्ग-रेफ-सन्धिः (Visarga → र्)",
+            "kn": "ವಿಸರ್ಗ ರೇಫ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "ससजुषो रुः (8.2.66)",
+            "kn": "ಸಸಜುಷೋ ರುಃ (೮.೨.೬೬)"
+          },
+          "rule": {
+            "en": "ज्योतिः + योगी → ज्योतिर्योगी: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
+            "kn": "ಜ್ಯೋತಿಃ + ಯೋಗೀ → ಜ್ಯೋತಿರ್ಯೋಗೀ: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -18796,46 +19116,6 @@
             "kn": "ದಕ್ಷಿಣ + ಅಯನಮ್ → ದಕ್ಷಿಣಾಯನಮ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ. ‘ದಕ್ಷಿಣ’ದಲ್ಲಿ ಷ-ಕಾರದಿಂದ ನ್ → ಣ್ ಣತ್ವವಾದರೂ, ನಡುವೆ ಇರುವ ‘ಣ್’ ಅಕ್ಷರವು ‘ಅಟ್ಕುಪ್ವಾಙ್ನುಮ್ವ್ಯವಾಯೇಽಪಿ’ (೮.೪.೨) ನಿಯಮದಂತೆ ‘ಅಯನ’ದ ‘ನ್’ ಅಕ್ಷರದ ಣತ್ವವನ್ನು ತಡೆಯುತ್ತದೆ."
           },
           "internal": true
-        },
-        {
-          "joined_dev": "चान्द्रमसं ज्योतिः",
-          "joined_iast": "cāndramasaṃ jyotiḥ",
-          "split_dev": "चान्द्रमसम् ज्योतिः",
-          "split_iast": "cāndramasam jyotiḥ",
-          "group": "व्यञ्जनसन्धिः (Vyañjana)",
-          "type": {
-            "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "मोऽनुस्वारः (8.3.23)",
-            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
-          },
-          "rule": {
-            "en": "चान्द्रमसम् ज्योतिः → चान्द्रमसं ज्योतिः: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಚಾಂದ್ರಮಸಮ್ ಜ್ಯೋತಿಃ → ಚಾಂದ್ರಮಸಂ ಜ್ಯೋತಿಃ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "ज्योतिर्योगी",
-          "joined_iast": "jyotiryogī",
-          "split_dev": "ज्योतिः योगी",
-          "split_iast": "jyotiḥ yogī",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "विसर्ग-रेफ-सन्धिः (Visarga → र्)",
-            "kn": "ವಿಸರ್ಗ ರೇಫ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "ससजुषो रुः (8.2.66)",
-            "kn": "ಸಸಜುಷೋ ರುಃ (೮.೨.೬೬)"
-          },
-          "rule": {
-            "en": "ज्योतिः योगी → ज्योतिर्योगी: Visarga after a vowel other than अ/आ, before a vowel or voiced consonant, becomes र्.",
-            "kn": "ಜ್ಯೋತಿಃ ಯೋಗೀ → ಜ್ಯೋತಿರ್ಯೋಗೀ: ಅ/ಆ ಹೊರತಾದ ಸ್ವರದ ನಂತರದ ವಿಸರ್ಗವು ಸ್ವರ ಅಥವಾ ಮೃದು ವ್ಯಂಜನದ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ."
-          },
-          "internal": false
         }
       ],
       "samasas": [
@@ -19003,8 +19283,8 @@
           },
           "category": "avyaya",
           "subcategory": {
-            "en": "निपातः (Emphatic Particle)",
-            "kn": "ನಿಪಾತ (ಅವಧಾರಣಾರ್ಥಕ ಅವ್ಯಯ)"
+            "en": "निपातः (Causal / Emphatic Particle)",
+            "kn": "ನಿಪಾತ (ಹೇತ್ವರ್ಥಕ / ಅವಧಾರಣಾರ್ಥಕ ಅವ್ಯಯ)"
           },
           "stem_or_dhatu": {
             "en": "हि",
@@ -19463,8 +19743,8 @@
         {
           "joined_dev": "ह्येते",
           "joined_iast": "hyete",
-          "split_dev": "हि एते",
-          "split_iast": "hi ete",
+          "split_dev": "हि + एते",
+          "split_iast": "hi + ete",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -19475,16 +19755,16 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "हि एते → ह्येते: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ಹಿ ಏತೇ → ಹ್ಯೇತೇ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
+            "en": "हि + एते → ह्येते: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಹಿ + ಏತೇ → ಹ್ಯೇತೇ: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "यात्यनावृत्तिम्",
           "joined_iast": "yātyanāvṛttim",
-          "split_dev": "याति अनावृत्तिम्",
-          "split_iast": "yāti anāvṛttim",
+          "split_dev": "याति + अनावृत्तिम्",
+          "split_iast": "yāti + anāvṛttim",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "यण्-सन्धिः (Yaṇ)",
@@ -19495,36 +19775,16 @@
             "kn": "ಇಕೋ ಯಣಚಿ (೬.೧.೭೭)"
           },
           "rule": {
-            "en": "याति अनावृत्तिम् → यात्यनावृत्तिम्: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
-            "kn": "ಯಾತಿ ಅನಾವೃತ್ತಿಮ್ → ಯಾತ್ಯನಾವೃತ್ತಿಮ್: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "अनावृत्तिमन्यया",
-          "joined_iast": "anāvṛttimanyayā",
-          "split_dev": "अनावृत्तिम् अन्यया",
-          "split_iast": "anāvṛttim anyayā",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "अनावृत्तिम् अन्यया → अनावृत्तिमन्यया: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಅನಾವೃತ್ತಿಮ್ ಅನ್ಯಯಾ → ಅನಾವೃತ್ತಿಮನ್ಯಯಾ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
+            "en": "याति + अनावृत्तिम् → यात्यनावृत्तिम्: इ/ई, उ/ऊ, ऋ before a dissimilar vowel become य्, व्, र् respectively.",
+            "kn": "ಯಾತಿ + ಅನಾವೃತ್ತಿಮ್ → ಯಾತ್ಯನಾವೃತ್ತಿಮ್: ಇ/ಈ, ಉ/ಊ, ಋ ಸ್ವರಗಳ ಮುಂದೆ ಭಿನ್ನ ಸ್ವರ ಬಂದರೆ ಕ್ರಮವಾಗಿ ಯ್, ವ್, ರ್ ಆಗುತ್ತವೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "अन्ययावर्तते",
           "joined_iast": "anyayāvartate",
-          "split_dev": "अन्यया आवर्तते",
-          "split_iast": "anyayā āvartate",
+          "split_dev": "अन्यया + आवर्तते",
+          "split_iast": "anyayā + āvartate",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
@@ -19535,8 +19795,8 @@
             "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
           },
           "rule": {
-            "en": "अन्यया आवर्तते → अन्ययावर्तते: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಅನ್ಯಯಾ ಆವರ್ತತೇ → ಅನ್ಯಯಾವರ್ತತೇ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
+            "en": "अन्यया + आवर्तते → अन्ययावर्तते: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಅನ್ಯಯಾ + ಆವರ್ತತೇ → ಅನ್ಯಯಾವರ್ತತೇ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         }
@@ -20207,8 +20467,8 @@
         {
           "joined_dev": "नैते",
           "joined_iast": "naite",
-          "split_dev": "न एते",
-          "split_iast": "na ete",
+          "split_dev": "न + एते",
+          "split_iast": "na + ete",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "वृद्धि-सन्धिः (Vṛddhi)",
@@ -20219,28 +20479,48 @@
             "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
           },
           "rule": {
-            "en": "न एते → नैते: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
-            "kn": "ನ ಏತೇ → ನೈತೇ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
+            "en": "न + एते → नैते: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
+            "kn": "ನ + ಏತೇ → ನೈತೇ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
-          "joined_dev": "जानन्योगी",
-          "joined_iast": "jānanyogī",
-          "split_dev": "जानन् योगी",
-          "split_iast": "jānan yogī",
-          "group": "वर्णसम्मेलनम् (Join)",
+          "joined_dev": "योगयुक्तो भव",
+          "joined_iast": "yogayukto bhava",
+          "split_dev": "योगयुक्तः + भव",
+          "split_iast": "yogayuktaḥ + bhava",
+          "group": "विसर्गसन्धिः (Visarga)",
           "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
+            "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
+            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ ಸಂಧಿ"
           },
           "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
+            "en": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
+            "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
           },
           "rule": {
-            "en": "जानन् योगी → जानन्योगी: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಜಾನನ್ ಯೋಗೀ → ಜಾನನ್ಯೋಗೀ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
+            "en": "योगयुक्तः + भव → योगयुक्तो भव: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
+            "kn": "ಯೋಗಯುಕ್ತಃ + ಭವ → ಯೋಗಯುಕ್ತೋ ಭವ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "भवार्जुन",
+          "joined_iast": "bhavārjuna",
+          "split_dev": "भव + अर्जुन",
+          "split_iast": "bhava + arjuna",
+          "group": "स्वरसन्धिः (Svara)",
+          "type": {
+            "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
+            "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "अकः सवर्णे दीर्घः (6.1.101)",
+            "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
+          },
+          "rule": {
+            "en": "भव + अर्जुन → भवार्जुन: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಭವ + ಅರ್ಜುನ → ಭವಾರ್ಜುನ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -20263,66 +20543,6 @@
             "kn": "ಕಃ + ಚನ → ಕಶ್ಚನ: ಚ/ಛ ಮುಂದಿನ ವಿಸರ್ಗವು ಸ್ ಆಗಿ, ತಾಲವ್ಯ ವ್ಯಂಜನದ ಸಂಪರ್ಕದಿಂದ ಶ್ ಆಗುತ್ತದೆ."
           },
           "internal": true
-        },
-        {
-          "joined_dev": "तस्मात्सर्वेषु",
-          "joined_iast": "tasmātsarveṣu",
-          "split_dev": "तस्मात् सर्वेषु",
-          "split_iast": "tasmāt sarveṣu",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "तस्मात् सर्वेषु → तस्मात्सर्वेषु: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ತಸ್ಮಾತ್ ಸರ್ವೇಷು → ತಸ್ಮಾತ್ಸರ್ವೇಷು: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "योगयुक्तो भव",
-          "joined_iast": "yogayukto bhava",
-          "split_dev": "योगयुक्तः भव",
-          "split_iast": "yogayuktaḥ bhava",
-          "group": "विसर्गसन्धिः (Visarga)",
-          "type": {
-            "en": "उत्व + गुण-सन्धिः (Visarga → ओ)",
-            "kn": "ವಿಸರ್ಗ ಉತ್ವ-ಗುಣ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "हशि च (6.1.114) + आद्गुणः (6.1.87)",
-            "kn": "ಹಶಿ ಚ (೬.೧.೧೧೪) + ಆದ್ಗುಣಃ (೬.೧.೮೭)"
-          },
-          "rule": {
-            "en": "योगयुक्तः भव → योगयुक्तो भव: Final अः before a voiced consonant becomes उ, then अ + उ → ओ.",
-            "kn": "ಯೋಗಯುಕ್ತಃ ಭವ → ಯೋಗಯುಕ್ತೋ ಭವ: ಅಃ ಮುಂದೆ ಮೃದು ವ್ಯಂಜನ ಬಂದರೆ ವಿಸರ್ಗವು ಉ ಆಗಿ, ಅ + ಉ → ಓ ಆಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "भवार्जुन",
-          "joined_iast": "bhavārjuna",
-          "split_dev": "भव अर्जुन",
-          "split_iast": "bhava arjuna",
-          "group": "स्वरसन्धिः (Svara)",
-          "type": {
-            "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
-            "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "अकः सवर्णे दीर्घः (6.1.101)",
-            "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
-          },
-          "rule": {
-            "en": "भव अर्जुन → भवार्जुन: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಭವ ಅರ್ಜುನ → ಭವಾರ್ಜುನ: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
         }
       ],
       "samasas": [
@@ -21225,8 +21445,8 @@
         {
           "joined_dev": "चैव",
           "joined_iast": "caiva",
-          "split_dev": "च एव",
-          "split_iast": "ca eva",
+          "split_dev": "च + एव",
+          "split_iast": "ca + eva",
           "group": "स्वरसन्धिः (Svara)",
           "type": {
             "en": "वृद्धि-सन्धिः (Vṛddhi)",
@@ -21237,28 +21457,88 @@
             "kn": "ವೃದ್ಧಿರೇಚಿ (೬.೧.೮೮)"
           },
           "rule": {
-            "en": "च एव → चैव: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
-            "kn": "ಚ ಏವ → ಚೈವ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
+            "en": "च + एव → चैव: अ/आ + ए/ऐ → ऐ; अ/आ + ओ/औ → औ.",
+            "kn": "ಚ + ಏವ → ಚೈವ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ."
           },
           "internal": false
         },
         {
           "joined_dev": "पुण्यफलं प्रदिष्टम्",
           "joined_iast": "puṇyaphalaṃ pradiṣṭam",
-          "split_dev": "पुण्यफलम् प्रदिष्टम्",
-          "split_iast": "puṇyaphalam pradiṣṭam",
+          "split_dev": "पुण्यफलम् + प्रदिष्टम्",
+          "split_iast": "puṇyaphalam + pradiṣṭam",
           "group": "व्यञ्जनसन्धिः (Vyañjana)",
           "type": {
             "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
           },
           "sutra": {
             "en": "मोऽनुस्वारः (8.3.23)",
             "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
           },
           "rule": {
-            "en": "पुण्यफलम् प्रदिष्टम् → पुण्यफलं प्रदिष्टम्: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಪುಣ್ಯಫಲಮ್ ಪ್ರದಿಷ್ಟಮ್ → ಪುಣ್ಯಫಲಂ ಪ್ರದಿಷ್ಟಮ್: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
+            "en": "पुण्यफलम् + प्रदिष्टम् → पुण्यफलं प्रदिष्टम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪುಣ್ಯಫಲಮ್ + ಪ್ರದಿಷ್ಟಮ್ → ಪುಣ್ಯಫಲಂ ಪ್ರದಿಷ್ಟಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "इदं विदित्वा",
+          "joined_iast": "idaṃ viditvā",
+          "split_dev": "इदम् + विदित्वा",
+          "split_iast": "idam + viditvā",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "इदम् + विदित्वा → इदं विदित्वा: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಇದಮ್ + ವಿದಿತ್ವಾ → ಇದಂ ವಿದಿತ್ವಾ: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "परं स्थानम्",
+          "joined_iast": "paraṃ sthānam",
+          "split_dev": "परम् + स्थानम्",
+          "split_iast": "param + sthānam",
+          "group": "व्यञ्जनसन्धिः (Vyañjana)",
+          "type": {
+            "en": "अनुस्वार-सन्धिः (म् → ं)",
+            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ (ಮ್ → ಂ)"
+          },
+          "sutra": {
+            "en": "मोऽनुस्वारः (8.3.23)",
+            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
+          },
+          "rule": {
+            "en": "परम् + स्थानम् → परं स्थानम्: Word-final म् before any consonant becomes anusvāra (ं).",
+            "kn": "ಪರಮ್ + ಸ್ಥಾನಮ್ → ಪರಂ ಸ್ಥಾನಮ್: ಪದಾಂತ ಮ್ ಮುಂದೆ ಯಾವುದೇ ವ್ಯಂಜನ ಬಂದಾಗ ಅನುಸ್ವಾರ (ಂ) ಆಗುತ್ತದೆ."
+          },
+          "internal": false
+        },
+        {
+          "joined_dev": "चाद्यम्",
+          "joined_iast": "cādyam",
+          "split_dev": "च + आद्यम्",
+          "split_iast": "ca + ādyam",
+          "group": "स्वरसन्धिः (Svara)",
+          "type": {
+            "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
+            "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ"
+          },
+          "sutra": {
+            "en": "अकः सवर्णे दीर्घः (6.1.101)",
+            "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
+          },
+          "rule": {
+            "en": "च + आद्यम् → चाद्यम्: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
+            "kn": "ಚ + ಆದ್ಯಮ್ → ಚಾದ್ಯಮ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
           },
           "internal": false
         },
@@ -21283,86 +21563,6 @@
           "internal": true
         },
         {
-          "joined_dev": "सर्वमिदं",
-          "joined_iast": "sarvamidaṃ",
-          "split_dev": "सर्वम् इदम्",
-          "split_iast": "sarvam idam",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "सर्वम् इदम् → सर्वमिदं: Final consonant joins the following vowel directly in continuous recitation; no sound changes. Combined with अनुस्वार: इदम् → इदं before व् (8.3.23).",
-            "kn": "ಸರ್ವಮ್ ಇದಮ್ → ಸರ್ವಮಿದಂ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ. ಅನುಸ್ವಾರದೊಡನೆ: ವ್ ಮುಂದೆ ಇದಮ್ → ಇದಂ (೮.೩.೨೩)."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "इदं विदित्वा",
-          "joined_iast": "idaṃ viditvā",
-          "split_dev": "इदम् विदित्वा",
-          "split_iast": "idam viditvā",
-          "group": "व्यञ्जनसन्धिः (Vyañjana)",
-          "type": {
-            "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "मोऽनुस्वारः (8.3.23)",
-            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
-          },
-          "rule": {
-            "en": "इदम् विदित्वा → इदं विदित्वा: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಇದಮ್ ವಿದಿತ್ವಾ → ಇದಂ ವಿದಿತ್ವಾ: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "परं स्थानम्",
-          "joined_iast": "paraṃ sthānam",
-          "split_dev": "परम् स्थानम्",
-          "split_iast": "param sthānam",
-          "group": "व्यञ्जनसन्धिः (Vyañjana)",
-          "type": {
-            "en": "अनुस्वार-सन्धिः (म् → ं)",
-            "kn": "ಅನುಸ್ವಾರ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "मोऽनुस्वारः (8.3.23)",
-            "kn": "ಮೋಽನುಸ್ವಾರಃ (೮.೩.೨೩)"
-          },
-          "rule": {
-            "en": "परम् स्थानम् → परं स्थानम्: Final म् before a consonant becomes anusvāra (ं).",
-            "kn": "ಪರಮ್ ಸ್ಥಾನಮ್ → ಪರಂ ಸ್ಥಾನಮ್: ಪದಾಂತದ ಮ್ ವ್ಯಂಜನದ ಮುಂದೆ ಅನುಸ್ವಾರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
-        },
-        {
-          "joined_dev": "स्थानमुपैति",
-          "joined_iast": "sthānamupaiti",
-          "split_dev": "स्थानम् उपैति",
-          "split_iast": "sthānam upaiti",
-          "group": "वर्णसम्मेलनम् (Join)",
-          "type": {
-            "en": "संयोगः / वर्णसम्मेलनम् (Orthographic Join)",
-            "kn": "ವರ್ಣಸಮ್ಮೇಳನ (ವ್ಯಂಜನ-ಸ್ವರ ಜೋಡಣೆ)"
-          },
-          "sutra": {
-            "en": "अज्झीनं परेण संयोज्यम् · परः सन्निकर्षः संहिता (1.4.109)",
-            "kn": "ಅಜ್ಝೀನಂ ಪರೇಣ ಸಂಯೋಜ್ಯಮ್ · ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ (೧.೪.೧೦೯)"
-          },
-          "rule": {
-            "en": "स्थानम् उपैति → स्थानमुपैति: Final consonant joins the following vowel directly in continuous recitation; no sound changes.",
-            "kn": "ಸ್ಥಾನಮ್ ಉಪೈತಿ → ಸ್ಥಾನಮುಪೈತಿ: ಪದಾಂತದ ವ್ಯಂಜನವು ಮುಂದಿನ ಸ್ವರದೊಂದಿಗೆ ನೇರವಾಗಿ ಸೇರಿ ಉಚ್ಚರಿಸಲ್ಪಡುತ್ತದೆ; ಯಾವ ಧ್ವನಿಯೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-          },
-          "internal": false
-        },
-        {
           "joined_dev": "उपैति",
           "joined_iast": "upaiti",
           "split_dev": "उप + एति",
@@ -21381,26 +21581,6 @@
             "kn": "ಉಪ + ಏತಿ → ಉಪೈತಿ: ಅ/ಆ ಮುಂದೆ ಏ/ಐ ಬಂದರೆ ಐ; ಓ/ಔ ಬಂದರೆ ಔ ಆಗುತ್ತದೆ. ಏತ್ಯೇಧತ್ಯೂಠ್ಸು (೬.೧.೮೯) ಸೂತ್ರದಿಂದ ಉಪ + ಏತಿ → ಉಪೈತಿ ವೃದ್ಧಿಯಾಗುತ್ತದೆ."
           },
           "internal": true
-        },
-        {
-          "joined_dev": "चाद्यम्",
-          "joined_iast": "cādyam",
-          "split_dev": "च आद्यम्",
-          "split_iast": "ca ādyam",
-          "group": "स्वरसन्धिः (Svara)",
-          "type": {
-            "en": "सवर्णदीर्घ-सन्धिः (Homogeneous Lengthening)",
-            "kn": "ಸವರ್ಣದೀರ್ಘ ಸಂಧಿ"
-          },
-          "sutra": {
-            "en": "अकः सवर्णे दीर्घः (6.1.101)",
-            "kn": "ಅಕಃ ಸವರ್ಣೇ ದೀರ್ಘಃ (೬.೧.೧೦೧)"
-          },
-          "rule": {
-            "en": "च आद्यम् → चाद्यम्: A simple vowel followed by a homogeneous vowel merges into the long vowel.",
-            "kn": "ಚ ಆದ್ಯಮ್ → ಚಾದ್ಯಮ್: ಸ್ವರದ ಮುಂದೆ ಸವರ್ಣ ಸ್ವರ ಬಂದರೆ ಎರಡೂ ಸೇರಿ ದೀರ್ಘ ಸ್ವರವಾಗುತ್ತದೆ."
-          },
-          "internal": false
         }
       ],
       "samasas": [

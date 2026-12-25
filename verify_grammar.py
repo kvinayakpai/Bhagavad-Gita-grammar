@@ -24,7 +24,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
-DEV_RE = re.compile(r"[\u0900-\u097F]")
+DEV_RE = re.compile(r"[\u0900-\u0C7F\u0D00-\u0D7F]")
 LATIN_RE = re.compile(r"[A-Za-z]")
 
 VALID_CATEGORIES = {"subanta", "tinganta", "avyaya"}
@@ -47,7 +47,6 @@ VALID_SANDHI_GROUPS = {
     "स्वरसन्धिः (Svara)",
     "व्यञ्जनसन्धिः (Vyañjana)",
     "विसर्गसन्धिः (Visarga)",
-    "वर्णसम्मेलनम् (Join)",
 }
 
 
@@ -191,6 +190,8 @@ def main():
                         errors.append(f"{slbl}: missing/empty '{f}'")
                 if s.get("group") not in VALID_SANDHI_GROUPS:
                     errors.append(f"{slbl}: invalid group {s.get('group')!r}")
+                if isinstance(s.get("split_dev"), str) and s["split_dev"].count("+") != 1:
+                    errors.append(f"{slbl}: split_dev must represent a single junction (exactly one '+'), got {s['split_dev']!r}")
                 check_bilingual(s.get("type"), f"{slbl}.type", errors)
                 check_bilingual(s.get("sutra"), f"{slbl}.sutra", errors)
                 check_bilingual(s.get("rule"), f"{slbl}.rule", errors)
