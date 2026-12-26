@@ -1586,6 +1586,332 @@ body.lang-kn .sl-meaning {
 .lr-track-txt { flex: 1 1 240px; font-size: 13px; color: var(--ink-soft); }
 .lr-foot-nav { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
 .lr-next-primary { background: var(--rust) !important; color: #fff !important; border-color: var(--rust) !important; }
+.lr-hero-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Upasarga Explorer & Pūrvarūpa Spotlight */
+.lr-proverb {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--rust);
+  margin: 4px 0 6px 0;
+}
+.lr-up-root-card, .lr-up-ex-card, .lr-stack-card {
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lr-up-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 13.5px; }
+.lr-up-chip {
+  background: var(--gr-avyaya-bg);
+  color: var(--gr-avyaya);
+  border: 1px solid #b7dcc6;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.lr-up-rt {
+  background: var(--gr-tinganta-bg);
+  color: var(--gr-tinganta);
+  border: 1px solid #e6c2b5;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.lr-up-mean { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+.lr-stack-res { font-size: 15px; color: var(--ink); margin-top: 2px; }
+.lr-up-pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.lr-up-pill {
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 5px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 13px;
+  transition: all .15s;
+}
+.lr-up-pill:hover { border-color: var(--rust); }
+.lr-up-pill span {
+  font-size: 11px;
+  color: var(--ink-fade);
+  background: var(--paper-2);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+.lr-up-pill.active {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+.lr-up-pill.active span { background: rgba(255,255,255,0.22); color: #fff; }
+.lr-up-detail-box {
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px;
+}
+.lr-up-detail-hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.lr-up-big-badge {
+  display: inline-block;
+  background: var(--rust);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 3px 12px;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+.lr-up-sense { font-size: 14.5px; color: var(--ink); }
+.lr-up-stat-pill {
+  font-size: 12px;
+  color: var(--gr-subanta);
+  background: var(--gr-subanta-bg);
+  border: 1px solid #c2d4ed;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-weight: 600;
+}
+.lr-ch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.lr-ch-strip-lbl { font-size: 12px; color: var(--ink-fade); margin-right: 4px; }
+.lr-ch-dot {
+  min-width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper-2);
+  color: var(--ink-fade);
+  border: 1px solid var(--rule);
+  opacity: 0.55;
+}
+.lr-ch-dot.on {
+  background: var(--gr-avyaya-bg);
+  color: var(--gr-avyaya);
+  border-color: #9bcfae;
+  font-weight: 700;
+  opacity: 1;
+}
+.lr-up-ex-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.lr-up-ex-top strong { font-size: 15px; color: var(--ink); }
+
+.lr-purva-box {
+  background: linear-gradient(180deg, #fffaf1 0%, #fffdf8 100%);
+  border: 1.5px solid #dec79e;
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 18px;
+}
+.lr-purva-hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.lr-utva-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.lr-utva-chain strong { color: var(--rust); font-size: 15.5px; }
+.lr-utva-chain small { color: var(--ink-fade); font-size: 11.5px; }
+
+/* ============ AMARAKOŚA DEDICATED PAGE ============ */
+.ak-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.ak-stat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.ak-stat-pill strong { color: var(--rust); font-size: 15px; }
+.ak-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; align-items: center; }
+.ak-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.ak-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--ink);
+}
+.ak-search:focus { outline: none; border-color: var(--rust); }
+.ak-cat-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.ak-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 820px) {
+  .ak-grid { grid-template-columns: 1fr; }
+  .ak-legend { margin-left: 0; }
+}
+.ak-card {
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ak-card-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ak-head { margin: 0; font-size: 16px; color: var(--ink); }
+.ak-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 3px; }
+.ak-linga {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gr-subanta);
+  background: var(--gr-subanta-bg);
+  border: 1px solid #c2d4ed;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.ak-varga { font-size: 11.5px; color: var(--ink-fade); }
+.ak-hit-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--rust);
+  background: var(--gr-tinganta-bg);
+  border: 1px solid #e6c2b5;
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.ak-sloka {
+  margin: 0;
+  padding: 9px 12px;
+  background: var(--paper);
+  border-left: 3px solid var(--rust);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.ak-sloka.kn { font-family: 'Noto Sans Kannada', var(--serif); }
+.ak-syn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ak-syn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-family: inherit;
+}
+.ak-syn-chip.attested {
+  background: #fdf4e3;
+  border: 1px solid #d7b272;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+}
+.ak-syn-chip.attested:hover { background: #f7e6c4; border-color: var(--rust); }
+.ak-syn-chip.attested.open {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+.ak-syn-chip.attested.open .ak-syn-cnt { background: rgba(255,255,255,0.25); color: #fff; }
+.ak-syn-cnt {
+  font-size: 11px;
+  background: #eedab2;
+  color: #6b4510;
+  border-radius: 999px;
+  padding: 0 6px;
+  font-weight: 700;
+}
+.ak-syn-chip.muted {
+  background: var(--paper);
+  border: 1px dashed var(--rule);
+  color: var(--ink-fade);
+}
+.ak-verse-drawer {
+  background: var(--paper);
+  border: 1px solid #d7b272;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.ak-drawer-hd { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 8px; }
+.ak-verse-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.ak-vpill {
+  background: #fffdf8;
+  border: 1px solid #c2d4ed;
+  border-radius: 8px;
+  padding: 4px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--ink);
+  transition: all .15s;
+}
+.ak-vpill:hover { background: var(--gr-subanta-bg); border-color: var(--gr-subanta); }
+.ak-vpill span { font-size: 11px; color: var(--gr-subanta); font-weight: 600; }
 
 /* Responsive mobile visual diagrams (replaces tiny shrunken SVG text on phones) */
 .lr-mobile-diagram { display: none; }
@@ -1909,6 +2235,7 @@ body.lang-kn .sl-meaning {
   <button data-view="focus">Focus</button>
   <button data-view="chapters">Chapters</button>
   <button data-view="learn">Learn</button>
+  <button data-view="kosha">Kośa</button>
   <button data-view="grammar">Grammar</button>
   <button data-view="map">Map</button>
   <button data-view="chat">Chat</button>
@@ -1924,6 +2251,7 @@ body.lang-kn .sl-meaning {
   <div id="view-focus" hidden></div>
   <div id="view-chapters" hidden></div>
   <div id="view-learn" hidden></div>
+  <div id="view-kosha" hidden></div>
   <div id="view-grammar" hidden></div>
   <div id="view-map" hidden></div>
   <div id="view-chat" hidden></div>
@@ -7915,11 +8243,14 @@ if (typeof module !== 'undefined' && module.exports) {
   'use strict';
 
   const learnState = {
-    step: 1,          // 1..7, or 0 for "All Steps"
-    pipelineStage: 0, // 0..3 interactive stage in Step 1
-    pipelineVerse: 0, // 0 = BG 18.66, 1 = BG 1.1
-    activePadaIdx: 0, // interactive highlight in Step 2 (BG 2.47)
-    quizAnswers: {},  // qIdx -> selected option index
+    step: 1,              // 1..8, or 0 for "All Steps"
+    pipelineStage: 0,     // 0..3 interactive stage in Step 1
+    pipelineVerse: 0,     // 0 = BG 18.66, 1 = BG 1.1
+    activePadaIdx: 0,     // interactive highlight in Step 2 (BG 2.47)
+    activeUpasarga: 0,    // 0..21 interactive Upasarga explorer in Step 5
+    activeRootMap: 0,     // 0=√हृ, 1=√स्था, 2=√गम् in Step 5
+    purvarupaTab: 'direct', // 'direct' | 'utva' | 'contrast' in Step 6
+    quizAnswers: {},      // qIdx -> selected option index
   };
 
   window.setLearnStep = function (step) {
@@ -7940,6 +8271,21 @@ if (typeof module !== 'undefined' && module.exports) {
 
   window.setLearnActivePada = function (idx) {
     learnState.activePadaIdx = idx;
+    renderLearn();
+  };
+
+  window.setLearnUpasarga = function (idx) {
+    learnState.activeUpasarga = idx;
+    renderLearn();
+  };
+
+  window.setLearnRootMap = function (idx) {
+    learnState.activeRootMap = idx;
+    renderLearn();
+  };
+
+  window.setLearnPurvarupaTab = function (tab) {
+    learnState.purvarupaTab = tab;
     renderLearn();
   };
 
@@ -8001,13 +8347,14 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   const STEP_META = [
-    { id: 1, en: '4-Step Reading Flow',   dev: '४-सोपान-पठनक्रमः',    hi: '४-चरणीय श्लोक पठन',  kn: '೪-ಹಂತದ ಶ್ಲೋಕ ಪಠಣ' },
-    { id: 2, en: '3 Word Colors',         dev: '३ पदवर्गाः',          hi: '३ शब्द-वर्ग',         kn: '೩ ಪದವರ್ಗಗಳು' },
-    { id: 3, en: '8 Vibhakti Roles',      dev: '८ विभक्ति-पात्राणि',  hi: '८ विभक्ति भूमिकाएँ',  kn: '೮ ವಿಭಕ್ತಿ ಪಾತ್ರಗಳು' },
-    { id: 4, en: 'Verb Anatomy',          dev: 'क्रियापद-रचना',       hi: 'क्रियापद की रचना',    kn: 'ಕ್ರಿಯಾಪದ ರಚನೆ' },
-    { id: 5, en: 'Sandhi Math',           dev: 'सन्धि-सूत्राणि',      hi: 'संधि के नियम',        kn: 'ಸಂಧಿ ಸೂತ್ರಗಳು' },
-    { id: 6, en: 'Samāsa Trees',          dev: 'समास-वृक्षाः',        hi: 'समास के प्रकार',      kn: 'ಸಮಾಸ ವೃಕ್ಷಗಳು' },
-    { id: 7, en: 'Full Verse Lab & Quiz', dev: 'पूर्णश्लोक-अभ्यासः',  hi: 'पूर्ण श्लोक अभ्यास',  kn: 'ಪೂರ್ಣ ಶ್ಲೋಕ ಅಭ್ಯಾಸ' },
+    { id: 1, en: '4-Step Reading Flow',     dev: '४-सोपान-पठनक्रमः',      hi: '४-चरणीय श्लोक पठन',     kn: '೪-ಹಂತದ ಶ್ಲೋಕ ಪಠಣ' },
+    { id: 2, en: '3 Word Colors',           dev: '३ पदवर्गाः',            hi: '३ शब्द-वर्ग',            kn: '೩ ಪದವರ್ಗಗಳು' },
+    { id: 3, en: '8 Vibhakti Roles',        dev: '८ विभक्ति-पात्राणि',    hi: '८ विभक्ति भूमिकाएँ',     kn: '೮ ವಿಭಕ್ತಿ ಪಾತ್ರಗಳು' },
+    { id: 4, en: 'Verb Anatomy',            dev: 'क्रियापद-रचना',         hi: 'क्रियापद की रचना',       kn: 'ಕ್ರಿಯಾಪದ ರಚನೆ' },
+    { id: 5, en: '22 Upasargas',            dev: '२२ उपसर्गाः',           hi: '२२ उपसर्ग (अध्यायों में)', kn: '೨೨ ಉಪಸರ್ಗಗಳು' },
+    { id: 6, en: 'Sandhi & Pūrvarūpa (ऽ)',  dev: 'सन्धिः पूर्वरूपं च (ऽ)', hi: 'संधि व पूर्वरूप (ऽ)',    kn: 'ಸಂಧಿ ಮತ್ತು ಪೂರ್ವರೂಪ (ಽ)' },
+    { id: 7, en: 'Samāsa Trees',            dev: 'समास-वृक्षाः',          hi: 'समास के प्रकार',         kn: 'ಸಮಾಸ ವೃಕ್ಷಗಳು' },
+    { id: 8, en: 'Full Verse Lab & Quiz',   dev: 'पूर्णश्लोक-अभ्यासः',    hi: 'पूर्ण श्लोक अभ्यास',     kn: 'ಪೂರ್ಣ ಶ್ಲೋಕ ಅಭ್ಯಾಸ' },
   ];
 
   /* ===================== STEP 1: 4-STAGE PIPELINE ===================== */
@@ -8193,10 +8540,10 @@ if (typeof module !== 'undefined' && module.exports) {
     return `
       <section class="lr-card">
         <div class="lr-step-kicker">${escapeHtml(T({
-          en: 'STEP 1 OF 7 · THE BIG PICTURE',
-          dev: 'सोपानम् १ / ७ · मूलपद्धतिः',
-          hi: 'चरण १ / ७ · मूल विधि',
-          kn: 'ಹಂತ ೧ / ೭ · ಮೂಲ ವಿಧಾನ',
+          en: 'STEP 1 OF 8 · THE BIG PICTURE',
+          dev: 'सोपानम् १ / ८ · मूलपद्धतिः',
+          hi: 'चरण १ / ८ · मूल विधि',
+          kn: 'ಹಂತ ೧ / ೮ · ಮೂಲ ವಿಧಾನ',
         }))}</div>
         <h2 class="lr-h2">${escapeHtml(T({
           en: 'How to Decode Any Bhagavad Gītā Śloka in 4 Visual Steps',
@@ -8250,10 +8597,10 @@ if (typeof module !== 'undefined' && module.exports) {
     return `
       <section class="lr-card">
         <div class="lr-step-kicker">${escapeHtml(T({
-          en: 'STEP 2 OF 7 · WORD FAMILIES (PADA-BHEDA)',
-          dev: 'सोपानम् २ / ७ · पदभेदाः',
-          hi: 'चरण २ / ७ · पद-भेद',
-          kn: 'ಹಂತ ೨ / ೭ · ಪದಭೇದಗಳು',
+          en: 'STEP 2 OF 8 · WORD FAMILIES (PADA-BHEDA)',
+          dev: 'सोपानम् २ / ८ · पदभेदाः',
+          hi: 'चरण २ / ८ · पद-भेद',
+          kn: 'ಹಂತ ೨ / ೮ · ಪದಭೇದಗಳು',
         }))}</div>
         <h2 class="lr-h2">${escapeHtml(T({
           en: 'Every Word in Sanskrit Belongs to Just 3 Color Families',
@@ -8476,10 +8823,10 @@ if (typeof module !== 'undefined' && module.exports) {
     return `
       <section class="lr-card">
         <div class="lr-step-kicker">${escapeHtml(T({
-          en: 'STEP 3 OF 7 · NOUN ENDINGS (VIBHAKTI & KĀRAKA)',
-          dev: 'सोपानम् ३ / ७ · विभक्तिः कारकं च',
-          hi: 'चरण ३ / ७ · विभक्ति और कारक',
-          kn: 'ಹಂತ ೩ / ೭ · ವಿಭಕ್ತಿ ಮತ್ತು ಕಾರಕ',
+          en: 'STEP 3 OF 8 · NOUN ENDINGS (VIBHAKTI & KĀRAKA)',
+          dev: 'सोपानम् ३ / ८ · विभक्तिः कारकं च',
+          hi: 'चरण ३ / ८ · विभक्ति और कारक',
+          kn: 'ಹಂತ ೩ / ೮ · ವಿಭಕ್ತಿ ಮತ್ತು ಕಾರಕ',
         }))}</div>
         <h2 class="lr-h2">${escapeHtml(T({
           en: 'The 8 Visual Roles Around the Verb',
@@ -8607,10 +8954,10 @@ if (typeof module !== 'undefined' && module.exports) {
     return `
       <section class="lr-card">
         <div class="lr-step-kicker">${escapeHtml(T({
-          en: 'STEP 4 OF 7 · VERB ANATOMY (TIṄANTA)',
-          dev: 'सोपानम् ४ / ७ · क्रियापदस्य अङ्गरचना',
-          hi: 'चरण ४ / ७ · क्रियापद की संरचना',
-          kn: 'ಹಂತ ೪ / ೭ · ಕ್ರಿಯಾಪದದ ಒಳರಚನೆ',
+          en: 'STEP 4 OF 8 · VERB ANATOMY (TIṄANTA)',
+          dev: 'सोपानम् ४ / ८ · क्रियापदस्य अङ्गरचना',
+          hi: 'चरण ४ / ८ · क्रियापद की संरचना',
+          kn: 'ಹಂತ ೪ / ೮ · ಕ್ರಿಯಾಪದದ ಒಳರಚನೆ',
         }))}</div>
         <h2 class="lr-h2">${escapeHtml(T({
           en: 'Decode Any Sanskrit Verb Like 4 LEGO Blocks',
@@ -8692,8 +9039,411 @@ if (typeof module !== 'undefined' && module.exports) {
       </section>`;
   }
 
-  /* ===================== STEP 5: SANDHI VISUALIZED ===================== */
+  /* ===================== STEP 5: 22 UPASARGAS ACROSS CHAPTERS ===================== */
+  const UPASARGA_22_DATA = [{"u": "प्र", "tot": 212, "chs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "ex": [{"ch": 1, "vk": "1.33", "wi": 12, "dev": "प्राणान्", "en": "lives / vital breaths", "kn": "ಪ್ರಾಣಗಳನ್ನು", "hi": "प्राणों को", "dv": "जीवितम्"}, {"ch": 4, "vk": "4.1", "wi": 8, "dev": "प्राह", "en": "told / declared", "kn": "ಹೇಳಿದನು", "hi": "कहा", "dv": "अवदत्"}, {"ch": 8, "vk": "8.5", "wi": 8, "dev": "प्रयाति", "en": "departs", "kn": "ತೆರಳುತ್ತಾನೆ", "hi": "प्रयाण करता है", "dv": "प्रयाति"}, {"ch": 11, "vk": "11.25", "wi": 14, "dev": "प्रसीद", "en": "be gracious! / be calm!", "kn": "ದಯೆತೋರು / ಪ್ರಸನ್ನನಾಗು", "hi": "प्रसन्न होइए", "dv": "अनुगृहाण"}, {"ch": 15, "vk": "15.1", "wi": 3, "dev": "प्राहुः", "en": "they say / speak of", "kn": "ಹೇಳುತ್ತಾರೆ", "hi": "कहते हैं", "dv": "कथयन्ति"}, {"ch": 18, "vk": "18.2", "wi": 7, "dev": "प्राहुः", "en": "they declare / call", "kn": "ಹೇಳುತ್ತಾರೆ", "hi": "कहते हैं", "dv": "कथयन्ति"}], "sense": {"en": "forward / forth / intensively", "dev": "प्रकर्षः / अग्रे", "hi": "आगे / अधिकता / विशेष रूप से", "kn": "ಮುಂದೆ / ಅಧಿಕವಾಗಿ / ವಿಶೇಷವಾಗಿ"}}, {"u": "परा", "tot": 2, "chs": [1, 18], "ex": [{"ch": 1, "vk": "1.17", "wi": 11, "dev": "अपराजितः", "en": "undefeated / unconquered", "kn": "ಸೋಲರಿಯದ / ಅಪರಾಜಿತ", "hi": "अजेय / अपराजित", "dv": "अजेयः"}, {"ch": 18, "vk": "18.43", "wi": 7, "dev": "अपलायनम्", "en": "not fleeing / standing one's ground", "kn": "ಪಲಾಯನ ಮಾಡದಿರುವುದು", "hi": "न भागना", "dv": "अप्रयाणम्"}], "sense": {"en": "away / back / reverse / defeat", "dev": "पराङ्मुखम् / विपरीतम्", "hi": "पीछे / उल्टा / पराजय", "kn": "ಹಿಂದಕ್ಕೆ / ವಿರುದ್ಧ / ಸೋಲು"}}, {"u": "अप", "tot": 7, "chs": [2, 3, 7, 9, 15, 18], "ex": [{"ch": 2, "vk": "2.32", "wi": 4, "dev": "अपावृतम्", "en": "thrown wide open", "kn": "ತೆರೆದಿಟ್ಟ", "hi": "खुला हुआ", "dv": "उद्घाटितम्"}, {"ch": 3, "vk": "3.18", "wi": 14, "dev": "अर्थव्यपाश्रयः", "en": "dependence on any purpose/interest", "kn": "ಫಲ/ಪ್ರಯೋಜನದ ಆಶ್ರಯ (ಹಂಗು)", "hi": "प्रयोजन का आश्रय", "dv": "प्रयोजनाश्रयणम्"}, {"ch": 7, "vk": "7.15", "wi": 7, "dev": "अपहृतज्ञानाः", "en": "whose knowledge has been carried away", "kn": "ಜ್ಞಾನ ಅಪಹರಿಸಲ್ಪಟ್ಟವರು / ತಿಳಿವು ಮಂಕಾದವರು", "hi": "जिनका ज्ञान हर लिया गया है", "dv": "हृतज्ञानाः"}, {"ch": 9, "vk": "9.32", "wi": 3, "dev": "व्यपाश्रित्य", "en": "having taken refuge in", "kn": "ಶರಣು ಬಂದು / ಆಶ್ರಯಿಸಿ", "hi": "आश्रय लेकर", "dv": "आश्रित्य"}, {"ch": 15, "vk": "15.15", "wi": 8, "dev": "अपोहनम्", "en": "removal (of knowledge / forgetting)", "kn": "ಮರೆವು / ಅಪೋಹನ", "hi": "अपोहन / विस्मृति", "dv": "विस्मरणम् (निवारणम्)"}, {"ch": 18, "vk": "18.25", "wi": 3, "dev": "अनपेक्ष्य", "en": "without considering / disregarding", "kn": "ಪರಿಗಣಿಸದೆ / ಲೆಕ್ಕಿಸದೆ", "hi": "विचार किए बिना", "dv": "अविचार्य"}], "sense": {"en": "away / off / down / removal", "dev": "अपगमनम् / निवारणम्", "hi": "दूर / हटाना / नीचे", "kn": "ದೂರ / ತೆಗೆದುಹಾಕು / ಅಪಹಾರ"}}, {"u": "सम्", "tot": 135, "chs": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18], "ex": [{"ch": 1, "vk": "1.1", "wi": 10, "dev": "सञ्जय", "en": "O Sañjaya!", "kn": "ಸಂಜಯನೇ!", "hi": "हे संजय!", "dv": "हे सञ्जय!"}, {"ch": 4, "vk": "4.42", "wi": 7, "dev": "संशयम्", "en": "doubt", "kn": "ಸಂಶಯವನ್ನು", "hi": "संशय को", "dv": "सन्देहम्"}, {"ch": 7, "vk": "7.27", "wi": 4, "dev": "संमोहम्", "en": "utter delusion / total bewilderment", "kn": "ತೀವ್ರ ಮೋಹವನ್ನು (ಸಮ್ಮೋಹವನ್ನು)", "hi": "घोर मोह को", "dv": "अतिमोहम्"}, {"ch": 12, "vk": "12.8", "wi": 13, "dev": "संशयः", "en": "doubt", "kn": "ಸಂಶಯ", "hi": "संशय / सन्देह", "dv": "सन्देहः"}, {"ch": 15, "vk": "15.8", "wi": 10, "dev": "संयाति", "en": "moves along / departs together", "kn": "ಜೊತೆಗೆ ಸಾಗುತ್ತಾನೆ", "hi": "साथ जाता है", "dv": "गच्छति"}, {"ch": 18, "vk": "18.50", "wi": 8, "dev": "समासेन", "en": "in brief / concisely", "kn": "ಸಂಕ್ಷಿಪ್ತವಾಗಿ (ಸಮಾಸದಿಂದ)", "hi": "संक्षेप में", "dv": "संक्षेपेण"}], "sense": {"en": "together / completely / well", "dev": "सम्यक् / एकत्रीकरणम्", "hi": "साथ / पूर्णतः / भलीभाँति", "kn": "ಒಟ್ಟಾಗಿ / ಸಂಪೂರ್ಣವಾಗಿ / ಚೆನ್ನಾಗಿ"}}, {"u": "अनु", "tot": 35, "chs": [1, 2, 3, 4, 6, 8, 9, 10, 11, 13, 14, 15, 17, 18], "ex": [{"ch": 1, "vk": "1.31", "wi": 8, "dev": "अनुपश्यामि", "en": "I foresee / see following", "kn": "ನಾನು ಕಾಣುತ್ತಿದ್ದೇನೆ", "hi": "मैं देख पाता हूँ", "dv": "पश्यामि"}, {"ch": 4, "vk": "4.11", "wi": 11, "dev": "अनुवर्तन्ते", "en": "follow", "kn": "ಅನುಸರಿಸುತ್ತಾರೆ", "hi": "अनुसरण करते हैं", "dv": "अनुगच्छन्ति"}, {"ch": 8, "vk": "8.7", "wi": 4, "dev": "अनुस्मर", "en": "remember constantly", "kn": "ನಿರಂತರ ನೆನೆ", "hi": "स्मरण कर", "dv": "अनुस्मर"}, {"ch": 11, "vk": "11.36", "wi": 6, "dev": "अनुरज्यते", "en": "feels devotion / delight", "kn": "ಒಲಿಯುತ್ತಿದೆ / ಅನುರಕ್ತವಾಗುತ್ತಿದೆ", "hi": "अनुराग करता है", "dv": "अनुरागं गच्छति"}, {"ch": 14, "vk": "14.19", "wi": 6, "dev": "अनुपश्यति", "en": "perceives clearly", "kn": "ಸರಿಯಾಗಿ ಕಾಣುತ್ತಾನೆ", "hi": "देखता है", "dv": "सम्यक् पश्यति"}, {"ch": 18, "vk": "18.10", "wi": 6, "dev": "अनुषज्जते", "en": "clings / becomes attached", "kn": "ಅಂಟಿಕೊಳ್ಳುತ್ತಾನೆ / ಆಸಕ್ತನಾಗುತ್ತಾನೆ", "hi": "आसक्त होता है", "dv": "आसक्तः भवति"}], "sense": {"en": "after / following / along", "dev": "पश्चात् / अनुसरणम्", "hi": "पीछे-पीछे / अनुसरण", "kn": "ಹಿಂದೆ / ಅನುಸರಿಸಿ / ಸತತವಾಗಿ"}}, {"u": "अव", "tot": 46, "chs": [1, 2, 3, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "ex": [{"ch": 1, "vk": "1.1", "wi": 2, "dev": "समवेताः", "en": "assembled / gathered together", "kn": "ಒಟ್ಟುಗೂಡಿದ / ನೆರೆದ", "hi": "एकत्रित हुए / इकट्ठे हुए", "dv": "सङ्गताः / मिलिताः"}, {"ch": 6, "vk": "6.5", "wi": 5, "dev": "अवसादयेत्", "en": "should pull down / depress", "kn": "ಕುಗ್ಗಿಸಬೇಕು (ಜಂಜಡಗೊಳಿಸಬಾರದು)", "hi": "गिराए / अवसन्न करे", "dv": "अधः पातयेत्"}, {"ch": 10, "vk": "10.41", "wi": 11, "dev": "अवगच्छ", "en": "know / recognize!", "kn": "ತಿಳಿ / ಅರಿತುಕೋ!", "hi": "जानो!", "dv": "जानीहि"}, {"ch": 12, "vk": "12.5", "wi": 9, "dev": "अवाप्यते", "en": "is attained (passive)", "kn": "ಪಡೆಯಲ್ಪಡುತ್ತದೆ", "hi": "प्राप्त की जाती है", "dv": "लभ्यते"}, {"ch": 15, "vk": "15.8", "wi": 2, "dev": "अवाप्नोति", "en": "enters / obtains", "kn": "ಸೇರುತ್ತಾನೆ / ಪಡೆಯುತ್ತಾನೆ", "hi": "प्राप्त करता है", "dv": "प्राप्नोति"}, {"ch": 18, "vk": "18.59", "wi": 9, "dev": "व्यवसायः", "en": "resolve / determination", "kn": "ನಿರ್ಧಾರವು / ಸಂಕಲ್ಪವು", "hi": "निश्चय", "dv": "निश्चयः"}], "sense": {"en": "down / off / clearly / thoroughly", "dev": "अधः / निश्चयः", "hi": "नीचे / स्पष्ट रूप से", "kn": "ಕೆಳಗೆ / ಸ್ಪಷ್ಟವಾಗಿ / ಅವಲೋಕನ"}}, {"u": "निस्", "tot": 14, "chs": [2, 3, 5, 6, 13, 16, 17, 18], "ex": [{"ch": 2, "vk": "2.7", "wi": 7, "dev": "निश्चितम्", "en": "definite / decisive", "kn": "ನಿಶ್ಚಿತವಾದ", "hi": "निश्चित", "dv": "सुनिश्चितम्"}, {"ch": 3, "vk": "3.2", "wi": 10, "dev": "निश्चित्य", "en": "having decided / ascertained", "kn": "ನಿರ್ಧರಿಸಿ / ನಿಶ್ಚಯಿಸಿ", "hi": "निश्चित करके", "dv": "निश्चयं कृत्वा"}, {"ch": 6, "vk": "6.10", "wi": 8, "dev": "निराशीः", "en": "free from desire/hope", "kn": "ಆಸೆಯಿಲ್ಲದವನು", "hi": "आशारहित", "dv": "निष्कामः"}, {"ch": 13, "vk": "13.4", "wi": 10, "dev": "विनिश्चितैः", "en": "well-ascertained / decisive", "kn": "ನಿರ್ಣಾಯಕವಾದ / ಖಚಿತವಾದ", "hi": "सुनिश्चित", "dv": "सुनिर्णीतैः"}, {"ch": 17, "vk": "17.23", "wi": 4, "dev": "निर्देशः", "en": "designation / pointing-out / name", "kn": "ನಿರ್ದೇಶ / ಹೆಸರು", "hi": "निर्देश / नाम", "dv": "नामनिर्देशः"}, {"ch": 18, "vk": "18.4", "wi": 0, "dev": "निश्चयम्", "en": "settled conclusion / definite verdict", "kn": "ನಿಶ್ಚಿತ ನಿರ್ಣಯವನ್ನು", "hi": "निश्चित निर्णय को", "dv": "निर्णयम्"}], "sense": {"en": "out of / without / decisively", "dev": "बहिः / रहितम् / निश्चयः", "hi": "बाहर / रहित / निश्चय", "kn": "ಹೊರಗೆ / ರಹಿತ / ನಿಶ್ಚಿತವಾಗಿ"}}, {"u": "निर्", "tot": 2, "chs": [1, 11], "ex": [{"ch": 1, "vk": "1.22", "wi": 2, "dev": "निरीक्षे", "en": "I inspect / cast my eyes over", "kn": "ನಾನು ನೋಡುತ್ತೇನೆ / ಅವಲೋಕಿಸುತ್ತೇನೆ", "hi": "मैं देखता हूँ / निरीक्षण करता हूँ", "dv": "अवलोकये"}, {"ch": 11, "vk": "11.17", "wi": 9, "dev": "दुर्निरीक्ष्यम्", "en": "hard to gaze upon / dazzling", "kn": "ಕಣ್ಕುಕ್ಕುವ / ನೋಡಲು ಕಠಿಣವಾದ", "hi": "कठिनता से देखे जाने योग्य", "dv": "दुर्दर्शम्"}], "sense": {"en": "out / forth / closely / free from", "dev": "बहिः / सम्यक् / रहितम्", "hi": "बाहर / सूक्ष्मता से / रहित", "kn": "ಹೊರಗೆ / ಸೂಕ್ಷ್ಮವಾಗಿ / ರಹಿತ"}}, {"u": "दुस्", "tot": 7, "chs": [1, 6, 16], "ex": [{"ch": 1, "vk": "1.2", "wi": 4, "dev": "दुर्योधनः", "en": "Duryodhana (lit. 'hard to fight against')", "kn": "ದುರ್ಯೋಧನನು", "hi": "दुर्योधन", "dv": "दुर्योधनः (कौरवज्येष्ठः)"}, {"ch": 6, "vk": "6.40", "wi": 13, "dev": "दुर्गतिम्", "en": "evil fate / bad end / downfall", "kn": "ದುರ್ಗತಿಯನ್ನು (ಕೇಡನ್ನು)", "hi": "दुर्गति को", "dv": "अधोगतिम्"}, {"ch": 16, "vk": "16.10", "wi": 2, "dev": "दुष्पूरम्", "en": "hard to fill / insatiable", "kn": "ತಣಿಯದ / ತುಂಬಿಸಲಾಗದ", "hi": "अतृप्त / कठिनता से भरने योग्य", "dv": "अपूर्णीयम्"}], "sense": {"en": "hard / difficult / bad / ill", "dev": "कठिनम् / दुष्टम्", "hi": "कठिन / बुरा / दुष्कर", "kn": "ಕಠಿಣ / ಕೆಟ್ಟ / ದುಷ್ಕರ"}}, {"u": "दुर्", "tot": 1, "chs": [11], "ex": [{"ch": 11, "vk": "11.17", "wi": 9, "dev": "दुर्निरीक्ष्यम्", "en": "hard to gaze upon / dazzling", "kn": "ಕಣ್ಕುಕ್ಕುವ / ನೋಡಲು ಕಠಿಣವಾದ", "hi": "कठिनता से देखे जाने योग्य", "dv": "दुर्दर्शम्"}], "sense": {"en": "difficult / hard to do / bad", "dev": "कठिनम् / दुःसाध्यम्", "hi": "कठिन / दुर्लभ / बुरा", "kn": "ಕಠಿಣ / ಅಸಾಧ್ಯಪ್ರಾಯ / ಕೆಟ್ಟ"}}, {"u": "वि", "tot": 135, "chs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "ex": [{"ch": 1, "vk": "1.4", "wi": 6, "dev": "विराटः", "en": "Virāṭa (King of Matsya)", "kn": "ವಿರಾಟನು (ಮತ್ಸ್ಯದೇಶದ ರಾಜ)", "hi": "राजा विराट", "dv": "मत्स्यराजः विराटः"}, {"ch": 4, "vk": "4.32", "wi": 3, "dev": "वितताः", "en": "spread out / extended", "kn": "ಹರಡಿಕೊಂಡಿವೆ / ವಿಸ್ತಾರವಾಗಿವೆ", "hi": "विस्तृत हैं", "dv": "प्रसारिताः"}, {"ch": 8, "vk": "8.3", "wi": 7, "dev": "विसर्गः", "en": "creative emission / Lord’s creation", "kn": "ವಿಸರ್ಗ (ಸೃಷ್ಟಿಕ್ರಿಯೆ)", "hi": "विसर्ग", "dv": "विसर्गः"}, {"ch": 11, "vk": "11.1", "wi": 11, "dev": "विगतः", "en": "completely gone / vanished", "kn": "ತೊಲಗಿತು / ನಾಶವಾಯಿತು", "hi": "दूर हो गया", "dv": "अपगतः"}, {"ch": 15, "vk": "15.10", "wi": 7, "dev": "विमूढाः", "en": "the utterly deluded / fools", "kn": "ಮೂಢರು / ತಿಳಿಗೇಡಿಗಳು", "hi": "अत्यन्त मूढ़ लोग", "dv": "अज्ञानिनः"}, {"ch": 18, "vk": "18.78", "wi": 8, "dev": "विजयः", "en": "victory / triumph", "kn": "ವಿಜಯವು", "hi": "विजय", "dv": "जयः"}], "sense": {"en": "apart / distinctly / specially", "dev": "विशेषः / वियोगः", "hi": "विशेष / अलग / विविध", "kn": "ವಿಶೇಷವಾಗಿ / ಬೇರೆ / ವಿವಿಧ"}}, {"u": "आ", "tot": 105, "chs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18], "ex": [{"ch": 1, "vk": "1.31", "wi": 11, "dev": "आहवे", "en": "in battle", "kn": "ಕದನದಲ್ಲಿ / ರಣರಂಗದಲ್ಲಿ", "hi": "युद्ध में", "dv": "रणे"}, {"ch": 4, "vk": "4.10", "wi": 8, "dev": "आगताः", "en": "have attained / reached", "kn": "ಸೇರಿದ್ದಾರೆ / ತಲುಪಿದ್ದಾರೆ", "hi": "प्राप्त हुए हैं", "dv": "प्राप्ताः"}, {"ch": 7, "vk": "7.16", "wi": 6, "dev": "आर्तः", "en": "the distressed / afflicted", "kn": "ಸಂಕಟದಲ್ಲಿರುವವನು (ಆರ್ತ)", "hi": "दुःखी / आर्त", "dv": "पीडितः"}, {"ch": 12, "vk": "12.2", "wi": 1, "dev": "आवेश्य", "en": "having fixed / directed intently", "kn": "ಇರಿಸಿ / ಪ್ರವೇಶಗೊಳಿಸಿ", "hi": "लगाकर / एकाग्र कर", "dv": "निवेश्य"}, {"ch": 15, "vk": "15.8", "wi": 14, "dev": "आशयात्", "en": "from the receptacle (flower)", "kn": "ಆಶಯದಿಂದ (ಹೂವಿನಿಂದ)", "hi": "स्थान (फूल) से", "dv": "पुष्पात् (आधारात्)"}, {"ch": 18, "vk": "18.32", "wi": 6, "dev": "आवृता", "en": "covered / enveloped", "kn": "ಆವೃತವಾದ / ಮುಚ್ಚಲ್ಪಟ್ಟ", "hi": "ढकी हुई / आवृत", "dv": "आच्छादिता"}], "sense": {"en": "towards / unto / all around", "dev": "अभिमुखम् / समन्तात्", "hi": "ओर / तक / सब ओर से", "kn": "ಕಡೆಗೆ / ವರೆಗೆ / ಎಲ್ಲೆಡೆ"}}, {"u": "नि", "tot": 79, "chs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18], "ex": [{"ch": 1, "vk": "1.7", "wi": 5, "dev": "निबोध", "en": "know / hear carefully", "kn": "ತಿಳಿದುಕೋ / ಕೇಳು", "hi": "जान लो / सुन लो", "dv": "जानीहि"}, {"ch": 4, "vk": "4.22", "wi": 10, "dev": "निबध्यते", "en": "is bound", "kn": "ಬಂಧಿಸಲ್ಪಡುತ್ತಾನೆ", "hi": "बँधता है", "dv": "बध्यते"}, {"ch": 7, "vk": "7.20", "wi": 8, "dev": "नियमम्", "en": "observance / rite / rule", "kn": "ಕಟ್ಟಲೆಯನ್ನು / ನಿಯಮವನ್ನು", "hi": "नियम / व्रत को", "dv": "व्रतम्"}, {"ch": 12, "vk": "12.8", "wi": 6, "dev": "निवेशय", "en": "cause to enter / establish firmly", "kn": "ನೆಲೆಗೊಳಿಸು / ನಿಲ್ಲಿಸು", "hi": "स्थापित करो / प्रविष्ट करो", "dv": "स्थापय"}, {"ch": 15, "vk": "15.4", "wi": 7, "dev": "निवर्तन्ति", "en": "they return", "kn": "ಮರಳುತ್ತಾರೆ", "hi": "लौटते हैं", "dv": "प्रत्यागच्छन्ति"}, {"ch": 18, "vk": "18.13", "wi": 4, "dev": "निबोध", "en": "learn! / understand clearly!", "kn": "ತಿಳಿದುಕೋ / ಅರಿತುಕೋ!", "hi": "जानो / समझो!", "dv": "अवगच्छ!"}], "sense": {"en": "down / into / inward / firmly", "dev": "अधः / अन्तः / निश्चयः", "hi": "नीचे / भीतर / दृढ़ता से", "kn": "ಕೆಳಗೆ / ಒಳಗೆ / ದೃಢವಾಗಿ"}}, {"u": "अधि", "tot": 23, "chs": [2, 3, 4, 5, 6, 8, 14, 15, 18], "ex": [{"ch": 2, "vk": "2.47", "wi": 2, "dev": "अधिकारः", "en": "right / entitlement", "kn": "ಅಧಿಕಾರವು / ಹಕ್ಕು", "hi": "अधिकार", "dv": "योग्यता"}, {"ch": 4, "vk": "4.6", "wi": 10, "dev": "अधिष्ठाय", "en": "having presided over / entered", "kn": "ಆಶ್ರಯಿಸಿ / ಅಧಿಷ್ಠಾನ ಮಾಡಿ", "hi": "अधीन करके / आश्रय लेकर", "dv": "अधिकृत्य"}, {"ch": 5, "vk": "5.6", "wi": 11, "dev": "अधिगच्छति", "en": "attains / reaches", "kn": "ಪಡೆಯುತ್ತಾನೆ", "hi": "प्राप्त करता है", "dv": "प्राप्नोति"}, {"ch": 8, "vk": "8.1", "wi": 8, "dev": "अधिभूतम्", "en": "adhibhūta (the perishable physical realm)", "kn": "ಅಧಿಭೂತ (ಭೌತಿಕ ಪ್ರಪಂಚ)", "hi": "अधिभूत", "dv": "अधिभूतम्"}, {"ch": 14, "vk": "14.19", "wi": 13, "dev": "अधिगच्छति", "en": "attains", "kn": "ಪಡೆಯುತ್ತಾನೆ", "hi": "प्राप्त करता है", "dv": "प्राप्नोति"}, {"ch": 18, "vk": "18.49", "wi": 7, "dev": "अधिगच्छति", "en": "attains / reaches", "kn": "ಪಡೆಯುತ್ತಾನೆ / ಹೊಂದುತ್ತಾನೆ", "hi": "प्राप्त होता है", "dv": "प्राप्नोति"}], "sense": {"en": "over / above / presiding / upon", "dev": "उपरि / अधिकारः", "hi": "ऊपर / अधिकार / श्रेष्ठ", "kn": "ಮೇಲೆ / ಅಧಿಕಾರ / ಅಧಿಷ್ಠಾನ"}}, {"u": "अपि", "tot": 101, "chs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "ex": [{"ch": 1, "vk": "1.27", "wi": 6, "dev": "अपि", "en": "also / even", "kn": "ಸಹ / ಕೂಡ", "hi": "भी", "dv": "अपि"}, {"ch": 4, "vk": "4.6", "wi": 1, "dev": "अपि", "en": "even / though", "kn": "ಆಗಿದ್ದರೂ / ಕೂಡಾ", "hi": "भी / यद्यपि", "dv": "अपि"}, {"ch": 8, "vk": "8.6", "wi": 3, "dev": "अपि", "en": "even / also", "kn": "ಸಹ / ಕೂಡ", "hi": "भी", "dv": "अपि"}, {"ch": 11, "vk": "11.2", "wi": 9, "dev": "अपि", "en": "also", "kn": "ಕೂಡ", "hi": "भी", "dv": "अपि"}, {"ch": 15, "vk": "15.8", "wi": 5, "dev": "अपि", "en": "also / even", "kn": "ಕೂಡ / ಸಹ", "hi": "भी", "dv": "अपि"}, {"ch": 18, "vk": "18.6", "wi": 1, "dev": "अपि", "en": "even / also", "kn": "ಕೂಡ / ಸಹ", "hi": "भी", "dv": "अपि"}], "sense": {"en": "near / over (in Gītā: particle 'even/also')", "dev": "समीपे (गीतायां निपातः — अपि)", "hi": "निकट (गीता में अव्यय — भी)", "kn": "ಹತ್ತಿರ (ಗೀತೆಯಲ್ಲಿ ಅವ್ಯಯ — ಕೂಡಾ)"}}, {"u": "अति", "tot": 19, "chs": [2, 4, 6, 7, 8, 13, 14, 15], "ex": [{"ch": 2, "vk": "2.34", "wi": 11, "dev": "अतिरिच्यते", "en": "exceeds / is worse than", "kn": "ಮಿಗಿಲಾಗುತ್ತದೆ", "hi": "बढ़कर है", "dv": "अधिका भवति"}, {"ch": 4, "vk": "4.5", "wi": 2, "dev": "व्यतीतानि", "en": "have passed / gone by", "kn": "ಕಳೆದುಹೋಗಿವೆ", "hi": "व्यतीत हो चुके हैं", "dv": "अतीतानि"}, {"ch": 7, "vk": "7.14", "wi": 6, "dev": "दुरत्यया", "en": "exceedingly hard to cross / overcome", "kn": "ದಾಟಲು ಅತ್ಯಂತ ಕಷ್ಟವಾದ", "hi": "दुस्तर / पार न करने योग्य", "dv": "दुर्लङ्घ्या"}, {"ch": 8, "vk": "8.28", "wi": 9, "dev": "अत्येति", "en": "transcends / goes beyond", "kn": "ಮೀರಿ ನಿಲ್ಲುತ್ತಾನೆ", "hi": "लाँघ जाता है", "dv": "अतिक्रामति"}, {"ch": 14, "vk": "14.21", "wi": 5, "dev": "अतीतः", "en": "crossed beyond, transcended", "kn": "ದಾಟಿದವನು / ಅತೀತನಾದವನು", "hi": "अतीत (परे हुआ)", "dv": "अतिक्रान्तः"}, {"ch": 15, "vk": "15.18", "wi": 2, "dev": "अतीतः", "en": "gone beyond / transcending", "kn": "ಮೀರಿ ನಿಂತವನು", "hi": "अतीत / परे गया हुआ", "dv": "अतिक्रान्तः"}], "sense": {"en": "beyond / across / exceedingly", "dev": "अतिक्रमणम् / अत्यधिकम्", "hi": "परे / पार / अत्यधिक", "kn": "ಮೀರಿ / ದಾಟಿ / ಅತ್ಯಧಿಕವಾಗಿ"}}, {"u": "सु", "tot": 4, "chs": [5, 6, 8, 18], "ex": [{"ch": 5, "vk": "5.1", "wi": 14, "dev": "सुनिश्चितम्", "en": "decisively / for certain", "kn": "ಖಚಿತವಾಗಿ / ನಿಸ್ಸಂದೇಹವಾಗಿ", "hi": "निश्चित रूप से", "dv": "निश्चितम्"}, {"ch": 6, "vk": "6.34", "wi": 13, "dev": "सुदुष्करम्", "en": "exceedingly difficult to accomplish", "kn": "ಅತ್ಯಂತ ದುಷ್ಕರವೆಂದು", "hi": "अत्यन्त कठिन", "dv": "अतिकठिनम्"}, {"ch": 8, "vk": "8.14", "wi": 8, "dev": "सुलभः", "en": "easily attained", "kn": "ಸುಲಭವಾಗಿ ದೊರೆಯುವವನು", "hi": "सुलभ", "dv": "सुलभः"}, {"ch": 18, "vk": "18.47", "wi": 4, "dev": "स्वनुष्ठितात्", "en": "well-performed", "kn": "ಚೆನ್ನಾಗಿ ಆಚರಿಸಿದ", "hi": "भली-भाँति आचरित", "dv": "सम्यगाचरितात्"}], "sense": {"en": "well / easily / auspiciously", "dev": "शोभनम् / सुकरम्", "hi": "सुंदर / सरल / भलीभाँति", "kn": "ಚೆನ್ನಾಗಿ / ಸುಲಭವಾಗಿ / ಶುಭ"}}, {"u": "उत्", "tot": 41, "chs": [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 17, 18], "ex": [{"ch": 1, "vk": "1.20", "wi": 8, "dev": "उद्यम्य", "en": "having lifted / raised up", "kn": "ಎತ್ತಿಹಿಡಿದು / ಅಣಿಗೊಳಿಸಿ", "hi": "उठाकर", "dv": "उत्थाप्य"}, {"ch": 4, "vk": "4.42", "wi": 10, "dev": "उत्तिष्ठ", "en": "arise! / stand up!", "kn": "ಎದ್ದು ನಿಲ್ಲು!", "hi": "उठ खड़ा हो!", "dv": "उद्गच्छ"}, {"ch": 7, "vk": "7.27", "wi": 0, "dev": "इच्छाद्वेषसमुत्थेन", "en": "arising from desire and hatred", "kn": "ಒಲವು-ಹಗೆತನಗಳಿಂದ ಹುಟ್ಟಿದ", "hi": "इच्छा और द्वेष से उत्पन्न", "dv": "रागद्वेषोद्भवेन"}, {"ch": 11, "vk": "11.12", "wi": 4, "dev": "उत्थिता", "en": "risen up", "kn": "ಮೂಡಿಬಂದ / ಉದಿಸಿದ", "hi": "उदित", "dv": "उदिता"}, {"ch": 15, "vk": "15.17", "wi": 6, "dev": "उदाहृतः", "en": "declared / spoken of", "kn": "ಹೇಳಲ್ಪಟ್ಟಿದ್ದಾನೆ / ಕರೆಯಲ್ಪಟ್ಟಿದ್ದಾನೆ", "hi": "कहा गया है", "dv": "कथितः"}, {"ch": 18, "vk": "18.22", "wi": 12, "dev": "उदाहृतम्", "en": "declared", "kn": "ಹೇಳಲ್ಪಟ್ಟಿದೆ", "hi": "कहा गया है", "dv": "कथितम्"}], "sense": {"en": "up / upward / out / rising", "dev": "ऊर्ध्वम् / उत्थानम्", "hi": "ऊपर / उठना / उद्गम", "kn": "ಮೇಲೆ / ಏಳು / ಉತ್ಥಾನ"}}, {"u": "अभि", "tot": 39, "chs": [1, 2, 3, 4, 6, 7, 9, 11, 12, 13, 14, 16, 17, 18], "ex": [{"ch": 1, "vk": "1.40", "wi": 9, "dev": "अभिभवति", "en": "overwhelms / overruns", "kn": "ಆಕ್ರಮಿಸುತ್ತದೆ / ಆವರಿಸುತ್ತದೆ", "hi": "दबा लेता है / व्याप्त हो जाता है", "dv": "आक्रामति"}, {"ch": 4, "vk": "4.14", "wi": 11, "dev": "अभिजानाति", "en": "knows truly / recognizes", "kn": "ತಿಳಿಯುತ್ತಾನೆ / ಅರಿತುಕೊಳ್ಳುತ್ತಾನೆ", "hi": "भली-भाँति जानता है", "dv": "सम्यग् वेत्ति"}, {"ch": 7, "vk": "7.13", "wi": 9, "dev": "अभिजानाति", "en": "recognizes / truly knows", "kn": "ಗುರುತಿಸುತ್ತದೆ / ತಿಳಿಯುತ್ತದೆ", "hi": "जानता है", "dv": "वेत्ति"}, {"ch": 12, "vk": "12.10", "wi": 0, "dev": "अभ्यासे", "en": "in repeated practice", "kn": "ಅಭ್ಯಾಸದಲ್ಲಿ", "hi": "अभ्यास में", "dv": "पुनःपुनः अभ्यासे"}, {"ch": 14, "vk": "14.10", "wi": 3, "dev": "अभिभूय", "en": "having overpowered / suppressed", "kn": "ಮೆಟ್ಟಿ / ಅಡಗಿಸಿ", "hi": "दबाकर", "dv": "तिरस्कृत्य"}, {"ch": 18, "vk": "18.45", "wi": 3, "dev": "अभिरतः", "en": "devoted / deeply engaged", "kn": "ತೊಡಗಿಕೊಂಡವನು / ನಿರತನಾದವನು", "hi": "तत्पर / संलग्न", "dv": "निरतः"}], "sense": {"en": "towards / facing / all around", "dev": "अभिमुखम् / समन्तात्", "hi": "सामने / ओर / चारों ओर", "kn": "ಮುಂದೆ / ಎದುರಿಗೆ / ಎಲ್ಲ ಕಡೆ"}}, {"u": "प्रति", "tot": 14, "chs": [2, 3, 6, 9, 14, 15, 18], "ex": [{"ch": 2, "vk": "2.40", "wi": 4, "dev": "प्रत्यवायः", "en": "adverse consequence / obstacle", "kn": "ತೊಡರು / ವಿಪರೀತ ಫಲವು", "hi": "विपरीत फल / दोष", "dv": "दोषः"}, {"ch": 3, "vk": "3.15", "wi": 10, "dev": "प्रतिष्ठितम्", "en": "firmly established", "kn": "ನೆಲೆಸಿದ್ದಾನೆ / ಪ್ರತಿಷ್ಠಿತನಾಗಿದ್ದಾನೆ", "hi": "प्रतिष्ठित", "dv": "स्थितम्"}, {"ch": 6, "vk": "6.38", "wi": 6, "dev": "अप्रतिष्ठः", "en": "without foothold / supportless", "kn": "ನೆಲೆಯಿಲ್ಲದವನು", "hi": "निराश्रय", "dv": "निराधारः"}, {"ch": 14, "vk": "14.27", "wi": 2, "dev": "प्रतिष्ठा", "en": "foundation, abode, support", "kn": "ಪ್ರತಿಷ್ಠೆ / ಆಸರೆ / ನೆಲೆ", "hi": "आधार / प्रतिष्ठा", "dv": "आधारः / आश्रयः"}, {"ch": 15, "vk": "15.3", "wi": 13, "dev": "सम्प्रतिष्ठा", "en": "firm foundation / support", "kn": "ದೃಢವಾದ ಆಧಾರ", "hi": "दृढ़ आधार", "dv": "सम्यक् प्रतिष्ठानम्"}, {"ch": 18, "vk": "18.65", "wi": 11, "dev": "प्रतिजाने", "en": "I promise / solemnly pledge", "kn": "ಪ್ರಮಾಣಿಸಿ ಹೇಳುತ್ತೇನೆ / ಪ್ರತಿಜ್ಞೆ ಮಾಡುತ್ತೇನೆ", "hi": "प्रतिज्ञा करता हूँ", "dv": "प्रतिज्ञां करोमि"}], "sense": {"en": "back / towards / against / every", "dev": "प्रत्यभिमुखम् / विपरीतम्", "hi": "ओर / विरुद्ध / प्रत्येक", "kn": "ಎದುರು / ಹಿಂದಿರುಗಿ / ಪ್ರತಿಯೊಂದು"}}, {"u": "परि", "tot": 32, "chs": [1, 2, 4, 6, 9, 10, 12, 15, 17, 18], "ex": [{"ch": 1, "vk": "1.30", "wi": 6, "dev": "परिदह्यते", "en": "burns all over (passive)", "kn": "ಸುತ್ತಲೂ ಉರಿಯುತ್ತಿದೆ (ಉರಿದುಹೋಗುತ್ತಿದೆ)", "hi": "जल रही है", "dv": "सन्दह्यते"}, {"ch": 4, "vk": "4.8", "wi": 0, "dev": "परित्राणाय", "en": "for the complete protection", "kn": "ಸಮಗ್ರ ರಕ್ಷಣೆಗಾಗಿ", "hi": "पूर्ण रक्षा के लिए", "dv": "रक्षणाय"}, {"ch": 9, "vk": "9.22", "wi": 5, "dev": "पर्युपासते", "en": "they worship wholeheartedly / all around", "kn": "ಪರಿಪರಿಯಿಂದ ಉಪಾಸಿಸುತ್ತಾರೆ", "hi": "भलीभाँति उपासना करते हैं", "dv": "सम्यग् उपासते"}, {"ch": 10, "vk": "10.17", "wi": 6, "dev": "परिचिन्तयन्", "en": "contemplating deeply / on all sides", "kn": "ಪರಿಪರಿಯಾಗಿ ಚಿಂತಿಸುತ್ತಾ", "hi": "भली-भाँति चिन्तन करता हुआ", "dv": "सम्यक् ध्यायन्"}, {"ch": 15, "vk": "15.4", "wi": 3, "dev": "परिमार्गितव्यम्", "en": "should be thoroughly sought", "kn": "ಅರಸಬೇಕು / ಹುಡುಕಬೇಕು", "hi": "खोजा जाना चाहिए", "dv": "अन्वेष्टव्यम्"}, {"ch": 18, "vk": "18.37", "wi": 5, "dev": "परिणामे", "en": "in the outcome / in the end", "kn": "ಪರಿಣಾಮದಲ್ಲಿ / ಕೊನೆಗೆ", "hi": "परिणाम में", "dv": "अन्ते"}], "sense": {"en": "around / completely / all sides", "dev": "परितः / सम्पूर्णम्", "hi": "चारों ओर / पूर्णतः", "kn": "ಸುತ್ತಲೂ / ಸಂಪೂರ್ಣವಾಗಿ"}}, {"u": "उप", "tot": 54, "chs": [1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 18], "ex": [{"ch": 1, "vk": "1.47", "wi": 5, "dev": "उपाविशत्", "en": "sat down / sank down", "kn": "ಕುಳಿತುಬಿಟ್ಟನು / ಕುಸಿದು ಕುಳಿತನು", "hi": "बैठ गये", "dv": "उपविष्टवान्"}, {"ch": 4, "vk": "4.25", "wi": 11, "dev": "उपजुह्वति", "en": "offer / pour oblation", "kn": "ಹೋಮಿಸುತ್ತಾರೆ / ಪೂಜಿಸುತ್ತಾರೆ", "hi": "हवन करते हैं", "dv": "जुह्वति"}, {"ch": 8, "vk": "8.10", "wi": 17, "dev": "उपैति", "en": "attains / reaches", "kn": "ಸೇರುತ್ತಾನೆ / ಪಡೆಯುತ್ತಾನೆ", "hi": "प्राप्त होता है", "dv": "उपगच्छति"}, {"ch": 10, "vk": "10.10", "wi": 9, "dev": "उपयान्ति", "en": "they come unto / attain", "kn": "ಸೇರುತ್ತಾರೆ / ಹೊಂದುತ್ತಾರೆ", "hi": "प्राप्त होते हैं", "dv": "प्राप्नुवन्ति"}, {"ch": 14, "vk": "14.11", "wi": 4, "dev": "उपजायते", "en": "arises, shines forth", "kn": "ಉದಯಿಸುತ್ತದೆ / ಮೂಡಿಬರುತ್ತದೆ", "hi": "उत्पन्न होता है", "dv": "उत्पद्यते"}, {"ch": 18, "vk": "18.7", "wi": 5, "dev": "उपपद्यते", "en": "is fitting / stands to reason", "kn": "ಯೋಗ್ಯವಾಗುತ್ತದೆ / ಸರಿಹೊಂದುತ್ತದೆ", "hi": "उचित होता है", "dv": "युज्यते"}], "sense": {"en": "near / close to / subordinate", "dev": "समीपे / उपसर्गः", "hi": "पास / समीप / निकट", "kn": "ಹತ್ತಿರ / ಸಮೀಪ / ಉಪಾಸನೆ"}}];
+
+  const ROOT_MAP_DATA = [
+    {
+      root: '√हृ', iast: '√hṛ',
+      base: { en: 'to carry / take', dev: 'हरणम् / नयनम्', hi: 'ले जाना / हरना', kn: 'ತಗೆದುಕೊಳ್ಳು / ಒಯ್ಯು' },
+      items: [
+        { up: 'आ',       form: 'आहारः',      vk: '17.7',  wi: 0,  mean: { en: 'food (what is taken in)', dev: 'भोजनम्', hi: 'आहार / भोजन', kn: 'ಆಹಾರ (ಒಳಗೆ ತೆಗೆದುಕೊಳ್ಳುವುದು)' } },
+        { up: 'सम्',     form: 'संहरते',     vk: '2.58',  wi: 1,  mean: { en: 'withdraws inward', dev: 'उपसंहरति', hi: 'समेट लेता है', kn: 'ಹಿಂದಕ್ಕೆ ಎಳೆದುಕೊಳ್ಳುತ್ತಾನೆ' } },
+        { up: 'उत्',     form: 'उद्धरेत्',    vk: '6.5',   wi: 0,  mean: { en: 'should lift / elevate', dev: 'उत्थापयेत्', hi: 'उद्धार करे / ऊपर उठाए', kn: 'ಮೇಲೆತ್ತಬೇಕು' } },
+        { up: 'परि',     form: 'अपरिहार्ये',  vk: '2.27',  wi: 9,  mean: { en: 'unavoidable (not to be warded off)', dev: 'अनिवार्ये', hi: 'अपरिहार्य / अनिवार्य', kn: 'ತಪ್ಪಿಸಲಾಗದ (ಅನಿವಾರ್ಯ)' } },
+        { up: 'वि + आ',  form: 'व्याहरन्',    vk: '8.13',  wi: 4,  mean: { en: 'uttering / chanting aloud', dev: 'उच्चारयन्', hi: 'उच्चारण करता हुआ', kn: 'ಉಚ್ಚರಿಸುತ್ತಾ' } },
+        { up: 'सम् + आ', form: 'समाहर्तुम्',  vk: '11.32', wi: 5,  mean: { en: 'to gather in / annihilate', dev: 'संहर्तुम्', hi: 'संहार करने के लिए', kn: 'ಸಂಹರಿಸಲು' } },
+      ],
+    },
+    {
+      root: '√स्था', iast: '√sthā',
+      base: { en: 'to stand / stay', dev: 'गतिनिवृत्तिः / स्थितिः', hi: 'ठहरना / खड़ा होना', kn: 'ನಿಲ್ಲು / ಇರು' },
+      items: [
+        { up: 'उत्',       form: 'उत्तिष्ठ',     vk: '2.3',  wi: 12, mean: { en: 'arise! stand up!', dev: 'उत्तिष्ठ !', hi: 'उठ खड़ा हो!', kn: 'ಎದ್ದು ನಿಲ್ಲು!' } },
+        { up: 'प्रति',     form: 'प्रतिष्ठिता',   vk: '2.57', wi: 13, mean: { en: 'firmly established', dev: 'स्थिरा', hi: 'दृढ़ स्थिर है', kn: 'ಗಟ್ಟಿಯಾಗಿ ನೆಲೆಗೊಂಡಿದೆ' } },
+        { up: 'अनु',       form: 'अनुतिष्ठन्ति',  vk: '3.31', wi: 5,  mean: { en: 'practice / live by', dev: 'अनुसरन्ति', hi: 'आचरण करते हैं', kn: 'ಆಚರಿಸುತ್ತಾರೆ / ಪಾಲಿಸುತ್ತಾರೆ' } },
+        { up: 'अधि',       form: 'अधिष्ठानम्',   vk: '3.40', wi: 4,  mean: { en: 'seat / stronghold', dev: 'आश्रयस्थानम्', hi: 'वासस्थान / अधिष्ठान', kn: 'ನೆಲೆ / ಅಧಿಷ್ಠಾನ' } },
+        { up: 'वि + अव',   form: 'व्यवस्थितान्',  vk: '1.20', wi: 1,  mean: { en: 'arrayed in battle', dev: 'युद्धार्थं स्थितान्', hi: 'युद्ध में डटे हुए', kn: 'ಯುದ್ಧಕ್ಕೆ ಸಜ್ಜಾಗಿ ನಿಂತವರನ್ನು' } },
+        { up: 'परि + अव',  form: 'पर्यवतिष्ठते', vk: '2.65', wi: 9,  mean: { en: 'becomes deeply steady', dev: 'सम्यक् स्थिरीभवति', hi: 'भलीभाँति स्थिर हो जाती है', kn: 'ಸಂಪೂರ್ಣವಾಗಿ ನೆಲೆಗೊಳ್ಳುತ್ತದೆ' } },
+      ],
+    },
+    {
+      root: '√गम्', iast: '√gam',
+      base: { en: 'to go / move', dev: 'गतौ', hi: 'जाना', kn: 'ಹೋಗು' },
+      items: [
+        { up: 'आ',       form: 'आगच्छेत्',   vk: '3.34',  wi: 8,  mean: { en: 'should come (into)', dev: 'गच्छेत् / प्राप्नुयात्', hi: 'आए / वश में हो', kn: 'ಬರಬೇಕು (ವಶಕ್ಕೆ)' } },
+        { up: 'अधि',     form: 'अधिगच्छति',  vk: '2.64',  wi: 8,  mean: { en: 'attains / achieves', dev: 'लभते / प्राप्नोति', hi: 'प्राप्त होता है', kn: 'ಪಡೆಯುತ್ತಾನೆ' } },
+        { up: 'अव',      form: 'अवगच्छ',     vk: '10.41', wi: 11, mean: { en: 'know / understand!', dev: 'जानीहि !', hi: 'जानो / समझो!', kn: 'ತಿಳಿ / ಅರಿತುಕೋ!' } },
+        { up: 'नि',      form: 'निगच्छति',   vk: '9.31',  wi: 4,  mean: { en: 'reaches / attains', dev: 'प्राप्नोति', hi: 'प्राप्त होता है', kn: 'ಹೊಂದುತ್ತಾನೆ' } },
+        { up: 'वि',      form: 'विगतः',      vk: '11.1',  wi: 11, mean: { en: 'completely vanished', dev: 'अपगतः / नष्टः', hi: 'दूर हो गया', kn: 'ತೊಲಗಿತು / ನಾಶವಾಯಿತು' } },
+        { up: 'उप + सम्', form: 'उपसङ्गम्य',  vk: '1.2',   wi: 7,  mean: { en: 'having approached closely', dev: 'समीपम् उपगम्य', hi: 'पास जाकर', kn: 'ಸಮೀಪಕ್ಕೆ ಹೋಗಿ' } },
+      ],
+    },
+  ];
+
+  const STACKED_UPASARGAS = [
+    { prefixes: ['वि', 'अप', 'आ'], root: '√श्रि', form: 'व्यपाश्रित्य', vk: '9.32',  wi: 3,  note: { en: '3 prefixes! "having taken complete refuge in"', dev: 'त्रि-उपसर्गः — «सम्यक् शरणं प्राप्य»', hi: '३ उपसर्ग — «पूर्णतः शरण लेकर»', kn: '೩ ಉಪಸರ್ಗಗಳು — «ಸಂಪೂರ್ಣವಾಗಿ ಆಶ್ರಯಿಸಿ»' } },
+    { prefixes: ['सम्', 'उप', 'आ'], root: '√श्रि', form: 'समुपाश्रितः', vk: '18.52', wi: 6,  note: { en: '3 prefixes! "firmly anchored / taking refuge in"', dev: 'त्रि-उपसर्गः — «सम्यगाश्रितः»', hi: '३ उपसर्ग — «भलीभाँति आश्रित»', kn: '೩ ಉಪಸರ್ಗಗಳು — «ದೃಢವಾಗಿ ಆಶ್ರಯಿಸಿದವನು»' } },
+    { prefixes: ['सम्', 'अव'], root: '√इ', form: 'समवेताः', vk: '1.1', wi: 2, note: { en: 'gathered / assembled together', dev: 'एकत्र मिलिताः', hi: 'एकत्र हुए', kn: 'ಒಟ್ಟಾಗಿ ಸೇರಿದವರು' } },
+    { prefixes: ['वि', 'अव'], root: '√स्था', form: 'व्यवस्थितान्', vk: '1.20', wi: 1, note: { en: 'arrayed in battle formation', dev: 'व्यूहक्रमेण स्थितान्', hi: 'युद्ध के लिए डटे हुए', kn: 'ಸಜ್ಜಾಗಿ ನಿಂತವರನ್ನು' } },
+    { prefixes: ['परि', 'अव'], root: '√स्था', form: 'पर्यवतिष्ठते', vk: '2.65', wi: 9, note: { en: 'becomes completely steady', dev: 'सम्यक् स्थिरा भवति', hi: 'भलीभाँति स्थिर हो जाती है', kn: 'ಸಂಪೂರ್ಣವಾಗಿ ನೆಲೆಗೊಳ್ಳುತ್ತದೆ' } },
+    { prefixes: ['अभि', 'उत्'], root: '√स्था', form: 'अभ्युत्थानम्', vk: '4.7', wi: 7, note: { en: 'rising up / ascendancy', dev: 'उन्नतिः / प्रबलता', hi: 'उत्थान / वृद्धि', kn: 'ತಲೆ ಎತ್ತುವಿಕೆ / ಉತ್ಥಾನ' } },
+    { prefixes: ['परि', 'उप'], root: '√आस्', form: 'पर्युपासते', vk: '12.1', wi: 5, note: { en: 'devotedly worship on all sides', dev: 'निरन्तरं भजन्ति', hi: 'निरंतर उपासना करते हैं', kn: 'ಸದಾ ಉಪಾಸಿಸುತ್ತಾರೆ' } },
+    { prefixes: ['दुर्', 'निर्'], root: '√ईक्ष्', form: 'दुर्निरीक्ष्यम्', vk: '11.17', wi: 9, note: { en: 'dazzling / hard to gaze closely upon', dev: 'दुर्दर्शम् / तेजसा दुर्निरूप्यम्', hi: 'कठिनता से देखे जाने योग्य', kn: 'ಕಣ್ಕುಕ್ಕುವ / ನೋಡಲು ಕಠಿಣವಾದ' } },
+    { prefixes: ['सम्', 'नि'], root: '√अस्', form: 'संन्यासस्य', vk: '18.1', wi: 0, note: { en: 'complete laying-down (renunciation)', dev: 'सम्यक् त्यागस्य (संन्यासस्य)', hi: 'पूर्ण त्याग (संन्यास) का', kn: 'ಸಂಪೂರ್ಣ ತ್ಯಾಗದ (ಸಂನ್ಯಾಸದ)' } },
+  ];
+
   function renderStep5() {
+    const activeUp = UPASARGA_22_DATA[learnState.activeUpasarga] || UPASARGA_22_DATA[0];
+    const activeRoot = ROOT_MAP_DATA[learnState.activeRootMap] || ROOT_MAP_DATA[0];
+    const chSet = new Set(activeUp.chs);
+
+    return `
+      <section class="lr-card">
+        <div class="lr-step-kicker">${escapeHtml(T({
+          en: 'STEP 5 OF 8 · UPASARGAS (VERBAL PREFIXES) ACROSS CHAPTERS',
+          dev: 'सोपानम् ५ / ८ · द्वाविंशतिः उपसर्गाः (अष्टादशाध्यायेषु)',
+          hi: 'चरण ५ / ८ · २२ उपसर्ग (गीता के अध्यायों में प्रयोग)',
+          kn: 'ಹಂತ ೫ / ೮ · ೨೨ ಉಪಸರ್ಗಗಳು (ಗೀತೆಯ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಬಳಕೆ)',
+        }))}</div>
+        <h2 class="lr-h2">${escapeHtml(T({
+          en: 'How the 22 Upasargas Transform Meaning Across All 18 Chapters',
+          dev: 'द्वाविंशति-उपसर्गाः अष्टादशसु अध्यायेषु कथं धात्वर्थं परिवर्तयन्ति',
+          hi: '२२ उपसर्ग सभी १८ अध्यायों में धातु का अर्थ कैसे बदलते हैं',
+          kn: '೨೨ ಉಪಸರ್ಗಗಳು ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಧಾತುವಿನ ಅರ್ಥವನ್ನು ಹೇಗೆ ಬದಲಿಸುತ್ತವೆ',
+        }))}</h2>
+        <p class="lr-lead">${escapeHtml(T({
+          en: 'Pāṇini lists exactly 22 Upasargas (प्रादयः). Placed before a verb root (√Dhātu), a single prefix can steer, intensify, or completely flip the root\'s meaning — and the Gītā even stacks 2 or 3 prefixes together!',
+          dev: 'पाणिनिना द्वाविंशतिः (२२) उपसर्गाः (प्रादयः) परिगणिताः । धातोः पूर्वं प्रयुक्तः उपसर्गः धात्वर्थं परिवर्तयति, विशेषयति वा — गीतायां तु द्वौ त्रयो वा उपसर्गाः एकत्र मिलिताः दृश्यन्ते !',
+          hi: 'पाणिनि ने ठीक २२ उपसर्ग (प्रादयः) गिनाए हैं । धातु से पहले जुड़कर एक ही उपसर्ग अर्थ को नई दिशा देता है या बदल देता है — और गीता में तो २ या ३ उपसर्ग एक साथ भी जुड़ते हैं !',
+          kn: 'ಪಾಣಿನಿಯು ನಿಖರವಾಗಿ ೨೨ ಉಪಸರ್ಗಗಳನ್ನು (ಪ್ರಾದಯಃ) ಹೆಸರಿಸಿದ್ದಾರೆ. ಧಾತುವಿನ ಹಿಂದೆ ಸೇರುವ ಒಂದು ಉಪಸರ್ಗವು ಅರ್ಥವನ್ನೇ ಬದಲಿಸುತ್ತದೆ — ಗೀತೆಯಲ್ಲಿ ೨ ಅಥವಾ ೩ ಉಪಸರ್ಗಗಳು ಒಟ್ಟಾಗಿ ಸೇರಿದ ಸುಂದರ ಪದಗಳೂ ಇವೆ!',
+        }))}</p>
+
+        <div class="lr-callout">
+          <strong>${escapeHtml(T({
+            en: '1 · One Root + Different Upasargas = Totally Different Words!',
+            dev: '१ · एकः धातुः + भिन्नाः उपसर्गाः = नूतनाः अर्थाः !',
+            hi: '१ · एक ही धातु + अलग-अलग उपसर्ग = बिल्कुल नए अर्थ !',
+            kn: '೧ · ಒಂದೇ ಧಾತು + ಬೇರೆ ಉಪಸರ್ಗ = ಹೊಸ ಅರ್ಥ!',
+          }))}</strong>
+          <div class="lr-proverb">${escapeHtml(sktMain('उपसर्गेण धात्वर्थो बलादन्यत्र नीयते ।'))}</div>
+          <div class="lr-verse-switch" style="margin:8px 0 10px 0">
+            ${ROOT_MAP_DATA.map((rm, idx) => `
+              <button type="button" class="lr-pill-btn${learnState.activeRootMap === idx ? ' active' : ''}" onclick="setLearnRootMap(${idx})">
+                ${escapeHtml(sktMain(rm.root))} · ${escapeHtml(T(rm.base))}
+              </button>
+            `).join('')}
+          </div>
+          <div class="lr-grid-3">
+            ${activeRoot.items.map(it => `
+              <div class="lr-up-root-card">
+                <div class="lr-up-eq">
+                  <span class="lr-up-chip">${escapeHtml(sktMain(it.up))}</span>
+                  <span class="lr-plus">+</span>
+                  <span class="lr-up-rt">${escapeHtml(sktMain(activeRoot.root))}</span>
+                  <span class="lr-arrow">→</span>
+                  <strong>${escapeHtml(sktMain(it.form))}</strong>
+                </div>
+                <div class="lr-up-mean">${escapeHtml(T(it.mean))}</div>
+                <div class="lr-vib-foot">${refBtn(it.vk, it.wi)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <h3 class="lr-h3" style="margin-top:20px">${escapeHtml(T({
+          en: '2 · Interactive Explorer: All 22 Upasargas Across Chapters 1–18',
+          dev: '२ · द्वाविंशति-उपसर्ग-अन्वेषकः (अध्यायः १–१८)',
+          hi: '२ · संवादात्मक सूची — अध्याय १ से १८ तक सभी २२ उपसर्ग',
+          kn: '೨ · ಎಲ್ಲಾ ೨೨ ಉಪಸರ್ಗಗಳ ಅಧ್ಯಾಯವಾರು ಅನ್ವೇಷಕ (ಅಧ್ಯಾಯ ೧–೧೮)',
+        }))}</h3>
+        <p class="lr-subp">${escapeHtml(T({
+          en: 'Tap any of the 22 prefixes below to see its meaning, which Gītā chapters use it, and real clickable verse examples:',
+          dev: 'अधः कस्यापि उपसर्गस्य उपरि नुदतु — तस्य अर्थः, गीताध्यायेषु व्याप्तिः, श्लोक-उदाहरणानि च दृश्यन्ते —',
+          hi: 'नीचे किसी भी उपसर्ग को चुनें और देखें कि उसका अर्थ क्या है तथा गीता के किन-किन अध्यायों में वह आया है —',
+          kn: 'ಕೆಳಗಿನ ೨೨ ಉಪಸರ್ಗಗಳಲ್ಲಿ ಯಾವುದನ್ನಾದರೂ ಒತ್ತಿ — ಅದರ ಅರ್ಥ, ಯಾವ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಬಂದಿದೆ ಮತ್ತು ನೈಜ ಶ್ಲೋಕ ಉದಾಹರಣೆಗಳನ್ನು ನೋಡಿ:',
+        }))}</p>
+
+        <div class="lr-up-pill-grid">
+          ${UPASARGA_22_DATA.map((row, idx) => `
+            <button type="button" class="lr-up-pill${learnState.activeUpasarga === idx ? ' active' : ''}" onclick="setLearnUpasarga(${idx})">
+              <strong>${escapeHtml(sktMain(row.u))}</strong>
+              <span>${escapeHtml(fmtNum(row.tot))}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="lr-up-detail-box">
+          <div class="lr-up-detail-hd">
+            <div>
+              <span class="lr-up-big-badge">${escapeHtml(sktMain(activeUp.u))}</span>
+              <strong class="lr-up-sense">${escapeHtml(T(activeUp.sense))}</strong>
+            </div>
+            <span class="lr-up-stat-pill">${escapeHtml(T({
+              en: `${activeUp.tot} uses across ${activeUp.chs.length}/18 chapters`,
+              dev: `${fmtNum(activeUp.chs.length)}/${fmtNum(18)} अध्यायेषु ${fmtNum(activeUp.tot)} प्रयोगाः`,
+              hi: `${fmtNum(activeUp.chs.length)}/${fmtNum(18)} अध्यायों में ${fmtNum(activeUp.tot)} प्रयोग`,
+              kn: `${fmtNum(activeUp.chs.length)}/${fmtNum(18)} ಅಧ್ಯಾಯಗಳಲ್ಲಿ ${fmtNum(activeUp.tot)} ಬಳಕೆಗಳು`,
+            }))}</span>
+          </div>
+
+          <div class="lr-ch-strip" aria-label="${escapeHtml(T({ en: 'Chapters using this upasarga', dev: 'अध्यायव्याप्तिः', hi: 'अध्याय विस्तार', kn: 'ಅಧ್ಯಾಯ ವ್ಯಾಪ್ತಿ' }))}">
+            <span class="lr-ch-strip-lbl">${escapeHtml(T({ en: 'Chapters:', dev: 'अध्यायाः —', hi: 'अध्याय —', kn: 'ಅಧ್ಯಾಯಗಳು:' }))}</span>
+            ${Array.from({ length: 18 }, (_, i) => i + 1).map(c => `
+              <span class="lr-ch-dot${chSet.has(c) ? ' on' : ''}">${escapeHtml(fmtNum(c))}</span>
+            `).join('')}
+          </div>
+
+          <div class="lr-grid-3" style="margin-top:12px">
+            ${activeUp.ex.map(e => `
+              <div class="lr-up-ex-card">
+                <div class="lr-up-ex-top">
+                  <strong>${escapeHtml(sktMain(e.dev))}</strong>
+                  <span class="lr-ref-chip" onclick="openLearnVerse('${e.vk}', ${e.wi})">${escapeHtml(fmtVerseRef(e.vk))}</span>
+                </div>
+                <div class="lr-up-mean">${escapeHtml(T({ en: e.en, dev: e.dv, hi: e.hi, kn: e.kn }))}</div>
+                <div class="lr-vib-foot">${refBtn(e.vk, e.wi)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <h3 class="lr-h3" style="margin-top:22px">${escapeHtml(T({
+          en: '3 · Compound / Stacked Upasargas (2 & 3 Prefixes Together!)',
+          dev: '३ · संयुक्त-उपसर्गाः (द्वौ त्रयो वा उपसर्गाः एकत्र !)',
+          hi: '३ · संयुक्त उपसर्ग (२ या ३ उपसर्ग एक साथ !)',
+          kn: '೩ · ಸಂಯುಕ್ತ ಉಪಸರ್ಗಗಳು (೨ ಅಥವಾ ೩ ಉಪಸರ್ಗಗಳು ಒಟ್ಟಿಗೆ!)',
+        }))}</h3>
+        <p class="lr-subp">${escapeHtml(T({
+          en: 'Sanskrit often stacks 2 or even 3 prefixes onto one root, combining them by Sandhi (like वि + अप + आ → व्यपा-). Here are famous multi-upasarga words across the Gītā:',
+          dev: 'संस्कृते एकस्मात् धातोः पूर्वं द्वौ त्रयो वा उपसर्गाः सन्धिना युज्यन्ते (यथा — वि + अप + आ → व्यपा-) । गीतायाः प्रसिद्धानि उदाहरणानि पश्यतु —',
+          hi: 'संस्कृत में एक ही धातु से पहले २ या ३ उपसर्ग संधि होकर जुड़ते हैं (जैसे — वि + अप + आ → व्यपा-) । गीता के प्रमुख उदाहरण देखें —',
+          kn: 'ಸಂಸ್ಕೃತದಲ್ಲಿ ಒಂದೇ ಧಾತುವಿನ ಹಿಂದೆ ೨ ಅಥವಾ ೩ ಉಪಸರ್ಗಗಳು ಸಂಧಿಯಾಗಿ ಸೇರುತ್ತವೆ (ಉದಾ: ವಿ + ಅಪ + ಆ → ವ್ಯಪಾ-). ಗೀತೆಯ ಪ್ರಸಿದ್ಧ ಉದಾಹರಣೆಗಳು:',
+        }))}</p>
+
+        <div class="lr-grid-3">
+          ${STACKED_UPASARGAS.map(st => `
+            <div class="lr-stack-card">
+              <div class="lr-up-eq">
+                ${st.prefixes.map(p => `<span class="lr-up-chip">${escapeHtml(sktMain(p))}</span><span class="lr-plus">+</span>`).join('')}
+                <span class="lr-up-rt">${escapeHtml(sktMain(st.root))}</span>
+              </div>
+              <div class="lr-stack-res">→ <strong>${escapeHtml(sktMain(st.form))}</strong></div>
+              <div class="lr-up-mean">${escapeHtml(T(st.note))}</div>
+              <div class="lr-vib-foot">${refBtn(st.vk, st.wi)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </section>`;
+  }
+
+  /* ===================== STEP 6: SANDHI VISUALIZED + PŪRVARŪPA SPOTLIGHT ===================== */
+  const PURVARUPA_DIRECT = [
+    { split: 'मे + अच्युत',           joined: 'मेऽच्युत',           vk: '1.21', ch: 1 },
+    { split: 'एते + अत्र',            joined: 'एतेऽत्र',            vk: '1.23', ch: 1 },
+    { split: 'ते + अवस्थिताः',         joined: 'तेऽवस्थिताः',         vk: '2.6',  ch: 2 },
+    { split: 'अन्तकाले + अपि',         joined: 'अन्तकालेऽपि',         vk: '2.72', ch: 2 },
+    { split: 'लोके + अस्मिन्',         joined: 'लोकेऽस्मिन्',         vk: '3.3',  ch: 3 },
+    { split: 'सर्वे + अपि',           joined: 'सर्वेऽपि',           vk: '4.30', ch: 4 },
+    { split: 'ते + अहम्',             joined: 'तेऽहम्',             vk: '7.2',  ch: 7 },
+    { split: 'देहे + अस्मिन्',         joined: 'देहेऽस्मिन्',         vk: '8.2',  ch: 8 },
+    { split: 'मे + अमृतम्',           joined: 'मेऽमृतम्',           vk: '10.18', ch: 10 },
+    { split: 'ते + अस्तु',            joined: 'तेऽस्तु',            vk: '11.39', ch: 11 },
+    { split: 'भासयते + अखिलम्',       joined: 'भासयतेऽखिलम्',       vk: '15.12', ch: 15 },
+    { split: 'हृद्देशे + अर्जुन',       joined: 'हृद्देशेऽर्जुन',       vk: '18.61', ch: 18 },
+  ];
+
+  const PURVARUPA_UTVA = [
+    { split: 'तुमुलः + अभवत्',         joined: 'तुमुलोऽभवत्',         vk: '1.13' },
+    { split: 'देहिनः + अस्मिन्',       joined: 'देहिनोऽस्मिन्',       vk: '2.13' },
+    { split: 'श्रेयः + अहम्',          joined: 'श्रेयोऽहम्',          vk: '3.2' },
+    { split: 'भक्तः + असि',           joined: 'भक्तोऽसि',           vk: '4.3' },
+    { split: 'योगः + अस्ति',          joined: 'योगोऽस्ति',          vk: '6.16' },
+    { split: 'कः + अत्र',             joined: 'कोऽत्र',             vk: '8.2' },
+    { split: 'मन्त्रः + अहम्',         joined: 'मन्त्रोऽहम्',         vk: '9.16' },
+    { split: 'मोहः + अयम्',           joined: 'मोहोऽयम्',           vk: '11.1' },
+    { split: 'यतन्तः + अपि',          joined: 'यतन्तोऽपि',          vk: '15.11' },
+    { split: 'मुक्तसङ्गः + अनहंवादी',  joined: 'मुक्तसङ्गोऽनहंवादी',  vk: '18.26' },
+  ];
+
+  const PURVARUPA_CONTRAST = [
+    {
+      split: 'रथोपस्थे + उपाविशत्', joined: 'रथोपस्थ उपाविशत्', vk: '1.47',
+      why: {
+        en: 'ए + उ (NOT short अ) → Ayādi (6.1.78) + Śākalya lopa (8.3.19): no avagraha!',
+        dev: 'ए + उ (न तु ह्रस्वः अ) → अयादिः (६.१.७८) + शाकल्यलोपः (८.३.१९) — अवग्रहः न भवति ।',
+        hi: 'ए + उ (ह्रस्व अ नहीं है) → अयादि (६.१.७८) + लोप (८.३.१९) — अवग्रह नहीं होता ।',
+        kn: 'ಏ + ಉ (ಹ್ರಸ್ವ ಅ ಅಲ್ಲ) → ಅಯಾದಿ (೬.೧.೭೮) + ಶಾಕಲ್ಯ ಲೋಪ (೮.೩.೧೯) — ಅವಗ್ರಹ ಬರುವುದಿಲ್ಲ!',
+      },
+    },
+    {
+      split: 'योत्स्ये + इति', joined: 'योत्स्य इति', vk: '2.9',
+      why: {
+        en: 'ए + इ (NOT short अ) → Ayādi + y-drop (6.1.78 + 8.3.19), not Pūrvarūpa.',
+        dev: 'ए + इ (न तु अ) → अयादिः + यकारलोपः (६.१.७८ + ८.३.१९), न पूर्वरूपम् ।',
+        hi: 'ए + इ (अ नहीं है) → अयादि + य-लोप (६.१.७८ + ८.३.१९), पूर्वरूप नहीं ।',
+        kn: 'ಏ + ಇ (ಅ ಅಲ್ಲ) → ಅಯಾದಿ + ಯಕಾರ ಲೋಪ (೬.೧.೭೮ + ೮.೩.೧೯), ಪೂರ್ವರೂಪವಲ್ಲ.',
+      },
+    },
+    {
+      split: 'वर्ते + एव', joined: 'वर्त एव', vk: '3.22',
+      why: {
+        en: 'ए + ए (NOT short अ) → Ayādi + y-drop: ए becomes अय् → अ.',
+        dev: 'ए + ए (न तु अ) → अयादिः + लोपः — ए → अय् → अ ।',
+        hi: 'ए + ए (अ नहीं है) → अयादि + लोप — ए का अय् फिर अ हो जाता है ।',
+        kn: 'ಏ + ಏ (ಅ ಅಲ್ಲ) → ಅಯಾದಿ + ಲೋಪ: ಏ → ಅಯ್ → ಅ ಆಗುತ್ತದೆ.',
+      },
+    },
+    {
+      split: 'पूजार्हौ + अरिसूदन', joined: 'पूजार्हावरिसूदन', vk: '2.4',
+      why: {
+        en: 'औ + अ (औ is NOT ए/ओ!) → Ayādi (6.1.78): औ becomes आव्, no avagraha!',
+        dev: 'औ + अ (औ न तु ए/ओ!) → अयादिः (६.१.७८) — औ → आव्, अवग्रहः न भवति ।',
+        hi: 'औ + अ (औ, ए/ओ नहीं है!) → अयादि (६.१.७८) — औ का आव् बनता है, अवग्रह नहीं ।',
+        kn: 'ಔ + ಅ (ಔ ಎಂಬುದು ಏ/ಓ ಅಲ್ಲ!) → ಅಯಾದಿ (೬.೧.೭೮): ಔ → ಆವ್ ಆಗುತ್ತದೆ, ಅವಗ್ರಹವಿಲ್ಲ!',
+      },
+    },
+  ];
+
+  function renderPurvarupaSpotlight() {
+    const tab = learnState.purvarupaTab || 'direct';
+    let body = '';
+    if (tab === 'direct') {
+      body = `
+        <div class="lr-callout" style="margin:10px 0">
+          <strong>${escapeHtml(T({
+            en: 'Rule — एङः पदान्तादति (Pāṇini 6.1.109):',
+            dev: 'सूत्रम् — एङः पदान्तादति (पाणिनिः ६.१.१०९) —',
+            hi: 'सूत्र — एङः पदान्तादति (पाणिनि ६.१.१०९) —',
+            kn: 'ಸೂತ್ರ — ಏಙಃ ಪದಾಂತಾದತಿ (ಪಾಣಿನಿ ೬.೧.೧೦೯):',
+          }))}</strong>
+          <div style="margin-top:4px">${escapeHtml(T({
+            en: 'When a word ends in ए or ओ (the एङ् vowels) and the next word starts with short अ, the short अ merges silently into the preceding ए/ओ. The silent gap is marked by the Avagraha sign ऽ ("silent अ"). Classic ओ + अ examples: प्रभो + अव → प्रभोऽव, गुरो + अध्यापय → गुरोऽध्यापय.',
+            dev: 'पदान्तात् एकारात् ओकारात् वा परतः ह्रस्वः अकारः चेत्, सः अकारः पूर्वरूपे (ए/ओ मध्ये) लीयते । तस्य चिह्नम् अवग्रहः (ऽ) लिख्यते । यथा — प्रभो + अव → प्रभोऽव, गुरो + अध्यापय → गुरोऽध्यापय ।',
+            hi: 'जब किसी शब्द के अंत में ए या ओ हो और अगले शब्द के आरंभ में ह्रस्व अ आए, तो अ पिछले ए/ओ में मिल जाता है और उसके स्थान पर अवग्रह (ऽ) चिह्न लिखा जाता है । जैसे — प्रभो + अव → प्रभोऽव, गुरो + अध्यापय → गुरोऽध्यापय ।',
+            kn: 'ಪದದ ಕೊನೆಯಲ್ಲಿ ಏ ಅಥವಾ ಓ ಇದ್ದು, ಮುಂದಿನ ಪದವು ಹ್ರಸ್ವ ಅ ದಿಂದ ಆರಂಭವಾದರೆ, ಆ ಅಕಾರವು ಹಿಂದಿನ ಏ/ಓ ನಲ್ಲಿ ಲೀನವಾಗುತ್ತದೆ. ಅದರ ಗುರುತಾಗಿ ಅವಗ್ರಹ ಚಿಹ್ನೆ (ಽ) ಬರೆಯುತ್ತಾರೆ. ಉದಾ: ಪ್ರಭೋ + ಅವ → ಪ್ರಭೋಽವ, ಗುರೋ + ಅಧ್ಯಾಪಯ → ಗುರೋಽಧ್ಯಾಪಯ.',
+          }))}</div>
+        </div>
+        <div class="lr-sandhi-grid">
+          ${PURVARUPA_DIRECT.map(it => `
+            <div class="lr-sandhi-card">
+              <div class="lr-formula-badge">${escapeHtml(sktMain('ए + अ → एऽ'))}</div>
+              <div class="lr-sandhi-eq">
+                <span class="lr-sp">${escapeHtml(sktMain(it.split))}</span>
+                <span class="lr-arrow">→</span>
+                <strong class="lr-jn">${escapeHtml(sktMain(it.joined))}</strong>
+              </div>
+              <div class="lr-sandhi-foot">
+                <span>${escapeHtml(T({ en: 'Direct 6.1.109', dev: 'साक्षात् ६.१.१०९', hi: 'सीधा ६.१.१०९', kn: 'ನೇರ ೬.೧.೧೦೯' }))}</span>
+                ${refBtn(it.vk)}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    } else if (tab === 'utva') {
+      body = `
+        <div class="lr-callout" style="margin:10px 0">
+          <strong>${escapeHtml(T({
+            en: 'Why are most ऽ signs in the Gītā preceded by ओ (148 times!)? The 3-Step Visarga Chain:',
+            dev: 'गीतायां प्रायशः «ओऽ» रूपम् एव अधिकं (१४८ वारम्!) कुतः दृश्यते ? त्रिचरणा विसर्गप्रक्रिया —',
+            hi: 'गीता में अधिकतर «ओऽ» (१४८ बार!) क्यों दिखता है ? ३-चरणीय विसर्ग श्रृंखला —',
+            kn: 'ಗೀತೆಯಲ್ಲಿ ಹೆಚ್ಚಾಗಿ «ಓಽ» (೧೪೮ ಬಾರಿ!) ಏಕೆ ಕಾಣಿಸುತ್ತದೆ? ೩-ಹಂತದ ವಿಸರ್ಗ ಪ್ರಕ್ರಿಯೆ:',
+          }))}</strong>
+          <div class="lr-utva-chain">
+            <span>${escapeHtml(sktMain('भक्तः + असि'))}</span>
+            <span class="lr-arrow">→</span>
+            <span>${escapeHtml(sktMain('भक्त + उ + असि'))} <small>(${escapeHtml(fmtNum('6.1.113'))})</small></span>
+            <span class="lr-arrow">→</span>
+            <span>${escapeHtml(sktMain('भक्तो + असि'))} <small>(${escapeHtml(fmtNum('6.1.87'))})</small></span>
+            <span class="lr-arrow">→</span>
+            <strong>${escapeHtml(sktMain('भक्तोऽसि'))}</strong> <small>(${escapeHtml(fmtNum('6.1.109'))})</small>
+          </div>
+        </div>
+        <div class="lr-sandhi-grid">
+          ${PURVARUPA_UTVA.map(it => `
+            <div class="lr-sandhi-card">
+              <div class="lr-formula-badge">${escapeHtml(sktMain('अः + अ → ओऽ'))}</div>
+              <div class="lr-sandhi-eq">
+                <span class="lr-sp">${escapeHtml(sktMain(it.split))}</span>
+                <span class="lr-arrow">→</span>
+                <strong class="lr-jn">${escapeHtml(sktMain(it.joined))}</strong>
+              </div>
+              <div class="lr-sandhi-foot">
+                <span>${escapeHtml(T({ en: 'Utva + Guṇa + Pūrvarūpa', dev: 'उत्व + गुण + पूर्वरूपम्', hi: 'उत्व + गुण + पूर्वरूप', kn: 'ಉತ್ವ + ಗುಣ + ಪೂರ್ವರೂಪ' }))}</span>
+                ${refBtn(it.vk)}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    } else {
+      body = `
+        <div class="lr-callout" style="margin:10px 0">
+          <strong>${escapeHtml(T({
+            en: 'Watch Out! When Does Pūrvarūpa (ऽ) NOT Happen?',
+            dev: 'अवधानम् ! कदा पूर्वरूपं (ऽ) न भवति ?',
+            hi: 'सावधानी ! कब पूर्वरूप (ऽ) नहीं होता ?',
+            kn: 'ಎಚ್ಚರಿಕೆ! ಯಾವಾಗ ಪೂರ್ವರೂಪ (ಽ) ಆಗುವುದಿಲ್ಲ?',
+          }))}</strong>
+          <div style="margin-top:4px">${escapeHtml(T({
+            en: 'Pūrvarūpa ONLY happens when (1) the first word ends in ए or ओ (not ऐ/औ), AND (2) the second word begins with short अ (not आ, इ, उ, ए). Otherwise Ayādi Sandhi (एचोऽयवायावः 6.1.78) applies!',
+            dev: 'केवलं यदा (१) पूर्वपदान्ते ए/ओ (न तु ऐ/औ) तथा (२) उत्तरपदादौ ह्रस्वः अ (न तु आ/इ/उ/ए) भवति, तदैव पूर्वरूपम् । अन्यथा अयादिसन्धिः (एचोऽयवायावः ६.१.७८) प्रवर्तते ।',
+            hi: 'पूर्वरूप तभी होता है जब (१) पहले पद के अंत में ए/ओ हो (ऐ/औ नहीं) और (२) अगले पद के आरंभ में ह्रस्व अ हो (आ, इ, उ, ए नहीं) । अन्यथा अयादि संधि (६.१.७८) लगती है ।',
+            kn: 'ಪೂರ್ವರೂಪವು ಕೇವಲ (೧) ಮೊದಲ ಪದದ ಕೊನೆಯಲ್ಲಿ ಏ/ಓ ಇದ್ದು (ಐ/ಔ ಅಲ್ಲ), (೨) ಮುಂದಿನ ಪದವು ಹ್ರಸ್ವ ಅ ದಿಂದ ಆರಂಭವಾದಾಗ ಮಾತ್ರ ಆಗುತ್ತದೆ. ಉಳಿದ ಸಂದರ್ಭಗಳಲ್ಲಿ ಅಯಾದಿ ಸಂಧಿ (೬.೧.೭೮) ಆಗುತ್ತದೆ!',
+          }))}</div>
+        </div>
+        <div class="lr-sandhi-grid">
+          ${PURVARUPA_CONTRAST.map(it => `
+            <div class="lr-sandhi-card">
+              <div class="lr-sandhi-eq">
+                <span class="lr-sp">${escapeHtml(sktMain(it.split))}</span>
+                <span class="lr-arrow">→</span>
+                <strong class="lr-jn">${escapeHtml(sktMain(it.joined))}</strong>
+              </div>
+              <div class="lr-up-mean" style="margin:6px 0">${escapeHtml(T(it.why))}</div>
+              <div class="lr-sandhi-foot">
+                <span>${escapeHtml(T({ en: 'Ayādi (6.1.78)', dev: 'अयादिः (६.१.७८)', hi: 'अयादि (६.१.७८)', kn: 'ಅಯಾದಿ (೬.೧.೭೮)' }))}</span>
+                ${refBtn(it.vk)}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    return `
+      <div class="lr-purva-box">
+        <div class="lr-purva-hd">
+          <div>
+            <h3 class="lr-h3" style="margin:0">${escapeHtml(T({
+              en: 'Deep Dive: Pūrvarūpa (Avagraha ऽ) Sandhi in Detail',
+              dev: 'विशेषविवरणम् — पूर्वरूप-अवग्रहसन्धिः (ऽ)',
+              hi: 'विस्तृत विवरण — पूर्वरूप (अवग्रह ऽ) संधि',
+              kn: 'ವಿಶೇಷ ವಿವರಣೆ — ಪೂರ್ವರೂಪ (ಅವಗ್ರಹ ಽ) ಸಂಧಿ',
+            }))}</h3>
+            <div class="lr-subp" style="margin:4px 0 0 0">${escapeHtml(T({
+              en: '203 Avagraha (ऽ) junctions across all 18 Gītā chapters: 55 direct (ए + अ → एऽ) + 148 via Visarga Utva (अः + अ → ओऽ).',
+              dev: 'अष्टादशसु अध्यायेषु आहत्य २०३ अवग्रहसन्धयः — ५५ साक्षात् (ए + अ → एऽ) + १४८ विसर्ग-उत्वद्वारा (अः + अ → ओऽ) ।',
+              hi: 'सभी १८ अध्यायों में कुल २०३ अवग्रह (ऽ) संधियाँ — ५५ सीधी (ए + अ → एऽ) + १४८ विसर्ग-उत्व से (अः + अ → ओऽ) ।',
+              kn: 'ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಒಟ್ಟು ೨೦೩ ಅವಗ್ರಹ (ಽ) ಸಂಧಿಗಳು: ೫೫ ನೇರ (ಏ + ಅ → ಏಽ) + ೧೪೮ ವಿಸರ್ಗ-ಉತ್ವದಿಂದ (ಅಃ + ಅ → ಓಽ).',
+            }))}</div>
+          </div>
+          <div class="lr-formula-badge" style="font-size:13px">${escapeHtml(sktMain('ए / ओ + अ → एऽ / ओऽ'))}</div>
+        </div>
+        <div class="lr-verse-switch" style="margin:12px 0 6px 0">
+          <button type="button" class="lr-pill-btn${tab === 'direct' ? ' active' : ''}" onclick="setLearnPurvarupaTab('direct')">
+            ${escapeHtml(T({ en: '1 · Direct ए/ओ + अ → ऽ (55)', dev: '१ · साक्षात् ए/ओ + अ → ऽ (५५)', hi: '१ · सीधा ए/ओ + अ → ऽ (५५)', kn: '೧ · ನೇರ ಏ/ಓ + ಅ → ಽ (೫೫)' }))}
+          </button>
+          <button type="button" class="lr-pill-btn${tab === 'utva' ? ' active' : ''}" onclick="setLearnPurvarupaTab('utva')">
+            ${escapeHtml(T({ en: '2 · Visarga अः + अ → ओऽ (148)', dev: '२ · विसर्गः अः + अ → ओऽ (१४८)', hi: '२ · विसर्ग अः + अ → ओऽ (१४८)', kn: '೨ · ವಿಸರ್ಗ ಅಃ + ಅ → ಓಽ (೧೪೮)' }))}
+          </button>
+          <button type="button" class="lr-pill-btn${tab === 'contrast' ? ' active' : ''}" onclick="setLearnPurvarupaTab('contrast')">
+            ${escapeHtml(T({ en: '3 · Pūrvarūpa vs. Ayādi', dev: '३ · पूर्वरूपं बनाम् अयादिः', hi: '३ · पूर्वरूप बनाम अयादि', kn: '೩ · ಪೂರ್ವರೂಪ ಮತ್ತು ಅಯಾದಿ ವ್ಯತ್ಯಾಸ' }))}
+          </button>
+        </div>
+        ${body}
+      </div>`;
+  }
+
+  function renderStep6() {
     const groups = [
       {
         title: { en: '1 · Svara Sandhi (Vowel + Vowel)', dev: '१ · स्वरसन्धिः (स्वरः + स्वरः)', hi: '१ · स्वर संधि (स्वर + स्वर)', kn: '೧ · ಸ್ವರಸಂಧಿ (ಸ್ವರ + ಸ್ವರ)' },
@@ -8708,6 +9458,7 @@ if (typeof module !== 'undefined' && module.exports) {
           { formula: { en: 'अ/आ + इ/ई → ए', dev: 'अ/आ + इ/ई → ए', hi: 'अ/आ + इ/ई → ए', kn: 'ಅ/ಆ + ಇ/ಈ → ಏ' }, name: { en: 'Guṇa (6.1.87)', dev: 'गुणसन्धिः (६.१.८७)', hi: 'गुण संधि (६.१.८७)', kn: 'ಗುಣ ಸಂಧಿ (೬.೧.೮೭)' }, split: 'तव + इदम्', joined: 'तवेदम्', vk: '11.20' },
           { formula: { en: 'अ/आ + ए/ऐ → ऐ', dev: 'अ/आ + ए/ऐ → ऐ', hi: 'अ/आ + ए/ऐ → ऐ', kn: 'ಅ/ಆ + ಏ/ಐ → ಐ' }, name: { en: 'Vṛddhi (6.1.88)', dev: 'वृद्धिसन्धिः (६.१.८८)', hi: 'वृद्धि संधि (६.१.८८)', kn: 'ವೃದ್ಧಿ ಸಂಧಿ (೬.೧.೮೮)' }, split: 'च + एव', joined: 'चैव', vk: '1.1' },
           { formula: { en: 'इ/ई + other vowel → य्', dev: 'इ/ई + असवर्णस्वरः → य्', hi: 'इ/ई + भिन्न स्वर → य्', kn: 'ಇ/ಈ + ಭಿನ್ನಸ್ವರ → ಯ್' }, name: { en: 'Yaṇ (6.1.77)', dev: 'यण्-सन्धिः (६.१.७७)', hi: 'यण् संधि (६.१.७७)', kn: 'ಯಣ್ ಸಂಧಿ (೬.೧.೭೭)' }, split: 'कर्मणि + एव', joined: 'कर्मण्येव', vk: '2.47' },
+          { formula: { en: 'ए/ओ + short अ → एऽ/ओऽ', dev: 'ए/ओ + ह्रस्वः अ → एऽ/ओऽ', hi: 'ए/ओ + ह्रस्व अ → एऽ/ओऽ', kn: 'ಏ/ಓ + ಹ್ರಸ್ವ ಅ → ಏಽ/ಓಽ' }, name: { en: 'Pūrvarūpa (6.1.109)', dev: 'पूर्वरूपसन्धिः (६.१.१०९)', hi: 'पूर्वरूप संधि (६.१.१०९)', kn: 'ಪೂರ್ವರೂಪ ಸಂಧಿ (೬.೧.೧೦೯)' }, split: 'लोके + अस्मिन्', joined: 'लोकेऽस्मिन्', vk: '3.3' },
         ],
       },
       {
@@ -8727,12 +9478,13 @@ if (typeof module !== 'undefined' && module.exports) {
       {
         title: { en: '3 · Visarga Sandhi (Final ः)', dev: '३ · विसर्गसन्धिः (पदान्तः ः)', hi: '३ · विसर्ग संधि (अंतिम ः)', kn: '೩ · ವಿಸರ್ಗಸಂಧಿ (ಕೊನೆಯ ಃ)' },
         desc: {
-          en: 'The breathy visarga (ः) transforms into ओ, र्, स्/श्, or drops depending on what follows!',
-          dev: 'पदान्तविसर्गः (ः) परवर्णानुगुणं ओ, र्, स्/श् रूपं प्राप्नोति अथवा लुप्यते ।',
-          hi: 'अंतिम विसर्ग (ः) अगले अक्षर के अनुसार ओ, र्, स्/श् बन जाता है या लोप हो जाता है ।',
-          kn: 'ಪದಾಂತ ವಿಸರ್ಗವು (ಃ) ಮುಂದಿನ ಅಕ್ಷರಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಓ, ರ್, ಸ್/ಶ್ ಆಗುತ್ತದೆ ಅಥವಾ ಲೋಪವಾಗುತ್ತದೆ.',
+          en: 'The breathy visarga (ः) transforms into ओ, ओऽ, र्, स्/श्, or drops depending on what follows!',
+          dev: 'पदान्तविसर्गः (ः) परवर्णानुगुणं ओ, ओऽ, र्, स्/श् रूपं प्राप्नोति अथवा लुप्यते ।',
+          hi: 'अंतिम विसर्ग (ः) अगले अक्षर के अनुसार ओ, ओऽ, र्, स्/श् बन जाता है या लोप हो जाता है ।',
+          kn: 'ಪದಾಂತ ವಿಸರ್ಗವು (ಃ) ಮುಂದಿನ ಅಕ್ಷರಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಓ, ಓಽ, ರ್, ಸ್/ಶ್ ಆಗುತ್ತದೆ ಅಥವಾ ಲೋಪವಾಗುತ್ತದೆ.',
         },
         items: [
+          { formula: { en: 'अः + short अ → ओऽ', dev: 'अः + ह्रस्वः अ → ओऽ', hi: 'अः + ह्रस्व अ → ओऽ', kn: 'ಅಃ + ಹ್ರಸ್ವ ಅ → ಓಽ' }, name: { en: 'Utva + Guṇa + Pūrvarūpa', dev: 'उत्व + गुण + पूर्वरूपम्', hi: 'उत्व + गुण + पूर्वरूप', kn: 'ಉತ್ವ + ಗುಣ + ಪೂರ್ವರೂಪ' }, split: 'भक्तः + असि', joined: 'भक्तोऽसि', vk: '4.3' },
           { formula: { en: 'अः + voiced → ओ', dev: 'अः + घोषवर्णः → ओ', hi: 'अः + घोष व्यंजन → ओ', kn: 'ಅಃ + ಘೋಷ → ಓ' }, name: { en: 'Utva + Guṇa (6.1.114)', dev: 'उत्व + गुणः (६.१.११४)', hi: 'उत्व + गुण (६.१.११४)', kn: 'ಉತ್ವ + ಗುಣ (೬.೧.೧೧೪)' }, split: 'सर्वपापेभ्यः + मोक्षयिष्यामि', joined: 'सर्वपापेभ्यो मोक्षयिष्यामि', vk: '18.66' },
           { formula: { en: 'इः/उः + voiced → र्', dev: 'इः/उः + घोषवर्णः → र्', hi: 'इः/उः + घोष → र्', kn: 'ಇಃ/ಉಃ + ಘೋಷ → ರ್' }, name: { en: 'Repha (8.2.66)', dev: 'विसर्गरेफः (८.२.६६)', hi: 'विसर्ग रेफ (८.२.६६)', kn: 'ವಿಸರ್ಗ ರೇಫ (೮.೨.೬೬)' }, split: 'स्मृतिः + ज्ञानम्', joined: 'स्मृतिर्ज्ञानम्', vk: '15.15' },
           { formula: { en: 'ः + च/छ → श्', dev: 'ः + च/छ → श्', hi: 'ः + च/छ → श्', kn: 'ಃ + ಚ/ಛ → ಶ್' }, name: { en: 'Satva + Ścutva (8.3.34)', dev: 'सत्व + श्चुत्वम् (८.३.३४)', hi: 'सत्व + श्चुत्व (८.३.३४)', kn: 'ಸತ್ವ + ಶ್ಚುತ್ವ (೮.೩.೩೪)' }, split: 'वेदैः + च', joined: 'वेदैश्च', vk: '15.15' },
@@ -8743,23 +9495,25 @@ if (typeof module !== 'undefined' && module.exports) {
     return `
       <section class="lr-card">
         <div class="lr-step-kicker">${escapeHtml(T({
-          en: 'STEP 5 OF 7 · SOUND MERGERS (SANDHI)',
-          dev: 'सोपानम् ५ / ७ · सन्धिनियमाः',
-          hi: 'चरण ५ / ७ · संधि के नियम',
-          kn: 'ಹಂತ ೫ / ೭ · ಸಂಧಿ ನಿಯಮಗಳು',
+          en: 'STEP 6 OF 8 · SOUND MERGERS (SANDHI) & PŪRVARŪPA (ऽ)',
+          dev: 'सोपानम् ६ / ८ · सन्धिनियमाः पूर्वरूपसन्धिश्च',
+          hi: 'चरण ६ / ८ · संधि के नियम और पूर्वरूप (ऽ) संधि',
+          kn: 'ಹಂತ ೬ / ೮ · ಸಂಧಿ ನಿಯಮಗಳು ಮತ್ತು ಪೂರ್ವರೂಪ (ಽ)',
         }))}</div>
         <h2 class="lr-h2">${escapeHtml(T({
-          en: 'Sandhi Visualized: Sound Math at Word Boundaries',
-          dev: 'सन्धिदर्शनम् — पदसीम्नि ध्वनिपरिवर्तनम्',
-          hi: 'संधि का दृश्य रूप — दो शब्दों के मेल का ध्वनि-गणित',
-          kn: 'ಸಂಧಿ ದೃಶ್ಯರೂಪ: ಎರಡು ಪದಗಳು ಸೇರುವಾಗ ಆಗುವ ಧ್ವನಿ ಬದಲಾವಣೆ',
+          en: 'Sandhi Visualized & Pūrvarūpa (Avagraha ऽ) in Detail',
+          dev: 'सन्धिदर्शनम् — पदसीम्नि ध्वनिपरिवर्तनं पूर्वरूपं च',
+          hi: 'संधि का दृश्य रूप और पूर्वरूप (अवग्रह ऽ) विस्तार से',
+          kn: 'ಸಂಧಿ ದೃಶ್ಯರೂಪ ಮತ್ತು ಪೂರ್ವರೂಪ (ಅವಗ್ರಹ ಽ) ವಿವರಣೆ',
         }))}</h2>
         <p class="lr-lead">${escapeHtml(T({
-          en: 'Sandhi is simply natural mouth-physics: speaking two words smoothly without pausing. Just 10 core patterns cover over 85% of the entire Bhagavad Gītā!',
-          dev: 'सन्धिः नाम अविरत-उच्चारणे जायमानं सहजं ध्वनिपरिवर्तनम् । केवलं १० मुख्यसूत्रैः समग्रगीतायाः ८५% अधिकसन्धयः सुबोध्याः भवन्ति !',
-          hi: 'संधि का अर्थ है बिना रुके सहज उच्चारण में होने वाला ध्वनि परिवर्तन । केवल १० प्रमुख नियम पूरी भगवद्गीता के ८५% से अधिक संधियों को समझा देते हैं !',
-          kn: 'ಸಂಧಿ ಎಂದರೆ ನಿಲ್ಲಿಸದೆ ಸರಾಗವಾಗಿ ಉಚ್ಚರಿಸುವಾಗ ಆಗುವ ಸಹಜ ಧ್ವನಿಬದಲಾವಣೆ. ಕೇವಲ ೧೦ ಮುಖ್ಯ ಸೂತ್ರಗಳನ್ನು ಅರಿತರೆ ಭಗವದ್ಗೀತೆಯ ೮೫% ಕ್ಕೂ ಹೆಚ್ಚು ಸಂಧಿಗಳು ಸುಲಭವಾಗಿ ಅರ್ಥವಾಗುತ್ತವೆ!',
+          en: 'Sandhi is simply natural mouth-physics: speaking two words smoothly without pausing. Just 10 core patterns — plus the iconic Pūrvarūpa (ऽ) avagraha rule — cover over 85% of the entire Bhagavad Gītā!',
+          dev: 'सन्धिः नाम अविरत-उच्चारणे जायमानं सहजं ध्वनिपरिवर्तनम् । केवलं १० मुख्यसूत्रैः पूर्वरूपसन्धिना च समग्रगीतायाः ८५% अधिकसन्धयः सुबोध्याः भवन्ति !',
+          hi: 'संधि का अर्थ है बिना रुके सहज उच्चारण में होने वाला ध्वनि परिवर्तन । केवल १० प्रमुख नियम और पूर्वरूप (ऽ) संधि पूरी भगवद्गीता के ८५% से अधिक संधियों को समझा देते हैं !',
+          kn: 'ಸಂಧಿ ಎಂದರೆ ನಿಲ್ಲಿಸದೆ ಸರಾಗವಾಗಿ ಉಚ್ಚರಿಸುವಾಗ ಆಗುವ ಸಹಜ ಧ್ವನಿಬದಲಾವಣೆ. ಕೇವಲ ೧೦ ಮುಖ್ಯ ಸೂತ್ರಗಳು ಮತ್ತು ಪೂರ್ವರೂಪ (ಽ) ಸಂಧಿಯನ್ನು ಅರಿತರೆ ಭಗವದ್ಗೀತೆಯ ೮೫% ಕ್ಕೂ ಹೆಚ್ಚು ಸಂಧಿಗಳು ಸುಲಭವಾಗಿ ಅರ್ಥವಾಗುತ್ತವೆ!',
         }))}</p>
+
+        ${renderPurvarupaSpotlight()}
 
         ${groups.map(gr => `
           <div class="lr-sandhi-group">
@@ -8786,8 +9540,8 @@ if (typeof module !== 'undefined' && module.exports) {
       </section>`;
   }
 
-  /* ===================== STEP 6: SAMASA TREES ===================== */
-  function renderStep6() {
+  /* ===================== STEP 7: SAMASA TREES ===================== */
+  function renderStep7() {
     const fams = [
       {
         boss: { en: '[1st BOSS] + 2nd', dev: '[पूर्वपदं प्रधानम्] + उत्तरपदम्', hi: '[पहला पद प्रधान] + दूसरा पद', kn: '[ಮೊದಲ ಪದ ಪ್ರಧಾನ] + ೨ನೇ ಪದ' },
@@ -8850,10 +9604,10 @@ if (typeof module !== 'undefined' && module.exports) {
     return `
       <section class="lr-card">
         <div class="lr-step-kicker">${escapeHtml(T({
-          en: 'STEP 6 OF 7 · COMPOUND WORDS (SAMĀSA)',
-          dev: 'सोपानम् ६ / ७ · समासविग्रहः',
-          hi: 'चरण ६ / ७ · समास-विग्रह',
-          kn: 'ಹಂತ ೬ / ೭ · ಸಮಾಸ ವಿಗ್ರಹ',
+          en: 'STEP 7 OF 8 · COMPOUND WORDS (SAMĀSA)',
+          dev: 'सोपानम् ७ / ८ · समासविग्रहः',
+          hi: 'चरण ७ / ८ · समास-विग्रह',
+          kn: 'ಹಂತ ೭ / ೮ · ಸಮಾಸ ವಿಗ್ರಹ',
         }))}</div>
         <h2 class="lr-h2">${escapeHtml(T({
           en: 'Unpacking Samāsas: Just Ask "Which Word Is the Boss?"',
@@ -8897,7 +9651,7 @@ if (typeof module !== 'undefined' && module.exports) {
       </section>`;
   }
 
-  /* ===================== STEP 7: FULL VERSE VISUAL LAB + QUIZ ===================== */
+  /* ===================== STEP 8: FULL VERSE VISUAL LAB + QUIZ ===================== */
   const QUIZ_ITEMS = [
     {
       vk: '1.1',
@@ -8939,6 +9693,48 @@ if (typeof module !== 'undefined' && module.exports) {
         dev: 'उत्तमम् ! -स्य-/-ष्य- भविष्यत्कालं (लृट्) तथा -मि उत्तमपुरुष-एकवचनम् («अहम्») सूचयति ।',
         hi: 'एकदम सही ! -स्य-/-ष्य- भविष्यत्काल (लृट्) और -मि उत्तम पुरुष एकवचन («मैं») का चिह्न है ।',
         kn: 'ಅದ್ಭುತ! -ಸ್ಯ-/-ಷ್ಯ- ಭವಿಷ್ಯತ್ಕಾಲವನ್ನು (ಲೃಟ್) ಮತ್ತು -ಮಿ ಉತ್ತಮ ಪುರುಷ ಏಕವಚನವನ್ನು («ನಾನು») ಸೂಚಿಸುತ್ತದೆ.',
+      },
+    },
+    {
+      vk: '3.3',
+      q: {
+        en: 'In BG 3.3, लोके + अस्मिन् becomes लोकेऽस्मिन्. Why does the Avagraha sign (ऽ) appear?',
+        dev: 'भ.गी. ३.३ श्लोके «लोके + अस्मिन्» मिलित्वा «लोकेऽस्मिन्» भवति । अत्र अवग्रहः (ऽ) केन सूत्रेण आगतः ?',
+        hi: 'भ.गी. ३.३ में «लोके + अस्मिन्» मिलकर «लोकेऽस्मिन्» बनता है । यहाँ अवग्रह (ऽ) किस संधि से आया ?',
+        kn: 'ಭ.ಗೀ. ೩.೩ ರಲ್ಲಿ ಲೋಕೇ + ಅಸ್ಮಿನ್ ಸೇರಿ ಲೋಕೇಽಸ್ಮಿನ್ ಆಗುತ್ತದೆ. ಇಲ್ಲಿ ಅವಗ್ರಹ (ಽ) ಬರಲು ಕಾರಣ ಯಾವ ಸಂಧಿ?',
+      },
+      opts: [
+        { en: 'Pūrvarūpa Sandhi — एङः पदान्तादति (6.1.109)', dev: 'पूर्वरूपसन्धिः — एङः पदान्तादति (६.१.१०९)', hi: 'पूर्वरूप संधि — एङः पदान्तादति (६.१.१०९)', kn: 'ಪೂರ್ವರೂಪ ಸಂಧಿ — ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)' },
+        { en: 'Guṇa Sandhi (6.1.87)', dev: 'गुणसन्धिः (६.१.८७)', hi: 'गुण संधि (६.१.८७)', kn: 'ಗುಣ ಸಂಧಿ (೬.೧.೮೭)' },
+        { en: 'Ayādi Sandhi (6.1.78)', dev: 'अयादिसन्धिः (६.१.७८)', hi: 'अयादि संधि (६.१.७८)', kn: 'ಅಯಾದಿ ಸಂಧಿ (೬.೧.೭೮)' },
+      ],
+      ans: 0,
+      exp: {
+        en: 'Right! Final ए/ओ + short अ merges via Pūrvarūpa (6.1.109), leaving the avagraha ऽ to mark the absorbed अ.',
+        dev: 'सम्यक् ! पदान्तात् ए/ओ परतः ह्रस्वः अ पूर्वरूपेण (६.१.१०९) लीयते, अवग्रहश्च (ऽ) लिख्यते ।',
+        hi: 'सही ! शब्द के अंत में ए/ओ के बाद ह्रस्व अ आने पर पूर्वरूप (६.१.१०९) से अवग्रह (ऽ) लगता है ।',
+        kn: 'ಸರಿ! ಪದಾಂತ ಏ/ಓ ಮುಂದೆ ಹ್ರಸ್ವ ಅ ಬಂದಾಗ ಪೂರ್ವರೂಪ ಸಂಧಿಯಿಂದ (೬.೧.೧೦೯) ಅವಗ್ರಹ (ಽ) ಬರುತ್ತದೆ.',
+      },
+    },
+    {
+      vk: '9.32',
+      q: {
+        en: 'In BG 9.32, व्यपाश्रित्य ("having taken complete refuge in") stacks 3 Upasargas before √श्रि. Which 3 prefixes are they?',
+        dev: 'भ.गी. ९.३२ श्लोके «व्यपाश्रित्य» इति पदे √श्रि धातोः पूर्वं त्रयः उपसर्गाः सन्ति । ते के ?',
+        hi: 'भ.गी. ९.३२ में «व्यपाश्रित्य» («पूर्ण शरण लेकर») में √श्रि से पहले ३ उपसर्ग हैं । वे कौन से हैं ?',
+        kn: 'ಭ.ಗೀ. ೯.೩೨ ರಲ್ಲಿ ವ್ಯಪಾಶ್ರಿತ್ಯ («ಸಂಪೂರ್ಣ ಆಶ್ರಯಿಸಿ») ಪದದಲ್ಲಿ √ಶ್ರಿ ಧಾತುವಿನ ಹಿಂದೆ ೩ ಉಪಸರ್ಗಗಳಿವೆ. ಅವು ಯಾವುವು?',
+      },
+      opts: [
+        { en: 'वि + अप + आ', dev: 'वि + अप + आ', hi: 'वि + अप + आ', kn: 'ವಿ + ಅಪ + ಆ' },
+        { en: 'प्र + परि + उप', dev: 'प्र + परि + उप', hi: 'प्र + परि + उप', kn: 'ಪ್ರ + ಪರಿ + ಉಪ' },
+        { en: 'सम् + नि + उत्', dev: 'सम् + नि + उत्', hi: 'सम् + नि + उत्', kn: 'ಸಮ್ + ನಿ + ಉತ್' },
+      ],
+      ans: 0,
+      exp: {
+        en: 'Yes! वि + अप becomes व्यप (Yaṇ 6.1.77), then व्यप + आ becomes व्यपा (Savarṇa-dīrgha 6.1.101) + √श्रि + ल्यप् → व्यपाश्रित्य!',
+        dev: 'साधु ! वि + अप = व्यप (यण्), व्यप + आ = व्यपा (दीर्घः) + √श्रि + ल्यप् → व्यपाश्रित्य !',
+        hi: 'बिलकुल सही ! वि + अप = व्यप (यण्), फिर व्यप + आ = व्यपा + √श्रि + ल्यप् → व्यपाश्रित्य !',
+        kn: 'ಸರಿ! ವಿ + ಅಪ = ವ್ಯಪ (ಯಣ್), ವ್ಯಪ + ಆ = ವ್ಯಪಾ + √ಶ್ರಿ + ಲ್ಯಪ್ → ವ್ಯಪಾಶ್ರಿತ್ಯ!',
       },
     },
     {
@@ -9084,7 +9880,7 @@ if (typeof module !== 'undefined' && module.exports) {
       </div>`;
   }
 
-  function renderStep7() {
+  function renderStep8() {
     const answered = Object.keys(learnState.quizAnswers).length;
     const correct = QUIZ_ITEMS.reduce((acc, q, i) => acc + (learnState.quizAnswers[i] === q.ans ? 1 : 0), 0);
     const starterTrack = [
@@ -9128,10 +9924,10 @@ if (typeof module !== 'undefined' && module.exports) {
     return `
       <section class="lr-card">
         <div class="lr-step-kicker">${escapeHtml(T({
-          en: 'STEP 7 OF 7 · FULL VERSE LAB & PRACTICE',
-          dev: 'सोपानम् ७ / ७ · पूर्णश्लोक-अभ्यासः प्रश्नोत्तरी च',
-          hi: 'चरण ७ / ७ · पूर्ण श्लोक अभ्यास और प्रश्नोत्तरी',
-          kn: 'ಹಂತ ೭ / ೭ · ಪೂರ್ಣ ಶ್ಲೋಕ ಅಭ್ಯಾಸ ಮತ್ತು ಪರೀಕ್ಷೆ',
+          en: 'STEP 8 OF 8 · FULL VERSE LAB & PRACTICE',
+          dev: 'सोपानम् ८ / ८ · पूर्णश्लोक-अभ्यासः प्रश्नोत्तरी च',
+          hi: 'चरण ८ / ८ · पूर्ण श्लोक अभ्यास और प्रश्नोत्तरी',
+          kn: 'ಹಂತ ೮ / ೮ · ಪೂರ್ಣ ಶ್ಲೋಕ ಅಭ್ಯಾಸ ಮತ್ತು ಪರೀಕ್ಷೆ',
         }))}</div>
         <h2 class="lr-h2">${escapeHtml(T({
           en: 'Put It All Together: Visual Sentence Map of BG 6.5',
@@ -9159,10 +9955,10 @@ if (typeof module !== 'undefined' && module.exports) {
         </div>
 
         <h3 class="lr-h3" style="margin-top:22px">${escapeHtml(T({
-          en: 'Quick 5-Question Visual Check',
-          dev: 'पञ्चप्रश्नानाम् अभ्यासपरीक्षा',
-          hi: '५ प्रश्नों की त्वरित अभ्यास परीक्षा',
-          kn: '೫ ಪ್ರಶ್ನೆಗಳ ಕಿರು ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆ',
+          en: 'Quick 7-Question Visual Check',
+          dev: 'सप्तप्रश्नानाम् अभ्यासपरीक्षा',
+          hi: '७ प्रश्नों की त्वरित अभ्यास परीक्षा',
+          kn: '೭ ಪ್ರಶ್ನೆಗಳ ಕಿರು ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆ',
         }))}</h3>
         <div class="lr-quiz-bar">
           <span>${escapeHtml(T({
@@ -9230,22 +10026,22 @@ if (typeof module !== 'undefined' && module.exports) {
     if (!root) return;
     const cur = learnState.step;
 
-    const stepRenderers = [null, renderStep1, renderStep2, renderStep3, renderStep4, renderStep5, renderStep6, renderStep7];
+    const stepRenderers = [null, renderStep1, renderStep2, renderStep3, renderStep4, renderStep5, renderStep6, renderStep7, renderStep8];
     const bodyHtml = cur === 0
-      ? [1, 2, 3, 4, 5, 6, 7].map(i => stepRenderers[i]()).join('')
+      ? [1, 2, 3, 4, 5, 6, 7, 8].map(i => stepRenderers[i]()).join('')
       : stepRenderers[cur]();
 
     const prevBtn = cur > 1
       ? `<button type="button" class="gr-step-btn" onclick="setLearnStep(${cur - 1})">${escapeHtml(T({ en: '← Previous Step', dev: '← पूर्वं सोपानम्', hi: '← पिछला चरण', kn: '← ಹಿಂದಿನ ಹಂತ' }))}</button>`
       : '';
-    const nextBtn = (cur >= 1 && cur < 7)
+    const nextBtn = (cur >= 1 && cur < 8)
       ? `<button type="button" class="gr-step-btn lr-next-primary" onclick="setLearnStep(${cur + 1})">${escapeHtml(T({
           en: `Next: Step ${cur + 1} →`,
           dev: `अग्रिमम् — सोपानम् ${fmtNum(cur + 1)} →`,
           hi: `अगला — चरण ${fmtNum(cur + 1)} →`,
           kn: `ಮುಂದಿನದು: ಹಂತ ${fmtNum(cur + 1)} →`,
         }))}</button>`
-      : (cur === 7 ? `<button type="button" class="gr-step-btn lr-next-primary" onclick="setView('grammar', '18.66')">${escapeHtml(T({
+      : (cur === 8 ? `<button type="button" class="gr-step-btn lr-next-primary" onclick="setView('grammar', '18.66')">${escapeHtml(T({
           en: 'Open Grammar Explorer →',
           dev: 'व्याकरण-अन्वेषकम् उद्घाटयतु →',
           hi: 'व्याकरण अन्वेषक खोलें →',
@@ -9262,17 +10058,22 @@ if (typeof module !== 'undefined' && module.exports) {
             kn: 'ಭಗವದ್ಗೀತೆಯೊಂದಿಗೆ ಸಂಸ್ಕೃತ ವ್ಯಾಕರಣ: ದೃಶ್ಯ ಹಂತ-ಹಂತದ ಮಾರ್ಗದರ್ಶಿ',
           }))}</div>
           <div class="lr-hero-sub">${escapeHtml(T({
-            en: 'Start from zero with color-coded diagrams, sound equations, and real examples across Chapters 1 to 18.',
-            dev: 'वर्णमय-चित्रैः, सन्धिसूत्रैः, अध्याय १ तः १८ पर्यन्तं श्लोक-उदाहरणैश्च मूलतः व्याकरणं शिक्षतु ।',
-            hi: 'रंगीन चित्रों, संधि सूत्रों और अध्याय १ से १८ के वास्तविक श्लोक उदाहरणों के साथ शून्य से व्याकरण सीखें ।',
-            kn: 'ಬಣ್ಣದ ಚಿತ್ರಗಳು, ಪದರಚನೆ ಮತ್ತು ಅಧ್ಯಾಯ ೧ ರಿಂದ ೧೮ ರ ನೈಜ ಶ್ಲೋಕ ಉದಾಹರಣೆಗಳೊಂದಿಗೆ ಸುಲಭವಾಗಿ ಕಲಿಯಿರಿ.',
+            en: 'Start from zero with color-coded diagrams, 22 Upasargas, Pūrvarūpa Sandhi, and real examples across Chapters 1 to 18.',
+            dev: 'वर्णमय-चित्रैः, २२ उपसर्गैः, पूर्वरूपसन्धिना, अध्याय १ तः १८ पर्यन्तं श्लोक-उदाहरणैश्च मूलतः व्याकरणं शिक्षतु ।',
+            hi: 'रंगीन चित्रों, २२ उपसर्गों, पूर्वरूप संधि और अध्याय १ से १८ के वास्तविक श्लोक उदाहरणों के साथ शून्य से व्याकरण सीखें ।',
+            kn: 'ಬಣ್ಣದ ಚಿತ್ರಗಳು, ೨೨ ಉಪಸರ್ಗಗಳು, ಪೂರ್ವರೂಪ ಸಂಧಿ ಮತ್ತು ಅಧ್ಯಾಯ ೧ ರಿಂದ ೧೮ ರ ನೈಜ ಶ್ಲೋಕ ಉದಾಹರಣೆಗಳೊಂದಿಗೆ ಸುಲಭವಾಗಿ ಕಲಿಯಿರಿ.',
           }))}</div>
         </div>
-        <button type="button" class="lr-pill-btn${cur === 0 ? ' active' : ''}" onclick="setLearnStep(${cur === 0 ? 1 : 0})">
-          ${escapeHtml(cur === 0
-            ? T({ en: 'Step-by-Step View', dev: 'एकैकसोपान-दर्शनम्', hi: 'एक-एक चरण देखें', kn: 'ಒಂದೊಂದೇ ಹಂತ ನೋಡಿ' })
-            : T({ en: 'Show All 7 Steps', dev: 'सर्वाणि ७ सोपानानि पश्यतु', hi: 'सभी ७ चरण एक साथ देखें', kn: 'ಎಲ್ಲಾ ೭ ಹಂತಗಳನ್ನು ನೋಡಿ' }))}
-        </button>
+        <div class="lr-hero-acts">
+          <button type="button" class="lr-pill-btn" onclick="setView('kosha')">
+            ${escapeHtml(T({ en: 'Amarakośa Synonyms →', dev: 'अमरकोशः (पर्यायपदानि) →', hi: 'अमरकोश (पर्यायवाची) →', kn: 'ಅಮರಕೋಶ ಪರ್ಯಾಯಪದಗಳು →' }))}
+          </button>
+          <button type="button" class="lr-pill-btn${cur === 0 ? ' active' : ''}" onclick="setLearnStep(${cur === 0 ? 1 : 0})">
+            ${escapeHtml(cur === 0
+              ? T({ en: 'Step-by-Step View', dev: 'एकैकसोपान-दर्शनम्', hi: 'एक-एक चरण देखें', kn: 'ಒಂದೊಂದೇ ಹಂತ ನೋಡಿ' })
+              : T({ en: 'Show All 8 Steps', dev: 'सर्वाणि ८ सोपानानि पश्यतु', hi: 'सभी ८ चरण एक साथ देखें', kn: 'ಎಲ್ಲಾ ೮ ಹಂತಗಳನ್ನು ನೋಡಿ' }))}
+          </button>
+        </div>
       </div>
 
       <div class="lr-stepper">
@@ -10390,6 +11191,244 @@ if (typeof module !== 'undefined' && module.exports) {
         </table>
       </div>
     </div>`;
+  };
+})();
+
+</script>
+<script>
+/* === inlined from amarakosha.js === */
+/* amarakosha.js — Dedicated Amarakośa (Nāmaliṅgānuśāsana) Synonym Guide
+ * Mapped to every occurrence across all 18 chapters of the Bhagavad Gītā.
+ * 100% quad-lingual purity: EN / DEV / HI / KN.
+ */
+(function () {
+  'use strict';
+
+  const KOSHA_DATA = {"stats": {"entries": 31, "attestedSyns": 215, "totalHits": 1153}, "entries": [{"id": "vishnu", "cat": "divine", "head": {"dev": "विष्णुः · श्रीकृष्णः", "en": "Viṣṇu / Śrī Kṛṣṇa", "hi": "विष्णु · श्रीकृष्ण", "kn": "ವಿಷ್ಣು · ಶ್ರೀಕೃಷ್ಣ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Svargavarga 1.1.19–22", "dev": "स्वर्गवर्गः १.१.१९–२२", "hi": "स्वर्गवर्ग १.१.१९–२२", "kn": "ಸ್ವರ್ಗವರ್ಗ ೧.೧.೧೯–೨೨"}, "sloka": "विष्णुर्नारायणः कृष्णो वैकुण्ठो विष्टरश्रवाः ।\nदामोदरो हृषीकेशः केशवो माधवः स्वभूः ॥\nदैत्यारिः पुण्डरीकाक्षो गोविन्दो गरुडध्वजः ।\nपीताम्बरोऽच्युतः शार्ङ्गी विष्वक्सेनो जनार्दनः ॥", "totalHits": 62, "syns": [{"w": "कृष्ण", "c": 14, "v": [["1.28", 9, "कृष्ण"], ["1.32", 3, "कृष्ण"], ["1.41", 1, "कृष्ण"], ["5.1", 2, "कृष्ण"], ["6.34", 3, "कृष्ण"], ["6.37", 9, "कृष्ण"], ["6.39", 3, "कृष्ण"], ["8.25", 3, "कृष्णः"], ["8.26", 0, "शुक्लकृष्णे"], ["11.35", 11, "कृष्णम्"], ["11.41", 7, "कृष्ण"], ["17.1", 10, "कृष्ण"], ["18.75", 8, "कृष्णात्"], ["18.78", 2, "कृष्णः"]]}, {"w": "हृषीकेश", "c": 7, "v": [["1.15", 1, "हृषीकेशः"], ["1.21", 0, "हृषीकेशम्"], ["1.24", 2, "हृषीकेशः"], ["2.9", 2, "हृषीकेशम्"], ["2.10", 2, "हृषीकेशः"], ["11.36", 1, "हृषीकेश"], ["18.1", 7, "हृषीकेश"]]}, {"w": "केशव", "c": 6, "v": [["1.31", 4, "केशव"], ["2.54", 4, "केशव"], ["3.1", 13, "केशव"], ["10.14", 7, "केशव"], ["11.35", 3, "केशवस्य"], ["13.0", 14, "केशव"]]}, {"w": "जनार्दन", "c": 6, "v": [["1.36", 6, "जनार्दन"], ["1.39", 10, "जनार्दन"], ["1.44", 2, "जनार्दन"], ["3.1", 6, "जनार्दन"], ["10.18", 5, "जनार्दन"], ["11.51", 6, "जनार्दन"]]}, {"w": "पुरुषोत्तम", "c": 5, "v": [["8.1", 7, "पुरुषोत्तम"], ["10.15", 6, "पुरुषोत्तम"], ["11.3", 12, "पुरुषोत्तम"], ["15.18", 14, "पुरुषोत्तमः"], ["15.19", 5, "पुरुषोत्तमम्"]]}, {"w": "वासुदेव", "c": 4, "v": [["7.19", 6, "वासुदेवः"], ["10.37", 1, "वासुदेवः"], ["11.50", 2, "वासुदेवः"], ["18.74", 2, "वासुदेवस्य"]]}, {"w": "मधुसूदन", "c": 5, "v": [["1.35", 6, "मधुसूदन"], ["2.1", 9, "मधुसूदनः"], ["2.4", 6, "मधुसूदन"], ["6.33", 6, "मधुसूदन"], ["8.2", 6, "मधुसूदन"]]}, {"w": "विष्णु", "c": 3, "v": [["10.21", 2, "विष्णुः"], ["11.24", 14, "विष्णो"], ["11.30", 15, "विष्णो"]]}, {"w": "अच्युत", "c": 3, "v": [["1.21", 12, "अच्युत"], ["11.42", 9, "अच्युत"], ["18.73", 6, "अच्युत"]]}, {"w": "माधव", "c": 2, "v": [["1.14", 7, "माधवः"], ["1.37", 13, "माधव"]]}, {"w": "गोविन्द", "c": 2, "v": [["1.32", 12, "गोविन्द"], ["2.9", 8, "गोविन्दम्"]]}, {"w": "चतुर्भुज", "c": 1, "v": [["11.46", 12, "चतुर्भुजेन"]]}, {"w": "विश्वरूप", "c": 1, "v": [["11.16", 15, "विश्वरूप"]]}, {"w": "चक्रपाणि", "c": 1, "v": [["11.46", 2, "चक्रहस्तम्"]]}, {"w": "पाञ्चजन्य", "c": 1, "v": [["1.15", 0, "पाञ्चजन्यम्"]]}, {"w": "पुण्डरीकाक्ष", "c": 1, "v": [["11.2", 7, "कमलपत्राक्ष"]]}, {"w": "नारायण", "c": 0, "v": []}, {"w": "दामोदर", "c": 0, "v": []}]}, {"id": "deva", "cat": "divine", "head": {"dev": "देवः · सुरः", "en": "Deva (Celestial / God)", "hi": "देव · सुर", "kn": "ದೇವ · ಸುರ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Svargavarga 1.1.7", "dev": "स्वर्गवर्गः १.१.७", "hi": "स्वर्गवर्ग १.१.७", "kn": "ಸ್ವರ್ಗವರ್ಗ ೧.೧.೭"}, "sloka": "अमरा निर्जरा देवास्त्रिदशा विबुधाः सुराः ।\nसुपर्वाणः सुमनसस्त्रिदिवेशा दिवौकसः ॥", "totalHits": 29, "syns": [{"w": "देव", "c": 24, "v": [["3.11", 0, "देवान्"], ["3.12", 4, "देवाः"], ["7.23", 7, "देवान्"], ["9.25", 2, "देवान्"], ["10.14", 14, "देवाः"], ["10.22", 3, "देवानाम्"], ["11.13", 7, "देवदेवस्य"], ["11.14", 7, "देवम्"], ["11.15", 3, "देव"], ["11.31", 8, "देववर"], ["11.44", 18, "देव"], ["11.45", 13, "देव"], ["11.52", 7, "देवाः"], ["18.40", 6, "देवेषु"]]}, {"w": "सुर", "c": 3, "v": [["2.8", 14, "सुराणाम्"], ["10.2", 3, "सुरगणाः"], ["11.21", 3, "सुरसङ्घाः"]]}, {"w": "आदित्य", "c": 2, "v": [["10.21", 0, "आदित्यानाम्"], ["11.6", 1, "आदित्यान्"]]}, {"w": "अमर", "c": 0, "v": []}, {"w": "विबुध", "c": 0, "v": []}, {"w": "त्रिदश", "c": 0, "v": []}, {"w": "दिवौकस्", "c": 0, "v": []}]}, {"id": "brahma", "cat": "divine", "head": {"dev": "ब्रह्मा · प्रजापतिः", "en": "Brahmā (Creator)", "hi": "ब्रह्मा · प्रजापति", "kn": "ಬ್ರಹ್ಮ · ಪ್ರಜಾಪತಿ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Svargavarga 1.1.16–17", "dev": "स्वर्गवर्गः १.१.१६–१७", "hi": "स्वर्गवर्ग १.१.१६–१७", "kn": "ಸ್ವರ್ಗವರ್ಗ ೧.೧.೧೬–೧೭"}, "sloka": "ब्रह्मात्मभूः सुरज्येष्ठः परमेष्ठी पितामहः ।\nहिरण्यगर्भो लोकेशः स्वयम्भूश्चतुराननः ॥\nधाताब्जयोनिर्द्रुहिणो विरिञ्चिः कमलासनः ।", "totalHits": 42, "syns": [{"w": "ब्रह्मन्", "c": 30, "v": [["3.15", 3, "ब्रह्म"], ["4.24", 0, "ब्रह्म"], ["4.24", 5, "ब्रह्मणा"], ["4.32", 4, "ब्रह्मणः"], ["5.10", 0, "ब्रह्मणि"], ["5.19", 14, "ब्रह्मणि"], ["6.38", 9, "ब्रह्मणः"], ["8.3", 1, "ब्रह्म"], ["8.17", 3, "ब्रह्मणः"], ["10.12", 1, "ब्रह्म"], ["11.37", 7, "ब्रह्मणः"], ["14.3", 3, "ब्रह्म"], ["14.27", 0, "ब्रह्मणः"], ["18.50", 3, "ब्रह्म"]]}, {"w": "पितामह", "c": 4, "v": [["1.12", 4, "पितामहः"], ["1.26", 6, "पितामहान्"], ["1.34", 6, "पितामहाः"], ["9.17", 6, "पितामहः"]]}, {"w": "धातृ", "c": 3, "v": [["8.9", 8, "धातारम्"], ["9.17", 5, "धाता"], ["10.33", 10, "धाता"]]}, {"w": "प्रजापति", "c": 2, "v": [["3.10", 5, "प्रजापतिः"], ["11.39", 5, "प्रजापतिः"]]}, {"w": "कमलासन", "c": 1, "v": [["11.15", 10, "कमलासनस्थम्"]]}, {"w": "लोकेश", "c": 2, "v": [["5.29", 2, "सर्वलोकमहेश्वरम्"], ["10.3", 6, "लोकमहेश्वरम्"]]}, {"w": "स्वयम्भू", "c": 0, "v": []}]}, {"id": "shiva", "cat": "divine", "head": {"dev": "ईश्वरः · शिवः · रुद्रः", "en": "Īśvara / Śiva / Rudra", "hi": "ईश्वर · शिव · रुद्र", "kn": "ಈಶ್ವರ · ಶಿವ · ರುದ್ರ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Svargavarga 1.1.36–37, 41", "dev": "स्वर्गवर्गः १.१.३६–३७, ४१", "hi": "स्वर्गवर्ग १.१.३६–३७, ४१", "kn": "ಸ್ವರ್ಗವರ್ಗ ೧.೧.೩೬–೩೭, ೪೧"}, "sloka": "शम्भूरीशः पशुपतिः शिवः शूली महेश्वरः ।\nईश्वरः शर्व ईशानः शङ्करश्चन्द्रशेखरः ॥", "totalHits": 23, "syns": [{"w": "ईश्वर", "c": 12, "v": [["4.6", 5, "ईश्वरः"], ["11.3", 6, "परमेश्वर"], ["11.4", 8, "योगेश्वर"], ["11.9", 4, "महायोगेश्वरः"], ["13.27", 4, "परमेश्वरम्"], ["13.28", 5, "ईश्वरम्"], ["15.8", 7, "ईश्वरः"], ["15.17", 12, "ईश्वरः"], ["16.14", 8, "ईश्वरः"], ["18.61", 0, "ईश्वरः"], ["18.75", 7, "योगेश्वरात्"], ["18.78", 1, "योगेश्वरः"]]}, {"w": "महेश्वर", "c": 4, "v": [["5.29", 2, "सर्वलोकमहेश्वरम्"], ["9.11", 10, "भूतमहेश्वरम्"], ["10.3", 6, "लोकमहेश्वरम्"], ["13.22", 5, "महेश्वरः"]]}, {"w": "रुद्र", "c": 2, "v": [["10.23", 0, "रुद्राणाम्"], ["11.6", 3, "रुद्रान्"]]}, {"w": "ईश", "c": 2, "v": [["11.15", 9, "ईशम्"], ["11.44", 7, "ईशम्"]]}, {"w": "शङ्कर", "c": 1, "v": [["10.23", 1, "शंकरः"]]}, {"w": "स्थाणु", "c": 1, "v": [["2.24", 10, "स्थाणुः"]]}, {"w": "भव", "c": 1, "v": [["10.4", 9, "भवः"]]}, {"w": "शम्भु", "c": 0, "v": []}]}, {"id": "svarga", "cat": "divine", "head": {"dev": "स्वर्गः · सुरलोकः", "en": "Svarga (Heaven)", "hi": "स्वर्ग · सुरलोक", "kn": "ಸ್ವರ್ಗ · ಸುರಲೋಕ"}, "linga": {"en": "M / N", "dev": "पुं. / नपुं.", "hi": "पुं. / नपुं.", "kn": "ಪುಂ. / ನಪುಂ."}, "ref": {"en": "Svargavarga 1.1.6", "dev": "स्वर्गवर्गः १.१.६", "hi": "स्वर्गवर्ग १.१.६", "kn": "ಸ್ವರ್ಗವರ್ಗ ೧.೧.೬"}, "sloka": "स्वरव्ययं स्वर्गनाकत्रिदिवत्रिदशालयाः ।\nसुरलोको द्योदिवौ द्वे स्त्रियां क्लीबे त्रिविष्टपम् ॥", "totalHits": 10, "syns": [{"w": "स्वर्ग", "c": 6, "v": [["2.2", 7, "अस्वर्ग्यम्"], ["2.32", 3, "स्वर्गद्वारम्"], ["2.37", 3, "स्वर्गम्"], ["2.43", 1, "स्वर्गपराः"], ["9.20", 6, "स्वर्गतिम्"], ["9.21", 3, "स्वर्गलोकम्"]]}, {"w": "दिव्", "c": 3, "v": [["9.20", 14, "दिवि"], ["11.12", 0, "दिवि"], ["18.40", 5, "दिवि"]]}, {"w": "सुरलोक", "c": 1, "v": [["9.20", 11, "सुरेन्द्रलोकम्"]]}, {"w": "नाक", "c": 0, "v": []}, {"w": "त्रिदिव", "c": 0, "v": []}, {"w": "त्रिविष्टप", "c": 0, "v": []}]}, {"id": "atman", "cat": "mind_body", "head": {"dev": "आत्मा · क्षेत्रज्ञः · प्रकृतिः", "en": "Ātman, Kṣetrajña & Guṇas", "hi": "आत्मा · क्षेत्रज्ञ · प्रकृति", "kn": "ಆತ್ಮ · ಕ್ಷೇತ್ರಜ್ಞ · ಪ್ರಕೃತಿ"}, "linga": {"en": "M / F / N", "dev": "पुं. / स्त्री. / नपुं.", "hi": "पुं. / स्त्री. / नपुं.", "kn": "ಪುಂ. / ಸ್ತ್ರೀ. / ನಪುಂ."}, "ref": {"en": "Kālavarga 1.4.30–31", "dev": "कालवर्गः १.४.३०–३१", "hi": "कालवर्ग १.४.३०–३१", "kn": "ಕಾಲವರ್ಗ ೧.೪.೩೦–೩೧"}, "sloka": "क्षेत्रज्ञ आत्मा पुरुषः प्रधानं प्रकृतिः स्त्रियाम् ।\nविशेषः कालिकोऽवस्था गुणाः सत्त्वं रजस्तमः ॥", "totalHits": 169, "syns": [{"w": "आत्मन्", "c": 59, "v": [["2.55", 6, "आत्मनि"], ["3.43", 6, "आत्मना"], ["5.16", 6, "आत्मनः"], ["6.5", 4, "आत्मानम्"], ["6.6", 1, "आत्मा"], ["6.6", 13, "आत्मा"], ["6.19", 12, "आत्मनः"], ["6.26", 10, "आत्मनि"], ["8.12", 8, "आत्मनः"], ["10.15", 3, "आत्मानम्"], ["13.24", 1, "आत्मनि"], ["13.28", 9, "आत्मानम्"], ["16.22", 7, "आत्मनः"], ["18.51", 4, "आत्मानम्"]]}, {"w": "पुरुष", "c": 24, "v": [["2.15", 5, "पुरुषम्"], ["2.60", 4, "पुरुषस्य"], ["3.19", 12, "पूरुषः"], ["3.36", 6, "पूरुषः"], ["8.8", 5, "पुरुषम्"], ["8.22", 0, "पुरुषः"], ["10.12", 7, "पुरुषम्"], ["11.18", 14, "पुरुषः"], ["13.0", 1, "पुरुषम्"], ["13.20", 4, "पुरुषः"], ["13.22", 13, "पुरुषः"], ["13.23", 3, "पुरुषम्"], ["15.16", 2, "पुरुषौ"], ["17.3", 7, "पुरुषः"]]}, {"w": "प्रकृति", "c": 21, "v": [["3.27", 0, "प्रकृतेः"], ["3.33", 3, "प्रकृतेः"], ["3.33", 6, "प्रकृतिम्"], ["7.4", 14, "प्रकृतिः"], ["7.5", 5, "प्रकृतिम्"], ["9.7", 2, "प्रकृतिम्"], ["9.8", 0, "प्रकृतिम्"], ["9.10", 2, "प्रकृतिः"], ["9.12", 8, "प्रकृतिम्"], ["11.51", 11, "प्रकृतिम्"], ["13.0", 0, "प्रकृतिम्"], ["13.20", 2, "प्रकृतिः"], ["13.23", 4, "प्रकृतिम्"], ["18.59", 11, "प्रकृतिः"]]}, {"w": "गुण", "c": 18, "v": [["3.5", 14, "गुणैः"], ["3.27", 2, "गुणैः"], ["3.28", 5, "गुणेषु"], ["13.19", 10, "गुणान्"], ["13.21", 5, "गुणान्"], ["14.5", 4, "गुणाः"], ["14.19", 2, "गुणेभ्यः"], ["14.19", 7, "गुणेभ्यः"], ["14.20", 0, "गुणान्"], ["14.21", 13, "गुणान्"], ["14.23", 2, "गुणैः"], ["14.23", 6, "गुणाः"], ["18.40", 16, "गुणैः"], ["18.41", 7, "गुणैः"]]}, {"w": "तमस्", "c": 15, "v": [["8.9", 11, "तमसः"], ["10.11", 5, "तमः"], ["13.17", 4, "तमसः"], ["14.5", 2, "तमः"], ["14.8", 0, "तमः"], ["14.9", 9, "तमः"], ["14.10", 1, "तमः"], ["14.10", 12, "तमः"], ["14.13", 7, "तमसि"], ["14.15", 7, "तमसि"], ["14.16", 11, "तमसः"], ["14.17", 8, "तमसः"], ["17.1", 14, "तमः"], ["18.32", 5, "तमसा"]]}, {"w": "सत्त्व", "c": 14, "v": [["10.36", 10, "सत्त्वम्"], ["10.41", 3, "सत्त्वम्"], ["13.26", 3, "सत्त्वम्"], ["14.5", 0, "सत्त्वम्"], ["14.6", 1, "सत्त्वम्"], ["14.9", 0, "सत्त्वम्"], ["14.10", 4, "सत्त्वम्"], ["14.10", 8, "सत्त्वम्"], ["14.10", 13, "सत्त्वम्"], ["14.11", 10, "सत्त्वम्"], ["14.14", 1, "सत्त्वे"], ["14.17", 0, "सत्त्वात्"], ["17.1", 11, "सत्त्वम्"], ["18.40", 9, "सत्त्वम्"]]}, {"w": "रजस्", "c": 11, "v": [["14.5", 1, "रजः"], ["14.7", 0, "रजः"], ["14.9", 3, "रजः"], ["14.10", 0, "रजः"], ["14.10", 7, "रजः"], ["14.10", 14, "रजः"], ["14.12", 6, "रजसि"], ["14.15", 0, "रजसि"], ["14.16", 6, "रजसः"], ["14.17", 3, "रजसः"], ["17.1", 13, "रजः"]]}, {"w": "क्षेत्रज्ञ", "c": 7, "v": [["13.0", 5, "क्षेत्रज्ञम्"], ["13.1", 11, "क्षेत्रज्ञः"], ["13.2", 0, "क्षेत्रज्ञम्"], ["13.2", 7, "क्षेत्रक्षेत्रज्ञयोः"], ["13.26", 5, "क्षेत्रक्षेत्रज्ञसंयोगात्"], ["13.34", 0, "क्षेत्रक्षेत्रज्ञयोः"], ["13.35", 0, "क्षेत्रक्षेत्रज्ञयोः"]]}, {"w": "प्रधान", "c": 0, "v": []}]}, {"id": "manas", "cat": "mind_body", "head": {"dev": "मनः · चित्तम् · हृदयम्", "en": "Manas (Mind & Heart)", "hi": "मन · चित्त · हृदय", "kn": "ಮನಸ್ಸು · ಚಿತ್ತ · ಹೃದಯ"}, "linga": {"en": "N", "dev": "नपुं.", "hi": "नपुं.", "kn": "ನಪುಂ."}, "ref": {"en": "Kālavarga 1.4.33", "dev": "कालवर्गः १.४.३३", "hi": "कालवर्ग १.४.३३", "kn": "ಕಾಲವರ್ಗ ೧.೪.೩೩"}, "sloka": "चित्तं तु चेतो हृदयं स्वान्तं हृन्मानसं मनः ॥", "totalHits": 59, "syns": [{"w": "मनस्", "c": 27, "v": [["1.30", 15, "मनः"], ["2.67", 4, "मनः"], ["3.7", 3, "मनसा"], ["3.42", 5, "मनः"], ["5.11", 1, "मनसा"], ["5.19", 8, "मनः"], ["6.14", 4, "मनः"], ["6.25", 6, "मनः"], ["6.34", 2, "मनः"], ["7.4", 5, "मनः"], ["8.12", 2, "मनः"], ["11.45", 7, "मनः"], ["12.8", 2, "मनः"], ["17.11", 8, "मनः"]]}, {"w": "चेतस्", "c": 17, "v": [["1.38", 5, "लोभोपहतचेतसः"], ["2.44", 2, "अपहृतचेतसाम्"], ["2.65", 5, "प्रसन्नचेतसः"], ["3.32", 12, "अचेतसः"], ["4.23", 2, "ज्ञानावस्थितचेतसः"], ["5.26", 2, "यतचेतसाम्"], ["6.23", 8, "अनिर्विण्णचेतसा"], ["8.8", 1, "चेतसा"], ["9.12", 3, "विचेतसः"], ["12.5", 3, "अव्यक्तासक्तचेतसाम्"], ["12.7", 8, "मय्यावेशितचेतसाम्"], ["17.6", 3, "अचेतसः"], ["18.57", 0, "चेतसा"], ["18.72", 6, "चेतसा"]]}, {"w": "चित्त", "c": 7, "v": [["6.14", 6, "मच्चित्तः"], ["6.18", 2, "चित्तम्"], ["6.20", 2, "चित्तम्"], ["10.9", 0, "मच्चित्ताः"], ["12.9", 1, "चित्तम्"], ["18.57", 7, "मच्चित्तः"], ["18.58", 0, "मच्चित्तः"]]}, {"w": "हृद्", "c": 4, "v": [["8.12", 3, "हृदि"], ["13.17", 10, "हृदि"], ["15.15", 3, "हृदि"], ["18.61", 2, "हृद्देशे"]]}, {"w": "मानस", "c": 2, "v": [["10.6", 7, "मानसाः"], ["17.16", 8, "मानसम्"]]}, {"w": "हृदय", "c": 2, "v": [["1.19", 3, "हृदयानि"], ["2.3", 10, "हृदयदौर्बल्यम्"]]}, {"w": "स्वान्त", "c": 0, "v": []}]}, {"id": "buddhi", "cat": "mind_body", "head": {"dev": "बुद्धिः · प्रज्ञा · मतिः", "en": "Buddhi (Intellect & Wisdom)", "hi": "बुद्धि · प्रज्ञा · मति", "kn": "ಬುದ್ಧಿ · ಪ್ರಜ್ಞೆ · ಮತಿ"}, "linga": {"en": "F", "dev": "स्त्री.", "hi": "स्त्री.", "kn": "ಸ್ತ್ರೀ."}, "ref": {"en": "Dhīvarga 1.5.1", "dev": "धीवर्गः १.५.१", "hi": "धीवर्ग १.५.१", "kn": "ಧೀವರ್ಗ ೧.೫.೧"}, "sloka": "बुद्धिर्मनीषा धिषणा धीः प्रज्ञा शेमुषी मतिः ।\nप्रेक्षोपलब्धिश्चित्संवित्प्रतिपत्ज्ञप्तिचेतना ॥", "totalHits": 49, "syns": [{"w": "बुद्धि", "c": 32, "v": [["2.39", 4, "बुद्धिः"], ["2.41", 1, "बुद्धिः"], ["2.49", 4, "बुद्धियोगात्"], ["2.52", 3, "बुद्धिः"], ["2.66", 2, "बुद्धिः"], ["3.2", 3, "बुद्धिम्"], ["3.42", 9, "बुद्धिः"], ["5.11", 2, "बुद्ध्या"], ["7.4", 6, "बुद्धिः"], ["10.4", 0, "बुद्धिः"], ["13.5", 2, "बुद्धिः"], ["18.29", 0, "बुद्धेः"], ["18.32", 10, "बुद्धिः"], ["18.57", 5, "बुद्धियोगम्"]]}, {"w": "प्रज्ञा", "c": 7, "v": [["2.54", 0, "स्थितप्रज्ञस्य"], ["2.55", 10, "स्थितप्रज्ञः"], ["2.57", 12, "प्रज्ञा"], ["2.58", 11, "प्रज्ञा"], ["2.61", 11, "प्रज्ञा"], ["2.67", 9, "प्रज्ञाम्"], ["2.68", 8, "प्रज्ञा"]]}, {"w": "मति", "c": 3, "v": [["6.36", 5, "मतिः"], ["18.70", 14, "मतिः"], ["18.78", 12, "मतिः"]]}, {"w": "मनीषिन्", "c": 3, "v": [["2.51", 5, "मनीषिणः"], ["18.3", 6, "मनीषिणः"], ["18.5", 12, "मनीषिणाम्"]]}, {"w": "धी", "c": 2, "v": [["2.54", 5, "स्थितधीः"], ["2.56", 5, "स्थितधीः"]]}, {"w": "चेतना", "c": 2, "v": [["10.22", 12, "चेतना"], ["13.6", 5, "चेतना"]]}, {"w": "धिषणा", "c": 0, "v": []}, {"w": "शेमुषी", "c": 0, "v": []}]}, {"id": "indriya", "cat": "mind_body", "head": {"dev": "इन्द्रियम् · हृषीकम् · विषयाः", "en": "Indriyas & Sense Objects", "hi": "इन्द्रिय · हृषीक · विषय", "kn": "ಇಂದ್ರಿಯ · ಹೃಷೀಕ · ವಿಷಯ"}, "linga": {"en": "N / M", "dev": "नपुं. / पुं.", "hi": "नपुं. / पुं.", "kn": "ನಪುಂ. / ಪುಂ."}, "ref": {"en": "Dhīvarga 1.5.8–9", "dev": "धीवर्गः १.५.८–९", "hi": "धीवर्ग १.५.८–९", "kn": "ಧೀವರ್ಗ ೧.೫.೮–೯"}, "sloka": "रूपं शब्दो गन्धरसस्पर्शाश्च विषया अमी ।\nगोचरा इन्द्रियार्थाश्च हृषीकं विषयीन्द्रियम् ॥", "totalHits": 64, "syns": [{"w": "इन्द्रिय", "c": 26, "v": [["2.8", 8, "इन्द्रियाणाम्"], ["2.58", 9, "इन्द्रियार्थेभ्यः"], ["2.61", 9, "इन्द्रियाणि"], ["2.67", 0, "इन्द्रियाणाम्"], ["2.68", 6, "इन्द्रियार्थेभ्यः"], ["3.7", 2, "इन्द्रियाणि"], ["3.34", 1, "इन्द्रियस्य"], ["3.40", 0, "इन्द्रियाणि"], ["3.42", 0, "इन्द्रियाणि"], ["4.26", 1, "इन्द्रियाणि"], ["5.9", 7, "इन्द्रियार्थेषु"], ["6.4", 3, "इन्द्रियार्थेषु"], ["13.5", 6, "इन्द्रियाणि"], ["15.7", 7, "इन्द्रियाणि"]]}, {"w": "रूप", "c": 17, "v": [["11.3", 10, "रूपम्"], ["11.5", 3, "रूपाणि"], ["11.9", 9, "रूपम्"], ["11.23", 0, "रूपम्"], ["11.45", 14, "रूपम्"], ["11.46", 11, "रूपेण"], ["11.47", 5, "रूपम्"], ["11.49", 7, "रूपम्"], ["11.49", 19, "रूपम्"], ["11.50", 6, "रूपम्"], ["11.51", 3, "रूपम्"], ["11.52", 10, "रूपस्य"], ["15.3", 1, "रूपम्"], ["18.77", 4, "रूपम्"]]}, {"w": "हृषीक", "c": 7, "v": [["1.15", 1, "हृषीकेशः"], ["1.21", 0, "हृषीकेशम्"], ["1.24", 2, "हृषीकेशः"], ["2.9", 2, "हृषीकेशम्"], ["2.10", 2, "हृषीकेशः"], ["11.36", 1, "हृषीकेश"], ["18.1", 7, "हृषीकेश"]]}, {"w": "विषय", "c": 6, "v": [["2.59", 0, "विषयाः"], ["2.62", 1, "विषयान्"], ["2.64", 2, "विषयान्"], ["4.26", 6, "विषयान्"], ["15.9", 12, "विषयान्"], ["18.51", 8, "विषयान्"]]}, {"w": "शब्द", "c": 2, "v": [["1.13", 10, "शब्दः"], ["7.8", 9, "शब्दः"]]}, {"w": "गन्ध", "c": 2, "v": [["7.9", 1, "गन्धः"], ["15.8", 12, "गन्धान्"]]}, {"w": "रस", "c": 2, "v": [["2.59", 5, "रसः"], ["7.8", 0, "रसः"]]}, {"w": "स्पर्श", "c": 2, "v": [["2.14", 0, "मात्रास्पर्शाः"], ["5.27", 0, "स्पर्शान्"]]}, {"w": "गोचर", "c": 0, "v": []}]}, {"id": "sharira", "cat": "mind_body", "head": {"dev": "शरीरम् · देहः · गात्रम्", "en": "Śarīra (Body)", "hi": "शरीर · देह · गात्र", "kn": "ಶರೀರ · ದೇಹ · ಗಾತ್ರ"}, "linga": {"en": "N / M / F", "dev": "नपुं. / पुं. / स्त्री.", "hi": "नपुं. / पुं. / स्त्री.", "kn": "ನಪುಂ. / ಪುಂ. / ಸ್ತ್ರೀ."}, "ref": {"en": "Manuṣyavarga 2.6.71–72", "dev": "मनुष्यवर्गः २.६.७१–७२", "hi": "मनुष्यवर्ग २.६.७१–७२", "kn": "ಮನುಷ್ಯವರ್ಗ ೨.೬.೭೧–೭೨"}, "sloka": "अङ्गं प्रतीकोऽवयवोऽपघनोऽथ कलेवरम् ।\nगात्रं वपुः संहननं शरीरं वर्ष्म विग्रहः ॥\nकायो देहः क्लीबपुंसोः स्त्रियां मूर्तिस्तनुस्तनूः ।", "totalHits": 46, "syns": [{"w": "देह", "c": 28, "v": [["2.13", 0, "देहिनः"], ["2.18", 2, "देहाः"], ["2.30", 0, "देही"], ["2.59", 3, "देहिनः"], ["4.9", 10, "देहम्"], ["8.2", 4, "देहे"], ["8.4", 11, "देहभृताम्"], ["11.15", 4, "देहे"], ["13.32", 8, "देहे"], ["14.5", 9, "देहिनम्"], ["14.8", 5, "सर्वदेहिनाम्"], ["14.14", 6, "देहभृत्"], ["15.14", 4, "देहम्"], ["18.11", 2, "देहभृता"]]}, {"w": "शरीर", "c": 9, "v": [["1.29", 8, "शरीरे"], ["2.20", 20, "शरीरे"], ["2.22", 9, "शरीराणि"], ["11.13", 8, "शरीरे"], ["13.1", 1, "शरीरम्"], ["13.31", 5, "शरीरस्थः"], ["15.8", 0, "शरीरम्"], ["17.6", 1, "शरीरस्थम्"], ["17.6", 7, "अन्तःशरीरस्थम्"]]}, {"w": "काय", "c": 2, "v": [["5.11", 0, "कायेन"], ["11.44", 3, "कायम्"]]}, {"w": "कलेवर", "c": 2, "v": [["8.5", 6, "कलेवरम्"], ["8.6", 8, "कलेवरम्"]]}, {"w": "तनु", "c": 2, "v": [["7.21", 4, "तनुम्"], ["9.11", 4, "तनुम्"]]}, {"w": "गात्र", "c": 1, "v": [["1.29", 2, "गात्राणि"]]}, {"w": "मूर्ति", "c": 1, "v": [["14.4", 2, "मूर्तयः"]]}, {"w": "अङ्ग", "c": 1, "v": [["2.58", 5, "अङ्गानि"]]}, {"w": "वपुस्", "c": 0, "v": []}]}, {"id": "manushya", "cat": "mind_body", "head": {"dev": "मनुष्यः · नरः · पुरुषः", "en": "Manuṣya (Human / Mortal)", "hi": "मनुष्य · नर · पुरुष", "kn": "ಮನುಷ್ಯ · ನರ · ಪುರುಷ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Manuṣyavarga 2.6.1", "dev": "मनुष्यवर्गः २.६.१", "hi": "मनुष्यवर्ग २.६.१", "kn": "ಮನುಷ್ಯವರ್ಗ ೨.೬.೧"}, "sloka": "मनुष्या मानुषा मर्त्या मनुजा मानवा नराः ।\nस्युः पुमांसः पञ्चजनाः पुरुषाः पूरुषा नरः ॥", "totalHits": 51, "syns": [{"w": "पुरुष", "c": 24, "v": [["2.15", 5, "पुरुषम्"], ["2.60", 4, "पुरुषस्य"], ["3.19", 12, "पूरुषः"], ["3.36", 6, "पूरुषः"], ["8.8", 5, "पुरुषम्"], ["8.22", 0, "पुरुषः"], ["10.12", 7, "पुरुषम्"], ["11.18", 14, "पुरुषः"], ["13.0", 1, "पुरुषम्"], ["13.20", 4, "पुरुषः"], ["13.22", 13, "पुरुषः"], ["13.23", 3, "पुरुषम्"], ["15.16", 2, "पुरुषौ"], ["17.3", 7, "पुरुषः"]]}, {"w": "नर", "c": 11, "v": [["1.5", 10, "नरपुङ्गवः"], ["2.22", 6, "नरः"], ["5.23", 13, "नरः"], ["10.27", 7, "नराणाम्"], ["10.27", 9, "नराधिपम्"], ["12.19", 10, "नरः"], ["16.22", 5, "नरः"], ["17.17", 6, "नरैः"], ["18.15", 4, "नरः"], ["18.45", 6, "नरः"], ["18.71", 6, "नरः"]]}, {"w": "मनुष्य", "c": 7, "v": [["1.44", 1, "मनुष्याणाम्"], ["3.23", 11, "मनुष्याः"], ["4.11", 12, "मनुष्याः"], ["4.18", 10, "मनुष्येषु"], ["7.3", 0, "मनुष्याणाम्"], ["15.2", 13, "मनुष्यलोके"], ["18.69", 3, "मनुष्येषु"]]}, {"w": "मानव", "c": 3, "v": [["3.17", 7, "मानवः"], ["3.31", 6, "मानवाः"], ["18.46", 12, "मानवः"]]}, {"w": "मानुष", "c": 2, "v": [["4.12", 8, "मानुषे"], ["11.51", 2, "मानुषम्"]]}, {"w": "मर्त्य", "c": 2, "v": [["9.21", 7, "मर्त्यलोकम्"], ["10.3", 9, "मर्त्येषु"]]}, {"w": "पुंस्", "c": 2, "v": [["2.62", 2, "पुंसः"], ["2.71", 4, "पुमान्"]]}, {"w": "मनुज", "c": 0, "v": []}]}, {"id": "vac", "cat": "mind_body", "head": {"dev": "वाक् · वचनम् · गीः", "en": "Vāc (Speech & Words)", "hi": "वाक् · वचन · वाणी", "kn": "ವಾಕ್ · ವಚನ · ಮಾತು"}, "linga": {"en": "F / N", "dev": "स्त्री. / नपुं.", "hi": "स्त्री. / नपुं.", "kn": "ಸ್ತ್ರೀ. / ನಪುಂ."}, "ref": {"en": "Śabdādivarga 1.6.1", "dev": "शब्दादिवर्गः १.६.१", "hi": "शब्दादिवर्ग १.६.१", "kn": "ಶಬ್ದಾದಿವರ್ಗ ೧.೬.೧"}, "sloka": "ब्राह्मी तु भारती भाषा गीर्वाग्वाणी सरस्वती ।\nव्याहार उक्तिर्लपितं भाषितं वचनं वचः ॥", "totalHits": 16, "syns": [{"w": "वचस्", "c": 4, "v": [["2.10", 11, "वचः"], ["10.1", 6, "वचः"], ["11.1", 7, "वचः"], ["18.64", 5, "वचः"]]}, {"w": "वाक्य", "c": 4, "v": [["1.21", 2, "वाक्यम्"], ["2.1", 7, "वाक्यम्"], ["3.2", 2, "वाक्येन"], ["17.15", 1, "वाक्यम्"]]}, {"w": "वचन", "c": 3, "v": [["1.2", 9, "वचनम्"], ["11.35", 2, "वचनम्"], ["18.73", 11, "वचनम्"]]}, {"w": "वाच्", "c": 3, "v": [["2.42", 3, "वाचम्"], ["10.34", 9, "वाक्"], ["17.15", 9, "वाङ्मयम्"]]}, {"w": "गिर्", "c": 1, "v": [["10.25", 3, "गिराम्"]]}, {"w": "भाषा", "c": 1, "v": [["2.54", 2, "भाषा"]]}, {"w": "वाणी", "c": 0, "v": []}, {"w": "सरस्वती", "c": 0, "v": []}]}, {"id": "agni", "cat": "nature", "head": {"dev": "अग्निः · पावकः · वैश्वानरः", "en": "Agni (Fire)", "hi": "अग्नि · पावक · वैश्वानर", "kn": "ಅಗ್ನಿ · ಪಾವಕ · ವೈಶ್ವಾನರ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Svargavarga 1.1.64, 66", "dev": "स्वर्गवर्गः १.१.६४, ६६", "hi": "स्वर्गवर्ग १.१.६४, ६६", "kn": "ಸ್ವರ್ಗವರ್ಗ ೧.೧.೬೪, ೬೬"}, "sloka": "अग्निर्वैश्वानरो वह्निर्वीतिहोत्रो धनञ्जयः ।\nकृपीटयोनिर्ज्वलनो जातवेदास्तनूनपात् ॥\nआश्रयाशो बृहद्भानुः कृशानुः पावकोऽनलः ।", "totalHits": 19, "syns": [{"w": "अग्नि", "c": 9, "v": [["4.19", 4, "ज्ञानाग्निदग्धकर्माणम्"], ["4.37", 3, "अग्निः"], ["4.37", 7, "ज्ञानाग्निः"], ["6.1", 12, "निरग्निः"], ["8.24", 0, "अग्निः"], ["9.16", 14, "अग्निः"], ["11.39", 2, "अग्निः"], ["15.12", 10, "अग्नौ"], ["18.48", 11, "अग्निः"]]}, {"w": "पावक", "c": 3, "v": [["2.23", 7, "पावकः"], ["10.23", 7, "पावकः"], ["15.6", 7, "पावकः"]]}, {"w": "अनल", "c": 3, "v": [["3.39", 8, "अनलेन"], ["7.4", 2, "अनलः"], ["11.25", 6, "कालानलसन्निभानि"]]}, {"w": "ज्वलन", "c": 2, "v": [["11.28", 14, "अभिविज्वलन्ति"], ["11.29", 2, "ज्वलनम्"]]}, {"w": "वैश्वानर", "c": 1, "v": [["15.14", 1, "वैश्वानरः"]]}, {"w": "वह्नि", "c": 1, "v": [["3.38", 2, "वह्निः"]]}, {"w": "जातवेदस्", "c": 0, "v": []}, {"w": "कृशानु", "c": 0, "v": []}]}, {"id": "vayu", "cat": "nature", "head": {"dev": "वायुः · पवनः · प्राणः", "en": "Vāyu & Five Prāṇas (Wind)", "hi": "वायु · पवन · प्राण", "kn": "ವಾಯು · ಪವನ · ಪ್ರಾಣ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Svargavarga 1.1.74–76", "dev": "स्वर्गवर्गः १.१.७४–७६", "hi": "स्वर्गवर्ग १.१.७४–७६", "kn": "ಸ್ವರ್ಗವರ್ಗ ೧.೧.೭೪–೭೬"}, "sloka": "श्वसनः स्पर्शनो वायुर्मातरिश्वा सदागतिः ।\nसमीरमारुतमरुज्जगत्प्राणसमीरणाः ॥\nनभस्वद्वातपवनपवमानप्रभञ्जनाः ।\nप्राणोऽपानः समानश्चोदानव्यानौ च वायवः ॥", "totalHits": 26, "syns": [{"w": "प्राण", "c": 10, "v": [["1.33", 12, "प्राणान्"], ["4.29", 2, "प्राणम्"], ["4.29", 3, "प्राणे"], ["4.29", 7, "प्राणापानगती"], ["4.30", 2, "प्राणान्"], ["4.30", 3, "प्राणेषु"], ["5.27", 9, "प्राणापानौ"], ["8.10", 10, "प्राणम्"], ["8.12", 9, "प्राणम्"], ["15.14", 6, "प्राणापानसमायुक्तः"]]}, {"w": "वायु", "c": 6, "v": [["2.67", 10, "वायुः"], ["6.34", 11, "वायोः"], ["7.4", 3, "वायुः"], ["9.6", 3, "वायुः"], ["11.39", 0, "वायुः"], ["15.8", 11, "वायुः"]]}, {"w": "अपान", "c": 5, "v": [["4.29", 0, "अपाने"], ["4.29", 4, "अपानम्"], ["4.29", 7, "प्राणापानगती"], ["5.27", 9, "प्राणापानौ"], ["15.14", 6, "प्राणापानसमायुक्तः"]]}, {"w": "मरुत्", "c": 3, "v": [["10.21", 7, "मरुताम्"], ["11.6", 5, "मरुतः"], ["11.22", 7, "मरुतः"]]}, {"w": "मारुत", "c": 1, "v": [["2.23", 15, "मारुतः"]]}, {"w": "पवन", "c": 1, "v": [["10.31", 0, "पवनः"]]}, {"w": "अनिल", "c": 0, "v": []}, {"w": "समीरण", "c": 0, "v": []}]}, {"id": "surya", "cat": "nature", "head": {"dev": "सूर्यः · आदित्यः · रविः", "en": "Sūrya (Sun & Radiance)", "hi": "सूर्य · आदित्य · रवि", "kn": "ಸೂರ್ಯ · ಆದಿತ್ಯ · ರವಿ"}, "linga": {"en": "M / F", "dev": "पुं. / स्त्री.", "hi": "पुं. / स्त्री.", "kn": "ಪುಂ. / ಸ್ತ್ರೀ."}, "ref": {"en": "Digvarga 1.3.30–31, 38", "dev": "दिग्वर्गः १.३.३०–३१, ३८", "hi": "दिग्वर्ग १.३.३०–३१, ३८", "kn": "ದಿಗ್ವರ್ಗ ೧.೩.೩೦–೩೧, ೩೮"}, "sloka": "सूरसूर्यार्यमादित्यद्वादशात्मदिवाकराः ।\nभास्वद्विवस्वत्सप्ताश्वहरिदश्वोष्णरश्मयः ॥\nस्युः प्रभारुग्रुचिस्त्विड्भाभाश्छविद्युतिदीप्तयः ।", "totalHits": 27, "syns": [{"w": "तेजस्", "c": 8, "v": [["7.9", 4, "तेजः"], ["7.10", 9, "तेजः"], ["10.36", 3, "तेजः"], ["11.30", 7, "तेजोभिः"], ["15.12", 2, "तेजः"], ["15.12", 12, "तेजः"], ["16.3", 0, "तेजः"], ["18.43", 1, "तेजः"]]}, {"w": "विवस्वत्", "c": 3, "v": [["4.1", 1, "विवस्वते"], ["4.1", 6, "विवस्वान्"], ["4.4", 5, "विवस्वतः"]]}, {"w": "आदित्य", "c": 3, "v": [["10.21", 0, "आदित्यानाम्"], ["11.6", 1, "आदित्यान्"], ["15.12", 1, "आदित्यगतम्"]]}, {"w": "प्रकाश", "c": 3, "v": [["7.25", 2, "प्रकाशः"], ["14.11", 3, "प्रकाशः"], ["14.22", 0, "प्रकाशम्"]]}, {"w": "रवि", "c": 2, "v": [["10.21", 4, "रविः"], ["13.33", 6, "रविः"]]}, {"w": "सूर्य", "c": 4, "v": [["7.8", 6, "शशिसूर्ययोः"], ["11.12", 1, "सूर्यसहस्रस्य"], ["11.19", 3, "शशिसूर्यनेत्रम्"], ["15.6", 3, "सूर्यः"]]}, {"w": "अर्यमन्", "c": 1, "v": [["10.29", 8, "अर्यमा"]]}, {"w": "प्रभा", "c": 1, "v": [["7.8", 4, "प्रभा"]]}, {"w": "भास्वत्", "c": 1, "v": [["10.11", 9, "भास्वता"]]}, {"w": "मरीचि", "c": 1, "v": [["10.21", 6, "मरीचिः"]]}]}, {"id": "candra", "cat": "nature", "head": {"dev": "चन्द्रमाः · सोमः · नक्षत्रम्", "en": "Candra (Moon & Stars)", "hi": "चन्द्रमा · सोम · नक्षत्र", "kn": "ಚಂದ್ರ · ಸೋಮ · ನಕ್ಷತ್ರ"}, "linga": {"en": "M / N", "dev": "पुं. / नपुं.", "hi": "पुं. / नपुं.", "kn": "ಪುಂ. / ನಪುಂ."}, "ref": {"en": "Digvarga 1.3.15–17, 23", "dev": "दिग्वर्गः १.३.१५–१७, २३", "hi": "दिग्वर्ग १.३.१५–१७, २३", "kn": "ದಿಗ್ವರ್ಗ ೧.೩.೧೫–೧೭, ೨೩"}, "sloka": "हिमांशुश्चन्द्रमाश्चन्द्र इन्दुः कुमुदबान्धवः ।\nविधुः सुधांशुः शुभ्रांशुरोषधीशो निशापतिः ॥\nअब्जो जैवातृकः सोमो ग्लौर्मृगाङ्कः कलानिधिः ।", "totalHits": 7, "syns": [{"w": "शशिन्", "c": 3, "v": [["7.8", 6, "शशिसूर्ययोः"], ["10.21", 11, "शशी"], ["11.19", 3, "शशिसूर्यनेत्रम्"]]}, {"w": "सोम", "c": 2, "v": [["9.20", 2, "सोमपाः"], ["15.13", 11, "सोमः"]]}, {"w": "चन्द्रमस्", "c": 1, "v": [["15.12", 7, "चन्द्रमसि"]]}, {"w": "नक्षत्र", "c": 1, "v": [["10.21", 9, "नक्षत्राणाम्"]]}, {"w": "इन्दु", "c": 0, "v": []}, {"w": "निशापति", "c": 0, "v": []}]}, {"id": "akasha", "cat": "nature", "head": {"dev": "आकाशः · खम् · नभः", "en": "Ākāśa (Sky & Space)", "hi": "आकाश · ख · नभ", "kn": "ಆಕಾಶ · ಖ · ನಭ"}, "linga": {"en": "M / N", "dev": "पुं. / नपुं.", "hi": "पुं. / नपुं.", "kn": "ಪುಂ. / ನಪುಂ."}, "ref": {"en": "Vyomavarga 1.2.1–2", "dev": "व्योमवर्गः १.२.१–२", "hi": "व्योमवर्ग १.२.१–२", "kn": "ವ್ಯೋಮವರ್ಗ ೧.೨.೧–೨"}, "sloka": "द्योदिवौ द्वे स्त्रियामभ्रं व्योम पुष्करमम्बरम् ।\nनभोऽन्तरिक्षं गगनमनन्तं सुरवर्त्म खम् ॥\nवियद्विष्णुपदं वा तु पुंस्याकाशविहायसी ।", "totalHits": 10, "syns": [{"w": "दिव्", "c": 3, "v": [["9.20", 14, "दिवि"], ["11.12", 0, "दिवि"], ["18.40", 5, "दिवि"]]}, {"w": "आकाश", "c": 2, "v": [["9.6", 1, "आकाशस्थितः"], ["13.32", 3, "आकाशम्"]]}, {"w": "ख", "c": 2, "v": [["7.4", 4, "खम्"], ["7.8", 10, "खे"]]}, {"w": "नभस्", "c": 2, "v": [["1.19", 5, "नभः"], ["11.24", 0, "नभःस्पृशम्"]]}, {"w": "अन्तरिक्ष", "c": 1, "v": [["11.20", 0, "द्यावापृथिव्योः"]]}, {"w": "व्योमन्", "c": 0, "v": []}, {"w": "गगन", "c": 0, "v": []}, {"w": "अम्बर", "c": 0, "v": []}]}, {"id": "jala", "cat": "nature", "head": {"dev": "आपः · जलम् · तोयम्", "en": "Āpaḥ (Water)", "hi": "आपः · जल · तोय", "kn": "ಆಪಃ · ಜಲ · ತೋಯ"}, "linga": {"en": "F(pl) / N", "dev": "स्त्री.(बहु.) / नपुं.", "hi": "स्त्री.(बहु.) / नपुं.", "kn": "ಸ್ತ್ರೀ.(ಬಹು.) / ನಪುಂ."}, "ref": {"en": "Vārivarga 1.10.3–4", "dev": "वारिवर्गः १.१०.३–४", "hi": "वारिवर्ग १.१०.३–४", "kn": "ವಾರಿವರ್ಗ ೧.೧೦.೩–೪"}, "sloka": "आपः स्त्री भूम्नि वार्वारि सलिलं कमलं जलम् ।\nपयः कीलालममृतं जीवनं भुवनं वनम् ॥\nअम्भोऽर्णस्तोयपानीयनीरक्षीराम्बुशम्बरम् ।", "totalHits": 14, "syns": [{"w": "अमृत", "c": 5, "v": [["9.19", 7, "अमृतम्"], ["10.18", 14, "अमृतम्"], ["13.12", 6, "अमृतम्"], ["14.20", 8, "अमृतम्"], ["14.27", 4, "अमृतस्य"]]}, {"w": "अप्", "c": 4, "v": [["2.23", 12, "आपः"], ["2.70", 3, "आपः"], ["7.4", 1, "आपः"], ["7.8", 2, "अप्सु"]]}, {"w": "अम्भस्", "c": 2, "v": [["2.67", 13, "अम्भसि"], ["5.10", 13, "अम्भसा"]]}, {"w": "तोय", "c": 1, "v": [["9.26", 3, "तोयम्"]]}, {"w": "जीवन", "c": 1, "v": [["7.9", 8, "जीवनम्"]]}, {"w": "उदक", "c": 1, "v": [["2.46", 2, "उदपाने"]]}, {"w": "जल", "c": 0, "v": []}, {"w": "सलिल", "c": 0, "v": []}, {"w": "वारि", "c": 0, "v": []}]}, {"id": "samudra", "cat": "nature", "head": {"dev": "समुद्रः · सागरः · नदी", "en": "Samudra (Ocean & Rivers)", "hi": "समुद्र · सागर · नदी", "kn": "ಸಮುದ್ರ · ಸಾಗರ · ನದಿ"}, "linga": {"en": "M / F", "dev": "पुं. / स्त्री.", "hi": "पुं. / स्त्री.", "kn": "ಪುಂ. / ಸ್ತ್ರೀ."}, "ref": {"en": "Vārivarga 1.10.1, 29, 31", "dev": "वारिवर्गः १.१०.१, २९, ३१", "hi": "वारिवर्ग १.१०.१, २९, ३१", "kn": "ವಾರಿವರ್ಗ ೧.೧೦.೧, ೨೯, ೩೧"}, "sloka": "समुद्रोऽब्धिरकूपारः पारावारः सरित्पतिः ।\nउदन्वानुदधिः सिन्धुः सरस्वान्सागरोऽर्णवः ॥\nनदी सरित् ... गङ्गा विष्णुपदी जह्नुतनया सुरनिम्नगा ॥", "totalHits": 7, "syns": [{"w": "समुद्र", "c": 2, "v": [["2.70", 2, "समुद्रम्"], ["11.28", 4, "समुद्रम्"]]}, {"w": "सागर", "c": 2, "v": [["10.24", 12, "सागरः"], ["12.7", 3, "मृत्युसंसारसागरात्"]]}, {"w": "नदी", "c": 1, "v": [["11.28", 1, "नदीनाम्"]]}, {"w": "सरित्", "c": 1, "v": [["10.24", 10, "सरसाम्"]]}, {"w": "जाह्नवी", "c": 1, "v": [["10.31", 12, "जाह्नवी"]]}, {"w": "अर्णव", "c": 0, "v": []}, {"w": "सिन्धु", "c": 0, "v": []}]}, {"id": "prithivi", "cat": "nature", "head": {"dev": "पृथिवी · भूमिः · मही", "en": "Pṛthivī (Earth)", "hi": "पृथिवी · भूमि · मही", "kn": "ಪೃಥಿವೀ · ಭೂಮಿ · ಮಹೀ"}, "linga": {"en": "F", "dev": "स्त्री.", "hi": "स्त्री.", "kn": "ಸ್ತ್ರೀ."}, "ref": {"en": "Bhūmivarga 2.1.2–3", "dev": "भूमिवर्गः २.१.२–३", "hi": "भूमिवर्ग २.१.२–३", "kn": "ಭೂಮಿವರ್ಗ ೨.೧.೨–೩"}, "sloka": "भूर्भूमिरचलानन्ता रसा विश्वम्भरा स्थिरा ।\nधरा धरित्री धरणी क्षोणी ज्या काश्यपी क्षितिः ॥\nसर्वंसहा वसुमती वसुधोर्वी वसुन्धरा ।\nगोत्रा कुः पृथिवी पृथ्वी क्ष्मावनिर्मेदिनी मही ॥", "totalHits": 11, "syns": [{"w": "पृथिवी", "c": 3, "v": [["1.19", 7, "पृथिवीम्"], ["7.9", 2, "पृथिव्याम्"], ["18.40", 3, "पृथिव्याम्"]]}, {"w": "मही", "c": 3, "v": [["1.25", 3, "महीक्षिताम्"], ["1.35", 12, "महीकृते"], ["2.37", 7, "महीम्"]]}, {"w": "भूमि", "c": 2, "v": [["2.8", 10, "भूमौ"], ["7.4", 0, "भूमिः"]]}, {"w": "अचला", "c": 2, "v": [["2.53", 6, "अचला"], ["7.21", 11, "अचलाम्"]]}, {"w": "भू", "c": 1, "v": [["18.69", 14, "भुवि"]]}, {"w": "धरा", "c": 0, "v": []}, {"w": "वसुधा", "c": 0, "v": []}, {"w": "क्षिति", "c": 0, "v": []}]}, {"id": "vriksha", "cat": "nature", "head": {"dev": "वृक्षः · अश्वत्थः · शाखा", "en": "Vṛkṣa (Tree, Leaves & Branches)", "hi": "वृक्ष · अश्वत्थ · शाखा", "kn": "ವೃಕ್ಷ · ಅಶ್ವತ್ಥ · ಶಾಖೆ"}, "linga": {"en": "M / F / N", "dev": "पुं. / स्त्री. / नपुं.", "hi": "पुं. / स्त्री. / नपुं.", "kn": "ಪುಂ. / ಸ್ತ್ರೀ. / ನಪುಂ."}, "ref": {"en": "Vanauṣadhivarga 2.4.5", "dev": "वनौषधिवर्गः २.४.५", "hi": "वनौषधिवर्ग २.४.५", "kn": "ವನೌಷಧಿವರ್ಗ ೨.೪.೫"}, "sloka": "वृक्षो महीरुहः शाखी विटपी पादपस्तरुः ।\nअनोकहः कुटः शालः पलाशी द्रुद्रुमागमाः ॥", "totalHits": 11, "syns": [{"w": "अश्वत्थ", "c": 4, "v": [["1.8", 8, "अश्वत्थामा"], ["10.26", 0, "अश्वत्थः"], ["15.1", 2, "अश्वत्थम्"], ["15.3", 14, "अश्वत्थम्"]]}, {"w": "शाखा", "c": 3, "v": [["2.41", 5, "बहुशाखाः"], ["15.1", 1, "अधःशाखम्"], ["15.2", 5, "शाखाः"]]}, {"w": "पत्र", "c": 2, "v": [["5.10", 11, "पद्मपत्रम्"], ["9.26", 0, "पत्रम्"]]}, {"w": "वृक्ष", "c": 1, "v": [["10.26", 1, "सर्ववृक्षाणाम्"]]}, {"w": "पर्ण", "c": 1, "v": [["15.1", 7, "पर्णानि"]]}, {"w": "पादप", "c": 0, "v": []}, {"w": "तरु", "c": 0, "v": []}]}, {"id": "jnana_moksha", "cat": "dharma", "head": {"dev": "ज्ञानम् · विज्ञानम् · मोक्षः", "en": "Jñāna, Vijñāna & Mokṣa", "hi": "ज्ञान · विज्ञान · मोक्ष", "kn": "ಜ್ಞಾನ · ವಿಜ್ಞಾನ · ಮೋಕ್ಷ"}, "linga": {"en": "N / M / F", "dev": "नपुं. / पुं. / स्त्री.", "hi": "नपुं. / पुं. / स्त्री.", "kn": "ನಪುಂ. / ಪುಂ. / ಸ್ತ್ರೀ."}, "ref": {"en": "Dhīvarga 1.5.7–8", "dev": "धीवर्गः १.५.७–८", "hi": "धीवर्ग १.५.७–८", "kn": "ಧೀವರ್ಗ ೧.೫.೭–೮"}, "sloka": "मोक्षे धीर्ज्ञानमन्यत्र विज्ञानं शिल्पशास्त्रयोः ।\nमुक्तिः कैवल्यनिर्वाणश्रेयोनिःश्रेयसामृतम् ॥\nमोक्षोऽपवर्गोऽथाज्ञानमविद्याहंमतिः स्त्रियाम् ।", "totalHits": 80, "syns": [{"w": "ज्ञान", "c": 37, "v": [["3.39", 1, "ज्ञानम्"], ["4.34", 7, "ज्ञानम्"], ["4.39", 5, "ज्ञानम्"], ["5.16", 0, "ज्ञानेन"], ["9.1", 6, "ज्ञानम्"], ["12.12", 2, "ज्ञानम्"], ["13.2", 8, "ज्ञानम्"], ["13.11", 3, "ज्ञानम्"], ["14.1", 3, "ज्ञानानाम्"], ["14.9", 6, "ज्ञानम्"], ["15.15", 7, "ज्ञानम्"], ["18.19", 0, "ज्ञानम्"], ["18.21", 10, "ज्ञानम्"], ["18.63", 2, "ज्ञानम्"]]}, {"w": "श्रेयस्", "c": 14, "v": [["1.31", 7, "श्रेयः"], ["2.5", 4, "श्रेयः"], ["2.7", 5, "श्रेयः"], ["2.31", 10, "श्रेयः"], ["3.2", 12, "श्रेयः"], ["3.11", 9, "श्रेयः"], ["3.35", 0, "श्रेयान्"], ["3.35", 7, "श्रेयः"], ["4.33", 0, "श्रेयान्"], ["5.1", 8, "श्रेयः"], ["5.2", 3, "निःश्रेयसकरौ"], ["12.12", 0, "श्रेयः"], ["16.22", 8, "श्रेयः"], ["18.47", 0, "श्रेयान्"]]}, {"w": "मोक्ष", "c": 7, "v": [["5.28", 2, "मोक्षपरायणः"], ["7.29", 0, "जरामरणमोक्षाय"], ["13.34", 4, "भूतप्रकृतिमोक्षम्"], ["13.35", 4, "भूतप्रकृतिमोक्षम्"], ["16.5", 2, "विमोक्षाय"], ["17.25", 9, "मोक्षकाङ्क्षिभिः"], ["18.30", 7, "मोक्षम्"]]}, {"w": "अज्ञान", "c": 6, "v": [["5.15", 9, "अज्ञानेन"], ["5.16", 3, "अज्ञानम्"], ["13.11", 6, "अज्ञानम्"], ["14.16", 10, "अज्ञानम्"], ["14.17", 10, "अज्ञानम्"], ["16.4", 8, "अज्ञानम्"]]}, {"w": "अमृत", "c": 6, "v": [["2.15", 10, "अमृतत्वाय"], ["9.19", 7, "अमृतम्"], ["10.18", 14, "अमृतम्"], ["13.12", 6, "अमृतम्"], ["14.20", 8, "अमृतम्"], ["14.27", 4, "अमृतस्य"]]}, {"w": "निर्वाण", "c": 5, "v": [["2.72", 12, "ब्रह्मनिर्वाणम्"], ["5.24", 9, "ब्रह्मनिर्वाणम्"], ["5.25", 1, "ब्रह्मनिर्वाणम्"], ["5.26", 4, "ब्रह्मनिर्वाणम्"], ["6.15", 7, "निर्वाणपरमाम्"]]}, {"w": "विज्ञान", "c": 4, "v": [["3.41", 10, "ज्ञानविज्ञाननाशनम्"], ["6.8", 0, "ज्ञानविज्ञानतृप्तात्मा"], ["7.2", 3, "सविज्ञानम्"], ["18.42", 9, "विज्ञानम्"]]}, {"w": "विद्या", "c": 1, "v": [["10.32", 10, "विद्यानाम्"]]}, {"w": "मुक्ति", "c": 0, "v": []}, {"w": "कैवल्य", "c": 0, "v": []}]}, {"id": "pandita", "cat": "dharma", "head": {"dev": "पण्डितः · विद्वान् · धीरः", "en": "Paṇḍita (The Wise & Learned)", "hi": "पण्डित · विद्वान् · धीर", "kn": "ಪಂಡಿತ · ವಿದ್ವಾನ್ · ಧೀರ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Brahmavarga 2.7.5", "dev": "ब्रह्मवर्गः २.७.५", "hi": "ब्रह्मवर्ग २.७.५", "kn": "ಬ್ರಹ್ಮವರ್ಗ ೨.೭.೫"}, "sloka": "विद्वान्विपश्चिद्दोषज्ञः सन्सुधीः कोविदो बुधः ।\nधीरो मनीषी ज्ञः प्राज्ञः संख्यावान्पण्डितः कविः ॥", "totalHits": 20, "syns": [{"w": "कवि", "c": 5, "v": [["4.16", 5, "कवयः"], ["8.9", 0, "कविम्"], ["10.37", 9, "कवीनाम्"], ["10.37", 11, "कविः"], ["18.2", 4, "कवयः"]]}, {"w": "पण्डित", "c": 4, "v": [["2.11", 11, "पण्डिताः"], ["4.19", 7, "पण्डितम्"], ["5.4", 5, "पण्डिताः"], ["5.18", 9, "पण्डिताः"]]}, {"w": "बुध", "c": 3, "v": [["4.19", 8, "बुधाः"], ["5.22", 12, "बुधः"], ["10.8", 10, "बुधाः"]]}, {"w": "धीर", "c": 3, "v": [["2.13", 9, "धीरः"], ["2.15", 8, "धीरम्"], ["14.24", 4, "धीरः"]]}, {"w": "मनीषिन्", "c": 3, "v": [["2.51", 5, "मनीषिणः"], ["18.3", 6, "मनीषिणः"], ["18.5", 12, "मनीषिणाम्"]]}, {"w": "विद्वस्", "c": 2, "v": [["3.25", 7, "विद्वान्"], ["3.26", 7, "विद्वान्"]]}, {"w": "सुधी", "c": 0, "v": []}, {"w": "कोविद", "c": 0, "v": []}]}, {"id": "papa_punya", "cat": "dharma", "head": {"dev": "पापम् · किल्बिषम् · धर्मः · पुण्यम्", "en": "Pāpa (Sin) & Dharma / Puṇya", "hi": "पाप · किल्बिष · धर्म · पुण्य", "kn": "ಪಾಪ · ಕಿಲ್ಬಿಷ · ಧರ್ಮ · ಪುಣ್ಯ"}, "linga": {"en": "N / M", "dev": "नपुं. / पुं.", "hi": "नपुं. / पुं.", "kn": "ನಪುಂ. / ಪುಂ."}, "ref": {"en": "Kālavarga 1.4.24–25", "dev": "कालवर्गः १.४.२४–२५", "hi": "कालवर्ग १.४.२४–२५", "kn": "ಕಾಲವರ್ಗ ೧.೪.೨೪–೨೫"}, "sloka": "अस्त्री पङ्कः पुमान्पाप्मा पापं किल्बिषकल्मषम् ।\nकलुषं वृजिनैनोऽघमंहो दुरितदुष्कृतम् ॥\nस्याद्धर्ममस्त्रियां पुण्यश्रेयसी सुकृतं वृषः ।", "totalHits": 52, "syns": [{"w": "पाप", "c": 14, "v": [["1.36", 7, "पापम्"], ["1.39", 4, "पापात्"], ["1.45", 3, "पापम्"], ["2.33", 13, "पापम्"], ["2.38", 10, "पापम्"], ["3.13", 8, "पापाः"], ["3.36", 4, "पापम्"], ["4.36", 3, "पापेभ्यः"], ["5.10", 10, "पापेन"], ["5.15", 3, "पापम्"], ["6.9", 4, "पापेषु"], ["7.28", 3, "पापम्"], ["10.3", 10, "सर्वपापैः"], ["18.66", 8, "सर्वपापेभ्यः"]]}, {"w": "धर्म", "c": 12, "v": [["1.40", 4, "धर्मे"], ["2.31", 0, "स्वधर्मम्"], ["2.33", 9, "स्वधर्मम्"], ["2.40", 10, "धर्मस्य"], ["3.35", 1, "स्वधर्मः"], ["3.35", 5, "स्वधर्मे"], ["4.7", 3, "धर्मस्य"], ["9.3", 2, "धर्मस्य"], ["14.27", 9, "धर्मस्य"], ["18.31", 1, "धर्मम्"], ["18.32", 1, "धर्मम्"], ["18.47", 1, "स्वधर्मः"]]}, {"w": "पुण्य", "c": 7, "v": [["7.9", 0, "पुण्यः"], ["7.28", 5, "पुण्यकर्मणाम्"], ["9.20", 9, "पुण्यम्"], ["9.21", 6, "पुण्ये"], ["9.33", 3, "पुण्याः"], ["18.71", 13, "पुण्यकर्मणाम्"], ["18.76", 7, "पुण्यम्"]]}, {"w": "कल्मष", "c": 5, "v": [["4.30", 9, "यज्ञक्षपितकल्मषाः"], ["5.17", 6, "ज्ञाननिर्धूतकल्मषाः"], ["5.25", 3, "क्षीणकल्मषाः"], ["6.27", 9, "अकल्मषम्"], ["6.28", 5, "विगतकल्मषः"]]}, {"w": "किल्बिष", "c": 4, "v": [["3.13", 3, "सर्वकिल्बिषैः"], ["4.21", 9, "किल्बिषम्"], ["6.45", 4, "संशुद्धकिल्बिषः"], ["18.47", 10, "किल्बिषम्"]]}, {"w": "सुकृत", "c": 4, "v": [["2.50", 4, "सुकृतदुष्कृते"], ["5.15", 7, "सुकृतम्"], ["7.16", 4, "सुकृतिनः"], ["14.16", 1, "सुकृतस्य"]]}, {"w": "दुष्कृत", "c": 3, "v": [["2.50", 4, "सुकृतदुष्कृते"], ["4.8", 4, "दुष्कृताम्"], ["7.15", 2, "दुष्कृतिनः"]]}, {"w": "अघ", "c": 2, "v": [["3.13", 7, "अघम्"], ["3.16", 7, "अघायुः"]]}, {"w": "पाप्मन्", "c": 1, "v": [["3.41", 6, "पाप्मानम्"]]}]}, {"id": "yajna", "cat": "dharma", "head": {"dev": "यज्ञः · क्रतुः · अध्वरः", "en": "Yajña (Sacred Sacrifice)", "hi": "यज्ञ · क्रतु · अध्वर", "kn": "ಯಜ್ಞ · ಕ್ರತು · ಅಧ್ವರ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Brahmavarga 2.7.13", "dev": "ब्रह्मवर्गः २.७.१३", "hi": "ब्रह्मवर्ग २.७.१३", "kn": "ಬ್ರಹ್ಮವರ್ಗ ೨.೭.೧೩"}, "sloka": "यज्ञः सवोऽध्वरो यागः सप्ततन्तुर्मखः क्रतुः ।", "totalHits": 28, "syns": [{"w": "यज्ञ", "c": 27, "v": [["3.9", 0, "यज्ञार्थात्"], ["3.14", 8, "यज्ञः"], ["4.23", 3, "यज्ञाय"], ["4.25", 8, "यज्ञम्"], ["4.28", 1, "तपोयज्ञाः"], ["4.32", 2, "यज्ञाः"], ["4.33", 3, "ज्ञानयज्ञः"], ["9.15", 0, "ज्ञानयज्ञेन"], ["9.20", 4, "यज्ञैः"], ["16.1", 6, "यज्ञः"], ["17.11", 1, "यज्ञः"], ["17.13", 5, "यज्ञम्"], ["17.27", 0, "यज्ञे"], ["18.70", 7, "ज्ञानयज्ञेन"]]}, {"w": "क्रतु", "c": 1, "v": [["9.16", 1, "क्रतुः"]]}, {"w": "अध्वर", "c": 0, "v": []}, {"w": "मख", "c": 0, "v": []}, {"w": "याग", "c": 0, "v": []}]}, {"id": "raja", "cat": "war", "head": {"dev": "राजा · क्षत्रियः · महीपतिः", "en": "Rājā & Kṣatriya (King / Warrior)", "hi": "राजा · क्षत्रिय · महीपति", "kn": "ರಾಜ · ಕ್ಷತ್ರಿಯ · ಮಹೀಪತಿ"}, "linga": {"en": "M", "dev": "पुं.", "hi": "पुं.", "kn": "ಪುಂ."}, "ref": {"en": "Kṣatriyavarga 2.8.1", "dev": "क्षत्रियवर्गः २.८.१", "hi": "क्षत्रियवर्ग २.८.१", "kn": "ಕ್ಷತ್ರಿಯವರ್ಗ ೨.೮.೧"}, "sloka": "मूर्धाभिषिक्तो राजन्यो बाहुजः क्षत्रियो विराट् ।\nराजा राट्पार्थिवक्ष्माभृन्नृपभूपमहीक्षितः ॥", "totalHits": 18, "syns": [{"w": "राजन्", "c": 9, "v": [["1.2", 8, "राजा"], ["1.5", 2, "काशिराजः"], ["1.16", 1, "राजा"], ["4.2", 3, "राजर्षयः"], ["9.2", 0, "राजविद्या"], ["9.33", 5, "राजर्षयः"], ["11.9", 3, "राजन्"], ["18.76", 0, "राजन्"], ["18.77", 10, "राजन्"]]}, {"w": "क्षत्रिय", "c": 3, "v": [["2.31", 12, "क्षत्रियस्य"], ["2.32", 6, "क्षत्रियाः"], ["18.41", 0, "ब्राह्मणक्षत्रियविशाम्"]]}, {"w": "महीपति", "c": 2, "v": [["1.18", 4, "पृथिवीपते"], ["1.21", 5, "महीपते"]]}, {"w": "विराट्", "c": 2, "v": [["1.4", 6, "विराटः"], ["1.17", 7, "विराटः"]]}, {"w": "महीक्षित्", "c": 1, "v": [["1.25", 3, "महीक्षिताम्"]]}, {"w": "नराधिप", "c": 1, "v": [["10.27", 9, "नराधिपम्"]]}, {"w": "पार्थिव", "c": 0, "v": []}]}, {"id": "shatru_mitra", "cat": "war", "head": {"dev": "शत्रुः · रिपुः / मित्रम् · सुहृत्", "en": "Śatru (Enemy) & Mitra (Friend)", "hi": "शत्रु · रिपु / मित्र · सुहृद्", "kn": "ಶತ್ರು · ರಿಪು / ಮಿತ್ರ · ಸುಹೃತ್"}, "linga": {"en": "M / N", "dev": "पुं. / नपुं.", "hi": "पुं. / नपुं.", "kn": "ಪುಂ. / ನಪುಂ."}, "ref": {"en": "Kṣatriyavarga 2.8.10–12", "dev": "क्षत्रियवर्गः २.८.१०–१२", "hi": "क्षत्रियवर्ग २.८.१०–१२", "kn": "ಕ್ಷತ್ರಿಯವರ್ಗ ೨.೮.೧೦–೧೨"}, "sloka": "रिपौ वैरिसपत्नारिद्विषद्द्वेषणदुर्हृदः ।\nद्विड्विपक्षाहितामित्रदस्युशात्रवशत्रवः ॥\nवयस्यः स्निग्धः सवया अथ मित्रं सखा सुहृत् ।", "totalHits": 25, "syns": [{"w": "सखि", "c": 6, "v": [["1.26", 12, "सखीन्"], ["4.3", 12, "सखा"], ["11.41", 0, "सखा"], ["11.41", 11, "सखे"], ["11.44", 12, "सखा"], ["11.44", 14, "सख्युः"]]}, {"w": "शत्रु", "c": 6, "v": [["3.43", 8, "शत्रुम्"], ["6.6", 11, "शत्रुत्वे"], ["6.6", 15, "शत्रुवत्"], ["11.33", 6, "शत्रून्"], ["12.18", 1, "शत्रौ"], ["16.14", 3, "शत्रुः"]]}, {"w": "सुहृद्", "c": 4, "v": [["1.27", 1, "सुहृदः"], ["5.29", 3, "सुहृदम्"], ["6.9", 0, "सुहृन्मित्रार्युदासीनमध्यस्थद्वेष्यबन्धुषु"], ["9.18", 6, "सुहृत्"]]}, {"w": "मित्र", "c": 4, "v": [["1.38", 8, "मित्रद्रोहे"], ["6.9", 0, "सुहृन्मित्रार्युदासीनमध्यस्थद्वेष्यबन्धुषु"], ["12.18", 3, "मित्रे"], ["14.25", 3, "मित्रारिपक्षयोः"]]}, {"w": "सपत्न", "c": 2, "v": [["2.8", 11, "असपत्नम्"], ["11.34", 20, "सपत्नान्"]]}, {"w": "अरि", "c": 1, "v": [["2.4", 10, "अरिसूदन"]]}, {"w": "रिपु", "c": 1, "v": [["6.5", 13, "रिपुः"]]}, {"w": "द्विषत्", "c": 1, "v": [["16.19", 2, "द्विषतः"]]}]}, {"id": "sena_yuddha", "cat": "war", "head": {"dev": "सेना · युद्धम् · धनुः · गाण्डीवम्", "en": "Senā, Yuddha & Gāṇḍīva (War & Bow)", "hi": "सेना · युद्ध · धनुष · गाण्डीव", "kn": "ಸೇನೆ · ಯುದ್ಧ · ಧನುಸ್ಸು · ಗಾಂಡೀವ"}, "linga": {"en": "F / N / M", "dev": "स्त्री. / नपुं. / पुं.", "hi": "स्त्री. / नपुं. / पुं.", "kn": "ಸ್ತ್ರೀ. / ನಪುಂ. / ಪುಂ."}, "ref": {"en": "Kṣatriyavarga 2.8.78, 83–84, 103", "dev": "क्षत्रियवर्गः २.८.७८, ८३–८४, १०३", "hi": "क्षत्रियवर्ग २.८.७८, ८३–८४, १०३", "kn": "ಕ್ಷತ್ರಿಯವರ್ಗ ೨.೮.೭೮, ೮೩–೮೪, ೧೦೩"}, "sloka": "ध्वजिनी वाहिनी सेना पृतनानीकिनी चमूः ।\nवरूथिनी बलं सैन्यं चक्रं चानीकमस्त्रियाम् ॥\nधनुश्चापौ धन्वशरासनकोदण्डकार्मुकम् ।\nकपिध्वजस्य गाण्डीवगाण्डिवौ पुन्नपुंसकौ ॥", "totalHits": 35, "syns": [{"w": "युद्ध", "c": 8, "v": [["1.9", 8, "युद्धविशारदाः"], ["1.23", 9, "युद्धे"], ["1.33", 11, "युद्धे"], ["2.31", 9, "युद्धात्"], ["2.32", 9, "युद्धम्"], ["2.37", 11, "युद्धाय"], ["2.38", 6, "युद्धाय"], ["18.43", 4, "युद्धे"]]}, {"w": "बल", "c": 6, "v": [["1.10", 3, "बलम्"], ["1.10", 9, "बलम्"], ["3.36", 10, "बलात्"], ["7.11", 0, "बलम्"], ["16.18", 1, "बलम्"], ["18.53", 1, "बलम्"]]}, {"w": "सेना", "c": 5, "v": [["1.21", 6, "सेनयोः"], ["1.24", 5, "सेनयोः"], ["1.27", 4, "सेनयोः"], ["2.10", 6, "सेनयोः"], ["10.24", 7, "सेनानीनाम्"]]}, {"w": "रण", "c": 5, "v": [["1.46", 6, "रणे"], ["2.34", 10, "मरणात्"], ["2.35", 1, "रणात्"], ["3.13", 11, "आत्मकारणात्"], ["11.34", 19, "रणे"]]}, {"w": "धनुस्", "c": 2, "v": [["1.20", 7, "धनुः"], ["18.78", 5, "धनुर्धरः"]]}, {"w": "चाप", "c": 1, "v": [["1.47", 8, "चापम्"]]}, {"w": "गाण्डीव", "c": 1, "v": [["1.30", 0, "गाण्डीवम्"]]}, {"w": "इष्वास", "c": 1, "v": [["1.4", 2, "महेष्वासाः"]]}, {"w": "अनीक", "c": 1, "v": [["1.2", 2, "पाण्डवानीकम्"]]}, {"w": "चमू", "c": 1, "v": [["1.3", 5, "चमूम्"]]}, {"w": "सैन्य", "c": 1, "v": [["1.7", 9, "सैन्यस्य"]]}, {"w": "सङ्ग्राम", "c": 1, "v": [["2.33", 5, "सङ्ग्रामम्"]]}, {"w": "स्यन्दन", "c": 2, "v": [["1.14", 5, "स्यन्दने"], ["1.21", 9, "रथम्"]]}]}, {"id": "sukha", "cat": "emotions", "head": {"dev": "सुखम् · हर्षः · प्रीतिः", "en": "Sukha (Joy & Auspiciousness)", "hi": "सुख · हर्ष · प्रीति", "kn": "ಸುಖ · ಹರ್ಷ · ಪ್ರೀತಿ"}, "linga": {"en": "N / M / F", "dev": "नपुं. / पुं. / स्त्री.", "hi": "नपुं. / पुं. / स्त्री.", "kn": "ನಪುಂ. / ಪುಂ. / ಸ್ತ್ರೀ."}, "ref": {"en": "Kālavarga 1.4.26–27", "dev": "कालवर्गः १.४.२६–२७", "hi": "कालवर्ग १.४.२६–२७", "kn": "ಕಾಲವರ್ಗ ೧.೪.೨೬–೨೭"}, "sloka": "मुत्प्रीतिः प्रमदो हर्षः प्रमोदामोदसम्मदाः ।\nस्यादानन्दथुरानन्दः शर्मशातसुखानि च ॥\nश्वःश्रेयसं शिवं भद्रं कल्याणं मङ्गलं शुभम् ।", "totalHits": 43, "syns": [{"w": "सुख", "c": 29, "v": [["1.32", 7, "सुखानि"], ["2.14", 3, "शीतोष्णसुखदुःखदाः"], ["2.56", 2, "सुखेषु"], ["4.40", 13, "सुखम्"], ["5.21", 5, "सुखम्"], ["5.24", 1, "अन्तःसुखः"], ["6.21", 0, "सुखम्"], ["6.28", 9, "सुखम्"], ["10.4", 7, "सुखम्"], ["13.6", 2, "सुखम्"], ["14.27", 10, "सुखस्य"], ["16.23", 10, "सुखम्"], ["18.37", 8, "सुखम्"], ["18.39", 5, "सुखम्"]]}, {"w": "शुभ", "c": 4, "v": [["2.57", 6, "शुभाशुभम्"], ["9.28", 0, "शुभाशुभफलैः"], ["12.17", 9, "शुभाशुभपरित्यागी"], ["18.71", 10, "शुभान्"]]}, {"w": "हर्ष", "c": 3, "v": [["1.12", 2, "हर्षम्"], ["12.15", 9, "हर्षामर्षभयोद्वेगैः"], ["18.74", 10, "रोमहर्षणम्"]]}, {"w": "प्रीति", "c": 3, "v": [["1.36", 4, "प्रीतिः"], ["10.10", 3, "प्रीतिपूर्वकम्"], ["17.8", 0, "आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः"]]}, {"w": "क्षेम", "c": 2, "v": [["2.45", 7, "निर्योगक्षेमः"], ["9.22", 8, "योगक्षेमम्"]]}, {"w": "कल्याण", "c": 1, "v": [["6.40", 11, "कल्याणकृत्"]]}, {"w": "शर्मन्", "c": 1, "v": [["11.25", 13, "शर्म"]]}, {"w": "आनन्द", "c": 0, "v": []}]}, {"id": "kama_krodha", "cat": "emotions", "head": {"dev": "कामः · क्रोधः · दर्पः · भयम्", "en": "Kāma, Krodha, Pride & Fear", "hi": "काम · क्रोध · दर्प · भय", "kn": "ಕಾಮ · ಕ್ರೋಧ · ದರ್ಪ · ಭಯ"}, "linga": {"en": "M / F / N", "dev": "पुं. / स्त्री. / नपुं.", "hi": "पुं. / स्त्री. / नपुं.", "kn": "ಪುಂ. / ಸ್ತ್ರೀ. / ನಪುಂ."}, "ref": {"en": "Nāṭyavarga 1.7.22–23, 27, 29", "dev": "नाट्यवर्गः १.७.२२–२३, २७, २९", "hi": "नाट्यवर्ग १.७.२२–२३, २७, २९", "kn": "ನಾಟ್ಯವರ್ಗ ೧.೭.೨೨–೨೩, ೨೭, ೨೯"}, "sloka": "इच्छा काङ्क्षा स्पृहेहा तृड्वाञ्छा लिप्सा मनोरथः ।\nकामोऽभिलाषस्तर्षश्च ... कोपक्रोधामर्षरोषप्रतिघाः ॥\nगर्वोऽभिमानोऽहङ्कारो मानश्चित्तसमुन्नतिः ।\nदर्पोऽवलोकोऽवष्टम्भश्चित्तोद्रेकः स्मयो मदः ॥", "totalHits": 67, "syns": [{"w": "काम", "c": 17, "v": [["2.55", 2, "कामान्"], ["2.62", 8, "कामः"], ["2.62", 9, "कामात्"], ["2.71", 1, "कामान्"], ["3.37", 0, "कामः"], ["5.23", 7, "कामक्रोधोद्भवम्"], ["5.26", 0, "कामक्रोधवियुक्तानाम्"], ["7.11", 7, "कामः"], ["7.20", 0, "कामैः"], ["7.22", 10, "कामान्"], ["16.10", 0, "कामम्"], ["16.18", 3, "कामम्"], ["16.21", 6, "कामः"], ["18.53", 3, "कामम्"]]}, {"w": "क्रोध", "c": 11, "v": [["2.62", 10, "क्रोधः"], ["2.63", 0, "क्रोधात्"], ["3.37", 2, "क्रोधः"], ["5.23", 7, "कामक्रोधोद्भवम्"], ["5.26", 0, "कामक्रोधवियुक्तानाम्"], ["16.2", 2, "अक्रोधः"], ["16.4", 4, "क्रोधः"], ["16.12", 2, "कामक्रोधपरायणाः"], ["16.18", 4, "क्रोधम्"], ["16.21", 7, "क्रोधः"], ["18.53", 4, "क्रोधम्"]]}, {"w": "भय", "c": 8, "v": [["2.35", 0, "भयात्"], ["2.40", 13, "भयात्"], ["10.4", 11, "भयम्"], ["10.4", 13, "अभयम्"], ["11.45", 4, "भयेन"], ["16.1", 0, "अभयम्"], ["18.8", 5, "कायक्लेशभयात्"], ["18.35", 2, "भयम्"]]}, {"w": "दम्भ", "c": 7, "v": [["13.7", 1, "अदम्भित्वम्"], ["16.4", 0, "दम्भः"], ["16.10", 3, "दम्भमानमदान्विताः"], ["16.17", 6, "दम्भेन"], ["17.5", 6, "दम्भाहङ्कारसंयुक्ताः"], ["17.12", 3, "दम्भार्थम्"], ["17.18", 2, "दम्भेन"]]}, {"w": "दर्प", "c": 5, "v": [["9.27", 13, "मदर्पणम्"], ["10.28", 9, "कन्दर्पः"], ["16.4", 1, "दर्पः"], ["16.18", 2, "दर्पम्"], ["18.53", 2, "दर्पम्"]]}, {"w": "अहङ्कार", "c": 4, "v": [["16.18", 0, "अहङ्कारम्"], ["18.53", 0, "अहङ्कारम्"], ["18.58", 7, "अहङ्कारात्"], ["18.59", 1, "अहङ्कारम्"]]}, {"w": "स्पृहा", "c": 4, "v": [["2.71", 6, "निःस्पृहः"], ["4.14", 7, "स्पृहा"], ["6.18", 6, "निःस्पृहः"], ["14.12", 5, "स्पृहा"]]}, {"w": "मान", "c": 3, "v": [["6.7", 6, "मानापमानयोः"], ["12.18", 6, "मानापमानयोः"], ["14.25", 0, "मानापमानयोः"]]}, {"w": "अभिमान", "c": 1, "v": [["16.4", 2, "अभिमानः"]]}, {"w": "इच्छा", "c": 2, "v": [["7.27", 0, "इच्छाद्वेषसमुत्थेन"], ["13.6", 0, "इच्छा"]]}, {"w": "मद", "c": 3, "v": [["16.10", 3, "दम्भमानमदान्विताः"], ["16.17", 2, "धनमानमदान्विताः"], ["18.35", 5, "मदम्"]]}, {"w": "क्षान्ति", "c": 2, "v": [["13.7", 3, "क्षान्तिः"], ["18.42", 4, "क्षान्तिः"]]}]}, {"id": "kala_ratri", "cat": "emotions", "head": {"dev": "कालः · अहः · रात्रिः", "en": "Kāla (Time, Day & Night)", "hi": "काल · दिन · रात्रि", "kn": "ಕಾಲ · ಹಗಲು · ರಾತ್ರಿ"}, "linga": {"en": "M / N / F", "dev": "पुं. / नपुं. / स्त्री.", "hi": "पुं. / नपुं. / स्त्री.", "kn": "ಪುಂ. / ನಪುಂ. / ಸ್ತ್ರೀ."}, "ref": {"en": "Kālavarga 1.4.1–2, 4, 23", "dev": "कालवर्गः १.४.१–२, ४, २३", "hi": "कालवर्ग १.४.१–२, ४, २३", "kn": "ಕಾಲವರ್ಗ ೧.೪.೧–೨, ೪, ೨೩"}, "sloka": "कालो दिष्टोऽप्यनेहापि समयोऽप्यथ पक्षतिः ।\nघस्रो दिनाहनि वा तु क्लीबे दिवसवासरौ ॥\nशर्वरी । निशा निशीथिनी रात्रिस्त्रियामा क्षणदा क्षपा ॥", "totalHits": 33, "syns": [{"w": "काल", "c": 16, "v": [["2.72", 10, "अन्तकाले"], ["4.2", 6, "कालेन"], ["4.38", 10, "कालेन"], ["7.30", 6, "प्रयाणकाले"], ["8.5", 0, "अन्तकाले"], ["8.7", 2, "कालेषु"], ["8.10", 0, "प्रयाणकाले"], ["8.23", 1, "काले"], ["8.23", 11, "कालम्"], ["8.27", 10, "कालेषु"], ["10.33", 9, "कालः"], ["11.25", 6, "कालानलसन्निभानि"], ["11.32", 0, "कालः"], ["17.20", 7, "काले"]]}, {"w": "रात्रि", "c": 5, "v": [["8.17", 5, "रात्रिम्"], ["8.17", 8, "अहोरात्रविदः"], ["8.18", 5, "रात्र्यागमे"], ["8.19", 7, "रात्र्यागमे"], ["8.25", 1, "रात्रिः"]]}, {"w": "अहन्", "c": 3, "v": [["8.17", 1, "अहः"], ["8.17", 8, "अहोरात्रविदः"], ["8.24", 2, "अहः"]]}, {"w": "युग", "c": 3, "v": [["4.8", 7, "युगे"], ["4.8", 8, "युगे"], ["8.17", 6, "युगसहस्रान्ताम्"]]}, {"w": "निशा", "c": 2, "v": [["2.69", 1, "निशा"], ["2.69", 10, "निशा"]]}, {"w": "कल्प", "c": 2, "v": [["9.7", 5, "कल्पक्षये"], ["9.7", 8, "कल्पादौ"]]}, {"w": "मास", "c": 1, "v": [["10.35", 6, "मासानाम्"]]}, {"w": "ऋतु", "c": 1, "v": [["10.35", 9, "ऋतूनाम्"]]}, {"w": "क्षपा", "c": 0, "v": []}, {"w": "शर्वरी", "c": 0, "v": []}]}]};
+
+  const koshaState = {
+    cat: 'all',
+    query: '',
+    gitaOnly: false,
+    openKey: null, // "entryId:synWord" currently expanded to show verse hits
+  };
+
+  window.setKoshaCat = function (cat) {
+    koshaState.cat = cat;
+    renderKosha();
+  };
+
+  window.setKoshaQuery = function (q) {
+    koshaState.query = q || '';
+    renderKosha(true);
+  };
+
+  window.toggleKoshaGitaOnly = function () {
+    koshaState.gitaOnly = !koshaState.gitaOnly;
+    renderKosha();
+  };
+
+  window.toggleKoshaSyn = function (key) {
+    koshaState.openKey = (koshaState.openKey === key) ? null : key;
+    renderKosha();
+  };
+
+  function T(obj) {
+    if (!obj) return '';
+    const lang = state.lang;
+    if (lang === 'kn') return obj.kn || obj.en || '';
+    if (lang === 'dev') return obj.dev || obj.hi || obj.en || '';
+    if (lang === 'hi') return obj.hi || obj.dev || obj.en || '';
+    return obj.en || '';
+  }
+
+  function sktMain(dev) {
+    return state.lang === 'kn' ? devToKn(dev) : dev;
+  }
+
+  const CATEGORIES = [
+    { id: 'all',       en: 'All Groups',              dev: 'सर्वे वर्गाः',              hi: 'सभी वर्ग',               kn: 'ಎಲ್ಲಾ ವರ್ಗಗಳು' },
+    { id: 'divine',    en: 'Divine & Sacred Names',   dev: 'देवताः भगवन्नामानि च',    hi: 'देवता व भगवन्नाम',       kn: 'ದೇವತೆಗಳು ಮತ್ತು ಭಗವನ್ನಾಮಗಳು' },
+    { id: 'mind_body', en: 'Soul, Mind & Body',       dev: 'आत्मा · मनः · शरीरम्',     hi: 'आत्मा · मन · शरीर',      kn: 'ಆತ್ಮ · ಮನಸ್ಸು · ಶರೀರ' },
+    { id: 'nature',    en: 'Nature & Elements',       dev: 'प्रकृतिः · महाभूतानि',     hi: 'प्रकृति व पंचमहाभूत',     kn: 'ಪ್ರಕೃತಿ ಮತ್ತು ಪಂಚಮಹಾಭೂತಗಳು' },
+    { id: 'dharma',    en: 'Dharma, Jñāna & Mokṣa',   dev: 'धर्मः · ज्ञानम् · मोक्षः', hi: 'धर्म · ज्ञान · मोक्ष',    kn: 'ಧರ್ಮ · ಜ್ಞಾನ · ಮೋಕ್ಷ' },
+    { id: 'war',       en: 'War, Heroism & Weapons',  dev: 'युद्धम् · क्षत्रियः',       hi: 'युद्ध · वीरता · अस्त्र',  kn: 'ಯುದ್ಧ · ಕ್ಷತ್ರಿಯ · ಅಸ್ತ್ರ' },
+    { id: 'emotions',  en: 'Emotions, Virtues & Time', dev: 'भावाः · कालश्च',           hi: 'भाव · गुण · काल',         kn: 'ಭಾವಗಳು · ಗುಣ · ಕಾಲ' },
+  ];
+
+  function matchesQuery(entry, q) {
+    if (!q) return true;
+    const ql = q.trim().toLowerCase();
+    if (!ql) return true;
+    const hay = [
+      entry.head.en, entry.head.dev, entry.head.hi, entry.head.kn,
+      entry.ref.en, entry.ref.dev, entry.ref.kn,
+      entry.sloka, devToKn(entry.sloka),
+      ...entry.syns.map(s => s.w + ' ' + devToKn(s.w) + ' ' + devToIast(s.w)),
+    ].join(' ').toLowerCase();
+    return hay.includes(ql);
+  }
+
+  window.renderKosha = function (preserveFocus) {
+    const root = document.getElementById('view-kosha');
+    if (!root) return;
+
+    const isKn = state.lang === 'kn';
+    const filtered = KOSHA_DATA.entries.filter(e =>
+      (koshaState.cat === 'all' || e.cat === koshaState.cat) && matchesQuery(e, koshaState.query)
+    );
+
+    const cardsHtml = filtered.length ? filtered.map(e => {
+      const synsToShow = koshaState.gitaOnly ? e.syns.filter(s => s.c > 0) : e.syns;
+      const openSyn = e.syns.find(s => koshaState.openKey === `${e.id}:${s.w}`);
+
+      return `
+        <article class="ak-card">
+          <div class="ak-card-hd">
+            <div>
+              <h3 class="ak-head">${escapeHtml(T(e.head))}</h3>
+              <div class="ak-meta">
+                <span class="ak-linga">${escapeHtml(T(e.linga))}</span>
+                <span class="ak-varga">${escapeHtml(T(e.ref))}</span>
+              </div>
+            </div>
+            <span class="ak-hit-badge">${escapeHtml(T({
+              en: `${e.totalHits} Gītā uses`,
+              dev: `गीतायां ${fmtNum(e.totalHits)} प्रयोगाः`,
+              hi: `गीता में ${fmtNum(e.totalHits)} प्रयोग`,
+              kn: `ಗೀತೆಯಲ್ಲಿ ${fmtNum(e.totalHits)} ಬಳಕೆಗಳು`,
+            }))}</span>
+          </div>
+
+          <blockquote class="ak-sloka${isKn ? ' kn' : ''}">${escapeHtml(sktMain(e.sloka)).replace(/\n/g, '<br>')}</blockquote>
+
+          <div class="ak-syn-row">
+            ${synsToShow.map(s => {
+              const key = `${e.id}:${s.w}`;
+              const isOpen = koshaState.openKey === key;
+              if (s.c > 0) {
+                return `
+                  <button type="button" class="ak-syn-chip attested${isOpen ? ' open' : ''}" onclick="toggleKoshaSyn('${key}')">
+                    <span>${escapeHtml(sktMain(s.w))}</span>
+                    <span class="ak-syn-cnt">${escapeHtml(fmtNum(s.c))}</span>
+                  </button>`;
+              }
+              return `<span class="ak-syn-chip muted">${escapeHtml(sktMain(s.w))}</span>`;
+            }).join('')}
+          </div>
+
+          ${openSyn && openSyn.v && openSyn.v.length ? `
+            <div class="ak-verse-drawer">
+              <div class="ak-drawer-hd">
+                <strong>${escapeHtml(sktMain(openSyn.w))}</strong> — ${escapeHtml(T({
+                  en: `Showing ${openSyn.v.length} of ${openSyn.c} occurrences across the Gītā (tap any verse to inspect grammar):`,
+                  dev: `गीतायां ${fmtNum(openSyn.c)} प्रयोगेषु ${fmtNum(openSyn.v.length)} प्रमुखाः उल्लेखाः (व्याकरणाय श्लोकं नुदतु) —`,
+                  hi: `गीता के ${fmtNum(openSyn.c)} प्रयोगों में से ${fmtNum(openSyn.v.length)} प्रमुख उल्लेख (व्याकरण देखने के लिए चुनें) —`,
+                  kn: `ಗೀತೆಯ ${fmtNum(openSyn.c)} ಬಳಕೆಗಳಲ್ಲಿ ${fmtNum(openSyn.v.length)} ಪ್ರಮುಖ ಉಲ್ಲೇಖಗಳು (ವ್ಯಾಕರಣ ನೋಡಲು ಒತ್ತಿ):`,
+                }))}
+              </div>
+              <div class="ak-verse-pills">
+                ${openSyn.v.map(hit => `
+                  <button type="button" class="ak-vpill" onclick="openLearnVerse('${hit[0]}', ${hit[1]})">
+                    <strong>${escapeHtml(sktMain(hit[2]))}</strong>
+                    <span>${escapeHtml(fmtVerseRef(hit[0]))}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </article>`;
+    }).join('') : `
+      <div class="lr-card" style="text-align:center;color:var(--ink-fade)">
+        ${escapeHtml(T({
+          en: 'No Amarakośa entries match your search.',
+          dev: 'अस्य अन्वेषणस्य कृते कोऽपि अमरकोशवर्गः न लब्धः ।',
+          hi: 'आपकी खोज के अनुसार कोई अमरकोश प्रविष्टि नहीं मिली ।',
+          kn: 'ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಅಮರಕೋಶ ಪ್ರವೇಶ ಸಿಗಲಿಲ್ಲ.',
+        }))}
+      </div>`;
+
+    const selStart = preserveFocus && document.activeElement && document.activeElement.id === 'ak-search-inp'
+      ? document.activeElement.selectionStart : null;
+
+    root.innerHTML = `
+      <div class="lr-hero">
+        <div>
+          <div class="lr-hero-title">${escapeHtml(T({
+            en: 'Amarakośa (Nāmaliṅgānuśāsana) in the Bhagavad Gītā',
+            dev: 'अमरकोशः (नामलिङ्गानुशासनम्) — भगवद्गीतायां पर्यायपदप्रयोगः',
+            hi: 'अमरकोश (नामलिङ्गानुशासन) — भगवद्गीता में पर्यायवाची प्रयोग',
+            kn: 'ಅಮರಕೋಶ (ನಾಮಲಿಂಗಾನುಶಾಸನ) — ಭಗವದ್ಗೀತೆಯಲ್ಲಿ ಪರ್ಯಾಯಪದಗಳ ಬಳಕೆ',
+          }))}</div>
+          <div class="lr-hero-sub">${escapeHtml(T({
+            en: 'Master Sanskrit vocabulary fast: memorize 1 classical Amarakośa verse and unlock dozens of Gītā ślokas at once. Highlighted chips show exact Gītā counts — tap any chip to jump directly to its verses!',
+            dev: 'अमरसिंहविरचितस्य अमरकोशस्य एकैकस्मात् श्लोकात् अनेकगीताश्लोकानां पदानि झटिति अवगच्छतु । चिह्नितेषु पर्यायपदेषु नुत्वा साक्षात् गीताश्लोकव्याकरणं पश्यतु !',
+            hi: 'अमरसिंह रचित अमरकोश का एक श्लोक याद करके गीता के दर्जनों श्लोकों के शब्द एक साथ समझें । रंगीन पर्यायपदों पर क्लिक करके सीधे गीता श्लोकों का व्याकरण देखें !',
+            kn: 'ಅಮರಸಿಂಹ ವಿರಚಿತ ಅಮರಕೋಶದ ಒಂದೊಂದು ಶ್ಲೋಕವನ್ನು ಅರಿತರೆ ಗೀತೆಯ ಹತ್ತಾರು ಶ್ಲೋಕಗಳ ಪದಗಳು ಒಮ್ಮೆಲೇ ಅರ್ಥವಾಗುತ್ತವೆ. ಬಣ್ಣದ ಪರ್ಯಾಯಪದಗಳನ್ನು ಒತ್ತಿ ನೇರವಾಗಿ ಆ ಶ್ಲೋಕಗಳ ವ್ಯಾಕರಣವನ್ನು ನೋಡಿ!',
+          }))}</div>
+        </div>
+        <div class="lr-hero-acts">
+          <button type="button" class="lr-pill-btn" onclick="setView('learn')">
+            ${escapeHtml(T({ en: '← Back to Visual Guide', dev: '← शिक्षणमार्गदर्शिका', hi: '← दृश्य शिक्षण मार्गदर्शिका', kn: '← ದೃಶ್ಯ ಕಲಿಕಾ ಮಾರ್ಗದರ್ಶಿ' }))}
+          </button>
+          <button type="button" class="lr-pill-btn${koshaState.gitaOnly ? ' active' : ''}" onclick="toggleKoshaGitaOnly()">
+            ${escapeHtml(koshaState.gitaOnly
+              ? T({ en: 'Showing Gītā Words Only', dev: 'केवलं गीतापदानि', hi: 'केवल गीता के शब्द', kn: 'ಗೀತೆಯ ಪದಗಳು ಮಾತ್ರ' })
+              : T({ en: 'Show Gītā Words Only', dev: 'केवलं गीतापदानि दर्शयतु', hi: 'केवल गीता के शब्द दिखाएँ', kn: 'ಗೀತೆಯ ಪದಗಳು ಮಾತ್ರ ತೋರಿಸಿ' }))}
+          </button>
+        </div>
+      </div>
+
+      <div class="ak-stats-bar">
+        <div class="ak-stat-pill">
+          <strong>${escapeHtml(fmtNum(KOSHA_DATA.stats.entries))}</strong>
+          <span>${escapeHtml(T({ en: 'Amarakośa Verses', dev: 'अमरकोशवर्गाः', hi: 'अमरकोश वर्ग', kn: 'ಅಮರಕೋಶ ವರ್ಗಗಳು' }))}</span>
+        </div>
+        <div class="ak-stat-pill">
+          <strong>${escapeHtml(fmtNum(KOSHA_DATA.stats.attestedSyns))}</strong>
+          <span>${escapeHtml(T({ en: 'Synonyms Used in Gītā', dev: 'गीतायां प्रयुक्ताः पर्यायाः', hi: 'गीता में प्रयुक्त पर्याय', kn: 'ಗೀತೆಯಲ್ಲಿ ಬಳಕೆಯಾದ ಪರ್ಯಾಯಗಳು' }))}</span>
+        </div>
+        <div class="ak-stat-pill">
+          <strong>${escapeHtml(fmtNum(KOSHA_DATA.stats.totalHits))}</strong>
+          <span>${escapeHtml(T({ en: 'Total Verse Occurrences', dev: 'आहत्य श्लोकप्रयोगाः', hi: 'कुल श्लोक प्रयोग', kn: 'ಒಟ್ಟು ಶ್ಲೋಕ ಬಳಕೆಗಳು' }))}</span>
+        </div>
+        <div class="ak-legend">
+          <span class="ak-syn-chip attested" style="cursor:default">${escapeHtml(T({ en: 'Used in Gītā (tap!)', dev: 'गीतायां प्रयुक्तम् (नुदतु)', hi: 'गीता में प्रयुक्त (चुनें)', kn: 'ಗೀತೆಯಲ್ಲಿ ಇದೆ (ಒತ್ತಿ)' }))}</span>
+          <span class="ak-syn-chip muted">${escapeHtml(T({ en: 'Other Amarakośa synonym', dev: 'अन्यः अमरकोशपर्यायः', hi: 'अन्य अमरकोश पर्याय', kn: 'ಇತರ ಅಮರಕೋಶ ಪರ್ಯಾಯ' }))}</span>
+        </div>
+      </div>
+
+      <div class="ak-controls">
+        <input id="ak-search-inp" class="ak-search" type="search"
+          value="${escapeHtml(koshaState.query)}"
+          oninput="setKoshaQuery(this.value)"
+          placeholder="${escapeHtml(T({
+            en: 'Search any synonym or topic (e.g. कृष्ण, मनस्, अग्नि, बुद्धि, war, water)…',
+            dev: 'पर्यायपदं विषयं वा अन्विष्यतु (यथा — कृष्ण, मनस्, अग्नि, बुद्धि)…',
+            hi: 'कोई भी पर्याय या विषय खोजें (जैसे — कृष्ण, मनस्, अग्नि, बुद्धि)…',
+            kn: 'ಯಾವುದೇ ಪರ್ಯಾಯಪದ ಅಥವಾ ವಿಷಯ ಹುಡುಕಿ (ಉದಾ: ಕೃಷ್ಣ, ಮನಸ್, ಅಗ್ನಿ, ಬುದ್ಧಿ)…',
+          }))}" />
+        <div class="ak-cat-bar">
+          ${CATEGORIES.map(c => `
+            <button type="button" class="lr-step-pill${koshaState.cat === c.id ? ' active' : ''}" onclick="setKoshaCat('${c.id}')">
+              <span>${escapeHtml(T(c))}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="ak-grid">
+        ${cardsHtml}
+      </div>
+    `;
+
+    if (selStart !== null) {
+      const inp = document.getElementById('ak-search-inp');
+      if (inp) {
+        inp.focus();
+        try { inp.setSelectionRange(selStart, selStart); } catch (e) {}
+      }
+    }
   };
 })();
 
@@ -11892,6 +12931,7 @@ const UI_STRINGS = {
   navFocus:          { en:'Focus',            dev:'विवरणम्',        kn:'ವಿವರಣೆ', hi:'विवरण' },
   navChapters:       { en:'Chapters',         dev:'अध्यायाः',       kn:'ಅಧ್ಯಾಯಗಳು', hi:'अध्याय' },
   navLearn:          { en:'Learn',            dev:'शिक्षणम्',       kn:'ಕಲಿಕೆ', hi:'सीखें' },
+  navKosha:          { en:'Kośa',             dev:'अमरकोशः',        kn:'ಅಮರಕೋಶ', hi:'अमरकोश' },
   navGrammar:        { en:'Grammar',          dev:'व्याकरणम्',      kn:'ವ್ಯಾಕರಣ', hi:'व्याकरण' },
   navMap:            { en:'Map',              dev:'मानचित्रम्',     kn:'ನಕ್ಷೆ', hi:'नक्शा' },
   navChat:           { en:'Chat',             dev:'संवादः',         kn:'ಸಂವಾದ', hi:'संवाद' },
@@ -11937,6 +12977,7 @@ function setLang(lang){
             : b.dataset.view==='focus'    ? 'navFocus'
             : b.dataset.view==='chapters' ? 'navChapters'
             : b.dataset.view==='learn'    ? 'navLearn'
+            : b.dataset.view==='kosha'    ? 'navKosha'
             : b.dataset.view==='grammar'  ? 'navGrammar'
             : b.dataset.view==='map'      ? 'navMap'
             : b.dataset.view==='chat'     ? 'navChat'
@@ -11958,12 +12999,12 @@ function setView(v, id){
       state.grammarVerse = id;
       state.grammarCh = parseInt(String(id).split('.')[0], 10) || 1;
       state.grammarSelectedWord = -1;
-    } else if (v !== 'learn') {
+    } else if (v !== 'learn' && v !== 'kosha') {
       state.focusId = id;
     }
   }
   // Keep canvas selection in sync
-  if (id && v !== 'grammar' && v !== 'learn' && typeof mapSelectedId !== 'undefined') mapSelectedId = id;
+  if (id && v !== 'grammar' && v !== 'learn' && v !== 'kosha' && typeof mapSelectedId !== 'undefined') mapSelectedId = id;
   document.querySelectorAll('#view-tabs button').forEach(b=>{
     b.classList.toggle('on', b.dataset.view===v);
   });
@@ -11971,11 +13012,12 @@ function setView(v, id){
   document.getElementById('view-focus').hidden    = v!=='focus';
   document.getElementById('view-chapters').hidden = v!=='chapters';
   document.getElementById('view-learn').hidden    = v!=='learn';
+  document.getElementById('view-kosha').hidden    = v!=='kosha';
   document.getElementById('view-grammar').hidden  = v!=='grammar';
   document.getElementById('view-map').hidden      = v!=='map';
   document.getElementById('view-chat').hidden     = v!=='chat';
   document.getElementById('view-bridge').hidden   = v!=='bridge';
-  document.getElementById('search-bar').hidden    = v==='map' || v==='chat' || v==='bridge' || v==='grammar' || v==='learn';
+  document.getElementById('search-bar').hidden    = v==='map' || v==='chat' || v==='bridge' || v==='grammar' || v==='learn' || v==='kosha';
   window.scrollTo({top:0, behavior:'instant'});
   render();
 }
@@ -14515,6 +15557,7 @@ function render(){
   else if (state.view==='focus') renderFocus();
   else if (state.view==='chapters') renderChapters();
   else if (state.view==='learn' && typeof renderLearn === 'function') renderLearn();
+  else if (state.view==='kosha' && typeof renderKosha === 'function') renderKosha();
   else if (state.view==='grammar') renderGrammar();
   else if (state.view==='map') renderMap();
   else if (state.view==='chat') renderChat();
@@ -14524,7 +15567,7 @@ function render(){
     ? window.GITA_GRAMMAR_META.total_analyzed
     : ((typeof window !== 'undefined' && window.GITA_GRAMMAR) ? Object.keys(window.GITA_GRAMMAR).length : 0);
   if (f) {
-    const ver = state.lang === 'kn' ? 'ಆವೃತ್ತಿ ೪' : 'v4';
+    const ver = state.lang === 'kn' ? 'ಆವೃತ್ತಿ ೪' : (state.lang === 'dev' || state.lang === 'hi') ? 'संस्करण ४' : 'v4';
     f.textContent = `${ver} · ${fmtNum(NODES.length)} ${UI('concepts')} · ${fmtNum(EDGES.length)} ${UI('relations')} · ${fmtNum(Object.keys(FULL_GITA).length)} ${UI('shlokas')} · ${fmtNum(grCnt)} ${UI('navGrammar').toLowerCase()} · ${fmtNum(TIERS.length)} ${UI('tiers')}`;
   }
 }
@@ -16133,7 +17176,7 @@ window.scrollTo(0, 0);
     if (reqLang && ['en', 'dev', 'hi', 'kn'].includes(reqLang)) {
       setLang(reqLang);
     }
-    if (reqView && ['browse', 'focus', 'chapters', 'learn', 'grammar', 'map', 'chat', 'bridge'].includes(reqView)) {
+    if (reqView && ['browse', 'focus', 'chapters', 'learn', 'kosha', 'grammar', 'map', 'chat', 'bridge'].includes(reqView)) {
       setView(reqView, reqVerse || undefined);
       return;
     }

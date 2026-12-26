@@ -74,6 +74,8 @@ learn_inline = strip_cjs_export(read('learn_grammar.js')) if os.path.exists(os.p
 bundle = replace_tag(bundle, '<script src="learn_grammar.js"></script>', learn_inline)
 charts_inline = strip_cjs_export(read('word_charts.js')) if os.path.exists(os.path.join(ROOT, 'word_charts.js')) else ''
 bundle = replace_tag(bundle, '<script src="word_charts.js"></script>', charts_inline)
+kosha_inline = strip_cjs_export(read('amarakosha.js')) if os.path.exists(os.path.join(ROOT, 'amarakosha.js')) else ''
+bundle = replace_tag(bundle, '<script src="amarakosha.js"></script>', kosha_inline)
 
 # Ensure UTF-8 meta is in head (it already is, but assert).
 assert '<meta charset="utf-8"' in bundle, "missing utf-8 charset meta"

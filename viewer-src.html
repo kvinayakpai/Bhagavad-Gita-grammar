@@ -1586,6 +1586,332 @@ body.lang-kn .sl-meaning {
 .lr-track-txt { flex: 1 1 240px; font-size: 13px; color: var(--ink-soft); }
 .lr-foot-nav { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
 .lr-next-primary { background: var(--rust) !important; color: #fff !important; border-color: var(--rust) !important; }
+.lr-hero-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Upasarga Explorer & Pūrvarūpa Spotlight */
+.lr-proverb {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--rust);
+  margin: 4px 0 6px 0;
+}
+.lr-up-root-card, .lr-up-ex-card, .lr-stack-card {
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lr-up-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 13.5px; }
+.lr-up-chip {
+  background: var(--gr-avyaya-bg);
+  color: var(--gr-avyaya);
+  border: 1px solid #b7dcc6;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.lr-up-rt {
+  background: var(--gr-tinganta-bg);
+  color: var(--gr-tinganta);
+  border: 1px solid #e6c2b5;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.lr-up-mean { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+.lr-stack-res { font-size: 15px; color: var(--ink); margin-top: 2px; }
+.lr-up-pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.lr-up-pill {
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 5px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 13px;
+  transition: all .15s;
+}
+.lr-up-pill:hover { border-color: var(--rust); }
+.lr-up-pill span {
+  font-size: 11px;
+  color: var(--ink-fade);
+  background: var(--paper-2);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+.lr-up-pill.active {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+.lr-up-pill.active span { background: rgba(255,255,255,0.22); color: #fff; }
+.lr-up-detail-box {
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px;
+}
+.lr-up-detail-hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.lr-up-big-badge {
+  display: inline-block;
+  background: var(--rust);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 3px 12px;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+.lr-up-sense { font-size: 14.5px; color: var(--ink); }
+.lr-up-stat-pill {
+  font-size: 12px;
+  color: var(--gr-subanta);
+  background: var(--gr-subanta-bg);
+  border: 1px solid #c2d4ed;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-weight: 600;
+}
+.lr-ch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.lr-ch-strip-lbl { font-size: 12px; color: var(--ink-fade); margin-right: 4px; }
+.lr-ch-dot {
+  min-width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper-2);
+  color: var(--ink-fade);
+  border: 1px solid var(--rule);
+  opacity: 0.55;
+}
+.lr-ch-dot.on {
+  background: var(--gr-avyaya-bg);
+  color: var(--gr-avyaya);
+  border-color: #9bcfae;
+  font-weight: 700;
+  opacity: 1;
+}
+.lr-up-ex-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.lr-up-ex-top strong { font-size: 15px; color: var(--ink); }
+
+.lr-purva-box {
+  background: linear-gradient(180deg, #fffaf1 0%, #fffdf8 100%);
+  border: 1.5px solid #dec79e;
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 18px;
+}
+.lr-purva-hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.lr-utva-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.lr-utva-chain strong { color: var(--rust); font-size: 15.5px; }
+.lr-utva-chain small { color: var(--ink-fade); font-size: 11.5px; }
+
+/* ============ AMARAKOŚA DEDICATED PAGE ============ */
+.ak-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.ak-stat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.ak-stat-pill strong { color: var(--rust); font-size: 15px; }
+.ak-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; align-items: center; }
+.ak-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.ak-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--ink);
+}
+.ak-search:focus { outline: none; border-color: var(--rust); }
+.ak-cat-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.ak-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 820px) {
+  .ak-grid { grid-template-columns: 1fr; }
+  .ak-legend { margin-left: 0; }
+}
+.ak-card {
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ak-card-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ak-head { margin: 0; font-size: 16px; color: var(--ink); }
+.ak-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 3px; }
+.ak-linga {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gr-subanta);
+  background: var(--gr-subanta-bg);
+  border: 1px solid #c2d4ed;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.ak-varga { font-size: 11.5px; color: var(--ink-fade); }
+.ak-hit-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--rust);
+  background: var(--gr-tinganta-bg);
+  border: 1px solid #e6c2b5;
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.ak-sloka {
+  margin: 0;
+  padding: 9px 12px;
+  background: var(--paper);
+  border-left: 3px solid var(--rust);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.ak-sloka.kn { font-family: 'Noto Sans Kannada', var(--serif); }
+.ak-syn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ak-syn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-family: inherit;
+}
+.ak-syn-chip.attested {
+  background: #fdf4e3;
+  border: 1px solid #d7b272;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+}
+.ak-syn-chip.attested:hover { background: #f7e6c4; border-color: var(--rust); }
+.ak-syn-chip.attested.open {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+.ak-syn-chip.attested.open .ak-syn-cnt { background: rgba(255,255,255,0.25); color: #fff; }
+.ak-syn-cnt {
+  font-size: 11px;
+  background: #eedab2;
+  color: #6b4510;
+  border-radius: 999px;
+  padding: 0 6px;
+  font-weight: 700;
+}
+.ak-syn-chip.muted {
+  background: var(--paper);
+  border: 1px dashed var(--rule);
+  color: var(--ink-fade);
+}
+.ak-verse-drawer {
+  background: var(--paper);
+  border: 1px solid #d7b272;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.ak-drawer-hd { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 8px; }
+.ak-verse-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.ak-vpill {
+  background: #fffdf8;
+  border: 1px solid #c2d4ed;
+  border-radius: 8px;
+  padding: 4px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--ink);
+  transition: all .15s;
+}
+.ak-vpill:hover { background: var(--gr-subanta-bg); border-color: var(--gr-subanta); }
+.ak-vpill span { font-size: 11px; color: var(--gr-subanta); font-weight: 600; }
 
 /* Responsive mobile visual diagrams (replaces tiny shrunken SVG text on phones) */
 .lr-mobile-diagram { display: none; }
@@ -1909,6 +2235,7 @@ body.lang-kn .sl-meaning {
   <button data-view="focus">Focus</button>
   <button data-view="chapters">Chapters</button>
   <button data-view="learn">Learn</button>
+  <button data-view="kosha">Kośa</button>
   <button data-view="grammar">Grammar</button>
   <button data-view="map">Map</button>
   <button data-view="chat">Chat</button>
@@ -1924,6 +2251,7 @@ body.lang-kn .sl-meaning {
   <div id="view-focus" hidden></div>
   <div id="view-chapters" hidden></div>
   <div id="view-learn" hidden></div>
+  <div id="view-kosha" hidden></div>
   <div id="view-grammar" hidden></div>
   <div id="view-map" hidden></div>
   <div id="view-chat" hidden></div>
@@ -1946,6 +2274,7 @@ body.lang-kn .sl-meaning {
 <script src="grammar/manifest.js"></script>
 <script src="learn_grammar.js"></script>
 <script src="word_charts.js"></script>
+<script src="amarakosha.js"></script>
 <script>
 const FULL_GITA = {
   '1.1': `धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |
@@ -3444,6 +3773,7 @@ const UI_STRINGS = {
   navFocus:          { en:'Focus',            dev:'विवरणम्',        kn:'ವಿವರಣೆ', hi:'विवरण' },
   navChapters:       { en:'Chapters',         dev:'अध्यायाः',       kn:'ಅಧ್ಯಾಯಗಳು', hi:'अध्याय' },
   navLearn:          { en:'Learn',            dev:'शिक्षणम्',       kn:'ಕಲಿಕೆ', hi:'सीखें' },
+  navKosha:          { en:'Kośa',             dev:'अमरकोशः',        kn:'ಅಮರಕೋಶ', hi:'अमरकोश' },
   navGrammar:        { en:'Grammar',          dev:'व्याकरणम्',      kn:'ವ್ಯಾಕರಣ', hi:'व्याकरण' },
   navMap:            { en:'Map',              dev:'मानचित्रम्',     kn:'ನಕ್ಷೆ', hi:'नक्शा' },
   navChat:           { en:'Chat',             dev:'संवादः',         kn:'ಸಂವಾದ', hi:'संवाद' },
@@ -3489,6 +3819,7 @@ function setLang(lang){
             : b.dataset.view==='focus'    ? 'navFocus'
             : b.dataset.view==='chapters' ? 'navChapters'
             : b.dataset.view==='learn'    ? 'navLearn'
+            : b.dataset.view==='kosha'    ? 'navKosha'
             : b.dataset.view==='grammar'  ? 'navGrammar'
             : b.dataset.view==='map'      ? 'navMap'
             : b.dataset.view==='chat'     ? 'navChat'
@@ -3510,12 +3841,12 @@ function setView(v, id){
       state.grammarVerse = id;
       state.grammarCh = parseInt(String(id).split('.')[0], 10) || 1;
       state.grammarSelectedWord = -1;
-    } else if (v !== 'learn') {
+    } else if (v !== 'learn' && v !== 'kosha') {
       state.focusId = id;
     }
   }
   // Keep canvas selection in sync
-  if (id && v !== 'grammar' && v !== 'learn' && typeof mapSelectedId !== 'undefined') mapSelectedId = id;
+  if (id && v !== 'grammar' && v !== 'learn' && v !== 'kosha' && typeof mapSelectedId !== 'undefined') mapSelectedId = id;
   document.querySelectorAll('#view-tabs button').forEach(b=>{
     b.classList.toggle('on', b.dataset.view===v);
   });
@@ -3523,11 +3854,12 @@ function setView(v, id){
   document.getElementById('view-focus').hidden    = v!=='focus';
   document.getElementById('view-chapters').hidden = v!=='chapters';
   document.getElementById('view-learn').hidden    = v!=='learn';
+  document.getElementById('view-kosha').hidden    = v!=='kosha';
   document.getElementById('view-grammar').hidden  = v!=='grammar';
   document.getElementById('view-map').hidden      = v!=='map';
   document.getElementById('view-chat').hidden     = v!=='chat';
   document.getElementById('view-bridge').hidden   = v!=='bridge';
-  document.getElementById('search-bar').hidden    = v==='map' || v==='chat' || v==='bridge' || v==='grammar' || v==='learn';
+  document.getElementById('search-bar').hidden    = v==='map' || v==='chat' || v==='bridge' || v==='grammar' || v==='learn' || v==='kosha';
   window.scrollTo({top:0, behavior:'instant'});
   render();
 }
@@ -6067,6 +6399,7 @@ function render(){
   else if (state.view==='focus') renderFocus();
   else if (state.view==='chapters') renderChapters();
   else if (state.view==='learn' && typeof renderLearn === 'function') renderLearn();
+  else if (state.view==='kosha' && typeof renderKosha === 'function') renderKosha();
   else if (state.view==='grammar') renderGrammar();
   else if (state.view==='map') renderMap();
   else if (state.view==='chat') renderChat();
@@ -6076,7 +6409,7 @@ function render(){
     ? window.GITA_GRAMMAR_META.total_analyzed
     : ((typeof window !== 'undefined' && window.GITA_GRAMMAR) ? Object.keys(window.GITA_GRAMMAR).length : 0);
   if (f) {
-    const ver = state.lang === 'kn' ? 'ಆವೃತ್ತಿ ೪' : 'v4';
+    const ver = state.lang === 'kn' ? 'ಆವೃತ್ತಿ ೪' : (state.lang === 'dev' || state.lang === 'hi') ? 'संस्करण ४' : 'v4';
     f.textContent = `${ver} · ${fmtNum(NODES.length)} ${UI('concepts')} · ${fmtNum(EDGES.length)} ${UI('relations')} · ${fmtNum(Object.keys(FULL_GITA).length)} ${UI('shlokas')} · ${fmtNum(grCnt)} ${UI('navGrammar').toLowerCase()} · ${fmtNum(TIERS.length)} ${UI('tiers')}`;
   }
 }
@@ -7685,7 +8018,7 @@ window.scrollTo(0, 0);
     if (reqLang && ['en', 'dev', 'hi', 'kn'].includes(reqLang)) {
       setLang(reqLang);
     }
-    if (reqView && ['browse', 'focus', 'chapters', 'learn', 'grammar', 'map', 'chat', 'bridge'].includes(reqView)) {
+    if (reqView && ['browse', 'focus', 'chapters', 'learn', 'kosha', 'grammar', 'map', 'chat', 'bridge'].includes(reqView)) {
       setView(reqView, reqVerse || undefined);
       return;
     }
