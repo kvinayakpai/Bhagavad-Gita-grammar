@@ -22,8 +22,20 @@
   window.setLearnStep = function (step) {
     learnState.step = step;
     renderLearn();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof safeScrollTop === 'function') safeScrollTop(true);
+    else { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { try { window.scrollTo(0, 0); } catch (__) {} } }
   };
+
+  window.openLearnAtStep = function (step) {
+    learnState.step = (step >= 0 && step <= 8) ? step : 1;
+    if (typeof setView === 'function') setView('learn');
+    else renderLearn();
+  };
+
+  function lrTermHeading(termId, obj) {
+    const lbl = T(obj);
+    return (typeof window.termInlineBtn === 'function') ? window.termInlineBtn(termId, lbl) : escapeHtml(lbl);
+  }
 
   window.setLearnPipelineStage = function (stage) {
     learnState.pipelineStage = stage;
@@ -872,12 +884,12 @@
           hi: 'चरण ५ / ८ · २२ उपसर्ग (गीता के अध्यायों में प्रयोग)',
           kn: 'ಹಂತ ೫ / ೮ · ೨೨ ಉಪಸರ್ಗಗಳು (ಗೀತೆಯ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಬಳಕೆ)',
         }))}</div>
-        <h2 class="lr-h2">${escapeHtml(T({
+        <h2 class="lr-h2">${lrTermHeading('upasarga', {
           en: 'How the 22 Upasargas Transform Meaning Across All 18 Chapters',
           dev: 'द्वाविंशति-उपसर्गाः अष्टादशसु अध्यायेषु कथं धात्वर्थं परिवर्तयन्ति',
           hi: '२२ उपसर्ग सभी १८ अध्यायों में धातु का अर्थ कैसे बदलते हैं',
           kn: '೨೨ ಉಪಸರ್ಗಗಳು ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಧಾತುವಿನ ಅರ್ಥವನ್ನು ಹೇಗೆ ಬದಲಿಸುತ್ತವೆ',
-        }))}</h2>
+        })}</h2>
         <p class="lr-lead">${escapeHtml(T({
           en: 'Pāṇini lists exactly 22 Upasargas (प्रादयः). Placed before a verb root (√Dhātu), a single prefix can steer, intensify, or completely flip the root\'s meaning — and the Gītā even stacks 2 or 3 prefixes together!',
           dev: 'पाणिनिना द्वाविंशतिः (२२) उपसर्गाः (प्रादयः) परिगणिताः । धातोः पूर्वं प्रयुक्तः उपसर्गः धात्वर्थं परिवर्तयति, विशेषयति वा — गीतायां तु द्वौ त्रयो वा उपसर्गाः एकत्र मिलिताः दृश्यन्ते !',
@@ -1266,12 +1278,12 @@
           hi: 'चरण ६ / ८ · संधि के नियम और पूर्वरूप (ऽ) संधि',
           kn: 'ಹಂತ ೬ / ೮ · ಸಂಧಿ ನಿಯಮಗಳು ಮತ್ತು ಪೂರ್ವರೂಪ (ಽ)',
         }))}</div>
-        <h2 class="lr-h2">${escapeHtml(T({
+        <h2 class="lr-h2">${lrTermHeading('purvarupa', {
           en: 'Sandhi Visualized & Pūrvarūpa (Avagraha ऽ) in Detail',
           dev: 'सन्धिदर्शनम् — पदसीम्नि ध्वनिपरिवर्तनं पूर्वरूपं च',
           hi: 'संधि का दृश्य रूप और पूर्वरूप (अवग्रह ऽ) विस्तार से',
           kn: 'ಸಂಧಿ ದೃಶ್ಯರೂಪ ಮತ್ತು ಪೂರ್ವರೂಪ (ಅವಗ್ರಹ ಽ) ವಿವರಣೆ',
-        }))}</h2>
+        })}</h2>
         <p class="lr-lead">${escapeHtml(T({
           en: 'Sandhi is simply natural mouth-physics: speaking two words smoothly without pausing. Just 10 core patterns — plus the iconic Pūrvarūpa (ऽ) avagraha rule — cover over 85% of the entire Bhagavad Gītā!',
           dev: 'सन्धिः नाम अविरत-उच्चारणे जायमानं सहजं ध्वनिपरिवर्तनम् । केवलं १० मुख्यसूत्रैः पूर्वरूपसन्धिना च समग्रगीतायाः ८५% अधिकसन्धयः सुबोध्याः भवन्ति !',
@@ -1831,7 +1843,10 @@
           }))}</div>
         </div>
         <div class="lr-hero-acts">
-          <button type="button" class="lr-pill-btn" onclick="setView('kosha')">
+          <button type="button" class="lr-pill-btn" onclick="openTermsDirectory(event)">
+            ? ${escapeHtml(T({ en: 'Grammar Terms (68)', dev: 'परिभाषाकोशः (६८)', hi: 'व्याकरण शब्द (६८)', kn: 'ವ್ಯಾಕರಣ ಪದಗಳು (೬೮)' }))}
+          </button>
+          <button type="button" class="lr-pill-btn" onclick="setKoshaSubTab('amarakosha');setView('kosha')">
             ${escapeHtml(T({ en: 'Amarakośa Synonyms →', dev: 'अमरकोशः (पर्यायपदानि) →', hi: 'अमरकोश (पर्यायवाची) →', kn: 'ಅಮರಕೋಶ ಪರ್ಯಾಯಪದಗಳು →' }))}
           </button>
           <button type="button" class="lr-pill-btn${cur === 0 ? ' active' : ''}" onclick="setLearnStep(${cur === 0 ? 1 : 0})">

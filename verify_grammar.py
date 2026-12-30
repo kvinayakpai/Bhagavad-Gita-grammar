@@ -222,7 +222,7 @@ def main():
         if not os.path.exists(chunk_path):
             errors.append(f"grammar/ch{ch:02d}.js missing — run python3 build_grammar.py")
 
-    # Verify bundled viewer.html
+    # Verify bundled viewer.html + Bhagavad_Gita_Grammar_Offline.html
     vhtml_path = os.path.join(ROOT, "viewer.html")
     if not os.path.exists(vhtml_path):
         errors.append("viewer.html missing — run python3 build-bundle.py")
@@ -230,10 +230,81 @@ def main():
         vtxt = open(vhtml_path, encoding="utf-8").read()
         if not vtxt.strip().endswith("</html>"):
             errors.append("viewer.html does not end with </html>")
-        if "/* === inlined from grammar/manifest.js === */" not in vtxt:
-            errors.append("viewer.html does not inline grammar/manifest.js")
+        for mod in ("grammar/manifest.js", "grammar_terms.js", "gita_glossary.js", "gita_reference.js", "amarakosha.js", "word_charts.js", "learn_grammar.js"):
+            if f"/* === inlined from {mod} === */" not in vtxt:
+                errors.append(f"viewer.html does not inline {mod}")
         if vtxt.count("<script") != vtxt.count("</script>"):
             errors.append("viewer.html has mismatched <script> tags")
+
+    off_path = os.path.join(ROOT, "Bhagavad_Gita_Grammar_Offline.html")
+    if not os.path.exists(off_path):
+        errors.append("Bhagavad_Gita_Grammar_Offline.html missing — run python3 build-bundle.py")
+    else:
+        otxt = open(off_path, encoding="utf-8").read()
+        if not otxt.strip().endswith("</html>"):
+            errors.append("Bhagavad_Gita_Grammar_Offline.html does not end with </html>")
+        if "window.__OFFLINE_STANDALONE__ = true;" not in otxt:
+            errors.append("Bhagavad_Gita_Grammar_Offline.html missing __OFFLINE_STANDALONE__ flag")
+        for forbidden in ("fonts.googleapis.com", "fonts.gstatic.com", 'rel="manifest"'):
+            if forbidden in otxt:
+                errors.append(f"Bhagavad_Gita_Grammar_Offline.html still contains external asset marker: {forbidden}")
+        for ch in range(1, 19):
+            marker = f"/* === inlined from grammar/ch{ch:02d}.js === */"
+            if marker not in otxt:
+                errors.append(f"Bhagavad_Gita_Grammar_Offline.html missing embedded grammar/ch{ch:02d}.js")
+        if otxt.count("<script") != otxt.count("</script>"):
+            errors.append("Bhagavad_Gita_Grammar_Offline.html has mismatched <script> tags")
+
+    # Verify PWA assets
+    for rel in ("manifest.json", "sw.js", "assets/icon-192.png", "assets/icon-512.png"):
+        if not os.path.exists(os.path.join(ROOT, rel)):
+            errors.append(f"Missing PWA asset: {rel}")
+
+    # Verify grammar_terms.js (68 terms, quad-script, Kannada purity, valid Gita keys)
+    import subprocess
+    gt_check = subprocess.run(
+        [
+            "node", "-e",
+            """
+const fs=require('fs'), vm=require('vm');
+const root=process.argv[1];
+const c={window:{},console}; c.window=c;
+for (const f of ['grammar_terms.js','gita_glossary.js','gita_reference.js','amarakosha.js','learn_grammar.js','word_charts.js']) {
+  vm.runInNewContext(fs.readFileSync(root+'/'+f,'utf8'), c, {filename:f});
+}
+const errs=[];
+if (!Array.isArray(c.GRAMMAR_TERMS) || c.GRAMMAR_TERMS.length < 60) errs.push('Too few GRAMMAR_TERMS');
+if (typeof c.resolveGrammarTermId !== 'function') errs.push('Missing resolveGrammarTermId');
+if (!Array.isArray(c.GITA_GLOSSARY) || c.GITA_GLOSSARY.length < 2000) errs.push('GITA_GLOSSARY missing/small');
+if (typeof c.renderKoshaHub !== 'function') errs.push('Missing renderKoshaHub');
+if (typeof c.getAmarakoshaMatchesForWord !== 'function') errs.push('Missing getAmarakoshaMatchesForWord');
+if (typeof c.openLearnAtStep !== 'function') errs.push('Missing openLearnAtStep');
+const devRe=/[\\u0900-\\u0C7F\\u0D00-\\u0D7F]/, latRe=/[A-Za-z]/;
+const byId=c.GRAMMAR_TERMS_BY_ID||{};
+for (const t of (c.GRAMMAR_TERMS||[])) {
+  for (const fld of ['title','etymology','plain','howToSpot']) {
+    for (const lg of ['en','dev','hi','kn']) {
+      const v=t[fld]&&t[fld][lg];
+      if (!v || !v.trim()) errs.push(`Term ${t.id}.${fld}.${lg} empty`);
+      if (lg==='kn' && v && (devRe.test(v)||latRe.test(v))) errs.push(`Term ${t.id}.${fld}.kn purity leak: ${v.slice(0,50)}`);
+    }
+  }
+  for (const r of (t.related||[])) if (!byId[r]) errs.push(`Term ${t.id}: bad related ${r}`);
+}
+console.log(JSON.stringify({terms:(c.GRAMMAR_TERMS||[]).length, glossary:(c.GITA_GLOSSARY||[]).length, errs}));
+            """,
+            ROOT,
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if gt_check.returncode != 0:
+        errors.append(f"JS module verification crashed: {gt_check.stderr.strip()}")
+    else:
+        info = json.loads(gt_check.stdout.strip())
+        for e in info.get("errs", []):
+            errors.append(e)
+        print(f"Modules audit: {info['terms']} Paribhāṣākośa terms, {info['glossary']} Gītā Śabdārthakośa stems.")
 
     print(
         f"Grammar audit: {total_verses} verse(s), {total_words} words, "
@@ -244,8 +315,9 @@ def main():
         for e in errors:
             print("  -", e)
         sys.exit(1)
-    print("✅ ALL GRAMMAR, KANNADA PURITY & BUNDLE CHECKS PASSED!")
+    print("✅ ALL GRAMMAR, KANNADA PURITY, PARIBHĀṢĀKOŚA, PWA & OFFLINE BUNDLE CHECKS PASSED!")
 
 
 if __name__ == "__main__":
     main()
+

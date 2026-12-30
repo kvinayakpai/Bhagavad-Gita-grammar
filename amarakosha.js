@@ -14,6 +14,46 @@
     openKey: null, // "entryId:synWord" currently expanded to show verse hits
   };
 
+  /* Reverse index: "vk:wordIdx" -> [{ id, head, syn, totalSyns, totalHits }] */
+  const WORD_HIT_MAP = Object.create(null);
+  (KOSHA_DATA.entries || []).forEach(e => {
+    const attestedCount = (e.syns || []).filter(s => s.c > 0).length;
+    (e.syns || []).forEach(s => {
+      (s.v || []).forEach(hit => {
+        const k = hit[0] + ':' + hit[1];
+        if (!WORD_HIT_MAP[k]) WORD_HIT_MAP[k] = [];
+        if (!WORD_HIT_MAP[k].some(x => x.id === e.id)) {
+          WORD_HIT_MAP[k].push({
+            id: e.id,
+            head: e.head,
+            syn: s.w,
+            totalSyns: attestedCount,
+            totalHits: e.totalHits,
+          });
+        }
+      });
+    });
+  });
+
+  window.getAmarakoshaMatchesForWord = function (vk, wordIdx) {
+    return WORD_HIT_MAP[vk + ':' + wordIdx] || [];
+  };
+
+  window.openAmarakoshaEntry = function (entryId, synWord, ev) {
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    koshaState.cat = 'all';
+    koshaState.query = '';
+    koshaState.openKey = synWord ? (entryId + ':' + synWord) : null;
+    if (typeof state !== 'undefined') state.koshaSubTab = 'amarakosha';
+    if (typeof setView === 'function') setView('kosha');
+    setTimeout(() => {
+      const card = document.getElementById('ak-card-' + entryId);
+      if (card) {
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+      }
+    }, 60);
+  };
+
   window.setKoshaCat = function (cat) {
     koshaState.cat = cat;
     renderKosha();
@@ -62,6 +102,7 @@
     const ql = q.trim().toLowerCase();
     if (!ql) return true;
     const hay = [
+      entry.id,
       entry.head.en, entry.head.dev, entry.head.hi, entry.head.kn,
       entry.ref.en, entry.ref.dev, entry.ref.kn,
       entry.sloka, devToKn(entry.sloka),
@@ -70,8 +111,8 @@
     return hay.includes(ql);
   }
 
-  window.renderKosha = function (preserveFocus) {
-    const root = document.getElementById('view-kosha');
+  window.renderAmarakoshaSection = function (targetEl, preserveFocus) {
+    const root = targetEl || document.getElementById('view-kosha');
     if (!root) return;
 
     const isKn = state.lang === 'kn';
@@ -84,7 +125,7 @@
       const openSyn = e.syns.find(s => koshaState.openKey === `${e.id}:${s.w}`);
 
       return `
-        <article class="ak-card">
+        <article class="ak-card" id="ak-card-${escapeHtml(e.id)}">
           <div class="ak-card-hd">
             <div>
               <h3 class="ak-head">${escapeHtml(T(e.head))}</h3>
@@ -152,15 +193,20 @@
     const selStart = preserveFocus && document.activeElement && document.activeElement.id === 'ak-search-inp'
       ? document.activeElement.selectionStart : null;
 
+    const titleText = T({
+      en: 'Amarakośa (Nāmaliṅgānuśāsana) in the Bhagavad Gītā',
+      dev: 'अमरकोशः (नामलिङ्गानुशासनम्) — भगवद्गीतायां पर्यायपदप्रयोगः',
+      hi: 'अमरकोश (नामलिङ्गानुशासन) — भगवद्गीता में पर्यायवाची प्रयोग',
+      kn: 'ಅಮರಕೋಶ (ನಾಮಲಿಂಗಾನುಶಾಸನ) — ಭಗವದ್ಗೀತೆಯಲ್ಲಿ ಪರ್ಯಾಯಪದಗಳ ಬಳಕೆ',
+    });
+    const titleHtml = (typeof window.termInlineBtn === 'function')
+      ? window.termInlineBtn('amarakosa', titleText)
+      : escapeHtml(titleText);
+
     root.innerHTML = `
       <div class="lr-hero">
         <div>
-          <div class="lr-hero-title">${escapeHtml(T({
-            en: 'Amarakośa (Nāmaliṅgānuśāsana) in the Bhagavad Gītā',
-            dev: 'अमरकोशः (नामलिङ्गानुशासनम्) — भगवद्गीतायां पर्यायपदप्रयोगः',
-            hi: 'अमरकोश (नामलिङ्गानुशासन) — भगवद्गीता में पर्यायवाची प्रयोग',
-            kn: 'ಅಮರಕೋಶ (ನಾಮಲಿಂಗಾನುಶಾಸನ) — ಭಗವದ್ಗೀತೆಯಲ್ಲಿ ಪರ್ಯಾಯಪದಗಳ ಬಳಕೆ',
-          }))}</div>
+          <div class="lr-hero-title">${titleHtml}</div>
           <div class="lr-hero-sub">${escapeHtml(T({
             en: 'Master Sanskrit vocabulary fast: memorize 1 classical Amarakośa verse and unlock dozens of Gītā ślokas at once. Highlighted chips show exact Gītā counts — tap any chip to jump directly to its verses!',
             dev: 'अमरसिंहविरचितस्य अमरकोशस्य एकैकस्मात् श्लोकात् अनेकगीताश्लोकानां पदानि झटिति अवगच्छतु । चिह्नितेषु पर्यायपदेषु नुत्वा साक्षात् गीताश्लोकव्याकरणं पश्यतु !',
@@ -231,4 +277,13 @@
       }
     }
   };
+
+  window.renderKosha = function (preserveFocus) {
+    if (typeof window.renderKoshaHub === 'function') {
+      window.renderKoshaHub(preserveFocus);
+      return;
+    }
+    window.renderAmarakoshaSection(document.getElementById('view-kosha'), preserveFocus);
+  };
 })();
+

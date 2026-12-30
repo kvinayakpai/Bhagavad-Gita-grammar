@@ -1,0 +1,24 @@
+{
+  "name": "Bhagavad Gītā · Tatva Jalam & Vyākaraṇa",
+  "short_name": "Gītā Grammar",
+  "description": "Complete 18-chapter Bhagavad Gītā Pāṇinian Grammar Explorer, 68-term Paribhāṣākośa, 2,238-stem Śabdārthakośa, Amarakośa, Madhva Concept KG, and 8-step visual guide (works 100% offline).",
+  "start_url": "./viewer.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4ead8",
+  "theme_color": "#f4ead8",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

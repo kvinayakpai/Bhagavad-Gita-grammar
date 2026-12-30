@@ -5,10 +5,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f4ead8">
-<title>Bhagavad Gītā · Tatva Jalam</title>
+<title>Bhagavad Gītā · Tatva Jalam &amp; Vyākaraṇa</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4ead8' stroke='%239e3a1a' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%239e3a1a' font-family='serif'%3E%E0%A5%90%3C/text%3E%3C/svg%3E" />
+<!-- EXTERNAL_FONTS_START -->
+<link rel="manifest" href="manifest.json" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet">
+<!-- EXTERNAL_FONTS_END -->
 <style>
 :root{
   --bg:#f4ead8; --bg-2:#ebdfc7; --ink:#1f1a13; --ink-soft:#4a3f30; --ink-fade:#7a6c54;
@@ -43,30 +47,40 @@ body{
   display:flex;flex-direction:column;
 }
 
-/* ============ HEADER ============ */
-header.top{
-  position:sticky;top:0;z-index:10;
-  display:flex;align-items:center;gap:8px;
-  padding:max(10px,env(safe-area-inset-top,0)) 14px 10px;
+/* ============ UNIFIED STICKY HEADER & VIEW TABS ============ */
+.sticky-chrome{
+  position:sticky;top:0;z-index:20;
   background:#f4ead8;
-  border-bottom:1px solid var(--rule);
+  box-shadow:0 1px 0 var(--rule);
+}
+header.top{
+  display:flex;align-items:center;gap:8px;
+  padding:max(8px,env(safe-area-inset-top,0)) 14px 8px;
+  background:#f4ead8;
+  border-bottom:1px solid var(--rule-soft);
 }
 header .brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 header .brand .name{
-  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;line-height:1.2;
+  font-family:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  font-weight:600;font-size:17px;line-height:1.18;
   white-space:normal;word-break:break-word;
 }
 header .brand .name em{font-style:italic;color:var(--ink-soft);font-weight:500}
 header .brand .crumb{
-  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-fade);white-space:nowrap;flex:0 0 auto;
 }
+@media(max-width:440px){
+  header .brand .name{font-size:14.5px}
+  header .brand .crumb{display:none}
+  header .lang button{padding:5px 7px;font-size:10.5px}
+}
 body.lang-dev header .brand .name,
-body.lang-hi  header .brand .name{ font-family:'Noto Sans Devanagari',sans-serif; font-size:14px; }
-body.lang-kn  header .brand .name{ font-family:'Noto Sans Kannada',sans-serif; font-size:14px; }
+body.lang-hi  header .brand .name{ font-family:'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI',sans-serif; font-size:14px; }
+body.lang-kn  header .brand .name{ font-family:'Noto Sans Kannada','Tunga','Nirmala UI',sans-serif; font-size:14px; }
 header .lang{
   display:flex;gap:0;background:var(--paper);border:1px solid var(--rule);
-  border-radius:8px;overflow:hidden;font-size:11px;letter-spacing:.06em;
+  border-radius:8px;overflow:hidden;font-size:11px;letter-spacing:.06em;flex-shrink:0;
 }
 header .lang button{
   background:transparent;border:0;color:var(--ink-soft);
@@ -77,25 +91,24 @@ header .lang button + button{border-left:1px solid var(--rule)}
 
 /* ============ SUBHEADER / VIEW TABS ============ */
 .subhead{
-  display:flex;gap:2px;border-bottom:1px solid var(--rule);background:#f4ead8;
-  position:sticky;top:46px;z-index:9;
+  display:flex;gap:2px;background:#f4ead8;
   overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
   padding:0 6px;
 }
 .subhead::-webkit-scrollbar{display:none}
 .subhead button{
-  flex:1 0 auto;white-space:nowrap;padding:10px 10px;background:transparent;border:0;
+  flex:1 0 auto;white-space:nowrap;padding:9px 10px;background:transparent;border:0;
   font:inherit;color:var(--ink-fade);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
 }
 body.lang-dev .subhead button,
 body.lang-hi  .subhead button,
 body.lang-kn  .subhead button{
-  letter-spacing:0;text-transform:none;font-size:13px;padding:10px 11px;
+  letter-spacing:0;text-transform:none;font-size:13px;padding:9px 11px;
 }
 .subhead button.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
 
 /* ============ SEARCH ============ */
-.search{padding:10px 14px;background:#f4ead8;border-bottom:1px solid var(--rule-soft);position:sticky;top:84px;z-index:8}
+.search{padding:9px 14px;background:#f4ead8;border-bottom:1px solid var(--rule-soft)}
 .search input{
   width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;
   background:var(--paper);font:inherit;font-size:13px;color:var(--ink);
@@ -2212,41 +2225,255 @@ body.lang-kn .sl-meaning {
 .gr-avy-cell small { display: block; font-size: 10.5px; color: var(--gr-avyaya); font-weight: 700; }
 .gr-avy-cell strong { display: block; font-size: 14px; color: var(--ink); margin-top: 2px; }
 .gr-chart-note { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+/* ============ INTERACTIVE PARIBHĀṢĀKOŚA MODAL & CLICKABLE TERMS ============ */
+.gt-inline{
+  background:transparent;border:0;padding:0;margin:0;font:inherit;color:inherit;
+  cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-align:left;
+  border-bottom:1.5px dotted currentColor;transition:opacity .12s, color .12s;
+}
+.gt-inline:hover{color:var(--rust)}
+.gt-qmark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:14px;height:14px;border-radius:50%;font-size:9.5px;font-weight:700;
+  background:rgba(31,26,19,0.09);color:inherit;flex-shrink:0;line-height:1;
+}
+.gt-clickable{cursor:pointer;transition:transform .08s, box-shadow .12s, filter .12s}
+.gt-clickable:hover{filter:brightness(.96);box-shadow:0 0 0 1.5px currentColor;transform:translateY(-.5px)}
+.gt-legend-btn{
+  background:var(--paper);border:1px solid var(--rule-soft);border-radius:999px;
+  padding:2px 9px;font:inherit;font-size:11px;font-weight:600;color:var(--ink-soft);
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+}
+.gt-legend-btn:hover{border-color:var(--rust);color:var(--ink);background:#fffdf8}
+
+.gt-modal-backdrop{
+  position:fixed;inset:0;z-index:120;
+  background:rgba(31,26,19,0.56);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:14px;
+}
+.gt-modal{
+  background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;
+  width:100%;max-width:650px;max-height:88svh;
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 22px 56px rgba(31,26,19,0.3);
+  animation:gtPop .14s ease-out;
+}
+@keyframes gtPop{ from{opacity:0;transform:translateY(8px) scale(.985)} to{opacity:1;transform:none} }
+.gt-modal-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--rule);flex-shrink:0;
+}
+.gt-crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;font-size:11.5px}
+.gt-back-btn{
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink);
+  border-radius:7px;padding:4px 9px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+}
+.gt-back-btn:hover{border-color:var(--rust);color:var(--rust)}
+.gt-crumb-btn{
+  background:transparent;border:0;padding:2px 5px;border-radius:5px;
+  font:inherit;font-size:11.5px;color:var(--ink-soft);cursor:pointer;
+}
+.gt-crumb-btn:hover{background:var(--paper-2);color:var(--rust)}
+.gt-crumb-cur{font-weight:700;color:var(--ink);padding:2px 4px}
+.gt-crumb-sep{color:var(--ink-fade)}
+.gt-top-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.gt-close-btn{
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink);
+  width:28px;height:28px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.gt-close-btn:hover{background:var(--rust);border-color:var(--rust);color:#fff}
+.gt-modal-body{padding:16px 18px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px}
+.gt-head-band{border-bottom:1px dashed var(--rule);padding-bottom:11px}
+.gt-cat-pill{
+  display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 9px;border-radius:999px;background:var(--paper-2);border:1px solid var(--rule);color:var(--rust);
+  margin-bottom:6px;
+}
+.gt-term-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.gt-term-skt{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:24px;font-weight:700;color:var(--ink)}
+.gt-term-iast{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--ink-soft)}
+.gt-term-title{font-size:15px;font-weight:700;color:#2b4a7a;margin-top:3px}
+.gt-layer{background:#fffdf8;border:1px solid var(--rule-soft);border-radius:10px;padding:11px 13px}
+.gt-layer.spot{border-left:4px solid #8a6420;background:#fcf8ee}
+.gt-layer-hd{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--rust);margin-bottom:5px}
+.gt-etym{font-size:12.5px;color:var(--ink-soft);background:var(--paper-2);border-radius:7px;padding:7px 9px;margin-bottom:8px;line-height:1.5}
+.gt-plain{font-size:13.5px;line-height:1.65;color:var(--ink)}
+.gt-ex-list{display:flex;flex-direction:column;gap:6px}
+.gt-ex-row{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--paper);border:1px solid var(--rule-soft);border-radius:8px;padding:7px 10px;
+}
+.gt-ex-skt{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:15.5px;font-weight:600;color:var(--ink)}
+.gt-ex-gloss{font-size:12px;color:var(--ink-soft)}
+.gt-rel-pills{display:flex;flex-wrap:wrap;gap:6px}
+.gt-rel-btn{
+  border:1px solid #c5d4ea;background:#eef3fb;color:#2b4a7a;
+  border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+}
+.gt-rel-btn:hover{background:#dce7f7;border-color:#2b4a7a}
+.gt-rel-btn small{font-weight:500;opacity:.8}
+.gt-action-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding-top:10px;border-top:1px solid var(--rule-soft);
+}
+.gt-filter-cta{
+  border:1px solid var(--rust);background:var(--rust);color:#fff;
+  border-radius:999px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.gt-filter-cta:hover{filter:brightness(1.06)}
+
+/* ============ KOŚA HUB, PARIBHĀṢĀKOŚA GRID, ŚABDĀRTHAKOŚA, APPENDIX & AKṢARAMĀLĀ ============ */
+.kosa-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0 2px}
+.kosa-tab{
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft);
+  border-radius:999px;padding:6px 13px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+  transition:background .12s, color .12s, border-color .12s;
+}
+.kosa-tab:hover{border-color:var(--rust);color:var(--ink)}
+.kosa-tab.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.ref-sec-box{
+  background:var(--paper);border:1px solid var(--rule);border-radius:12px;
+  padding:14px 15px;margin-bottom:14px;
+}
+.ref-sec-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:13.5px;font-weight:700;color:var(--rust);margin-bottom:10px;
+  padding-bottom:7px;border-bottom:1px dashed var(--rule-soft);
+}
+.ref-note{font-size:13px;color:var(--ink-soft);line-height:1.55;margin:0 0 10px}
+
+.gt-dict-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){ .gt-dict-grid{grid-template-columns:1fr 1fr} }
+.gt-dict-card{
+  background:#fffdf8;border:1px solid var(--rule-soft);border-left:3.5px solid #2b4a7a;
+  border-radius:9px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;
+  display:flex;flex-direction:column;gap:4px;transition:transform .08s, border-color .12s, box-shadow .12s;
+}
+.gt-dict-card:hover{border-color:var(--rust);transform:translateY(-1px);box-shadow:0 3px 10px rgba(31,26,19,0.06)}
+.gt-dict-card.cat-verbal{border-left-color:#9e3a1a}
+.gt-dict-card.cat-pratyaya,.gt-dict-card.cat-sandhi{border-left-color:#8a6420}
+.gt-dict-card.cat-samasa{border-left-color:#5b3578}
+.gt-dict-card.cat-reading{border-left-color:#2c6b47}
+.gt-dict-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.gt-dict-skt{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:16px;font-weight:700;color:var(--ink)}
+.gt-dict-more{font-size:11px;font-weight:700;color:var(--rust);white-space:nowrap}
+.gt-dict-title{font-size:12.5px;font-weight:700;color:#2b4a7a}
+.gt-dict-plain{font-size:12px;color:var(--ink-soft);line-height:1.48;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Gītā Śabdārthakośa */
+.gl-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){ .gl-grid{grid-template-columns:1fr 1fr} }
+.gl-card{
+  background:#fffdf8;border:1px solid var(--rule-soft);border-left:3.5px solid #2b4a7a;
+  border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .12s, box-shadow .12s;
+}
+.gl-card.tinganta{border-left-color:#9e3a1a}
+.gl-card.avyaya{border-left-color:#2c6b47}
+.gl-card:hover,.gl-card.open{border-color:var(--rust);box-shadow:0 3px 10px rgba(31,26,19,0.06)}
+.gl-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gl-head-wrap{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.gl-word{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:17px;font-weight:700;color:var(--ink)}
+.gl-iast{font-size:12px;font-style:italic;color:var(--ink-fade)}
+.gl-badges{display:flex;align-items:center;gap:5px}
+.gl-cat-pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:#eef3fb;color:#2b4a7a}
+.gl-cat-pill.tinganta{background:#fbf0eb;color:#9e3a1a}
+.gl-cat-pill.avyaya{background:#ebf5ee;color:#2c6b47}
+.gl-cnt-pill{font-size:11px;font-weight:700;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule-soft);border-radius:999px;padding:1px 7px}
+.gl-def{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.45}
+.gl-refs{margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule-soft)}
+.gl-refs-hd{font-size:11.5px;color:var(--ink-fade);margin-bottom:6px;font-weight:600}
+
+/* Interactive Appendix Drills */
+.qa-item{border:1px solid var(--rule-soft);border-radius:9px;background:#fffdf8;margin-bottom:7px;overflow:hidden}
+.qa-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:10px 12px;
+  font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.qa-q:hover{background:#fcf6e7}
+.qa-chev{color:var(--rust);font-size:12px;flex-shrink:0}
+.qa-a{padding:9px 12px 11px;border-top:1px dashed var(--rule-soft);background:#fcf8ee;display:flex;flex-direction:column;gap:5px}
+.qa-a-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qa-a strong{font-size:13.5px;color:var(--rust)}
+.qa-a small{font-size:12px;color:var(--ink-soft);line-height:1.5}
+
+/* Akṣaramālā Grid */
+.akshara-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:6px}
+.akshara-cell{
+  background:#fffdf8;border:1px solid var(--rule-soft);border-radius:9px;padding:8px 6px;
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.akshara-main{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:21px;font-weight:700;color:var(--ink);line-height:1.25}
+.akshara-matra{font-size:13px;color:var(--rust);font-weight:700}
+.akshara-sub{font-size:11px;color:var(--ink-fade)}
+.akshara-conj-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.akshara-conj-chip{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:14.5px;
+  background:#fffdf8;border:1px solid var(--rule-soft);border-radius:8px;padding:5px 10px;color:var(--ink);
+}
+
+/* Reverse Amarakośa Chip on Grammar Word Cards */
+.gr-ak-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid #d4b07a;background:#fcf4e3;color:#7a4510;
+  border-radius:999px;padding:3px 9px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;
+}
+.gr-ak-badge:hover{background:#f7e8c8;border-color:var(--rust);color:var(--rust)}
+
+/* Footer Offline Link */
+.footer-links{display:block;margin-top:5px;font-size:11.5px;color:var(--ink-soft)}
+.footer-links a{color:var(--rust);font-weight:600;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
 </style>
 </head>
 <body class="lang-en">
 <div class="app">
 
+<div class="sticky-chrome">
 <header class="top">
   <div class="brand">
     <span class="name">Bhagavad <em>Gītā</em> · Tatva Jalam &amp; Vyākaraṇa</span>
     <span class="crumb">Madhva</span>
   </div>
   <div class="lang" id="lang-tabs">
-    <button data-lang="en" class="on">EN</button>
-    <button data-lang="dev">देव</button>
-    <button data-lang="hi">हिंदी</button>
-    <button data-lang="kn">ಕನ್ನಡ</button>
+    <button type="button" data-lang="en" class="on" onclick="setLang('en')">EN</button>
+    <button type="button" data-lang="dev" onclick="setLang('dev')">देव</button>
+    <button type="button" data-lang="hi" onclick="setLang('hi')">हिंदी</button>
+    <button type="button" data-lang="kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
   </div>
 </header>
 
 <nav class="subhead" id="view-tabs">
-  <button data-view="browse" class="on">Browse</button>
-  <button data-view="focus">Focus</button>
-  <button data-view="chapters">Chapters</button>
-  <button data-view="learn">Learn</button>
-  <button data-view="kosha">Kośa</button>
-  <button data-view="grammar">Grammar</button>
-  <button data-view="map">Map</button>
-  <button data-view="chat">Chat</button>
-  <button data-view="bridge">Bridge</button>
+  <button type="button" data-view="browse" class="on" onclick="setView('browse')">Browse</button>
+  <button type="button" data-view="focus" onclick="setView('focus')">Focus</button>
+  <button type="button" data-view="chapters" onclick="setView('chapters')">Chapters</button>
+  <button type="button" data-view="learn" onclick="setView('learn')">Learn</button>
+  <button type="button" data-view="kosha" onclick="setView('kosha')">Kośa</button>
+  <button type="button" data-view="grammar" onclick="setView('grammar')">Grammar</button>
+  <button type="button" data-view="map" onclick="setView('map')">Map</button>
+  <button type="button" data-view="chat" onclick="setView('chat')">Chat</button>
+  <button type="button" data-view="bridge" onclick="setView('bridge')">Bridge</button>
 </nav>
+</div>
 
 <section class="search" id="search-bar">
   <input id="q" type="search" placeholder="Search concepts, tiers, verses…" autocomplete="off" />
 </section>
 
 <main>
+  <div id="js-blocked-banner" style="background:#fbf0eb;border:1.5px solid #9e3a1a;border-radius:11px;padding:14px 16px;margin:0 14px 14px;color:#1f1a13;font-size:13.5px;line-height:1.6">
+    <strong style="color:#9e3a1a;display:block;font-size:15px;margin-bottom:6px">Open this file in a Web Browser (Chrome, Safari, Firefox, or Edge) to enable clicks</strong>
+    Your current file previewer has <strong>JavaScript disabled</strong>, so tabs and buttons cannot respond here (this happens in <em>Android HTML Viewer</em>, <em>iPhone Files / QuickLook</em>, <em>WhatsApp / Telegram</em>, <em>Gmail</em>, and <em>Google Drive</em> previews).
+    <ul style="margin:8px 0 0 18px;padding:0">
+      <li><strong>Android:</strong> Tap the ⋮ menu or <em>Open with</em> → choose <strong>Chrome</strong> or <strong>Firefox</strong> (not "HTML Viewer").</li>
+      <li><strong>iPhone / iPad:</strong> iOS Files &amp; WhatsApp preview block JavaScript in local HTML files — open in a browser app or view online.</li>
+      <li><strong>Windows / Mac:</strong> Double-click the downloaded <code>.html</code> file (or right-click → <em>Open With</em> → Chrome / Safari / Edge / Firefox).</li>
+    </ul>
+  </div>
+  <div id="js-error-banner" hidden style="background:#fbe9e7;border:1.5px solid #b71c1c;border-radius:10px;padding:10px 13px;margin:0 14px 12px;color:#7f231c;font-size:12.5px"></div>
   <div id="view-browse"></div>
   <div id="view-focus" hidden></div>
   <div id="view-chapters" hidden></div>
@@ -2262,7 +2489,9 @@ body.lang-kn .sl-meaning {
 
 <footer>
   <span id="stats"></span>
+  <span id="footer-links" class="footer-links"></span>
 </footer>
+<div id="gt-modal-root"></div>
 
 <script src="bannanje_kn_private.js" onerror="window.BANNANJE_VERSE_MEANINGS = null;"></script>
 <script src="bannanje_en_private.js" onerror="window.BANNANJE_VERSE_MEANINGS_EN = null;"></script>
@@ -2272,9 +2501,13 @@ body.lang-kn .sl-meaning {
 <script src="bridge_data.js"></script>
 <script src="positions.js"></script>
 <script src="grammar/manifest.js"></script>
+<!-- OFFLINE_GRAMMAR_CHUNKS -->
+<script src="grammar_terms.js"></script>
+<script src="gita_glossary.js"></script>
 <script src="learn_grammar.js"></script>
 <script src="word_charts.js"></script>
 <script src="amarakosha.js"></script>
+<script src="gita_reference.js"></script>
 <script>
 const FULL_GITA = {
   '1.1': `धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |
@@ -3714,7 +3947,9 @@ const state = {
   grammarMode: (function(){ try { return localStorage.getItem('gita_gr_mode') === 'full' ? 'full' : 'beginner'; } catch(e){ return 'beginner'; } })(),
   grammarSplitView: false,
   grammarShowMap: true,
-  grammarFilter: { cat: '', vibhakti: '', purusha: '', samasa: '', sandhi: '' }
+  grammarFilter: { cat: '', vibhakti: '', purusha: '', samasa: '', sandhi: '' },
+  koshaSubTab: 'amarakosha',
+  termStack: []
 };
 
 /* UI_STRINGS — quad-script translations for chrome labels (section headers,
@@ -3773,7 +4008,7 @@ const UI_STRINGS = {
   navFocus:          { en:'Focus',            dev:'विवरणम्',        kn:'ವಿವರಣೆ', hi:'विवरण' },
   navChapters:       { en:'Chapters',         dev:'अध्यायाः',       kn:'ಅಧ್ಯಾಯಗಳು', hi:'अध्याय' },
   navLearn:          { en:'Learn',            dev:'शिक्षणम्',       kn:'ಕಲಿಕೆ', hi:'सीखें' },
-  navKosha:          { en:'Kośa',             dev:'अमरकोशः',        kn:'ಅಮರಕೋಶ', hi:'अमरकोश' },
+  navKosha:          { en:'Kośa',             dev:'कोशः',           kn:'ಕೋಶ', hi:'कोश' },
   navGrammar:        { en:'Grammar',          dev:'व्याकरणम्',      kn:'ವ್ಯಾಕರಣ', hi:'व्याकरण' },
   navMap:            { en:'Map',              dev:'मानचित्रम्',     kn:'ನಕ್ಷೆ', hi:'नक्शा' },
   navChat:           { en:'Chat',             dev:'संवादः',         kn:'ಸಂವಾದ', hi:'संवाद' },
@@ -3804,6 +4039,16 @@ function UI(key){
   return row[state.lang] || row.en;
 }
 
+function safeScrollTop(smooth) {
+  try {
+    if (smooth) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else window.scrollTo(0, 0);
+  } catch (_) {
+    try { window.scrollTo(0, 0); } catch (__) {}
+  }
+}
+window.safeScrollTop = safeScrollTop;
+
 function setLang(lang){
   state.lang = lang;
   document.body.classList.remove('lang-en','lang-dev','lang-kn','lang-hi');
@@ -3832,7 +4077,11 @@ function setLang(lang){
   const brandCrumbEl = document.querySelector('header .brand .crumb');
   if (brandCrumbEl) brandCrumbEl.textContent = UI('brandCrumb');
   render();
+  if (state.termStack && state.termStack.length && typeof renderGrammarTermModal === 'function') {
+    renderGrammarTermModal();
+  }
 }
+window.setLang = setLang;
 
 function setView(v, id){
   state.view = v;
@@ -3860,9 +4109,10 @@ function setView(v, id){
   document.getElementById('view-chat').hidden     = v!=='chat';
   document.getElementById('view-bridge').hidden   = v!=='bridge';
   document.getElementById('search-bar').hidden    = v==='map' || v==='chat' || v==='bridge' || v==='grammar' || v==='learn' || v==='kosha';
-  window.scrollTo({top:0, behavior:'instant'});
+  safeScrollTop(false);
   render();
 }
+window.setView = setView;
 
 function labelOf(n){
   const t = n.title || {};
@@ -4901,6 +5151,234 @@ function grPlainAvyaya(w) {
   return grQ({ en: 'Unchanging word (Avyaya)', dev: 'अव्ययम् (अविकारि)', hi: 'अव्यय (अपरिवर्तनीय)', kn: 'ಅವ್ಯಯ (ಬದಲಾಗದ ಪದ)' });
 }
 
+/* ============ INTERACTIVE PARIBHĀṢĀKOŚA DRILL-DOWN MODAL ============ */
+function resolveTermId(raw, fallback) {
+  const fn = window.resolveGrammarTermId;
+  let id = null;
+  if (typeof fn === 'function' && raw) {
+    if (typeof raw === 'object') {
+      id = fn(raw.dev || '') || fn(raw.en || '') || fn(raw.hi || '') || fn(raw.kn || '');
+    } else {
+      id = fn(raw);
+    }
+  }
+  if (!id && fallback && window.GRAMMAR_TERMS_BY_ID && window.GRAMMAR_TERMS_BY_ID[fallback]) id = fallback;
+  return id;
+}
+
+function termHintTitle() {
+  return grQ({
+    en: 'Tap to learn this grammar term & drill deeper',
+    dev: 'अस्य व्याकरणपदस्य अर्थं ज्ञातुं स्पृशतु',
+    hi: 'इस व्याकरण शब्द का अर्थ और विस्तार देखने के लिए क्लिक करें',
+    kn: 'ಈ ವ್ಯಾಕರಣ ಪದದ ಅರ್ಥ ಮತ್ತು ವಿವರ ನೋಡಲು ಒತ್ತಿ',
+  });
+}
+
+function termInlineBtn(termId, labelText) {
+  return `<button type="button" class="gt-inline" title="${escapeHtml(termHintTitle())}" onclick="openGrammarTerm('${termId}', event)"><span>${escapeHtml(labelText)}</span><span class="gt-qmark">?</span></button>`;
+}
+window.termInlineBtn = termInlineBtn;
+
+function countTermOccurrences(filter) {
+  if (!filter) return 0;
+  const { field, value } = filter;
+  const meta = window.GITA_GRAMMAR_META;
+  if (meta && meta.filter_counts && meta.filter_counts[field] && typeof meta.filter_counts[field][value] === 'number') {
+    return meta.filter_counts[field][value];
+  }
+  let n = 0;
+  Object.values(window.GITA_GRAMMAR || {}).forEach(g => {
+    if (field === 'cat') n += (g.words || []).filter(w => w.category === value).length;
+    else if (field === 'vibhakti') n += (g.words || []).filter(w => w.vibhakti === value).length;
+    else if (field === 'purusha') n += (g.words || []).filter(w => w.purusha === value).length;
+    else if (field === 'sandhi') n += (g.sandhis || []).filter(s => s.group === value).length;
+    else if (field === 'samasa') n += (g.samasas || []).filter(sm => sm.type && sm.type.en && sm.type.en.split('(')[0].trim() === value).length;
+  });
+  return n;
+}
+
+window.openGrammarTerm = function (termIdOrRaw, ev, fallbackId) {
+  if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+  const id = resolveTermId(termIdOrRaw, fallbackId);
+  if (!id || !window.GRAMMAR_TERMS_BY_ID || !window.GRAMMAR_TERMS_BY_ID[id]) return;
+  if (state.termStack[state.termStack.length - 1] !== id) {
+    state.termStack.push(id);
+  }
+  renderGrammarTermModal();
+};
+
+window.backGrammarTerm = function () {
+  if (state.termStack.length > 1) state.termStack.pop();
+  else state.termStack = [];
+  renderGrammarTermModal();
+};
+
+window.jumpGrammarTermCrumb = function (idx) {
+  if (idx >= 0 && idx < state.termStack.length) {
+    state.termStack = state.termStack.slice(0, idx + 1);
+    renderGrammarTermModal();
+  }
+};
+
+window.closeGrammarTerm = function () {
+  state.termStack = [];
+  renderGrammarTermModal();
+};
+
+window.jumpTermExample = function (key) {
+  state.termStack = [];
+  renderGrammarTermModal();
+  setView('grammar', key);
+};
+
+window.applyTermFilter = function (field, value) {
+  state.termStack = [];
+  renderGrammarTermModal();
+  state.grammarFilter = { cat: '', vibhakti: '', purusha: '', samasa: '', sandhi: '' };
+  state.grammarFilter[field] = value;
+  setView('grammar');
+};
+
+window.openTermsDirectory = function (ev) {
+  if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+  state.termStack = [];
+  renderGrammarTermModal();
+  state.koshaSubTab = 'terms';
+  setView('kosha');
+};
+
+function renderGrammarTermModal() {
+  const root = document.getElementById('gt-modal-root');
+  if (!root) return;
+  if (!state.termStack || !state.termStack.length) {
+    root.innerHTML = '';
+    return;
+  }
+  const curId = state.termStack[state.termStack.length - 1];
+  const t = window.GRAMMAR_TERMS_BY_ID && window.GRAMMAR_TERMS_BY_ID[curId];
+  if (!t) { root.innerHTML = ''; return; }
+
+  const isKn = state.lang === 'kn';
+  const sktModal = d => isKn ? devToKn(d) : d;
+  const termTotal = (window.GRAMMAR_TERMS || []).length;
+  const catObj = (window.GRAMMAR_TERM_CATEGORIES || []).find(c => c.id === t.cat);
+
+  const crumbsHtml = state.termStack.map((id, idx) => {
+    const it = window.GRAMMAR_TERMS_BY_ID[id];
+    const shortName = state.lang === 'en' ? it.iast.split('(')[0].trim() : sktModal(it.dev.split('(')[0].trim());
+    if (idx === state.termStack.length - 1) {
+      return `<span class="gt-crumb-cur">${escapeHtml(shortName)}</span>`;
+    }
+    return `<button type="button" class="gt-crumb-btn" onclick="jumpGrammarTermCrumb(${idx})">${escapeHtml(shortName)}</button><span class="gt-crumb-sep">›</span>`;
+  }).join('');
+
+  const exHtml = (t.examples && t.examples.length) ? `
+    <div class="gt-layer">
+      <div class="gt-layer-hd">${escapeHtml(grQ({ en: 'Layer 3 · Real Examples from the Bhagavad Gītā', dev: 'स्तरः ३ · भगवद्गीता-उदाहरणानि', hi: 'स्तर ३ · भगवद्गीता के उदाहरण', kn: 'ಹಂತ ೩ · ಭಗವದ್ಗೀತೆಯ ಉದಾಹರಣೆಗಳು' }))}</div>
+      <div class="gt-ex-list">
+        ${t.examples.map(ex => `<div class="gt-ex-row">
+          <div>
+            <div class="gt-ex-skt">${escapeHtml(sktModal(ex.dev))}</div>
+            <div class="gt-ex-gloss">${escapeHtml(grQ(ex.gloss))}</div>
+          </div>
+          <button type="button" class="lr-jump-btn" onclick="jumpTermExample('${ex.key}')">${escapeHtml(grQ({
+            en: `Inspect ${fmtVerseRef(ex.key)} →`,
+            dev: `${fmtVerseRef(ex.key)} पश्यतु →`,
+            hi: `${fmtVerseRef(ex.key)} देखें →`,
+            kn: `${fmtVerseRef(ex.key)} ನೋಡಿ →`,
+          }))}</button>
+        </div>`).join('')}
+      </div>
+    </div>` : '';
+
+  const relItems = (t.related || []).map(rid => window.GRAMMAR_TERMS_BY_ID[rid]).filter(Boolean);
+  const relHtml = relItems.length ? `
+    <div class="gt-layer">
+      <div class="gt-layer-hd">${escapeHtml(grQ({ en: 'Layer 4 · Drill Deeper into Related Terms', dev: 'स्तरः ४ · सम्बद्धानि व्याकरणपदानि (अधिकविवरणाय स्पृशतु)', hi: 'स्तर ४ · संबंधित शब्दों में और गहराई से जाएँ', kn: 'ಹಂತ ೪ · ಸಂಬಂಧಿತ ವ್ಯಾಕರಣ ಪದಗಳನ್ನು ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ' }))}</div>
+      <div class="gt-rel-pills">
+        ${relItems.map(r => `<button type="button" class="gt-rel-btn" onclick="openGrammarTerm('${r.id}', event)">
+          <span>${escapeHtml(sktModal(r.dev.split('(')[0].trim()))}</span>
+          ${state.lang === 'en' ? `<small>· ${escapeHtml(r.iast.split('(')[0].trim())}</small>` : ''}
+          <span>→</span>
+        </button>`).join('')}
+      </div>
+    </div>` : '';
+
+  const dirBtnHtml = `<button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">${escapeHtml(grQ({
+    en: `Browse All ${termTotal} Terms`,
+    dev: `सर्वाणि ${fmtNum(termTotal)} पदानि`,
+    hi: `सभी ${fmtNum(termTotal)} शब्द`,
+    kn: `ಎಲ್ಲಾ ${fmtNum(termTotal)} ಪದಗಳು`,
+  }))}</button>`;
+
+  let filterBarHtml = '';
+  if (t.learnStep) {
+    filterBarHtml = `<div class="gt-action-bar">
+      <button type="button" class="gt-filter-cta" onclick="closeGrammarTerm();if(typeof openLearnAtStep==='function')openLearnAtStep(${t.learnStep});else setView('learn')">${escapeHtml(grQ(t.learnLabel))}</button>
+      ${dirBtnHtml}
+    </div>`;
+  } else if (t.viewTarget) {
+    filterBarHtml = `<div class="gt-action-bar">
+      <button type="button" class="gt-filter-cta" onclick="closeGrammarTerm();state.koshaSubTab='amarakosha';setView('${t.viewTarget}')">${escapeHtml(grQ(t.viewLabel))}</button>
+      ${dirBtnHtml}
+    </div>`;
+  } else if (t.filter) {
+    const cnt = countTermOccurrences(t.filter);
+    const valEsc = escapeHtml(t.filter.value).replace(/'/g, "\\'");
+    filterBarHtml = `<div class="gt-action-bar">
+      <button type="button" class="gt-filter-cta" onclick="applyTermFilter('${t.filter.field}', '${valEsc}')">${escapeHtml(grQ({
+        en: `Filter all ${cnt.toLocaleString()} occurrences across 18 chapters →`,
+        dev: `सर्वेषु १८ अध्यायेषु ${fmtNum(cnt)} उदाहरणानि पश्यतु →`,
+        hi: `सभी १८ अध्यायों में इसके ${fmtNum(cnt)} उदाहरण देखें →`,
+        kn: `ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ${fmtNum(cnt)} ಉದಾಹರಣೆಗಳನ್ನು ನೋಡಿ →`,
+      }))}</button>
+      ${dirBtnHtml}
+    </div>`;
+  } else {
+    filterBarHtml = `<div class="gt-action-bar">
+      <span style="font-size:11.5px;color:var(--ink-fade)">${escapeHtml(grQ({ en: 'Tip: Tap any related term above to keep drilling deeper.', dev: 'सूचना: उपरि दत्तं सम्बद्धपदं स्पृष्ट्वा अधिकं जानन्तु।', hi: 'सुझाव: और गहराई से समझने के लिए ऊपर किसी भी संबंधित शब्द पर क्लिक करें।', kn: 'ಸಲಹೆ: ಇನ್ನಷ್ಟು ವಿವರವಾಗಿ ತಿಳಿಯಲು ಮೇಲಿನ ಸಂಬಂಧಿತ ಪದಗಳನ್ನು ಒತ್ತಿ.' }))}</span>
+      ${dirBtnHtml}
+    </div>`;
+  }
+
+  root.innerHTML = `<div class="gt-modal-backdrop" onclick="if(event.target===this)closeGrammarTerm()">
+    <div class="gt-modal" role="dialog" aria-modal="true" aria-label="${escapeHtml(grQ(t.title))}">
+      <div class="gt-modal-top">
+        <div class="gt-crumbs">
+          ${state.termStack.length > 1 ? `<button type="button" class="gt-back-btn" onclick="backGrammarTerm()">← ${escapeHtml(grQ({ en: 'Back', dev: 'पूर्वम्', hi: 'पीछे', kn: 'ಹಿಂದೆ' }))}</button>` : ''}
+          ${crumbsHtml}
+        </div>
+        <div class="gt-top-right">
+          <button type="button" class="gt-close-btn" aria-label="Close" onclick="closeGrammarTerm()">✕</button>
+        </div>
+      </div>
+      <div class="gt-modal-body">
+        <div class="gt-head-band">
+          ${catObj ? `<div class="gt-cat-pill">${escapeHtml(grQ(catObj))}</div>` : ''}
+          <div class="gt-term-main">
+            <span class="gt-term-skt">${escapeHtml(sktModal(t.dev))}</span>
+            ${state.lang === 'en' ? `<span class="gt-term-iast">${escapeHtml(t.iast)}</span>` : ''}
+          </div>
+          <div class="gt-term-title">${escapeHtml(grQ(t.title))}</div>
+        </div>
+        <div class="gt-layer">
+          <div class="gt-layer-hd">${escapeHtml(grQ({ en: 'Layer 1 · Sanskrit Etymology & Plain Meaning', dev: 'स्तरः १ · व्युत्पत्तिः सरलार्थश्च', hi: 'स्तर १ · व्युत्पत्ति और सरल अर्थ', kn: 'ಹಂತ ೧ · ವ್ಯುತ್ಪತ್ತಿ ಮತ್ತು ಸರಳ ಅರ್ಥ' }))}</div>
+          <div class="gt-etym"><strong>${escapeHtml(grQ({ en: 'Etymology:', dev: 'व्युत्पत्तिः:', hi: 'व्युत्पत्ति:', kn: 'ವ್ಯುತ್ಪತ್ತಿ:' }))}</strong> ${escapeHtml(grQ(t.etymology))}</div>
+          <div class="gt-plain">${escapeHtml(grQ(t.plain))}</div>
+        </div>
+        <div class="gt-layer spot">
+          <div class="gt-layer-hd">${escapeHtml(grQ({ en: 'Layer 2 · How to Spot It & Rule Pattern', dev: 'स्तरः २ · अभिज्ञानविधिः नियमश्च', hi: 'स्तर २ · पहचानने का तरीका और नियम', kn: 'ಹಂತ ೨ · ಗುರುತಿಸುವ ವಿಧಾನ ಮತ್ತು ನಿಯಮ' }))}</div>
+          <div class="gt-plain">${escapeHtml(grQ(t.howToSpot))}</div>
+        </div>
+        ${exHtml}
+        ${relHtml}
+        ${filterBarHtml}
+      </div>
+    </div>
+  </div>`;
+}
+
 function buildVisualSentenceMapHtml(g, key, prefix) {
   const words = g.words || [];
   if (!words.length) return '';
@@ -4926,15 +5404,15 @@ function buildVisualSentenceMapHtml(g, key, prefix) {
   });
 
   const branchOrder = [
-    { key: 'voc',  cls: 'voc',    lbl: GR_PLAIN_VIB['सम्बोधनम् (Voc)'] },
-    { key: 'subj', cls: 'subanta',lbl: GR_PLAIN_VIB['प्रथमा (1st · Nom)'] },
-    { key: 'obj',  cls: 'subanta',lbl: GR_PLAIN_VIB['द्वितीया (2nd · Acc)'] },
-    { key: 'inst', cls: 'subanta',lbl: GR_PLAIN_VIB['तृतीया (3rd · Inst)'] },
-    { key: 'dat',  cls: 'subanta',lbl: GR_PLAIN_VIB['चतुर्थी (4th · Dat)'] },
-    { key: 'abl',  cls: 'subanta',lbl: GR_PLAIN_VIB['पञ्चमी (5th · Abl)'] },
-    { key: 'gen',  cls: 'subanta',lbl: GR_PLAIN_VIB['षष्ठी (6th · Gen)'] },
-    { key: 'loc',  cls: 'subanta',lbl: GR_PLAIN_VIB['सप्तमी (7th · Loc)'] },
-    { key: 'avy',  cls: 'avyaya', lbl: { en: 'Connectors & Prior Actions (Avyaya)', dev: 'अव्ययानि (निपाताः / पूर्वक्रियाः)', hi: 'अव्यय (संयोजक / पूर्वक्रिया)', kn: 'ಅವ್ಯಯಗಳು (ಸಂಯೋಜಕ / ಪೂರ್ವಕ್ರಿಯೆ)' } },
+    { key: 'voc',  cls: 'voc',    termId: 'sambodhana', lbl: GR_PLAIN_VIB['सम्बोधनम् (Voc)'] },
+    { key: 'subj', cls: 'subanta',termId: 'prathama',   lbl: GR_PLAIN_VIB['प्रथमा (1st · Nom)'] },
+    { key: 'obj',  cls: 'subanta',termId: 'dvitiya',    lbl: GR_PLAIN_VIB['द्वितीया (2nd · Acc)'] },
+    { key: 'inst', cls: 'subanta',termId: 'trtiya',     lbl: GR_PLAIN_VIB['तृतीया (3rd · Inst)'] },
+    { key: 'dat',  cls: 'subanta',termId: 'caturthi',   lbl: GR_PLAIN_VIB['चतुर्थी (4th · Dat)'] },
+    { key: 'abl',  cls: 'subanta',termId: 'pancami',    lbl: GR_PLAIN_VIB['पञ्चमी (5th · Abl)'] },
+    { key: 'gen',  cls: 'subanta',termId: 'sasthi',     lbl: GR_PLAIN_VIB['षष्ठी (6th · Gen)'] },
+    { key: 'loc',  cls: 'subanta',termId: 'saptami',    lbl: GR_PLAIN_VIB['सप्तमी (7th · Loc)'] },
+    { key: 'avy',  cls: 'avyaya', termId: 'avyaya',     lbl: { en: 'Connectors & Prior Actions (Avyaya)', dev: 'अव्ययानि (निपाताः / पूर्वक्रियाः)', hi: 'अव्यय (संयोजक / पूर्वक्रिया)', kn: 'ಅವ್ಯಯಗಳು (ಸಂಯೋಜಕ / ಪೂರ್ವಕ್ರಿಯೆ)' } },
   ];
 
   const activeBranches = branchOrder.filter(b => buckets[b.key].length > 0);
@@ -4963,7 +5441,7 @@ function buildVisualSentenceMapHtml(g, key, prefix) {
 
   const branchesHtml = activeBranches.map(b => `
     <div class="gr-smap-branch ${b.cls}">
-      <div class="gr-smap-branch-lbl">${escapeHtml(grQ(b.lbl))}</div>
+      <div class="gr-smap-branch-lbl">${termInlineBtn(b.termId, grQ(b.lbl))}</div>
       <div class="gr-smap-chips">
         ${buckets[b.key].map(it => `
           <button type="button" class="gr-smap-chip ${it.cat}" onclick="selectGrammarWord('${prefix}', ${it.idx})">
@@ -4991,6 +5469,7 @@ function buildGrammarDetailHtml(key, opts) {
   const g = gStore[key];
   const isKn = state.lang === 'kn';
   const isBeginner = (state.grammarMode === 'beginner');
+  const tHint = escapeHtml(termHintTitle());
   if (!g) {
     const ch = parseInt(key.split('.')[0], 10) || 1;
     if (hasGrammarKey(key)) {
@@ -5032,6 +5511,9 @@ function buildGrammarDetailHtml(key, opts) {
     </button>`;
   }).join('');
 
+  const mkTag = (cls, lbl, val, tid) =>
+    `<span class="gr-tag${cls ? ' ' + cls : ''} gt-clickable" title="${tHint}" onclick="openGrammarTerm('${tid}', event)"><b>${escapeHtml(lbl)}</b>${escapeHtml(val)}</span>`;
+
   const wordsHtml = (g.words || []).map((w, i) => {
     const primary = formatSanskritActive(w.dev, w.iast);
     let tagsBlock = '';
@@ -5039,46 +5521,54 @@ function buildGrammarDetailHtml(key, opts) {
       const pills = [];
       if (w.category === 'subanta') {
         if (w.vibhakti && GR_PLAIN_VIB[w.vibhakti]) {
-          pills.push(`<span class="gr-plain-pill subanta">${escapeHtml(grQ(GR_PLAIN_VIB[w.vibhakti]))}</span>`);
+          const tid = resolveTermId(w.vibhakti, 'vibhakti');
+          pills.push(`<span class="gr-plain-pill subanta gt-clickable" title="${tHint}" onclick="openGrammarTerm('${tid}', event)">${escapeHtml(grQ(GR_PLAIN_VIB[w.vibhakti]))}</span>`);
         }
         if (w.vacana && GR_PLAIN_VAC[w.vacana]) {
-          pills.push(`<span class="gr-plain-pill neutral">${escapeHtml(grQ(GR_PLAIN_VAC[w.vacana]))}</span>`);
+          pills.push(`<span class="gr-plain-pill neutral gt-clickable" title="${tHint}" onclick="openGrammarTerm('vacana', event)">${escapeHtml(grQ(GR_PLAIN_VAC[w.vacana]))}</span>`);
         }
         if (w.samasa_ref) {
-          pills.push(`<span class="gr-plain-pill samasa">${escapeHtml(grLbl('samasa'))}: ${escapeHtml(formatSanskritActive(w.samasa_ref, w.samasa_ref))}</span>`);
+          pills.push(`<span class="gr-plain-pill samasa gt-clickable" title="${tHint}" onclick="openGrammarTerm('samasa', event)">${escapeHtml(grLbl('samasa'))}: ${escapeHtml(formatSanskritActive(w.samasa_ref, w.samasa_ref))}</span>`);
         }
       } else if (w.category === 'tinganta') {
         const tStr = grPlainLakara(w.lakara);
-        if (tStr) pills.push(`<span class="gr-plain-pill tinganta">${escapeHtml(tStr)}</span>`);
+        if (tStr) {
+          const tid = resolveTermId(w.lakara, 'lakara');
+          pills.push(`<span class="gr-plain-pill tinganta gt-clickable" title="${tHint}" onclick="openGrammarTerm('${tid}', event)">${escapeHtml(tStr)}</span>`);
+        }
         if (w.purusha && GR_PLAIN_PUR[w.purusha]) {
-          pills.push(`<span class="gr-plain-pill tinganta">${escapeHtml(grQ(GR_PLAIN_PUR[w.purusha]))}</span>`);
+          pills.push(`<span class="gr-plain-pill tinganta gt-clickable" title="${tHint}" onclick="openGrammarTerm('purusha', event)">${escapeHtml(grQ(GR_PLAIN_PUR[w.purusha]))}</span>`);
         }
         if (w.vacana && GR_PLAIN_VAC[w.vacana]) {
-          pills.push(`<span class="gr-plain-pill neutral">${escapeHtml(grQ(GR_PLAIN_VAC[w.vacana]))}</span>`);
+          pills.push(`<span class="gr-plain-pill neutral gt-clickable" title="${tHint}" onclick="openGrammarTerm('vacana', event)">${escapeHtml(grQ(GR_PLAIN_VAC[w.vacana]))}</span>`);
+        }
+        if (w.prayoga && w.prayoga.includes('कर्मणि')) {
+          pills.push(`<span class="gr-plain-pill samasa gt-clickable" title="${tHint}" onclick="openGrammarTerm('karmani', event)">${escapeHtml(grQ({ en: 'Passive (Karmaṇi)', dev: 'कर्मणि प्रयोगः', hi: 'कर्मवाच्य', kn: 'ಕರ್ಮಣಿ ಪ್ರಯೋಗ' }))}</span>`);
         }
         if (w.stem_or_dhatu) {
-          pills.push(`<span class="gr-plain-pill neutral">${escapeHtml(grLbl('dhatu'))}: ${escapeHtml(grField(w.stem_or_dhatu))}</span>`);
+          pills.push(`<span class="gr-plain-pill neutral gt-clickable" title="${tHint}" onclick="openGrammarTerm('dhatu', event)">${escapeHtml(grLbl('dhatu'))}: ${escapeHtml(grField(w.stem_or_dhatu))}</span>`);
         }
       } else {
-        pills.push(`<span class="gr-plain-pill avyaya">${escapeHtml(grPlainAvyaya(w))}</span>`);
+        const tid = resolveTermId(w.subcategory, resolveTermId(w.pratyaya, 'avyaya'));
+        pills.push(`<span class="gr-plain-pill avyaya gt-clickable" title="${tHint}" onclick="openGrammarTerm('${tid}', event)">${escapeHtml(grPlainAvyaya(w))}</span>`);
       }
       tagsBlock = `<div class="gr-plain-tags">${pills.join('')}</div>`;
     } else {
       const tags = [];
-      if (w.subcategory) tags.push(`<span class="gr-tag"><b>${escapeHtml(grLbl('type'))}</b>${escapeHtml(grField(w.subcategory))}</span>`);
-      if (w.upasarga) tags.push(`<span class="gr-tag"><b>${escapeHtml(grLbl('upasarga'))}</b>${escapeHtml(formatSanskritActive(w.upasarga, w.upasarga))}</span>`);
-      if (w.stem_or_dhatu) tags.push(`<span class="gr-tag"><b>${escapeHtml(w.category === 'tinganta' ? grLbl('dhatu') : grLbl('stem'))}</b>${escapeHtml(grField(w.stem_or_dhatu))}</span>`);
-      if (w.gana) tags.push(`<span class="gr-tag"><b>${escapeHtml(grLbl('gana'))}</b>${escapeHtml(grField(w.gana))}</span>`);
-      if (w.linga) tags.push(`<span class="gr-tag"><b>${escapeHtml(grLbl('linga'))}</b>${escapeHtml(grEnum(w.linga))}</span>`);
-      if (w.vibhakti) tags.push(`<span class="gr-tag vibhakti"><b>${escapeHtml(grLbl('vibhakti'))}</b>${escapeHtml(grEnum(w.vibhakti))}</span>`);
-      if (w.karaka) tags.push(`<span class="gr-tag"><b>${escapeHtml(grLbl('karaka'))}</b>${escapeHtml(grField(w.karaka))}</span>`);
-      if (w.lakara) tags.push(`<span class="gr-tag lakara"><b>${escapeHtml(grLbl('lakara'))}</b>${escapeHtml(grField(w.lakara))}</span>`);
-      if (w.purusha) tags.push(`<span class="gr-tag purusha"><b>${escapeHtml(grLbl('purusha'))}</b>${escapeHtml(grEnum(w.purusha))}</span>`);
-      if (w.vacana) tags.push(`<span class="gr-tag"><b>${escapeHtml(grLbl('vacana'))}</b>${escapeHtml(grEnum(w.vacana))}</span>`);
-      if (w.pada) tags.push(`<span class="gr-tag"><b>${escapeHtml(grLbl('pada'))}</b>${escapeHtml(grEnum(w.pada))}</span>`);
-      if (w.prayoga) tags.push(`<span class="gr-tag"><b>${escapeHtml(grLbl('prayoga'))}</b>${escapeHtml(grEnum(w.prayoga))}</span>`);
-      if (w.pratyaya) tags.push(`<span class="gr-tag pratyaya"><b>${escapeHtml(grLbl('pratyaya'))}</b>${escapeHtml(grField(w.pratyaya))}</span>`);
-      if (w.samasa_ref) tags.push(`<span class="gr-tag samasa"><b>${escapeHtml(grLbl('samasa'))}</b>${escapeHtml(formatSanskritActive(w.samasa_ref, w.samasa_ref))}</span>`);
+      if (w.subcategory) tags.push(mkTag('', grLbl('type'), grField(w.subcategory), resolveTermId(w.subcategory, w.category)));
+      if (w.upasarga) tags.push(mkTag('', grLbl('upasarga'), formatSanskritActive(w.upasarga, w.upasarga), 'upasarga'));
+      if (w.stem_or_dhatu) tags.push(mkTag('', w.category === 'tinganta' ? grLbl('dhatu') : grLbl('stem'), grField(w.stem_or_dhatu), w.category === 'tinganta' ? 'dhatu' : 'pratipadika'));
+      if (w.gana) tags.push(mkTag('', grLbl('gana'), grField(w.gana), 'gana'));
+      if (w.linga) tags.push(mkTag('', grLbl('linga'), grEnum(w.linga), 'linga'));
+      if (w.vibhakti) tags.push(mkTag('vibhakti', grLbl('vibhakti'), grEnum(w.vibhakti), resolveTermId(w.vibhakti, 'vibhakti')));
+      if (w.karaka) tags.push(mkTag('', grLbl('karaka'), grField(w.karaka), resolveTermId(w.karaka, 'karaka')));
+      if (w.lakara) tags.push(mkTag('lakara', grLbl('lakara'), grField(w.lakara), resolveTermId(w.lakara, 'lakara')));
+      if (w.purusha) tags.push(mkTag('purusha', grLbl('purusha'), grEnum(w.purusha), 'purusha'));
+      if (w.vacana) tags.push(mkTag('', grLbl('vacana'), grEnum(w.vacana), 'vacana'));
+      if (w.pada) tags.push(mkTag('', grLbl('pada'), grEnum(w.pada), 'pada'));
+      if (w.prayoga) tags.push(mkTag('', grLbl('prayoga'), grEnum(w.prayoga), resolveTermId(w.prayoga, 'prayoga')));
+      if (w.pratyaya) tags.push(mkTag('pratyaya', grLbl('pratyaya'), grField(w.pratyaya), resolveTermId(w.pratyaya, 'pratyaya')));
+      if (w.samasa_ref) tags.push(mkTag('samasa', grLbl('samasa'), formatSanskritActive(w.samasa_ref, w.samasa_ref), 'samasa'));
       tagsBlock = `<div class="gr-tags">${tags.join('')}</div>`;
     }
 
@@ -5088,6 +5578,18 @@ function buildGrammarDetailHtml(key, opts) {
     const chBody = (chOpen && typeof window.buildWordChartHtml === 'function')
       ? window.buildWordChartHtml(key, i, w, window.getWordChartGender(key, i))
       : '';
+    const akHits = (typeof window.getAmarakoshaMatchesForWord === 'function') ? window.getAmarakoshaMatchesForWord(key, i) : [];
+    const akBadgesHtml = akHits.map(m => {
+      const mHead = grQ(m.head);
+      const akLbl = grQ({
+        en: `Amarakośa: ${mHead} →`,
+        dev: `अमरकोशः: ${mHead} →`,
+        hi: `अमरकोश: ${mHead} →`,
+        kn: `ಅಮರಕೋಶ: ${mHead} →`,
+      });
+      return `<button type="button" class="gr-ak-badge" onclick="openAmarakoshaEntry('${escapeHtml(m.id)}','${escapeHtml(m.syn).replace(/'/g, "\\'")}',event)">${escapeHtml(akLbl)}</button>`;
+    }).join('');
+
     return `<div class="gr-word-card clickable ${w.category}${hiCls}" id="${prefix}-word-${i}" onclick="toggleWordChart('${key}', ${i}, event)">
       <div class="gr-word-top">
         <div class="gr-word-form">
@@ -5095,13 +5597,14 @@ function buildGrammarDetailHtml(key, opts) {
           <span class="gr-word-main">${escapeHtml(primary)}</span>
           ${showIast ? `<span class="gr-word-iast">${escapeHtml(w.iast)}</span>` : ''}
         </div>
-        <span class="gr-word-cat ${w.category}">${escapeHtml(catLabel(w.category))}</span>
+        <span class="gr-word-cat ${w.category} gt-clickable" title="${tHint}" onclick="openGrammarTerm('${w.category}', event)">${escapeHtml(catLabel(w.category))}</span>
       </div>
       <div class="gr-word-artha"><span class="lbl">${escapeHtml(grLbl('padaArtha'))}</span>${escapeHtml(getActive(w.artha))}</div>
       ${tagsBlock}
       ${isBeginner ? '' : `<div class="gr-word-ctx">${escapeHtml(grField(w.context))}</div>`}
-      <div class="gr-word-foot">
+      <div class="gr-word-foot" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
         <button type="button" class="gr-chart-btn" id="${prefix}-chbtn-${i}" onclick="toggleWordChart('${key}', ${i}, event)">${escapeHtml(chBtnLbl)}</button>
+        ${akBadgesHtml}
       </div>
       <div id="${prefix}-chart-${i}">${chBody}</div>
     </div>`;
@@ -5109,6 +5612,7 @@ function buildGrammarDetailHtml(key, opts) {
 
   const sandhiHtml = (g.sandhis || []).map(s => {
     const sType = grField(s.type);
+    const sTermId = resolveTermId(s.type, resolveTermId(s.group, 'sandhi'));
     const intTag = (s.internal && !sType.includes('Internal') && !sType.includes('ಆಂತರಿಕ'))
       ? (isKn ? ' (ಆಂತರಿಕ)' : (state.lang === 'dev' || state.lang === 'hi') ? ' (आन्तरिक)' : ' (Internal)') : '';
     return `
@@ -5119,15 +5623,17 @@ function buildGrammarDetailHtml(key, opts) {
           <span class="arrow">=</span>
           ${escapeHtml(formatSanskritActive(s.split_dev, s.split_iast))}
         </div>
-        <span class="gr-ss-type">${escapeHtml(grEnum(s.group))} · ${escapeHtml(sType)}${escapeHtml(intTag)}</span>
+        <span class="gr-ss-type gt-clickable" title="${tHint}" onclick="openGrammarTerm('${sTermId}', event)">${escapeHtml(grEnum(s.group))} · ${escapeHtml(sType)}${escapeHtml(intTag)}</span>
       </div>
       ${showIast ? `<div class="gr-ss-sub"><em>${escapeHtml(s.joined_iast)} = ${escapeHtml(s.split_iast)}</em></div>` : ''}
-      ${isBeginner ? '' : `<div class="gr-ss-sutra">${escapeHtml(grLbl('sutra'))} ${escapeHtml(grField(s.sutra))}</div>`}
+      ${isBeginner ? '' : `<div class="gr-ss-sutra">${termInlineBtn('sutra', grLbl('sutra'))} ${escapeHtml(grField(s.sutra))}</div>`}
       <div class="gr-ss-sub">${escapeHtml(grField(s.rule))}</div>
     </div>`;
   }).join('');
 
-  const samasaHtml = (g.samasas || []).map(sm => `
+  const samasaHtml = (g.samasas || []).map(sm => {
+    const smTermId = resolveTermId(sm.type, 'samasa');
+    return `
     <div class="gr-ss-card samasa">
       <div class="gr-ss-head">
         <div class="gr-ss-expr">
@@ -5135,12 +5641,13 @@ function buildGrammarDetailHtml(key, opts) {
           <span class="arrow">→</span>
           ${escapeHtml(formatSanskritActive(sm.vigraha_dev, sm.vigraha_iast))}
         </div>
-        <span class="gr-ss-type">${escapeHtml(grField(sm.type))}</span>
+        <span class="gr-ss-type gt-clickable" title="${tHint}" onclick="openGrammarTerm('${smTermId}', event)">${escapeHtml(grField(sm.type))}</span>
       </div>
       ${showIast ? `<div class="gr-ss-sub"><em>${escapeHtml(sm.compound_iast)} → ${escapeHtml(sm.vigraha_iast)}</em></div>` : ''}
       <div class="gr-ss-sub"><strong>${escapeHtml(grLbl('meaning'))}</strong> ${escapeHtml(grField(sm.meaning))}</div>
       ${(!isBeginner && sm.nested_notes) ? `<div class="gr-ss-sub" style="margin-top:3px"><strong>${escapeHtml(grLbl('structure'))}</strong> ${escapeHtml(grField(sm.nested_notes))}</div>` : ''}
-    </div>`).join('');
+    </div>`;
+  }).join('');
 
   const highlightsHtml = (g.highlights && g.highlights.length) ? `
     <div class="gr-section">
@@ -5150,6 +5657,7 @@ function buildGrammarDetailHtml(key, opts) {
 
   const chandasName = isKn ? (g.chandas.kn || devToKn(g.chandas.dev)) : formatSanskritActive(g.chandas.dev, g.chandas.iast);
   const chandasSyl = grField(g.chandas.syllables);
+  const chandasTermId = resolveTermId(g.chandas.dev, 'chandas');
   const countsText = grQ({
     en: `${g.words.length} Padas · ${g.sandhis.length} Sandhis · ${g.samasas.length} Samāsas`,
     dev: `${fmtNum(g.words.length)} पदानि · ${fmtNum(g.sandhis.length)} सन्धयः · ${fmtNum(g.samasas.length)} समासाः`,
@@ -5157,18 +5665,14 @@ function buildGrammarDetailHtml(key, opts) {
     kn: `${fmtNum(g.words.length)} ಪದಗಳು · ${fmtNum(g.sandhis.length)} ಸಂಧಿಗಳು · ${fmtNum(g.samasas.length)} ಸಮಾಸಗಳು`,
   });
 
-  const legendFull = grQ({
-    en: `<span><i class="gr-dot subanta"></i> Subanta (Nominal)</span><span><i class="gr-dot tinganta"></i> Tiṅanta (Finite Verb)</span><span><i class="gr-dot avyaya"></i> Avyaya (Indeclinable)</span>`,
-    dev: `<span><i class="gr-dot subanta"></i> सुबन्तम् (नामपदम्)</span><span><i class="gr-dot tinganta"></i> तिङन्तम् (क्रियापदम्)</span><span><i class="gr-dot avyaya"></i> अव्ययम्</span>`,
-    hi: `<span><i class="gr-dot subanta"></i> सुबंत (संज्ञा/सर्वनाम)</span><span><i class="gr-dot tinganta"></i> तिङंत (क्रियापद)</span><span><i class="gr-dot avyaya"></i> अव्यय</span>`,
-    kn: `<span><i class="gr-dot subanta"></i> ಸುಬಂತ (ನಾಮಪದ)</span><span><i class="gr-dot tinganta"></i> ತಿಙಂತ (ಕ್ರಿಯಾಪದ)</span><span><i class="gr-dot avyaya"></i> ಅವ್ಯಯ</span>`,
-  });
-  const legendCompact = grQ({
-    en: `<span><i class="gr-dot subanta"></i> Subanta</span><span><i class="gr-dot tinganta"></i> Tiṅanta</span><span><i class="gr-dot avyaya"></i> Avyaya</span>`,
-    dev: `<span><i class="gr-dot subanta"></i> सुबन्तम्</span><span><i class="gr-dot tinganta"></i> तिङन्तम्</span><span><i class="gr-dot avyaya"></i> अव्ययम्</span>`,
-    hi: `<span><i class="gr-dot subanta"></i> सुबंत</span><span><i class="gr-dot tinganta"></i> तिङंत</span><span><i class="gr-dot avyaya"></i> अव्यय</span>`,
-    kn: `<span><i class="gr-dot subanta"></i> ಸುಬಂತ</span><span><i class="gr-dot tinganta"></i> ತಿಙಂತ</span><span><i class="gr-dot avyaya"></i> ಅವ್ಯಯ</span>`,
-  });
+  const legendFull = `
+    <button type="button" class="gt-legend-btn" title="${tHint}" onclick="openGrammarTerm('subanta', event)"><i class="gr-dot subanta"></i> ${escapeHtml(grQ({ en: 'Subanta (Nominal)', dev: 'सुबन्तम् (नामपदम्)', hi: 'सुबंत (संज्ञा/सर्वनाम)', kn: 'ಸುಬಂತ (ನಾಮಪದ)' }))} <span class="gt-qmark">?</span></button>
+    <button type="button" class="gt-legend-btn" title="${tHint}" onclick="openGrammarTerm('tinganta', event)"><i class="gr-dot tinganta"></i> ${escapeHtml(grQ({ en: 'Tiṅanta (Finite Verb)', dev: 'तिङन्तम् (क्रियापदम्)', hi: 'तिङंत (क्रियापद)', kn: 'ತಿಙಂತ (ಕ್ರಿಯಾಪದ)' }))} <span class="gt-qmark">?</span></button>
+    <button type="button" class="gt-legend-btn" title="${tHint}" onclick="openGrammarTerm('avyaya', event)"><i class="gr-dot avyaya"></i> ${escapeHtml(grQ({ en: 'Avyaya (Indeclinable)', dev: 'अव्ययम्', hi: 'अव्यय', kn: 'ಅವ್ಯಯ' }))} <span class="gt-qmark">?</span></button>`;
+  const legendCompact = `
+    <button type="button" class="gt-legend-btn" title="${tHint}" onclick="openGrammarTerm('subanta', event)"><i class="gr-dot subanta"></i> ${escapeHtml(catLabel('subanta'))}</button>
+    <button type="button" class="gt-legend-btn" title="${tHint}" onclick="openGrammarTerm('tinganta', event)"><i class="gr-dot tinganta"></i> ${escapeHtml(catLabel('tinganta'))}</button>
+    <button type="button" class="gt-legend-btn" title="${tHint}" onclick="openGrammarTerm('avyaya', event)"><i class="gr-dot avyaya"></i> ${escapeHtml(catLabel('avyaya'))}</button>`;
 
   const splitToggleHtml = `
     <div class="gr-seg" role="group">
@@ -5178,7 +5682,7 @@ function buildGrammarDetailHtml(key, opts) {
 
   const heroHeader = inline ? `
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-      <span class="gr-chandas-badge">${escapeHtml(grLbl('chandas'))} ${escapeHtml(chandasName)} · ${escapeHtml(chandasSyl)}</span>
+      <span class="gr-chandas-badge gt-clickable" title="${tHint}" onclick="openGrammarTerm('${chandasTermId}', event)">${escapeHtml(grLbl('chandas'))} ${escapeHtml(chandasName)} · ${escapeHtml(chandasSyl)}</span>
       <button type="button" class="sl-toggle-btn sl-grammar-btn" onclick="setView('grammar','${key}')">${escapeHtml(UI('openInGrammar'))}</button>
     </div>
     ${speakerHtml}
@@ -5187,7 +5691,7 @@ function buildGrammarDetailHtml(key, opts) {
       <div class="gr-hero-top-row">
         <div class="gr-hero-meta">
           <span class="gr-ref-badge">${escapeHtml(fmtVerseRef(key))}</span>
-          <span class="gr-chandas-badge">${escapeHtml(grLbl('chandas'))} ${escapeHtml(chandasName)} · ${escapeHtml(chandasSyl)}</span>
+          <span class="gr-chandas-badge gt-clickable" title="${tHint}" onclick="openGrammarTerm('${chandasTermId}', event)">${escapeHtml(grLbl('chandas'))} ${escapeHtml(chandasName)} · ${escapeHtml(chandasSyl)}</span>
           <span class="gr-chandas-badge">${escapeHtml(countsText)}</span>
         </div>
         ${splitToggleHtml}
@@ -5195,14 +5699,14 @@ function buildGrammarDetailHtml(key, opts) {
       ${speakerHtml}
       <div class="gr-verse-lines${isKn ? ' kn' : ''}">${escapeHtml(mainVerse)}</div>
       ${showIast ? `<div class="gr-verse-iast">${escapeHtml(iastVerse)}</div>` : ''}
-      <div class="gr-info-label" style="margin-top:10px">${escapeHtml(UI('grPadaccheda'))}</div>
+      <div class="gr-info-label" style="margin-top:10px">${termInlineBtn('padaccheda', UI('grPadaccheda'))}</div>
       <div class="gr-legend">${legendFull}</div>
       <div class="gr-pada-ribbon">${chipsHtml}</div>
     </div>
   `;
 
   const inlineRibbon = inline ? `
-    <div class="gr-info-label">${escapeHtml(UI('grPadaccheda'))}</div>
+    <div class="gr-info-label">${termInlineBtn('padaccheda', UI('grPadaccheda'))}</div>
     <div class="gr-legend">${legendCompact}</div>
     <div class="gr-pada-ribbon" style="margin-bottom:10px">${chipsHtml}</div>
   ` : '';
@@ -5215,7 +5719,7 @@ function buildGrammarDetailHtml(key, opts) {
     ${sentenceMapHtml}
     <div class="gr-anvaya-grid">
       <div class="gr-info-card">
-        <div class="gr-info-label">${escapeHtml(UI('grAnvaya'))}</div>
+        <div class="gr-info-label">${termInlineBtn('anvaya', UI('grAnvaya'))}</div>
         <div class="gr-info-text">${escapeHtml(formatSanskritActive(g.anvaya.dev, g.anvaya.iast))}</div>
         ${showIast ? `<div class="gr-info-sub">${escapeHtml(g.anvaya.iast)}</div>` : ''}
       </div>
@@ -5231,12 +5735,12 @@ function buildGrammarDetailHtml(key, opts) {
     </div>
 
     ${sandhiHtml ? `<div class="gr-section">
-      <div class="gr-sec-hd"><span>${escapeHtml(UI('grSandhiHd'))}</span><span>${escapeHtml(fmtNum(g.sandhis.length))}</span></div>
+      <div class="gr-sec-hd"><span>${termInlineBtn('sandhi', UI('grSandhiHd'))}</span><span>${escapeHtml(fmtNum(g.sandhis.length))}</span></div>
       <div class="gr-table-cards">${sandhiHtml}</div>
     </div>` : ''}
 
     ${samasaHtml ? `<div class="gr-section">
-      <div class="gr-sec-hd"><span>${escapeHtml(UI('grSamasaHd'))}</span><span>${escapeHtml(fmtNum(g.samasas.length))}</span></div>
+      <div class="gr-sec-hd"><span>${termInlineBtn('samasa', UI('grSamasaHd'))}</span><span>${escapeHtml(fmtNum(g.samasas.length))}</span></div>
       <div class="gr-table-cards">${samasaHtml}</div>
     </div>` : ''}
 
@@ -5469,13 +5973,17 @@ function renderGrammar() {
     : `${fmtNum(allAnalyzed.length)} / ${fmtNum(totalShlokas)} ${UI('grAnalyzed')}${coverageParts.length ? ' · ' + coverageParts.join(', ') : ''}`;
 
   const isBegMode = (state.grammarMode === 'beginner');
+  const termCnt = (window.GRAMMAR_TERMS || []).length;
   const modeBarHtml = `
     <div class="gr-mode-bar">
       <div class="gr-seg" role="group">
         <button type="button" class="${isBegMode ? 'active' : ''}" onclick="setGrammarMode('beginner')">${escapeHtml(grQ({ en: 'Beginner View', dev: 'सरल-दर्शनम्', hi: 'सरल दृश्य', kn: 'ಆರಂಭಿಕ ನೋಟ' }))}</button>
         <button type="button" class="${!isBegMode ? 'active' : ''}" onclick="setGrammarMode('full')">${escapeHtml(grQ({ en: 'Full Pāṇini', dev: 'पूर्णं पाणिनीयम्', hi: 'पूर्ण पाणिनीय', kn: 'ಪೂರ್ಣ ಪಾಣಿನೀಯ' }))}</button>
       </div>
-      <button type="button" class="lr-jump-btn" onclick="setView('learn')">${escapeHtml(grQ({ en: 'Step-by-Step Visual Guide →', dev: 'दृश्य-शिक्षणमार्गदर्शिका →', hi: 'दृश्य शिक्षण मार्गदर्शिका →', kn: 'ದೃಶ್ಯ ಕಲಿಕಾ ಮಾರ್ಗದರ್ಶಿ →' }))}</button>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">? ${escapeHtml(grQ({ en: `Grammar Terms (${termCnt})`, dev: `परिभाषाकोशः (${fmtNum(termCnt)})`, hi: `व्याकरण शब्द (${fmtNum(termCnt)})`, kn: `ವ್ಯಾಕರಣ ಪದಗಳು (${fmtNum(termCnt)})` }))}</button>
+        <button type="button" class="lr-jump-btn" onclick="setView('learn')">${escapeHtml(grQ({ en: 'Step-by-Step Visual Guide →', dev: 'दृश्य-शिक्षणमार्गदर्शिका →', hi: 'दृश्य शिक्षण मार्गदर्शिका →', kn: 'ದೃಶ್ಯ ಕಲಿಕಾ ಮಾರ್ಗದರ್ಶಿ →' }))}</button>
+      </div>
     </div>`;
 
   root.innerHTML = `
@@ -6393,6 +6901,48 @@ window.onMapShlokaChange = function(val) {
   renderMap();
 };
 
+/* ---------- OFFLINE STANDALONE HELPERS ---------- */
+function isStandaloneOffline() {
+  return Boolean(window.__OFFLINE_STANDALONE__) || (typeof location !== 'undefined' && location.protocol === 'file:');
+}
+
+window.downloadOfflineHtml = function (ev, filename) {
+  if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+  const btn = ev && ev.currentTarget ? ev.currentTarget : null;
+  const origText = btn ? btn.textContent : '';
+  if (btn) btn.textContent = grQ({
+    en: 'Preparing offline file…',
+    dev: 'सज्जीकरोति…',
+    hi: 'ऑफ़लाइन फ़ाइल तैयार हो रही है…',
+    kn: 'ಆಫ್‌ಲೈನ್ ಕಡತ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…',
+  });
+  const fname = filename || 'Bhagavad_Gita_Grammar_Offline.html';
+  if (typeof fetch === 'function' && typeof Blob === 'function' && window.URL && URL.createObjectURL) {
+    fetch(fname)
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(htmlText => {
+        const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = objUrl;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(objUrl);
+          if (btn) btn.textContent = origText;
+        }, 2500);
+      })
+      .catch(() => {
+        if (btn) btn.textContent = origText;
+        window.location.href = fname;
+      });
+  } else {
+    window.location.href = fname;
+  }
+};
+
 /* ---------- DISPATCH ---------- */
 function render(){
   if (state.view==='browse') renderBrowse();
@@ -6409,22 +6959,47 @@ function render(){
     ? window.GITA_GRAMMAR_META.total_analyzed
     : ((typeof window !== 'undefined' && window.GITA_GRAMMAR) ? Object.keys(window.GITA_GRAMMAR).length : 0);
   if (f) {
-    const ver = state.lang === 'kn' ? 'ಆವೃತ್ತಿ ೪' : (state.lang === 'dev' || state.lang === 'hi') ? 'संस्करण ४' : 'v4';
+    const ver = state.lang === 'kn' ? 'ಆವೃತ್ತಿ ೫' : (state.lang === 'dev' || state.lang === 'hi') ? 'संस्करण ५' : 'v5';
     f.textContent = `${ver} · ${fmtNum(NODES.length)} ${UI('concepts')} · ${fmtNum(EDGES.length)} ${UI('relations')} · ${fmtNum(Object.keys(FULL_GITA).length)} ${UI('shlokas')} · ${fmtNum(grCnt)} ${UI('navGrammar').toLowerCase()} · ${fmtNum(TIERS.length)} ${UI('tiers')}`;
+  }
+  const fl = document.getElementById('footer-links');
+  if (fl) {
+    if (isStandaloneOffline()) {
+      fl.innerHTML = `<strong>${escapeHtml(grQ({
+        en: '100% Offline Standalone Edition · All 18 Chapters & Grammar Embedded',
+        dev: 'सम्पूर्णं निःसम्पर्क-संस्करणम् · सर्वे १८ अध्यायाः व्याकरणं च समाहितम्',
+        hi: '१००% ऑफ़लाइन संस्करण · सभी १८ अध्याय व संपूर्ण व्याकरण संलग्न',
+        kn: '೧೦೦% ಆಫ್‌ಲೈನ್ ಆವೃತ್ತಿ · ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳು ಮತ್ತು ಸಂಪೂರ್ಣ ವ್ಯಾಕರಣ ಅಡಕವಾಗಿದೆ',
+      }))}</strong>`;
+    } else {
+      fl.innerHTML = `<a href="Bhagavad_Gita_Grammar_Offline.html" download="Bhagavad_Gita_Grammar_Offline.html" onclick="downloadOfflineHtml(event, 'Bhagavad_Gita_Grammar_Offline.html')">${escapeHtml(grQ({
+        en: 'Download 100% Offline Single-File Edition (All 18 Chapters + Grammar) ⬇',
+        dev: 'सम्पूर्णं निःसम्पर्क-एकपृष्ठसंस्करणम् अवतारयतु (सर्वे १८ अध्यायाः) ⬇',
+        hi: '१००% ऑफ़लाइन एकल-फ़ाइल संस्करण डाउनलोड करें (सभी १८ अध्याय + व्याकरण) ⬇',
+        kn: '೧೦೦% ಆಫ್‌ಲೈನ್ ಏಕ-ಕಡತ ಆವೃತ್ತಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳು + ವ್ಯಾಕರಣ) ⬇',
+      }))}</a>`;
+    }
   }
 }
 
-/* ---------- WIRING ---------- */
-document.getElementById('lang-tabs').addEventListener('click', (ev)=>{
-  const b = ev.target.closest('button[data-lang]');
-  if (!b) return;
-  setLang(b.dataset.lang);
+/* ---------- WIRING & RUNTIME GUARDS ---------- */
+(function dismissJsBlockedBanner() {
+  const b = document.getElementById('js-blocked-banner');
+  if (b && b.parentNode) b.parentNode.removeChild(b);
+})();
+
+window.addEventListener('error', function (ev) {
+  const eb = document.getElementById('js-error-banner');
+  if (eb) {
+    eb.hidden = false;
+    eb.textContent = 'Viewer script notice: ' + (ev && ev.message ? ev.message : 'Unexpected error');
+  }
 });
 
-document.getElementById('view-tabs').addEventListener('click', (ev)=>{
-  const b = ev.target.closest('button[data-view]');
-  if (!b) return;
-  setView(b.dataset.view);
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && state.termStack && state.termStack.length && typeof closeGrammarTerm === 'function') {
+    closeGrammarTerm();
+  }
 });
 
 document.getElementById('q').addEventListener('input', (ev)=>{
@@ -7437,11 +8012,15 @@ function chatReset() {
 /* v2.1 — XHR chat */
 const chatState = { msgs: [], loading: false };
 
-function getChatApiKey() { return (localStorage.getItem('gita_api_key') || '').replace(/\s+/g,''); }
+function getChatApiKey() {
+  try { return (localStorage.getItem('gita_api_key') || '').replace(/\s+/g,''); } catch (e) { return ''; }
+}
 function setChatApiKey(k) {
   const clean = k.replace(/\s+/g, ''); // strip all whitespace incl newlines
-  if (clean) localStorage.setItem('gita_api_key', clean);
-  else localStorage.removeItem('gita_api_key');
+  try {
+    if (clean) localStorage.setItem('gita_api_key', clean);
+    else localStorage.removeItem('gita_api_key');
+  } catch (e) {}
 }
 function chatToggleKey() {
   const cur = getChatApiKey();
@@ -8003,32 +8582,52 @@ function chatReset() {
   renderChat();
 }
 
-/* Initial render (with URL deep-link support: ?view=learn, ?lang=kn, ?v=2.47, #learn) */
+/* Initial render (with URL deep-link support: ?view=learn&step=5, ?view=kosha&tab=terms, ?kosha=vishnu, ?term=subanta, ?lang=kn, ?v=2.47) */
 if ('history' in window && 'scrollRestoration' in window) {
-  history.scrollRestoration = 'manual';
+  try { history.scrollRestoration = 'manual'; } catch (_) {}
 }
-window.scrollTo(0, 0);
+safeScrollTop(false);
 (function initFromUrl() {
+  let reqTerm = null, reqKosha = null;
   try {
     const params = new URLSearchParams(location.search || '');
     const hashView = (location.hash || '').replace(/^#/, '').trim();
     const reqLang = params.get('lang');
     const reqView = params.get('view') || hashView;
     const reqVerse = params.get('v');
+    const reqTab = params.get('tab');
+    const reqStep = parseInt(params.get('step') || '0', 10);
+    reqTerm = params.get('term');
+    reqKosha = params.get('kosha');
     if (reqLang && ['en', 'dev', 'hi', 'kn'].includes(reqLang)) {
       setLang(reqLang);
     }
-    if (reqView && ['browse', 'focus', 'chapters', 'learn', 'kosha', 'grammar', 'map', 'chat', 'bridge'].includes(reqView)) {
-      setView(reqView, reqVerse || undefined);
-      return;
+    if (reqTab && ['amarakosha', 'terms', 'glossary', 'appendix', 'aksharamala'].includes(reqTab)) {
+      state.koshaSubTab = reqTab;
     }
-  } catch (e) {}
-  render();
+    if (reqKosha && typeof window.openAmarakoshaEntry === 'function') {
+      window.openAmarakoshaEntry(reqKosha);
+    } else if (reqView === 'learn' && reqStep >= 1 && reqStep <= 8 && typeof window.openLearnAtStep === 'function') {
+      window.openLearnAtStep(reqStep);
+    } else if (reqView && ['browse', 'focus', 'chapters', 'learn', 'kosha', 'grammar', 'map', 'chat', 'bridge'].includes(reqView)) {
+      setView(reqView, reqVerse || undefined);
+    } else {
+      render();
+    }
+  } catch (e) {
+    render();
+  }
+  if (reqTerm && typeof window.openGrammarTerm === 'function') {
+    window.openGrammarTerm(reqTerm);
+  }
 })();
-window.scrollTo(0, 0);
+safeScrollTop(false);
 window.addEventListener('load', () => {
-  window.scrollTo(0, 0);
-  requestAnimationFrame(() => window.scrollTo(0, 0));
+  safeScrollTop(false);
+  requestAnimationFrame(() => safeScrollTop(false));
+  if (!isStandaloneOffline() && typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 });
 </script>
 </body>
