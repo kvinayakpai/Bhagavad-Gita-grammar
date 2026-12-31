@@ -1,7 +1,9 @@
 /* sw.js — Offline-First Service Worker for Bhagavad Gītā · Tatva Jalam & Vyākaraṇa
- * Caches core pages, icons, and all 18 lazy-loaded grammar chapter chunks so Chrome on Android & desktop work 100% offline.
+ * Precaches only the lightweight app shell on install; caches lazy grammar/ch01..18.js
+ * and bannanje_*.js chunks on demand (or when user clicks "Cache all 18 chapters offline").
+ * CACHE_NAME is auto-stamped by build-bundle.py.
  */
-const CACHE_NAME = 'gita-grammar-offline-v1';
+const CACHE_NAME = 'gita-grammar-offline-a67afc69';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,24 +13,6 @@ const CORE_ASSETS = [
   './manifest.json',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './grammar/ch01.js',
-  './grammar/ch02.js',
-  './grammar/ch03.js',
-  './grammar/ch04.js',
-  './grammar/ch05.js',
-  './grammar/ch06.js',
-  './grammar/ch07.js',
-  './grammar/ch08.js',
-  './grammar/ch09.js',
-  './grammar/ch10.js',
-  './grammar/ch11.js',
-  './grammar/ch12.js',
-  './grammar/ch13.js',
-  './grammar/ch14.js',
-  './grammar/ch15.js',
-  './grammar/ch16.js',
-  './grammar/ch17.js',
-  './grammar/ch18.js',
 ];
 
 self.addEventListener('install', event => {

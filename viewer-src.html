@@ -736,17 +736,30 @@ body.lang-kn .sl-meaning {
   padding: 12px 14px;
   margin-bottom: 14px;
 }
+.gr-filter-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding-top: 4px;
+}
 .gr-filter-match {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
+  width: 100%;
   padding: 7px 0;
+  background: none;
+  border: none;
   border-bottom: 1px solid var(--rule-soft);
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 .gr-filter-match:last-child { border-bottom: none; }
-.gr-filter-match:hover { background: var(--paper-2); border-radius: 6px; padding-left: 6px; padding-right: 6px; }
+.gr-filter-match:hover, .gr-filter-match:focus-visible { background: var(--paper-2); border-radius: 6px; padding-left: 6px; padding-right: 6px; outline: none; }
 
 .gr-shloka-hero {
   background: var(--paper);
@@ -2425,8 +2438,9 @@ body.lang-kn .sl-meaning {
 
 /* Footer Offline Link */
 .footer-links{display:block;margin-top:5px;font-size:11.5px;color:var(--ink-soft)}
-.footer-links a{color:var(--rust);font-weight:600;text-decoration:none}
-.footer-links a:hover{text-decoration:underline}
+.footer-links a, .footer-links button.footer-cache-btn{color:var(--rust);font-weight:600;text-decoration:none;background:none;border:none;padding:0;font:inherit;cursor:pointer}
+.footer-links a:hover, .footer-links button.footer-cache-btn:hover{text-decoration:underline}
+.footer-links button.footer-cache-btn:disabled{color:var(--ink-fade);cursor:default;text-decoration:none}
 </style>
 </head>
 <body class="lang-en">
@@ -3917,7 +3931,7 @@ const FULL_GITA = {
 };
 
 /* ── SHLOKA ATTRIBUTION ────────────────────────────────────────────────────
-   All 701 Sanskrit verses in FULL_GITA are sourced from
+   All 702 Sanskrit verses (incl. 13.0) in FULL_GITA are sourced from
    Bannanje Govindacharya's Bhagavad Gītā (BhagavadGitaShloka.pdf).
    © Bannanje Govindacharya — included for private study only.
    Not for redistribution.
@@ -3947,7 +3961,9 @@ const state = {
   grammarMode: (function(){ try { return localStorage.getItem('gita_gr_mode') === 'full' ? 'full' : 'beginner'; } catch(e){ return 'beginner'; } })(),
   grammarSplitView: false,
   grammarShowMap: true,
-  grammarFilter: { cat: '', vibhakti: '', purusha: '', samasa: '', sandhi: '' },
+  grammarFilter: { cat: '', vibhakti: '', purusha: '', lakara: '', prayoga: '', krdanta: '', samasa: '', sandhi: '', chandas: '' },
+  grammarFilterLimit: 50,
+  grammarMoreFilters: false,
   koshaSubTab: 'amarakosha',
   termStack: []
 };
@@ -4269,7 +4285,7 @@ function renderFocus(){
   const shlokaInline = s ? `<div class="focus-shloka">
       <div class="shloka-script">${escapeHtml(shlokaText)}</div>
       <div class="shloka-ref">— ${escapeHtml(fmtRefsKn(s.ref))}</div>
-      <div class="shloka-attr">— ${state.lang==='kn' ? 'ಭಗವದ್ಗೀತಾ ಮೂಲಶ್ಲೋಕ' : SHLOKA_SOURCE.text}</div>
+      <div class="shloka-attr">— ${escapeHtml(grQ({ en: SHLOKA_SOURCE.text, dev: 'भगवद्गीता मूलश्लोकः · बन्नञ्जे गोविन्दाचार्यः', hi: 'भगवद्गीता मूल श्लोक · बन्नंजे गोविंदाचार्य', kn: 'ಭಗವದ್ಗೀತಾ ಮೂಲಶ್ಲೋಕ' }))}</div>
     </div>` : '';
 
   let html = `<article class="focus-card">
@@ -4533,6 +4549,33 @@ function devToIast(str) {
   return out;
 }
 
+const _bannanjeLoadPromises = {};
+function getBannanjeMap(lg) {
+  if (lg === 'kn' && typeof BANNANJE_VERSE_MEANINGS !== 'undefined' && BANNANJE_VERSE_MEANINGS !== null) return BANNANJE_VERSE_MEANINGS;
+  if (lg === 'en' && typeof BANNANJE_VERSE_MEANINGS_EN !== 'undefined' && BANNANJE_VERSE_MEANINGS_EN !== null) return BANNANJE_VERSE_MEANINGS_EN;
+  if (lg === 'hi' && typeof BANNANJE_VERSE_MEANINGS_HI !== 'undefined' && BANNANJE_VERSE_MEANINGS_HI !== null) return BANNANJE_VERSE_MEANINGS_HI;
+  if (lg === 'dev' && typeof BANNANJE_VERSE_MEANINGS_DEV !== 'undefined' && BANNANJE_VERSE_MEANINGS_DEV !== null) return BANNANJE_VERSE_MEANINGS_DEV;
+  return null;
+}
+function ensureBannanjeLang(lg) {
+  if (!['kn', 'en', 'hi', 'dev'].includes(lg)) return Promise.resolve();
+  if (getBannanjeMap(lg)) return Promise.resolve();
+  if (!window.BANNANJE_LAZY || typeof document === 'undefined' || !document.head) return Promise.resolve();
+  if (_bannanjeLoadPromises[lg]) return _bannanjeLoadPromises[lg];
+  _bannanjeLoadPromises[lg] = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'bannanje_' + lg + '.js';
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => {
+      delete _bannanjeLoadPromises[lg];
+      reject(new Error('Failed to load bannanje_' + lg + '.js'));
+    };
+    document.head.appendChild(s);
+  });
+  return _bannanjeLoadPromises[lg];
+}
+
 function renderChapters() {
   const root = document.getElementById('view-chapters');
   const conceptIdx  = buildChapterIndex();       // ch → [{node, refsRaw}]
@@ -4541,26 +4584,44 @@ function renderChapters() {
   const sel = state.chapterSel ?? 0;
   const isKn = (state.lang === 'kn');
 
-  const chTitle = isKn ? {
-    1:'ಅರ್ಜುನವಿಷಾದ ಯೋಗ', 2:'ಸಾಂಖ್ಯಯೋಗ', 3:'ಕರ್ಮಯೋಗ',
-    4:'ಜ್ಞಾನಕರ್ಮಸಂನ್ಯಾಸ ಯೋಗ', 5:'ಕರ್ಮಸಂನ್ಯಾಸ ಯೋಗ', 6:'ಧ್ಯಾನಯೋಗ',
-    7:'ಜ್ಞಾನವಿಜ್ಞಾನ ಯೋಗ', 8:'ಅಕ್ಷರಬ್ರಹ್ಮ ಯೋಗ', 9:'ರಾಜವಿದ್ಯಾರಾಜಗುಹ್ಯ ಯೋಗ',
-    10:'ವಿಭೂತಿಯೋಗ', 11:'ವಿಶ್ವರೂಪದರ್ಶನ ಯೋಗ', 12:'ಭಕ್ತಿಯೋಗ',
-    13:'ಕ್ಷೇತ್ರಕ್ಷೇತ್ರಜ್ಞವಿಭಾಗ ಯೋಗ', 14:'ಗುಣತ್ರಯವಿಭಾಗ ಯೋಗ', 15:'ಪುರುಷೋತ್ತಮ ಯೋಗ',
-    16:'ದೈವಾಸುರಸಂಪದ್ವಿಭಾಗ ಯೋಗ', 17:'ಶ್ರದ್ಧಾತ್ರಯವಿಭಾಗ ಯೋಗ',
-    18:'ಮೋಕ್ಷಸಂನ್ಯಾಸ ಯೋಗ'
-  } : {
-    1:'Arjuna-viṣāda', 2:'Sāṅkhya-yoga', 3:'Karma-yoga',
-    4:'Jñāna-karma-sannyāsa', 5:'Karma-sannyāsa', 6:'Dhyāna-yoga',
-    7:'Vijñāna-yoga', 8:'Akṣara-brahma', 9:'Rāja-vidyā-rāja-guhya',
-    10:'Vibhūti-yoga', 11:'Viśvarūpa-darśana', 12:'Bhakti-yoga',
-    13:'Kṣetra-kṣetrajña', 14:'Guṇa-traya-vibhāga', 15:'Puruṣottama',
-    16:'Daivāsura-sampad-vibhāga', 17:'Śraddhā-traya-vibhāga',
-    18:'Mokṣa-sannyāsa'
+  const chTitleByLang = {
+    kn: {
+      1:'ಅರ್ಜುನವಿಷಾದ ಯೋಗ', 2:'ಸಾಂಖ್ಯಯೋಗ', 3:'ಕರ್ಮಯೋಗ',
+      4:'ಜ್ಞಾನಕರ್ಮಸಂನ್ಯಾಸ ಯೋಗ', 5:'ಕರ್ಮಸಂನ್ಯಾಸ ಯೋಗ', 6:'ಧ್ಯಾನಯೋಗ',
+      7:'ಜ್ಞಾನವಿಜ್ಞಾನ ಯೋಗ', 8:'ಅಕ್ಷರಬ್ರಹ್ಮ ಯೋಗ', 9:'ರಾಜವಿದ್ಯಾರಾಜಗುಹ್ಯ ಯೋಗ',
+      10:'ವಿಭೂತಿಯೋಗ', 11:'ವಿಶ್ವರೂಪದರ್ಶನ ಯೋಗ', 12:'ಭಕ್ತಿಯೋಗ',
+      13:'ಕ್ಷೇತ್ರಕ್ಷೇತ್ರಜ್ಞವಿಭಾಗ ಯೋಗ', 14:'ಗುಣತ್ರಯವಿಭಾಗ ಯೋಗ', 15:'ಪುರುಷೋತ್ತಮ ಯೋಗ',
+      16:'ದೈವಾಸುರಸಂಪದ್ವಿಭಾಗ ಯೋಗ', 17:'ಶ್ರದ್ಧಾತ್ರಯವಿಭಾಗ ಯೋಗ', 18:'ಮೋಕ್ಷಸಂನ್ಯಾಸ ಯೋಗ'
+    },
+    dev: {
+      1:'अर्जुनविषादयोगः', 2:'साङ्ख्ययोगः', 3:'कर्मयोगः',
+      4:'ज्ञानकर्मसंन्यासयोगः', 5:'कर्मसंन्यासयोगः', 6:'ध्यानयोगः',
+      7:'ज्ञानविज्ञानयोगः', 8:'अक्षरब्रह्मयोगः', 9:'राजविद्याराजगुह्ययोगः',
+      10:'विभूतियोगः', 11:'विश्वरूपदर्शनयोगः', 12:'भक्तियोगः',
+      13:'क्षेत्रक्षेत्रज्ञविभागयोगः', 14:'गुणत्रयविभागयोगः', 15:'पुरुषोत्तमयोगः',
+      16:'दैवासुरसम्पद्विभागयोगः', 17:'श्रद्धात्रयविभागयोगः', 18:'मोक्षसंन्यासयोगः'
+    },
+    hi: {
+      1:'अर्जुनविषाद योग', 2:'सांख्य योग', 3:'कर्म योग',
+      4:'ज्ञानकर्मसंन्यास योग', 5:'कर्मसंन्यास योग', 6:'ध्यान योग',
+      7:'ज्ञानविज्ञान योग', 8:'अक्षरब्रह्म योग', 9:'राजविद्याराजगुह्य योग',
+      10:'विभूति योग', 11:'विश्वरूपदर्शन योग', 12:'भक्ति योग',
+      13:'क्षेत्रक्षेत्रज्ञविभाग योग', 14:'गुणत्रयविभाग योग', 15:'पुरुषोत्तम योग',
+      16:'दैवासुरसम्पद्विभाग योग', 17:'श्रद्धात्रयविभाग योग', 18:'मोक्षसंन्यास योग'
+    },
+    en: {
+      1:'Arjuna-viṣāda', 2:'Sāṅkhya-yoga', 3:'Karma-yoga',
+      4:'Jñāna-karma-sannyāsa', 5:'Karma-sannyāsa', 6:'Dhyāna-yoga',
+      7:'Vijñāna-yoga', 8:'Akṣara-brahma', 9:'Rāja-vidyā-rāja-guhya',
+      10:'Vibhūti-yoga', 11:'Viśvarūpa-darśana', 12:'Bhakti-yoga',
+      13:'Kṣetra-kṣetrajña', 14:'Guṇa-traya-vibhāga', 15:'Puruṣottama',
+      16:'Daivāsura-sampad-vibhāga', 17:'Śraddhā-traya-vibhāga', 18:'Mokṣa-sannyāsa'
+    }
   };
+  const chTitle = chTitleByLang[state.lang] || chTitleByLang.en;
 
   const btnRow = [
-    `<button class="ch-btn ch-btn-all${sel===0?' active':''}" onclick="state.chapterSel=0;renderChapters()">${isKn ? 'ಎಲ್ಲಾ' : 'All'}</button>`,
+    `<button class="ch-btn ch-btn-all${sel===0?' active':''}" onclick="state.chapterSel=0;renderChapters()">${escapeHtml(grQ({ en: 'All', dev: 'सर्वे', hi: 'सभी', kn: 'ಎಲ್ಲಾ' }))}</button>`,
     ...chapters.map(ch =>
       `<button class="ch-btn${ch===sel?' active':''}" onclick="state.chapterSel=${ch};renderChapters()">${fmtNum(ch)}</button>`
     )
@@ -4568,6 +4629,7 @@ function renderChapters() {
 
   // ── Concepts section ──────────────────────────────────────────────────────
   let conceptRows, conceptsSection;
+  const conceptsLbl = grQ({ en: 'Concepts', dev: 'संकल्पनाः', hi: 'अवधारणाएँ', kn: 'ಪರಿಕಲ್ಪನೆಗಳು' });
   if (sel === 0) {
     // All chapters: show all nodes sorted by tier then label
     const allNodes = NODES.slice().sort((a,b) => {
@@ -4576,22 +4638,22 @@ function renderChapters() {
     });
     conceptRows = allNodes.map(n =>
       `<div class="ch-concept-row">
-        <span class="ch-concept-label" onclick="setView('focus','${n.id}')">${escapeHtml(labelOf(n))}</span>
+        <span class="ch-concept-label" role="button" tabindex="0" onclick="setView('focus','${n.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">${escapeHtml(labelOf(n))}</span>
         <span class="ch-verses">${escapeHtml(fmtRefsKn(n.refs||''))}</span>
       </div>`
     ).join('');
     conceptsSection = conceptRows
-      ? `<div class="ch-section-hd">${isKn ? 'ಪರಿಕಲ್ಪನೆಗಳು' : 'Concepts'} (${fmtNum(allNodes.length)})</div>${conceptRows}`
+      ? `<div class="ch-section-hd">${escapeHtml(conceptsLbl)} (${fmtNum(allNodes.length)})</div>${conceptRows}`
       : '';
   } else {
     conceptRows = (conceptIdx[sel]||[]).map(({node:n, refsRaw}) =>
       `<div class="ch-concept-row">
-        <span class="ch-concept-label" onclick="setView('focus','${n.id}')">${escapeHtml(labelOf(n))}</span>
+        <span class="ch-concept-label" role="button" tabindex="0" onclick="setView('focus','${n.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">${escapeHtml(labelOf(n))}</span>
         <span class="ch-verses">${escapeHtml(fmtRefsKn(refsRaw))}</span>
       </div>`
     ).join('');
     conceptsSection = conceptRows
-      ? `<div class="ch-section-hd">${isKn ? 'ಪರಿಕಲ್ಪನೆಗಳು' : 'Concepts'}</div>${conceptRows}`
+      ? `<div class="ch-section-hd">${escapeHtml(conceptsLbl)}</div>${conceptRows}`
       : '';
   }
 
@@ -4639,13 +4701,19 @@ function renderChapters() {
     return out;
   }
 
-  // Global toggle state
+  // Global toggle state & lazy loading for Bannanje commentary / Grammar
   const showAll = state.showAllCommentary || false;
   const collapsedClass = showAll ? '' : ' collapsed';
   const toggleText = showAll ? UI('hideCommentary') : UI('showCommentary');
   const showAllGr = state.showAllGrammar || false;
   const grCollapsedClass = showAllGr ? '' : ' collapsed';
   const grToggleText = showAllGr ? UI('hideGrammar') : UI('showGrammar');
+  const bMap = getBannanjeMap(state.lang);
+  if (sel > 0 && !bMap && window.BANNANJE_LAZY) {
+    ensureBannanjeLang(state.lang).then(() => {
+      if (state.view === 'chapters' && state.chapterSel === sel) renderChapters();
+    }).catch(() => {});
+  }
   if (showAllGr && sel > 0 && !isGrammarChapterLoaded(sel)) {
     ensureGrammarChapter(sel).then(() => { if (state.view === 'chapters' && state.chapterSel === sel) renderChapters(); });
   }
@@ -4662,24 +4730,19 @@ function renderChapters() {
     const verseHtml = verse
       ? `<div class="sl-verse${isKn?' kn':''}">${escapeHtml(verse)}</div>` : '';
     
-    // Language-aware meaning/commentary under the shloka directly
-    let meaning = '';
-    if (state.lang === 'kn' && typeof BANNANJE_VERSE_MEANINGS !== 'undefined' && BANNANJE_VERSE_MEANINGS !== null) {
-      meaning = BANNANJE_VERSE_MEANINGS[key] || '';
-    } else if (state.lang === 'en' && typeof BANNANJE_VERSE_MEANINGS_EN !== 'undefined' && BANNANJE_VERSE_MEANINGS_EN !== null) {
-      meaning = BANNANJE_VERSE_MEANINGS_EN[key] || '';
-    } else if (state.lang === 'hi' && typeof BANNANJE_VERSE_MEANINGS_HI !== 'undefined' && BANNANJE_VERSE_MEANINGS_HI !== null) {
-      meaning = BANNANJE_VERSE_MEANINGS_HI[key] || '';
-    } else if (state.lang === 'dev' && typeof BANNANJE_VERSE_MEANINGS_DEV !== 'undefined' && BANNANJE_VERSE_MEANINGS_DEV !== null) {
-      meaning = BANNANJE_VERSE_MEANINGS_DEV[key] || '';
-    }
+    // Language-aware meaning/commentary under the shloka directly (supports lazy load)
+    const meaning = bMap ? (bMap[key] || '') : '';
+    const hasCommentaryBtn = Boolean(meaning || (window.BANNANJE_LAZY && BANNANJE_DONE.has(key)));
     const hasGrammar = hasGrammarKey(key);
     const actionButtons = [
-      meaning ? `<button class="sl-toggle-btn sl-commentary-btn" onclick="toggleCommentary('${key}')" id="btn-${key}">${toggleText}</button>` : '',
+      hasCommentaryBtn ? `<button class="sl-toggle-btn sl-commentary-btn" onclick="toggleCommentary('${key}')" id="btn-${key}">${toggleText}</button>` : '',
       hasGrammar ? `<button class="sl-toggle-btn sl-grammar-btn" onclick="toggleGrammarPanel('${key}')" id="grbtn-${key}">${grToggleText}</button>` : ''
     ].filter(Boolean).join('');
 
-    const meaningHtml = meaning ? `<div class="sl-meaning${collapsedClass}" id="meaning-${key}">${escapeHtml(meaning)}</div>` : '';
+    const commLoadHint = grQ({ en: 'Loading Bannanje commentary…', dev: 'बन्नञ्जेभाष्यम् आनयति…', hi: 'बन्नंजे भाष्य लोड हो रहा है…', kn: 'ಬನ್ನಂಜೆ ಭಾಷ್ಯ ಲೋಡ್ ಆಗುತ್ತಿದೆ…' });
+    const meaningHtml = hasCommentaryBtn
+      ? `<div class="sl-meaning${collapsedClass}" id="meaning-${key}">${meaning ? escapeHtml(meaning) : `<span style="color:var(--ink-fade);font-style:italic">${escapeHtml(commLoadHint)}</span>`}</div>`
+      : '';
     const grammarHtml = hasGrammar
       ? `<div class="sl-grammar-panel${grCollapsedClass}" id="grpanel-${key}">${showAllGr ? buildGrammarDetailHtml(key, { inline: true }) : ''}</div>`
       : '';
@@ -4687,7 +4750,7 @@ function renderChapters() {
     // Concept chips
     const conceptNodes = linkedConceptsFor(chN, vN);
     const chips = conceptNodes.map(n =>
-      `<span class="sl-concept-chip" onclick="setView('focus','${n.id}')">${escapeHtml(labelOf(n))}</span>`
+      `<span class="sl-concept-chip" role="button" tabindex="0" onclick="setView('focus','${n.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">${escapeHtml(labelOf(n))}</span>`
     ).join('');
     return `<div class="sl-card" id="card-${key}">
       <div class="sl-ref">${escapeHtml(fmtVerseRef(key))}</div>
@@ -4700,24 +4763,28 @@ function renderChapters() {
   }).join('');
 
   const chHasGrammar = verseKeys.some(k => hasGrammarKey(k));
+  const shlokasLbl = grQ({ en: 'Shlokas', dev: 'श्लोकाः', hi: 'श्लोक', kn: 'ಶ್ಲೋಕಗಳು' });
   const shlokaSection = sel === 0 ? '' : (shlokaCards
-    ? `<div class="ch-section-hd">${isKn ? 'ಶ್ಲೋಕಗಳು' : 'Shlokas'} (${fmtNum(verseKeys.length)})</div>${shlokaCards}`
-    : `<p style="color:var(--ink-fade);font-size:14px;padding:6px 0">${isKn ? 'ಈ ಅಧ್ಯಾಯದಲ್ಲಿ ಶ್ಲೋಕಗಳಿಲ್ಲ.' : 'No shlokas for this chapter.'}</p>`);
+    ? `<div class="ch-section-hd">${escapeHtml(shlokasLbl)} (${fmtNum(verseKeys.length)})</div>${shlokaCards}`
+    : `<p style="color:var(--ink-fade);font-size:14px;padding:6px 0">${escapeHtml(grQ({ en: 'No shlokas for this chapter.', dev: 'अस्मिन् अध्याये श्लोकाः न सन्ति।', hi: 'इस अध्याय में कोई श्लोक नहीं है।', kn: 'ಈ ಅಧ್ಯಾಯದಲ್ಲಿ ಶ್ಲೋಕಗಳಿಲ್ಲ.' }))}</p>`);
 
   // Generate Dropdown select options
   const dropdownOptions = verseKeys.map(key => `<option value="${key}">${escapeHtml(fmtVerseRef(key))}</option>`).join('');
+  const chHeader = sel === 0
+    ? grQ({ en: 'All Chapters', dev: 'सर्वाध्यायाः', hi: 'सभी अध्याय', kn: 'ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು' })
+    : `${grQ({ en: 'Chapter', dev: 'अध्यायः', hi: 'अध्याय', kn: 'ಅಧ್ಯಾಯ' })} ${fmtNum(sel)} — ${chTitle[sel]||''}`;
 
   root.innerHTML = `
     <div class="ch-grid">${btnRow}</div>
     <div class="ch-list-wrap">
-      <div class="ch-hd">${sel === 0 ? (isKn ? 'ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು' : 'All Chapters') : (isKn ? 'ಅಧ್ಯಾಯ ' + fmtNum(sel) + ' — ' + (chTitle[sel]||'') : 'Chapter ' + sel + ' — ' + (chTitle[sel]||''))}</div>
+      <div class="ch-hd">${escapeHtml(chHeader)}</div>
       
       <!-- CONTROLS ROW -->
       ${sel === 0 ? '' : `<div class="ch-controls">
         <div class="ch-select-wrap">
           <span>${UI('jumpToVerse')}</span>
           <select class="sh-dropdown" onchange="if(this.value){document.getElementById('card-' + this.value).scrollIntoView({behavior:'smooth', block:'center'}); this.value='';}">
-            <option value="">${isKn ? '-- ಆಯ್ಕೆ ಮಾಡಿ --' : '-- Select --'}</option>
+            <option value="">${escapeHtml(grQ({ en: '-- Select --', dev: '-- चिनुत --', hi: '-- चुनें --', kn: '-- ಆಯ್ಕೆ ಮಾಡಿ --' }))}</option>
             ${dropdownOptions}
           </select>
         </div>
@@ -4740,6 +4807,13 @@ window.toggleCommentary = function(key) {
   if (el && btn) {
     const collapsed = el.classList.toggle('collapsed');
     btn.innerHTML = collapsed ? UI('showCommentary') : UI('hideCommentary');
+    if (!collapsed && !getBannanjeMap(state.lang) && window.BANNANJE_LAZY) {
+      ensureBannanjeLang(state.lang).then(() => {
+        const m = getBannanjeMap(state.lang);
+        const target = document.getElementById('meaning-' + key);
+        if (target && m && m[key]) target.textContent = m[key];
+      }).catch(() => {});
+    }
   }
 };
 
@@ -4810,6 +4884,11 @@ window.setGlobalCommentary = function(show) {
   document.querySelectorAll('.sl-commentary-btn').forEach(btn => {
     btn.innerHTML = show ? UI('hideCommentary') : UI('showCommentary');
   });
+  if (show && !getBannanjeMap(state.lang) && window.BANNANJE_LAZY) {
+    ensureBannanjeLang(state.lang).then(() => {
+      if (state.view === 'chapters' && state.showAllCommentary) renderChapters();
+    }).catch(() => {});
+  }
 };
 
 /* ============ GRAMMAR (VYĀKARAṆA) RENDERER ============ */
@@ -5028,16 +5107,17 @@ function ensureAllGrammarChapters(onProgress) {
 }
 
 function buildGrammarLoadErrorHtml(ch) {
-  const isKn = state.lang === 'kn';
-  const msg = isKn
-    ? `ಅಧ್ಯಾಯ ${fmtNum(ch)} ರ ವ್ಯಾಕರಣ ದತ್ತಾಂಶವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮರುಪ್ರಯತ್ನಿಸಿ.`
-    : `Could not load Chapter ${ch} grammar data. Please check your connection and try again.`;
+  const msg = grQ({
+    en: `Could not load Chapter ${ch} grammar data. Please check your connection and try again.`,
+    dev: `अध्यायस्य ${fmtNum(ch)} व्याकरणदत्तम् आनाययितुं न शक्तम्। कृपया पुनः प्रयतताम्।`,
+    hi: `अध्याय ${fmtNum(ch)} का व्याकरण डेटा लोड नहीं हो सका। कृपया पुनः प्रयास करें।`,
+    kn: `ಅಧ್ಯಾಯ ${fmtNum(ch)} ರ ವ್ಯಾಕರಣ ದತ್ತಾಂಶವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮರುಪ್ರಯತ್ನಿಸಿ.`
+  });
   return `<div class="gr-loading gr-loading-err">${escapeHtml(msg)}</div>`;
 }
 
 function buildEditorialNotesHtml() {
-  const isKn = state.lang === 'kn';
-  if (isKn) {
+  if (state.lang === 'kn') {
     return `
       <details class="gr-editorial">
         <summary>ಸಂಪಾದಕೀಯ ಮತ್ತು ಪಾಠಭೇದ ಟಿಪ್ಪಣಿಗಳು</summary>
@@ -5047,6 +5127,34 @@ function buildEditorialNotesHtml() {
             <li><strong>ಅಧ್ಯಾಯ ೧೩ ರ ಶ್ಲೋಕ ಸಂಖ್ಯೆ (೧೩.೦–೧೩.೩೫):</strong> ಮಾಧ್ವ ಮತ್ತು ಬನ್ನಂಜೆ ಗೋವಿಂದಾಚಾರ್ಯರ ಪರಂಪರೆಯಂತೆ ೧೩.೦ (ಪ್ರಕೃತಿಂ ಪುರುಷಂ ಚೈವ) ಸೇರಿಸಲಾಗಿದೆ; ಮೂಲಪಾಠದಲ್ಲಿ ೧೩.೬ ರಲ್ಲಿ ಒಟ್ಟಾಗಿರುವ ೧೩.೫ ಮತ್ತು ೧೩.೬ ಶ್ಲೋಕಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ವಿಶ್ಲೇಷಿಸಲಾಗಿದೆ; ೧೩.೩೫ ಅನ್ನು ಪಾಠಾಂತರ ಸೂಚಿಯಾಗಿ ಇರಿಸಲಾಗಿದೆ (ಒಟ್ಟು ೭೦೨ ನಮೂದುಗಳು).</li>
             <li><strong>ವಕ್ತೃ ಟಿಪ್ಪಣಿಗಳು:</strong> ೧೪.೧ ರಲ್ಲಿ ಮೂಲಪಾಠದಲ್ಲಿ ಬಿಟ್ಟುಹೋಗಿರುವ ಶ್ರೀಭಗವಾನುವಾಚ ಎಂಬುದನ್ನು ಸೇರಿಸಲಾಗಿದೆ; ೧.೨೧ ಮತ್ತು ೧.೨೮ ರಲ್ಲಿ ಸಂಜಯನ ವಾಕ್ಯದ ನಂತರ ಉತ್ತರಾರ್ಧದಲ್ಲಿ ಅರ್ಜುನನ ಮಾತು ಆರಂಭವಾಗುವುದರಿಂದ ಅರ್ಜುನ ಉವಾಚ (ಉತ್ತರಾರ್ಧೇ) ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ.</li>
             <li><strong>ಸಂಧಿ ಮತ್ತು ವ್ಯಾಖ್ಯಾನ ವಿಧಾನ:</strong> ಕೇವಲ ನೈಜ ಪಾಣಿನೀಯ ಧ್ವನಿಪರಿವರ್ತನೆಯ ಸಂಧಿಗಳನ್ನು ಮಾತ್ರ (ಸ್ವರ, ವ್ಯಂಜನ, ವಿಸರ್ಗ — ಪ್ರತಿ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಒಂದು ಸಂಧಿ) ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ; ಧ್ವನಿಬದಲಾವಣೆ ಇಲ್ಲದ ವರ್ಣಸಮ್ಮೇಳನಗಳನ್ನು ಪದಚ್ಛೇದದಲ್ಲೇ ತೋರಿಸಲಾಗಿದೆ. ಅಧ್ಯಾಯ ೧೧ ರ ೧೧.೪೧, ೧೧.೪೪, ೧೧.೪೮, ೧೧.೫೪ ರಲ್ಲಿನ ಮಹಾಭಾರತ ಪ್ರಯೋಗಗಳನ್ನು ಆರ್ಷ ಸಂಧಿ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ. ಅರ್ಥಗಳು ಬನ್ನಂಜೆ ಗೋವಿಂದಾಚಾರ್ಯರ ಮಾಧ್ವ ವ್ಯಾಖ್ಯಾನವನ್ನು ಅನುಸರಿಸುತ್ತವೆ.</li>
+          </ul>
+        </div>
+      </details>`;
+  }
+  if (state.lang === 'dev') {
+    return `
+      <details class="gr-editorial">
+        <summary>सम्पादकीय-पाठभेद-टिप्पण्यः (संशोधनानि, १३-अध्यायसंख्या, पद्धतिश्च)</summary>
+        <div class="gr-editorial-body">
+          <ul>
+            <li><strong>मूलपाठशोधनम्:</strong> ५.८ (श्रृण्वन् → शृण्वन्; स्पृशंजिघ्रन् → स्पृशन् + जिघ्रन्), ८.३ (अध्यात्मनुच्यते → अध्यात्ममुच्यते), ११.१७ तथा ११.३३ (समन्तात्दीप्त, तस्माद्त्वमुत्तिष्ठ), १५.१० (उत् क्रामंतं → उत्क्रामन्तम्), १५.१३ (प्रुष्णामि → पुष्णामि) — एतेषु प्रामाणिकपाठः गृहीतः।</li>
+            <li><strong>अध्यायसंख्या १३ (१३.०–१३.३५):</strong> माध्व-बन्नञ्जे-सम्प्रदायानुसारं १३.० (प्रकृतिं पुरुषं चैव…) समाविष्टः; १३.५ तथा १३.६ पृथक् विश्लेषितौ; १३.३५ पाठान्तरसूच्या रक्षितः (कुलं ७०२ श्लोकाः)।</li>
+            <li><strong>वक्तृनिर्देशाः:</strong> १४.१ मध्ये श्रीभगवानुवाच योजितः; १.२१ तथा १.२८ मध्ये उत्तरार्धे अर्जुन उवाच इति सूचितम्।</li>
+            <li><strong>सन्धि-व्याख्यानपद्धतिः:</strong> केवलं वास्तविकपाणिनीयध्वनिविकारसन्धयः (एकस्मिन् पत्रे एकः सन्धिः) दत्ताः; ११.४१, ११.४४, ११.४८, ११.५४ महाभारतप्रयोगाः आर्षसन्धित्वेन चिह्निताः। अर्थाः बन्नञ्जे गोविन्दाचार्यस्य माध्वव्याख्यानम् अनुसरन्ति।</li>
+          </ul>
+        </div>
+      </details>`;
+  }
+  if (state.lang === 'hi') {
+    return `
+      <details class="gr-editorial">
+        <summary>संपादकीय एवं पाठभेद टिप्पणियाँ (शोधन, अध्याय १३ संख्या व पद्धति)</summary>
+        <div class="gr-editorial-body">
+          <ul>
+            <li><strong>मूल पाठ वर्तनी शोधन:</strong> ५.८ (श्रृण्वन् → शृण्वन्; स्पृशंजिघ्रन् → स्पृशन् + जिघ्रन्), ८.३ (अध्यात्मनुच्यते → अध्यात्ममुच्यते), ११.१७ एवं ११.३३ (समन्तात्दीप्त, तस्माद्त्वमुत्तिष्ठ), १५.१० (उत् क्रामंतं → उत्क्रामन्तम्), १५.१३ (प्रुष्णामि → पुष्णामि) में मानक पाठ का विश्लेषण है।</li>
+            <li><strong>अध्याय १३ क्रमांक (१३.०–१३.३५):</strong> माध्व / बन्नंजे गोविंदाचार्य परंपरा के अनुसार १३.० (प्रकृतिं पुरुषं चैव…) शामिल है; १३.५ व १३.६ अलग-अलग विश्लेषित हैं; कुल ७०२ प्रविष्टियाँ हैं।</li>
+            <li><strong>वक्ता संकेत:</strong> १४.१ में श्रीभगवानुवाच जोड़ा गया है; १.२१ एवं १.२८ के उत्तरार्ध में अर्जुन उवाच चिह्नित है।</li>
+            <li><strong>संधि एवं व्याख्या पद्धति:</strong> केवल वास्तविक पाणिनीय ध्वनि-परिवर्तन वाली संधियाँ (प्रति कार्ड एक संधि) सूचीबद्ध हैं; अध्याय ११ के ११.४१, ११.४४, ११.४८, ११.५४ आर्ष-संधि के रूप में चिह्नित हैं। अर्थ बन्नंजे गोविंदाचार्य की माध्व व्याख्या के अनुरूप हैं।</li>
           </ul>
         </div>
       </details>`;
@@ -5180,6 +5288,8 @@ function termInlineBtn(termId, labelText) {
 }
 window.termInlineBtn = termInlineBtn;
 
+let _lastModalTrigger = null;
+
 function countTermOccurrences(filter) {
   if (!filter) return 0;
   const { field, value } = filter;
@@ -5192,8 +5302,12 @@ function countTermOccurrences(filter) {
     if (field === 'cat') n += (g.words || []).filter(w => w.category === value).length;
     else if (field === 'vibhakti') n += (g.words || []).filter(w => w.vibhakti === value).length;
     else if (field === 'purusha') n += (g.words || []).filter(w => w.purusha === value).length;
-    else if (field === 'sandhi') n += (g.sandhis || []).filter(s => s.group === value).length;
-    else if (field === 'samasa') n += (g.samasas || []).filter(sm => sm.type && sm.type.en && sm.type.en.split('(')[0].trim() === value).length;
+    else if (field === 'prayoga') n += (g.words || []).filter(w => w.prayoga === value).length;
+    else if (field === 'lakara') n += (g.words || []).filter(w => w.lakara && w.lakara.en && w.lakara.en.split('(')[0].trim() === value).length;
+    else if (field === 'krdanta') n += (g.words || []).filter(w => wordMatchesKrdanta(w, value)).length;
+    else if (field === 'sandhi') n += (g.sandhis || []).filter(s => sandhiMatchesFilter(s, value)).length;
+    else if (field === 'samasa') n += (g.samasas || []).filter(sm => samasaMatchesFilter(sm, value)).length;
+    else if (field === 'chandas') n += verseMatchesChandas(g, value) ? 1 : 0;
   });
   return n;
 }
@@ -5202,6 +5316,9 @@ window.openGrammarTerm = function (termIdOrRaw, ev, fallbackId) {
   if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
   const id = resolveTermId(termIdOrRaw, fallbackId);
   if (!id || !window.GRAMMAR_TERMS_BY_ID || !window.GRAMMAR_TERMS_BY_ID[id]) return;
+  if (!state.termStack.length && typeof document !== 'undefined') {
+    _lastModalTrigger = document.activeElement || (ev && ev.currentTarget) || null;
+  }
   if (state.termStack[state.termStack.length - 1] !== id) {
     state.termStack.push(id);
   }
@@ -5212,6 +5329,10 @@ window.backGrammarTerm = function () {
   if (state.termStack.length > 1) state.termStack.pop();
   else state.termStack = [];
   renderGrammarTermModal();
+  if (!state.termStack.length && _lastModalTrigger && typeof _lastModalTrigger.focus === 'function') {
+    try { _lastModalTrigger.focus(); } catch (e) {}
+    _lastModalTrigger = null;
+  }
 };
 
 window.jumpGrammarTermCrumb = function (idx) {
@@ -5224,25 +5345,36 @@ window.jumpGrammarTermCrumb = function (idx) {
 window.closeGrammarTerm = function () {
   state.termStack = [];
   renderGrammarTermModal();
+  if (_lastModalTrigger && typeof _lastModalTrigger.focus === 'function') {
+    try { _lastModalTrigger.focus(); } catch (e) {}
+  }
+  _lastModalTrigger = null;
 };
 
 window.jumpTermExample = function (key) {
   state.termStack = [];
+  _lastModalTrigger = null;
   renderGrammarTermModal();
   setView('grammar', key);
 };
 
 window.applyTermFilter = function (field, value) {
   state.termStack = [];
+  _lastModalTrigger = null;
   renderGrammarTermModal();
-  state.grammarFilter = { cat: '', vibhakti: '', purusha: '', samasa: '', sandhi: '' };
+  state.grammarFilter = emptyGrammarFilter();
   state.grammarFilter[field] = value;
+  state.grammarFilterLimit = 50;
+  if (['purusha', 'prayoga', 'krdanta', 'chandas'].includes(field)) {
+    state.grammarMoreFilters = true;
+  }
   setView('grammar');
 };
 
 window.openTermsDirectory = function (ev) {
   if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
   state.termStack = [];
+  _lastModalTrigger = null;
   renderGrammarTermModal();
   state.koshaSubTab = 'terms';
   setView('kosha');
@@ -5312,29 +5444,26 @@ function renderGrammarTermModal() {
     kn: `ಎಲ್ಲಾ ${fmtNum(termTotal)} ಪದಗಳು`,
   }))}</button>`;
 
-  let filterBarHtml = '';
-  if (t.learnStep) {
-    filterBarHtml = `<div class="gt-action-bar">
-      <button type="button" class="gt-filter-cta" onclick="closeGrammarTerm();if(typeof openLearnAtStep==='function')openLearnAtStep(${t.learnStep});else setView('learn')">${escapeHtml(grQ(t.learnLabel))}</button>
-      ${dirBtnHtml}
-    </div>`;
-  } else if (t.viewTarget) {
-    filterBarHtml = `<div class="gt-action-bar">
-      <button type="button" class="gt-filter-cta" onclick="closeGrammarTerm();state.koshaSubTab='amarakosha';setView('${t.viewTarget}')">${escapeHtml(grQ(t.viewLabel))}</button>
-      ${dirBtnHtml}
-    </div>`;
-  } else if (t.filter) {
+  const actionBtns = [];
+  if (t.filter) {
     const cnt = countTermOccurrences(t.filter);
     const valEsc = escapeHtml(t.filter.value).replace(/'/g, "\\'");
-    filterBarHtml = `<div class="gt-action-bar">
-      <button type="button" class="gt-filter-cta" onclick="applyTermFilter('${t.filter.field}', '${valEsc}')">${escapeHtml(grQ({
-        en: `Filter all ${cnt.toLocaleString()} occurrences across 18 chapters →`,
-        dev: `सर्वेषु १८ अध्यायेषु ${fmtNum(cnt)} उदाहरणानि पश्यतु →`,
-        hi: `सभी १८ अध्यायों में इसके ${fmtNum(cnt)} उदाहरण देखें →`,
-        kn: `ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ${fmtNum(cnt)} ಉದಾಹರಣೆಗಳನ್ನು ನೋಡಿ →`,
-      }))}</button>
-      ${dirBtnHtml}
-    </div>`;
+    actionBtns.push(`<button type="button" class="gt-filter-cta" onclick="applyTermFilter('${t.filter.field}', '${valEsc}')">${escapeHtml(grQ({
+      en: `Filter all ${cnt.toLocaleString()} occurrences across 18 chapters →`,
+      dev: `सर्वेषु १८ अध्यायेषु ${fmtNum(cnt)} उदाहरणानि पश्यतु →`,
+      hi: `सभी १८ अध्यायों में इसके ${fmtNum(cnt)} उदाहरण देखें →`,
+      kn: `ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ${fmtNum(cnt)} ಉದಾಹರಣೆಗಳನ್ನು ನೋಡಿ →`,
+    }))}</button>`);
+  }
+  if (t.learnStep) {
+    actionBtns.push(`<button type="button" class="${actionBtns.length ? 'lr-jump-btn' : 'gt-filter-cta'}" onclick="closeGrammarTerm();if(typeof openLearnAtStep==='function')openLearnAtStep(${t.learnStep});else setView('learn')">${escapeHtml(grQ(t.learnLabel))}</button>`);
+  }
+  if (t.viewTarget) {
+    actionBtns.push(`<button type="button" class="${actionBtns.length ? 'lr-jump-btn' : 'gt-filter-cta'}" onclick="closeGrammarTerm();state.koshaSubTab='amarakosha';setView('${t.viewTarget}')">${escapeHtml(grQ(t.viewLabel))}</button>`);
+  }
+  let filterBarHtml = '';
+  if (actionBtns.length) {
+    filterBarHtml = `<div class="gt-action-bar">${actionBtns.join('')}${dirBtnHtml}</div>`;
   } else {
     filterBarHtml = `<div class="gt-action-bar">
       <span style="font-size:11.5px;color:var(--ink-fade)">${escapeHtml(grQ({ en: 'Tip: Tap any related term above to keep drilling deeper.', dev: 'सूचना: उपरि दत्तं सम्बद्धपदं स्पृष्ट्वा अधिकं जानन्तु।', hi: 'सुझाव: और गहराई से समझने के लिए ऊपर किसी भी संबंधित शब्द पर क्लिक करें।', kn: 'ಸಲಹೆ: ಇನ್ನಷ್ಟು ವಿವರವಾಗಿ ತಿಳಿಯಲು ಮೇಲಿನ ಸಂಬಂಧಿತ ಪದಗಳನ್ನು ಒತ್ತಿ.' }))}</span>
@@ -5770,13 +5899,76 @@ window.setGrammarVerse = function(k, wordIdx) {
   }
 };
 
+function emptyGrammarFilter() {
+  return { cat: '', vibhakti: '', purusha: '', lakara: '', prayoga: '', krdanta: '', samasa: '', sandhi: '', chandas: '' };
+}
+
+function wordMatchesKrdanta(w, code) {
+  const subEn = (w.subcategory && w.subcategory.en) ? w.subcategory.en : '';
+  const prtEn = (w.pratyaya && w.pratyaya.en) ? w.pratyaya.en : '';
+  if (code === 'ktva') return subEn.includes('क्त्वान्त');
+  if (code === 'lyap') return subEn.includes('ल्यबन्त');
+  if (code === 'tumun') return subEn.includes('तुमुन्नन्त');
+  if (code === 'krtya') return subEn.includes('कृत्य');
+  if (code === 'nijanta') return subEn.includes('प्रेरणार्थक');
+  if (code === 'ktavatu') return prtEn.includes('क्तवतु') || subEn.includes('Past Active Participle');
+  if (code === 'kta') return subEn.includes('Past Passive Participle') || (subEn.includes('Past Participle') && !prtEn.includes('क्तवतु'));
+  if (code === 'satr_sanac') return subEn.includes('Present') && subEn.includes('Participle');
+  if (code === 'upasarga') return Boolean(w.upasarga);
+  return false;
+}
+
+function samasaMatchesFilter(sm, val) {
+  const smEn = (typeof sm.type === 'object' ? sm.type.en : sm.type).split('(')[0].trim();
+  if (val.startsWith('ALL:')) {
+    const fam = val.slice(4);
+    if (fam === 'तत्पुरुषः') return smEn.includes('तत्पुरुष');
+    if (fam === 'बहुव्रीहिः') return smEn.includes('बहुव्रीहि');
+    if (fam === 'द्वन्द्वः') return smEn.includes('द्वन्द्व');
+    if (fam === 'कर्मधारयः') return smEn.includes('कर्मधारय');
+  }
+  return smEn === val;
+}
+
+function sandhiMatchesFilter(sn, val) {
+  if (!val.startsWith('SUB:')) return sn.group === val;
+  const sub = val.slice(4);
+  const stEn = (typeof sn.type === 'object' ? sn.type.en : String(sn.type || ''));
+  if (sub === 'guna_sandhi') return stEn.includes('गुण-सन्धि') && !stEn.includes('उत्व');
+  if (sub === 'vrddhi_sandhi') return stEn.includes('वृद्धि-सन्धि');
+  if (sub === 'yan_sandhi') return stEn.includes('यण्-सन्धि');
+  if (sub === 'purvarupa') return stEn.includes('पूर्वरूप');
+  if (sub === 'visarga_lopa') return stEn.includes('विसर्गलोप') || stEn.includes('सु-लोप');
+  if (sub === 'visarga_utva') return stEn.includes('उत्व');
+  if (sub === 'visarga_repha') return stEn.includes('विसर्ग-रेफ');
+  return false;
+}
+
+function verseMatchesChandas(g, val) {
+  const chDev = (g.chandas && g.chandas.dev) ? g.chandas.dev : '';
+  const chKey = chDev.includes('अनुष्टुप्') ? 'अनुष्टुप्' : 'त्रिष्टुप्';
+  return chKey === val;
+}
+
 window.setGrammarFilter = function(field, val) {
   state.grammarFilter[field] = val;
+  state.grammarFilterLimit = 50;
   renderGrammar();
 };
 
 window.resetGrammarFilter = function() {
-  state.grammarFilter = { cat: '', vibhakti: '', purusha: '', samasa: '', sandhi: '' };
+  state.grammarFilter = emptyGrammarFilter();
+  state.grammarFilterLimit = 50;
+  renderGrammar();
+};
+
+window.loadMoreGrammarMatches = function() {
+  state.grammarFilterLimit = (state.grammarFilterLimit || 50) + 50;
+  renderGrammar();
+};
+
+window.toggleMoreGrammarFilters = function() {
+  state.grammarMoreFilters = !state.grammarMoreFilters;
   renderGrammar();
 };
 
@@ -5824,7 +6016,7 @@ function renderGrammar() {
     const done = chAnalyzed[ch] || 0;
     const tot = chTotals[ch] || 0;
     const cls = (ch === curCh ? ' active' : '') + (done === 0 ? ' empty' : '');
-    const chLbl = isKn ? `ಅ. ${fmtNum(ch)}` : `Ch ${ch}`;
+    const chLbl = grQ({ en: `Ch ${ch}`, dev: `अ. ${fmtNum(ch)}`, hi: `अ. ${fmtNum(ch)}`, kn: `ಅ. ${fmtNum(ch)}` });
     return `<button type="button" class="gr-ch-pill${cls}" onclick="setGrammarCh(${ch})">${escapeHtml(chLbl)} <span class="cnt">${escapeHtml(fmtNum(done))}/${escapeHtml(fmtNum(tot))}</span></button>`;
   }).join('');
 
@@ -5834,13 +6026,20 @@ function renderGrammar() {
 
   const versePillsHtml = chKeys.length
     ? chKeys.map(k => `<button type="button" class="gr-v-pill${k === curKey ? ' active' : ''}" onclick="setGrammarVerse('${k}', -1)">${escapeHtml(fmtVerseRef(k))}</button>`).join('')
-    : `<span style="font-size:12.5px;color:var(--ink-fade)">${escapeHtml(isKn ? `ಅಧ್ಯಾಯ ${fmtNum(curCh)} ರ ವ್ಯಾಕರಣ ವಿಶ್ಲೇಷಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.` : `Chapter ${curCh} is queued in the grammar rollout.`)}</span>`;
+    : `<span style="font-size:12.5px;color:var(--ink-fade)">${escapeHtml(grQ({
+        en: `Chapter ${curCh} is queued in the grammar rollout.`,
+        dev: `अध्यायस्य ${fmtNum(curCh)} व्याकरणविश्लेषणं शीघ्रं योजयिष्यते।`,
+        hi: `अध्याय ${fmtNum(curCh)} का व्याकरण विश्लेषण शीघ्र जोड़ा जाएगा।`,
+        kn: `ಅಧ್ಯಾಯ ${fmtNum(curCh)} ರ ವ್ಯಾಕರಣ ವಿಶ್ಲೇಷಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.`
+      }))}</span>`;
 
   // Collect filter options from manifest (instant) or fallback to loaded verses
-  const vibhaktis = new Set(), purushas = new Set(), samasaMap = new Map(), sandhiTypes = new Set();
+  const vibhaktis = new Set(), purushas = new Set(), prayogas = new Set(), samasaMap = new Map(), lakaraMap = new Map(), sandhiTypes = new Set();
   if (meta && meta.filter_options) {
     (meta.filter_options.vibhaktis || []).forEach(v => vibhaktis.add(v));
     (meta.filter_options.purushas || []).forEach(p => purushas.add(p));
+    (meta.filter_options.prayogas || []).forEach(p => prayogas.add(p));
+    (meta.filter_options.lakaras || []).forEach(([k, knLbl]) => { if (!lakaraMap.has(k)) lakaraMap.set(k, knLbl); });
     (meta.filter_options.samasa_types || []).forEach(([enKey, knLbl]) => {
       if (!samasaMap.has(enKey)) samasaMap.set(enKey, knLbl);
     });
@@ -5852,6 +6051,12 @@ function renderGrammar() {
       (g.words || []).forEach(w => {
         if (w.vibhakti) vibhaktis.add(w.vibhakti);
         if (w.purusha) purushas.add(w.purusha);
+        if (w.prayoga) prayogas.add(w.prayoga);
+        if (w.lakara && w.lakara.en) {
+          const lk = w.lakara.en.split('(')[0].trim();
+          const lkn = (w.lakara.kn || lk).split('(')[0].trim();
+          if (lk && !lakaraMap.has(lk)) lakaraMap.set(lk, lkn);
+        }
       });
       (g.samasas || []).forEach(s => {
         const enKey = (typeof s.type === 'object' ? s.type.en : s.type).split('(')[0].trim();
@@ -5863,19 +6068,26 @@ function renderGrammar() {
   }
 
   const f = state.grammarFilter;
-  const hasFilter = Boolean(f.cat || f.vibhakti || f.purusha || f.samasa || f.sandhi);
+  const hasWordF = Boolean(f.cat || f.vibhakti || f.purusha || f.lakara || f.prayoga || f.krdanta);
+  const hasFilter = Boolean(hasWordF || f.samasa || f.sandhi || f.chandas);
+  const showMoreF = Boolean(state.grammarMoreFilters || f.purusha || f.prayoga || f.krdanta || f.chandas);
+  const loadTxtFmt = (cnt) => grQ({
+    en: `Loading all 18 chapters for cross-chapter grammar search… (${cnt}/18)`,
+    dev: `सर्वव्याकरणशोधनाय १८ अध्यायाः आगच्छन्ति… (${fmtNum(cnt)}/१८)`,
+    hi: `सभी १८ अध्यायों में व्याकरण खोज हेतु लोड हो रहा है… (${fmtNum(cnt)}/१८)`,
+    kn: `ವ್ಯಾಕರಣ ಶೋಧನೆಗಾಗಿ ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ… (${fmtNum(cnt)}/೧೮)`
+  });
+
   let filterResultsHtml = '';
   if (hasFilter) {
     if (!areAllGrammarChaptersLoaded()) {
       const loadedCnt = loadedGrammarChapterCount();
-      const loadTxt = isKn
-        ? `ವ್ಯಾಕರಣ ಶೋಧನೆಗಾಗಿ ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ… (${fmtNum(loadedCnt)}/೧೮)`
-        : `Loading all 18 chapters for cross-chapter grammar search… (${loadedCnt}/18)`;
-      filterResultsHtml = `<div class="gr-loading">${escapeHtml(loadTxt)}</div>`;
+      filterResultsHtml = `<div class="gr-loading" id="gr-filter-loading">${escapeHtml(loadTxtFmt(loadedCnt))}</div>`;
       if (!_grammarFilterLoading) {
         _grammarFilterLoading = true;
         ensureAllGrammarChapters(() => {
-          if (state.view === 'grammar') renderGrammar();
+          const el = document.getElementById('gr-filter-loading');
+          if (el) el.textContent = loadTxtFmt(loadedGrammarChapterCount());
         }).then(() => {
           _grammarFilterLoading = false;
           if (state.view === 'grammar') renderGrammar();
@@ -5888,11 +6100,25 @@ function renderGrammar() {
       allAnalyzed.forEach(k => {
         const g = gStore[k];
         if (!g) return;
-        if (f.cat || f.vibhakti || f.purusha) {
+        if (f.chandas && !verseMatchesChandas(g, f.chandas)) return;
+        const verseSamasas = f.samasa ? (g.samasas || []).filter(sm => samasaMatchesFilter(sm, f.samasa)) : null;
+        if (f.samasa && !verseSamasas.length) return;
+        const verseSandhis = f.sandhi ? (g.sandhis || []).filter(sn => sandhiMatchesFilter(sn, f.sandhi)) : null;
+        if (f.sandhi && !verseSandhis.length) return;
+
+        if (hasWordF) {
+          const samasaDevs = verseSamasas ? new Set(verseSamasas.map(sm => sm.compound_dev)) : null;
           (g.words || []).forEach((w, idx) => {
             if (f.cat && w.category !== f.cat) return;
             if (f.vibhakti && w.vibhakti !== f.vibhakti) return;
             if (f.purusha && w.purusha !== f.purusha) return;
+            if (f.prayoga && w.prayoga !== f.prayoga) return;
+            if (f.lakara) {
+              const lk = (w.lakara && w.lakara.en) ? w.lakara.en.split('(')[0].trim() : '';
+              if (lk !== f.lakara) return;
+            }
+            if (f.krdanta && !wordMatchesKrdanta(w, f.krdanta)) return;
+            if (samasaDevs && !(samasaDevs.has(w.dev) || (w.samasa_ref && samasaDevs.has(w.samasa_ref)))) return;
             matches.push({
               key: k,
               wordIdx: idx,
@@ -5901,46 +6127,61 @@ function renderGrammar() {
               gloss: getActive(w.artha)
             });
           });
-        }
-        if (f.samasa) {
-          (g.samasas || []).forEach(sm => {
-            const smEn = (typeof sm.type === 'object' ? sm.type.en : sm.type).split('(')[0].trim();
-            if (smEn === f.samasa) {
-              matches.push({
-                key: k,
-                wordIdx: -1,
-                label: showIast ? `${formatSanskritActive(sm.compound_dev, sm.compound_iast)} (${sm.compound_iast})` : formatSanskritActive(sm.compound_dev, sm.compound_iast),
-                meta: `${grLbl('samasa')}: ${grField(sm.type)}`,
-                gloss: grField(sm.meaning)
-              });
-            }
+        } else if (f.samasa) {
+          verseSamasas.forEach(sm => {
+            matches.push({
+              key: k,
+              wordIdx: -1,
+              label: showIast ? `${formatSanskritActive(sm.compound_dev, sm.compound_iast)} (${sm.compound_iast})` : formatSanskritActive(sm.compound_dev, sm.compound_iast),
+              meta: `${grLbl('samasa')}: ${grField(sm.type)}`,
+              gloss: grField(sm.meaning)
+            });
           });
-        }
-        if (f.sandhi) {
-          (g.sandhis || []).forEach(sn => {
-            if (sn.group === f.sandhi) {
-              matches.push({
-                key: k,
-                wordIdx: -1,
-                label: `${formatSanskritActive(sn.joined_dev, sn.joined_iast)} = ${formatSanskritActive(sn.split_dev, sn.split_iast)}`,
-                meta: `${grField(sn.type)} · ${grField(sn.sutra)}`,
-                gloss: grField(sn.rule)
-              });
-            }
+        } else if (f.sandhi) {
+          verseSandhis.forEach(sn => {
+            matches.push({
+              key: k,
+              wordIdx: -1,
+              label: `${formatSanskritActive(sn.joined_dev, sn.joined_iast)} = ${formatSanskritActive(sn.split_dev, sn.split_iast)}`,
+              meta: `${grField(sn.type)} · ${grField(sn.sutra)}`,
+              gloss: grField(sn.rule)
+            });
+          });
+        } else if (f.chandas) {
+          const chName = isKn ? (g.chandas.kn || devToKn(g.chandas.dev)) : formatSanskritActive(g.chandas.dev, g.chandas.iast);
+          const snippet = (g.padaccheda && g.padaccheda.dev) ? g.padaccheda.dev.split('।')[0].trim() : '';
+          matches.push({
+            key: k,
+            wordIdx: -1,
+            label: formatSanskritActive(snippet, ''),
+            meta: chName,
+            gloss: getActive(g.literal_meaning).slice(0, 75)
           });
         }
       });
-      const matchHd = isKn ? 'ಹೊಂದುವ ವ್ಯಾಕರಣ ಉದಾಹರಣೆಗಳು' : 'Matching Grammar Occurrences';
-      const noMatchTxt = isKn ? 'ಪ್ರಸ್ತುತ ವಿಶ್ಲೇಷಿಸಿದ ಶ್ಲೋಕಗಳಲ್ಲಿ ಯಾವುದೂ ಸಿಗಲಿಲ್ಲ.' : 'No matches across currently analyzed verses.';
+
+      const limit = state.grammarFilterLimit || 50;
+      const shownMatches = matches.slice(0, limit);
+      const matchHd = grQ({ en: 'Matching Grammar Occurrences', dev: 'प्राप्तानि व्याकरण-उदाहरणानि', hi: 'मिलान किए गए व्याकरण उदाहरण', kn: 'ಹೊಂದುವ ವ್ಯಾಕರಣ ಉದಾಹರಣೆಗಳು' });
+      const noMatchTxt = grQ({ en: 'No matches across analyzed verses.', dev: 'न कोऽपि प्रयोगः प्राप्तः।', hi: 'विश्लेषित श्लोकों में कोई मिलान नहीं मिला।', kn: 'ಪ್ರಸ್ತುತ ವಿಶ್ಲೇಷಿಸಿದ ಶ್ಲೋಕಗಳಲ್ಲಿ ಯಾವುದೂ ಸಿಗಲಿಲ್ಲ.' });
+      const moreBtnHtml = matches.length > shownMatches.length
+        ? `<div style="text-align:center;margin-top:10px"><button type="button" class="lr-pill-btn active" onclick="loadMoreGrammarMatches()">${escapeHtml(grQ({
+            en: `Show more (${shownMatches.length} of ${matches.length} shown) ↓`,
+            dev: `अधिकानि दर्शयतु (${fmtNum(shownMatches.length)} / ${fmtNum(matches.length)}) ↓`,
+            hi: `और दिखाएँ (${fmtNum(shownMatches.length)} / ${fmtNum(matches.length)}) ↓`,
+            kn: `ಇನ್ನಷ್ಟು ತೋರಿಸಿ (${fmtNum(shownMatches.length)} / ${fmtNum(matches.length)}) ↓`
+          }))}</button></div>`
+        : '';
       filterResultsHtml = `<div class="gr-filter-results">
         <div class="gr-sec-hd"><span>${escapeHtml(matchHd)}</span><span>${escapeHtml(fmtNum(matches.length))}</span></div>
-        ${matches.length ? matches.map(m => `
-          <div class="gr-filter-match" onclick="setGrammarVerse('${m.key}', ${m.wordIdx})">
+        ${shownMatches.length ? shownMatches.map(m => `
+          <button type="button" class="gr-filter-match" onclick="setGrammarVerse('${m.key}', ${m.wordIdx})">
             <span class="gr-ref-badge">${escapeHtml(fmtVerseRef(m.key))}</span>
             <strong>${escapeHtml(m.label)}</strong>
             <span style="font-size:12px;color:var(--ink-soft)">— ${escapeHtml(m.gloss)}</span>
             <span style="font-size:11px;color:var(--ink-fade);margin-left:auto">${escapeHtml(m.meta)}</span>
-          </div>`).join('') : `<div style="font-size:13px;color:var(--ink-fade)">${escapeHtml(noMatchTxt)}</div>`}
+          </button>`).join('') : `<div style="font-size:13px;color:var(--ink-fade)">${escapeHtml(noMatchTxt)}</div>`}
+        ${moreBtnHtml}
       </div>`;
     }
   }
@@ -5949,10 +6190,52 @@ function renderGrammar() {
     `<option value="">${escapeHtml(placeholder)}</option>` +
     Array.from(arr).sort().map(v => `<option value="${escapeHtml(v)}"${cur === v ? ' selected' : ''}>${escapeHtml(grEnum(v))}</option>`).join('');
 
-  const samasaOpts = `<option value="">${escapeHtml(isKn ? 'ಎಲ್ಲಾ ಸಮಾಸಗಳು' : 'All Samāsa')}</option>` +
+  const samasaFamilies = [
+    ['ALL:तत्पुरुषः', { en: 'All Tatpuruṣa (family)', dev: 'सर्व-तत्पुरुषः', hi: 'सभी तत्पुरुष', kn: 'ಎಲ್ಲಾ ತತ್ಪುರುಷ' }],
+    ['ALL:बहुव्रीहिः', { en: 'All Bahuvrīhi (family)', dev: 'सर्व-बहुव्रीहिः', hi: 'सभी बहुव्रीहि', kn: 'ಎಲ್ಲಾ ಬಹುವ್ರೀಹಿ' }],
+    ['ALL:कर्मधारयः', { en: 'All Karmadhāraya (family)', dev: 'सर्व-कर्मधारयः', hi: 'सभी कर्मधारय', kn: 'ಎಲ್ಲಾ ಕರ್ಮಧಾರಯ' }],
+    ['ALL:द्वन्द्वः', { en: 'All Dvandva (family)', dev: 'सर्व-द्वन्द्वः', hi: 'सभी द्वंद्व', kn: 'ಎಲ್ಲಾ ದ್ವಂದ್ವ' }],
+  ];
+  const samasaOpts = `<option value="">${escapeHtml(grQ({ en: 'All Samāsa', dev: 'सर्व-समासाः', hi: 'सभी समास', kn: 'ಎಲ್ಲಾ ಸಮಾಸಗಳು' }))}</option>` +
+    samasaFamilies.map(([val, lbl]) => `<option value="${escapeHtml(val)}"${f.samasa === val ? ' selected' : ''}>${escapeHtml(grQ(lbl))}</option>`).join('') +
     Array.from(samasaMap.entries()).sort((a,b) => a[0].localeCompare(b[0])).map(([k, knLbl]) =>
       `<option value="${escapeHtml(k)}"${f.samasa === k ? ' selected' : ''}>${escapeHtml(isKn ? knLbl : k)}</option>`
     ).join('');
+
+  const sandhiSubList = [
+    ['SUB:guna_sandhi', { en: 'Guṇa Sandhi', dev: 'गुणसन्धिः', hi: 'गुण संधि', kn: 'ಗುಣ ಸಂಧಿ' }],
+    ['SUB:vrddhi_sandhi', { en: 'Vṛddhi Sandhi', dev: 'वृद्धिसन्धिः', hi: 'वृद्धि संधि', kn: 'ವೃದ್ಧಿ ಸಂಧಿ' }],
+    ['SUB:yan_sandhi', { en: 'Yaṇ Sandhi', dev: 'यण्सन्धिः', hi: 'यण् संधि', kn: 'ಯಣ್ ಸಂಧಿ' }],
+    ['SUB:purvarupa', { en: 'Pūrvarūpa Sandhi', dev: 'पूर्वरूपसन्धिः', hi: 'पूर्वरूप संधि', kn: 'ಪೂರ್ವರೂಪ ಸಂಧಿ' }],
+    ['SUB:visarga_lopa', { en: 'Visarga Lopa', dev: 'विसर्गलोपः', hi: 'विसर्ग लोप', kn: 'ವಿಸರ್ಗ ಲೋಪ' }],
+    ['SUB:visarga_utva', { en: 'Visarga Utva (→ ओ)', dev: 'विसर्ग-उत्वम् (→ ओ)', hi: 'विसर्ग उत्व (→ ओ)', kn: 'ವಿಸರ್ಗ ಉತ್ವ (→ ಓ)' }],
+    ['SUB:visarga_repha', { en: 'Visarga Repha (→ र्)', dev: 'विसर्ग-रेफः (→ र्)', hi: 'विसर्ग रेफ (→ र्)', kn: 'ವಿಸರ್ಗ ರೇಫ (→ ರ್)' }],
+  ];
+  const sandhiOpts = mkEnumOpts(sandhiTypes, f.sandhi, grQ({ en: 'All Sandhi', dev: 'सर्व-सन्धयः', hi: 'सभी संधि', kn: 'ಎಲ್ಲಾ ಸಂಧಿಗಳು' })) +
+    sandhiSubList.map(([val, lbl]) => `<option value="${escapeHtml(val)}"${f.sandhi === val ? ' selected' : ''}>${escapeHtml(grQ(lbl))}</option>`).join('');
+
+  const lakaraOpts = `<option value="">${escapeHtml(grQ({ en: 'All Lakāra', dev: 'सर्व-लकाराः', hi: 'सभी लकार', kn: 'ಎಲ್ಲಾ ಲಕಾರಗಳು' }))}</option>` +
+    Array.from(lakaraMap.entries()).sort((a,b) => a[0].localeCompare(b[0])).map(([k, knLbl]) =>
+      `<option value="${escapeHtml(k)}"${f.lakara === k ? ' selected' : ''}>${escapeHtml(isKn ? knLbl : k)}</option>`
+    ).join('');
+
+  const krdantaList = [
+    ['ktva', { en: 'Ktvā (-त्वा)', dev: 'क्त्वान्तम् (-त्वा)', hi: 'क्त्वा (-त्वा)', kn: 'ಕ್ತ್ವಾಂತ (-ತ್ವಾ)' }],
+    ['lyap', { en: 'Lyap (-य)', dev: 'ल्यबन्तम् (-य)', hi: 'ल्यप् (-य)', kn: 'ಲ್ಯಬಂತ (-ಯ)' }],
+    ['tumun', { en: 'Tumun (-तुम्)', dev: 'तुमुन्नन्तम् (-तुम्)', hi: 'तुमुन् (-तुम्)', kn: 'ತುಮುನ್ನಂತ (-ತುಮ್)' }],
+    ['kta', { en: 'Kta (Past Part.)', dev: 'क्त-प्रत्ययः', hi: 'क्त (भूत कृदंत)', kn: 'ಕ್ತ ಪ್ರತ್ಯಯ' }],
+    ['ktavatu', { en: 'Ktavatu (Past Act.)', dev: 'क्तवतु-प्रत्ययः', hi: 'क्तवतु प्रत्यय', kn: 'ಕ್ತವತು ಪ್ರತ್ಯಯ' }],
+    ['satr_sanac', { en: 'Śatṛ / Śānac (Pres. Part.)', dev: 'शतृ / शानच्', hi: 'शतृ / शानच्', kn: 'ಶತೃ / ಶಾನಚ್' }],
+    ['krtya', { en: 'Kṛtya (Gerundive)', dev: 'कृत्यप्रत्ययः', hi: 'कृत्य प्रत्यय', kn: 'ಕೃತ್ಯ ಪ್ರತ್ಯಯ' }],
+    ['nijanta', { en: 'Ṇijanta (Causative)', dev: 'णिजन्तम् (प्रेरणार्थकम्)', hi: 'णिजंत (प्रेरणार्थक)', kn: 'ಣಿಜಂತ (ಪ್ರೇರಣಾರ್ಥಕ)' }],
+    ['upasarga', { en: 'With Upasarga (Prefix)', dev: 'सोपसर्गपदानि', hi: 'उपसर्गयुक्त पद', kn: 'ಉಪಸರ್ಗಸಹಿತ ಪದಗಳು' }],
+  ];
+  const krdantaOpts = `<option value="">${escapeHtml(grQ({ en: 'All Kṛdanta / Prefix', dev: 'कृदन्त / उपसर्गः', hi: 'कृदंत / उपसर्ग', kn: 'ಕೃದಂತ / ಉಪಸರ್ಗ' }))}</option>` +
+    krdantaList.map(([val, lbl]) => `<option value="${val}"${f.krdanta === val ? ' selected' : ''}>${escapeHtml(grQ(lbl))}</option>`).join('');
+
+  const chandasOpts = `<option value="">${escapeHtml(grQ({ en: 'All Chandas', dev: 'सर्व-छन्दांसि', hi: 'सभी छंद', kn: 'ಎಲ್ಲಾ ಛಂದಸ್ಸುಗಳು' }))}</option>` +
+    `<option value="अनुष्टुप्"${f.chandas === 'अनुष्टुप्' ? ' selected' : ''}>${escapeHtml(grQ({ en: 'Anuṣṭup (Śloka)', dev: 'अनुष्टुप् (श्लोकः)', hi: 'अनुष्टुप् (श्लोक)', kn: 'ಅನುಷ್ಟುಪ್ (ಶ್ಲೋಕ)' }))}</option>` +
+    `<option value="त्रिष्टुप्"${f.chandas === 'त्रिष्टुप्' ? ' selected' : ''}>${escapeHtml(grQ({ en: 'Triṣṭup / Upajāti', dev: 'त्रिष्टुप् / उपजातिः', hi: 'त्रिष्टुप् / उपजाति', kn: 'ತ್ರಿಷ್ಟುಪ್ / ಉಪಜಾತಿ' }))}</option>`;
 
   const coverageParts = [];
   for (let ch = 1; ch <= 18; ch++) {
@@ -5960,16 +6243,16 @@ function renderGrammar() {
     const tot = chTotals[ch] || 0;
     if (!done) continue;
     if (done === tot) {
-      coverageParts.push(isKn ? `ಅ. ${fmtNum(ch)} (ಪೂರ್ಣ)` : `Ch ${ch} (Full)`);
+      coverageParts.push(grQ({ en: `Ch ${ch} (Full)`, dev: `अ. ${fmtNum(ch)} (पूर्णम्)`, hi: `अ. ${fmtNum(ch)} (पूर्ण)`, kn: `ಅ. ${fmtNum(ch)} (ಪೂರ್ಣ)` }));
     } else {
       const ks = allAnalyzed.filter(k => parseInt(k.split('.')[0], 10) === ch);
       const minV = ks[0], maxV = ks[ks.length - 1];
       const rng = minV === maxV ? minV : `${minV}–${maxV}`;
-      coverageParts.push(isKn ? `ಅ. ${fmtNum(ch)} (${toKnDigits(rng)})` : `Ch ${ch} (${rng})`);
+      coverageParts.push(grQ({ en: `Ch ${ch} (${rng})`, dev: `अ. ${fmtNum(ch)} (${toDevDigits(rng)})`, hi: `अ. ${fmtNum(ch)} (${toDevDigits(rng)})`, kn: `ಅ. ${fmtNum(ch)} (${toKnDigits(rng)})` }));
     }
   }
   const progressText = (allAnalyzed.length === totalShlokas)
-    ? `${fmtNum(allAnalyzed.length)} / ${fmtNum(totalShlokas)} ${UI('grAnalyzed')} · ${isKn ? 'ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳು (ಪೂರ್ಣ)' : 'All 18 Chapters (Full)'}`
+    ? `${fmtNum(allAnalyzed.length)} / ${fmtNum(totalShlokas)} ${UI('grAnalyzed')} · ${grQ({ en: 'All 18 Chapters (Full)', dev: 'सर्वे १८ अध्यायाः (पूर्णम्)', hi: 'सभी १८ अध्याय (पूर्ण)', kn: 'ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳು (ಪೂರ್ಣ)' })}`
     : `${fmtNum(allAnalyzed.length)} / ${fmtNum(totalShlokas)} ${UI('grAnalyzed')}${coverageParts.length ? ' · ' + coverageParts.join(', ') : ''}`;
 
   const isBegMode = (state.grammarMode === 'beginner');
@@ -6009,25 +6292,42 @@ function renderGrammar() {
 
     <div class="gr-filter-bar">
       <label>${escapeHtml(UI('grFilterTitle'))}</label>
-      <select class="gr-filter-select" onchange="setGrammarFilter('cat', this.value)">
-        <option value="">${escapeHtml(isKn ? 'ಎಲ್ಲಾ ಪದಭೇದಗಳು' : 'All Pada-Bheda')}</option>
-        <option value="subanta"${f.cat==='subanta'?' selected':''}>${escapeHtml(isKn ? 'ಸುಬಂತ (ನಾಮಪದ)' : 'Subanta (Nominal)')}</option>
-        <option value="tinganta"${f.cat==='tinganta'?' selected':''}>${escapeHtml(isKn ? 'ತಿಙಂತ (ಕ್ರಿಯಾಪದ)' : 'Tiṅanta (Finite Verb)')}</option>
-        <option value="avyaya"${f.cat==='avyaya'?' selected':''}>${escapeHtml(isKn ? 'ಅವ್ಯಯ' : 'Avyaya (Indeclinable)')}</option>
+      <select class="gr-filter-select" aria-label="Pada-Bheda" onchange="setGrammarFilter('cat', this.value)">
+        <option value="">${escapeHtml(grQ({ en: 'All Pada-Bheda', dev: 'सर्व-पदभेदाः', hi: 'सभी पदभेद', kn: 'ಎಲ್ಲಾ ಪದಭೇದಗಳು' }))}</option>
+        <option value="subanta"${f.cat==='subanta'?' selected':''}>${escapeHtml(grQ({ en: 'Subanta (Nominal)', dev: 'सुबन्तम् (नामपदम्)', hi: 'सुबंत (संज्ञा/विशेषण)', kn: 'ಸುಬಂತ (ನಾಮಪದ)' }))}</option>
+        <option value="tinganta"${f.cat==='tinganta'?' selected':''}>${escapeHtml(grQ({ en: 'Tiṅanta (Finite Verb)', dev: 'तिङन्तम् (क्रियापदम्)', hi: 'तिङंत (क्रियापद)', kn: 'ತಿಙಂತ (ಕ್ರಿಯಾಪದ)' }))}</option>
+        <option value="avyaya"${f.cat==='avyaya'?' selected':''}>${escapeHtml(grQ({ en: 'Avyaya (Indeclinable)', dev: 'अव्ययम् (अविकारि)', hi: 'अव्यय (अविकारी)', kn: 'ಅವ್ಯಯ' }))}</option>
       </select>
-      <select class="gr-filter-select" onchange="setGrammarFilter('vibhakti', this.value)">
-        ${mkEnumOpts(vibhaktis, f.vibhakti, isKn ? 'ಎಲ್ಲಾ ವಿಭಕ್ತಿಗಳು' : 'All Vibhakti')}
+      <select class="gr-filter-select" aria-label="Vibhakti" onchange="setGrammarFilter('vibhakti', this.value)">
+        ${mkEnumOpts(vibhaktis, f.vibhakti, grQ({ en: 'All Vibhakti', dev: 'सर्व-विभक्तयः', hi: 'सभी विभक्ति', kn: 'ಎಲ್ಲಾ ವಿಭಕ್ತಿಗಳು' }))}
       </select>
-      <select class="gr-filter-select" onchange="setGrammarFilter('purusha', this.value)">
-        ${mkEnumOpts(purushas, f.purusha, isKn ? 'ಎಲ್ಲಾ ಪುರುಷಗಳು' : 'All Puruṣa')}
+      <select class="gr-filter-select" aria-label="Lakāra" onchange="setGrammarFilter('lakara', this.value)">
+        ${lakaraOpts}
       </select>
-      <select class="gr-filter-select" onchange="setGrammarFilter('samasa', this.value)">
+      <select class="gr-filter-select" aria-label="Samāsa" onchange="setGrammarFilter('samasa', this.value)">
         ${samasaOpts}
       </select>
-      <select class="gr-filter-select" onchange="setGrammarFilter('sandhi', this.value)">
-        ${mkEnumOpts(sandhiTypes, f.sandhi, isKn ? 'ಎಲ್ಲಾ ಸಂಧಿಗಳು' : 'All Sandhi')}
+      <select class="gr-filter-select" aria-label="Sandhi" onchange="setGrammarFilter('sandhi', this.value)">
+        ${sandhiOpts}
       </select>
+      <button type="button" class="gr-filter-reset" onclick="toggleMoreGrammarFilters()">${escapeHtml(showMoreF
+        ? grQ({ en: 'Fewer filters ▴', dev: 'न्यूनतराः ▴', hi: 'कम फ़िल्टर ▴', kn: 'ಕಡಿಮೆ ಫಿಲ್ಟರ್ ▴' })
+        : grQ({ en: 'More filters ▾', dev: 'अधिकानि ▾', hi: 'अधिक फ़िल्टर ▾', kn: 'ಇನ್ನಷ್ಟು ಫಿಲ್ಟರ್ ▾' }))}</button>
       ${hasFilter ? `<button type="button" class="gr-filter-reset" onclick="resetGrammarFilter()">${escapeHtml(UI('grReset'))}</button>` : ''}
+      ${showMoreF ? `<div class="gr-filter-more">
+        <select class="gr-filter-select" aria-label="Puruṣa" onchange="setGrammarFilter('purusha', this.value)">
+          ${mkEnumOpts(purushas, f.purusha, grQ({ en: 'All Puruṣa', dev: 'सर्व-पुरुषाः', hi: 'सभी पुरुष', kn: 'ಎಲ್ಲಾ ಪುರುಷಗಳು' }))}
+        </select>
+        <select class="gr-filter-select" aria-label="Prayoga" onchange="setGrammarFilter('prayoga', this.value)">
+          ${mkEnumOpts(prayogas, f.prayoga, grQ({ en: 'All Prayoga (Voice)', dev: 'सर्व-प्रयोगाः (वाच्यम्)', hi: 'सभी प्रयोग (वाच्य)', kn: 'ಎಲ್ಲಾ ಪ್ರಯೋಗಗಳು' }))}
+        </select>
+        <select class="gr-filter-select" aria-label="Kṛdanta and Upasarga" onchange="setGrammarFilter('krdanta', this.value)">
+          ${krdantaOpts}
+        </select>
+        <select class="gr-filter-select" aria-label="Chandas" onchange="setGrammarFilter('chandas', this.value)">
+          ${chandasOpts}
+        </select>
+      </div>` : ''}
     </div>
 
     ${filterResultsHtml}
@@ -6055,40 +6355,54 @@ function renderMap(){
   const chSel = state.mapChapterSel; // 0 to 18
   const vSel = state.mapVerseSel || ''; // 'ch.v' or ''
   
-  const chTitle = {
-    0:'All Chapters',
-    1:'Arjuna-viṣāda', 2:'Sāṅkhya-yoga', 3:'Karma-yoga',
-    4:'Jñāna-karma-sannyāsa', 5:'Karma-sannyāsa', 6:'Dhyāna-yoga',
-    7:'Vijñāna-yoga', 8:'Akṣara-brahma', 9:'Rāja-vidyā-rāja-guhya',
-    10:'Vibhūti-yoga', 11:'Viśvarūpa-darśana', 12:'Bhakti-yoga',
-    13:'Kṣetra-kṣetrajña', 14:'Guṇa-traya-vibhāga', 15:'Puruṣottama',
-    16:'Daivāsura-sampad-vibhāga', 17:'Śraddhā-traya-vibhāga',
-    18:'Mokṣa-sannyāsa'
+  const chTitleMap = {
+    en: {
+      1:'Arjuna-viṣāda', 2:'Sāṅkhya-yoga', 3:'Karma-yoga',
+      4:'Jñāna-karma-sannyāsa', 5:'Karma-sannyāsa', 6:'Dhyāna-yoga',
+      7:'Vijñāna-yoga', 8:'Akṣara-brahma', 9:'Rāja-vidyā-rāja-guhya',
+      10:'Vibhūti-yoga', 11:'Viśvarūpa-darśana', 12:'Bhakti-yoga',
+      13:'Kṣetra-kṣetrajña', 14:'Guṇa-traya-vibhāga', 15:'Puruṣottama',
+      16:'Daivāsura-sampad-vibhāga', 17:'Śraddhā-traya-vibhāga', 18:'Mokṣa-sannyāsa'
+    },
+    dev: {
+      1:'अर्जुनविषादयोगः', 2:'साङ्ख्ययोगः', 3:'कर्मयोगः',
+      4:'ज्ञानकर्मसंन्यासयोगः', 5:'कर्मसंन्यासयोगः', 6:'ध्यानयोगः',
+      7:'ज्ञानविज्ञानयोगः', 8:'अक्षरब्रह्मयोगः', 9:'राजविद्याराजगुह्ययोगः',
+      10:'विभूतियोगः', 11:'विश्वरूपदर्शनयोगः', 12:'भक्तियोगः',
+      13:'क्षेत्रक्षेत्रज्ञविभागयोगः', 14:'गुणत्रयविभागयोगः', 15:'पुरुषोत्तमयोगः',
+      16:'दैवासुरसम्पद्विभागयोगः', 17:'श्रद्धात्रयविभागयोगः', 18:'मोक्षसंन्यासयोगः'
+    },
+    hi: {
+      1:'अर्जुनविषाद योग', 2:'सांख्य योग', 3:'कर्म योग',
+      4:'ज्ञानकर्मसंन्यास योग', 5:'कर्मसंन्यास योग', 6:'ध्यान योग',
+      7:'ज्ञानविज्ञान योग', 8:'अक्षरब्रह्म योग', 9:'राजविद्याराजगुह्य योग',
+      10:'विभूति योग', 11:'विश्वरूपदर्शन योग', 12:'भक्ति योग',
+      13:'क्षेत्रक्षेत्रज्ञविभाग योग', 14:'गुणत्रयविभाग योग', 15:'पुरुषोत्तम योग',
+      16:'दैवासुरसम्पद्विभाग योग', 17:'श्रद्धात्रयविभाग योग', 18:'मोक्षसंन्यास योग'
+    },
+    kn: {
+      1:'ಅರ್ಜುನವಿಷಾದ ಯೋಗ', 2:'ಸಾಂಖ್ಯಯೋಗ', 3:'ಕರ್ಮಯೋಗ',
+      4:'ಜ್ಞಾನಕರ್ಮಸಂನ್ಯಾಸ ಯೋಗ', 5:'ಕರ್ಮಸಂನ್ಯಾಸ ಯೋಗ', 6:'ಧ್ಯಾನಯೋಗ',
+      7:'ಜ್ಞಾನವಿಜ್ಞಾನ ಯೋಗ', 8:'ಅಕ್ಷರಬ್ರಹ್ಮ ಯೋಗ', 9:'ರಾಜವಿದ್ಯಾರಾಜಗುಹ್ಯ ಯೋಗ',
+      10:'ವಿಭೂತಿಯೋಗ', 11:'ವಿಶ್ವರೂಪದರ್ಶನ ಯೋಗ', 12:'ಭಕ್ತಿಯೋಗ',
+      13:'ಕ್ಷೇತ್ರಕ್ಷೇತ್ರಜ್ಞವಿಭಾಗ ಯೋಗ', 14:'ಗುಣತ್ರಯವಿಭಾಗ ಯೋಗ', 15:'ಪುರುಷೋತ್ತಮ ಯೋಗ',
+      16:'ದೈವಾಸುರಸಂಪದ್ವಿಭಾಗ ಯೋಗ', 17:'ಶ್ರದ್ಧಾತ್ರಯವಿಭಾಗ ಯೋಗ', 18:'ಮೋಕ್ಷಸಂನ್ಯಾಸ ಯೋಗ'
+    }
   };
+  const chTitle = chTitleMap[state.lang] || chTitleMap.en;
 
-  const allChaptersLabel = {
-    en: 'All Chapters',
-    dev: 'सर्वाध्यायाः',
-    kn: 'ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು',
-    hi: 'सभी अध्याय'
-  }[state.lang] || 'All Chapters';
+  const allChaptersLabel = grQ({ en:'All Chapters', dev:'सर्वाध्यायाः', kn:'ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು', hi:'सभी अध्याय' });
 
   // Generate Adhyaya options dynamically
+  const chPrefix = grQ({ en:'Chapter', dev:'अध्यायः', hi:'अध्याय', kn:'ಅಧ್ಯಾಯ' });
   const chOptions = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(ch => {
     if (ch === 0) {
       return `<option value="0"${chSel===0?' selected':''}>-- ${allChaptersLabel} --</option>`;
     }
-    const title = chTitle[ch];
-    const prefix = state.lang==='kn'?'ಅಧ್ಯಾಯ':'Chapter';
-    return `<option value="${ch}"${chSel===ch?' selected':''}>${prefix} ${ch} — ${title}</option>`;
+    return `<option value="${ch}"${chSel===ch?' selected':''}>${chPrefix} ${fmtNum(ch)} — ${chTitle[ch]||''}</option>`;
   }).join('');
 
-  const chLabel = {
-    en: 'Adhyaya:',
-    dev: 'अध्यायः:',
-    kn: 'ಅಧ್ಯಾಯ:',
-    hi: 'अध्याय:'
-  }[state.lang] || 'Adhyaya:';
+  const chLabel = grQ({ en:'Adhyaya:', dev:'अध्यायः:', kn:'ಅಧ್ಯಾಯ:', hi:'अध्याय:' });
 
   // Generate Shloka dropdown choices for the active chapter
   let shlokaDropdown = '';
@@ -6098,15 +6412,10 @@ function renderMap(){
       .filter(k => k.split('.')[0] === selStr)
       .sort((a,b) => parseInt(a.split('.')[1]) - parseInt(b.split('.')[1]));
 
-    const allShlokasLabel = {
-      en: 'All Shlokas',
-      dev: 'सर्व-श्लोकाः',
-      kn: 'ಎಲ್ಲಾ ಶ್ಲೋಕಗಳು',
-      hi: 'सभी श्लोक'
-    }[state.lang] || 'All Shlokas';
+    const allShlokasLabel = grQ({ en:'All Shlokas', dev:'सर्वश्लोकाः', kn:'ಎಲ್ಲಾ ಶ್ಲೋಕಗಳು', hi:'सभी श्लोक' });
 
     const shlokaOptions = verseKeys.map(k => 
-      `<option value="${k}"${vSel===k?' selected':''}>BG ${k}</option>`
+      `<option value="${k}"${vSel===k?' selected':''}>${escapeHtml(fmtVerseRef(k))}</option>`
     ).join('');
 
     const shlokaLabel = {
@@ -6943,6 +7252,58 @@ window.downloadOfflineHtml = function (ev, filename) {
   }
 };
 
+window.cacheAllChaptersOffline = async function (ev) {
+  if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+  const btn = ev && ev.currentTarget ? ev.currentTarget : null;
+  if (isStandaloneOffline() || typeof caches === 'undefined' || typeof fetch !== 'function') return;
+  const urls = [];
+  for (let ch = 1; ch <= 18; ch++) {
+    urls.push('./grammar/ch' + (ch < 10 ? '0' + ch : ch) + '.js');
+  }
+  urls.push('./bannanje_' + (state.lang || 'en') + '.js');
+  if (btn) btn.disabled = true;
+  try {
+    const keys = await caches.keys();
+    const cacheName = keys.find(k => k.indexOf('gita-grammar-offline-') === 0) || 'gita-grammar-offline-user';
+    const cache = await caches.open(cacheName);
+    let done = 0;
+    const upd = () => {
+      if (btn) btn.textContent = grQ({
+        en: `Caching offline… (${done}/${urls.length})`,
+        dev: `सञ्चयति… (${fmtNum(done)}/${fmtNum(urls.length)})`,
+        hi: `ऑफ़लाइन सहेज रहे हैं… (${fmtNum(done)}/${fmtNum(urls.length)})`,
+        kn: `ಆಫ್‌ಲೈನ್ ಉಳಿಸಲಾಗುತ್ತಿದೆ… (${fmtNum(done)}/${fmtNum(urls.length)})`,
+      });
+    };
+    upd();
+    for (let i = 0; i < urls.length; i += 3) {
+      const batch = urls.slice(i, i + 3);
+      await Promise.all(batch.map(async u => {
+        const resp = await fetch(u);
+        if (resp && resp.ok) await cache.put(u, resp.clone());
+        done++;
+        upd();
+      }));
+    }
+    if (btn) btn.textContent = grQ({
+      en: '✓ All 18 chapters cached offline',
+      dev: '✓ सर्वे १८ अध्यायाः सञ्चिताः',
+      hi: '✓ सभी १८ अध्याय ऑफ़लाइन सहेजे गए',
+      kn: '✓ ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಉಳಿದಿವೆ',
+    });
+  } catch (e) {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = grQ({
+        en: 'Cache retry failed — tap again',
+        dev: 'पुनः प्रयतताम्',
+        hi: 'पुनः प्रयास करें',
+        kn: 'ಮರುಪ್ರಯತ್ನಿಸಿ',
+      });
+    }
+  }
+};
+
 /* ---------- DISPATCH ---------- */
 function render(){
   if (state.view==='browse') renderBrowse();
@@ -6972,7 +7333,15 @@ function render(){
         kn: '೧೦೦% ಆಫ್‌ಲೈನ್ ಆವೃತ್ತಿ · ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳು ಮತ್ತು ಸಂಪೂರ್ಣ ವ್ಯಾಕರಣ ಅಡಕವಾಗಿದೆ',
       }))}</strong>`;
     } else {
-      fl.innerHTML = `<a href="Bhagavad_Gita_Grammar_Offline.html" download="Bhagavad_Gita_Grammar_Offline.html" onclick="downloadOfflineHtml(event, 'Bhagavad_Gita_Grammar_Offline.html')">${escapeHtml(grQ({
+      const cacheBtn = (typeof caches !== 'undefined')
+        ? `<button type="button" class="footer-cache-btn" onclick="cacheAllChaptersOffline(event)">${escapeHtml(grQ({
+            en: 'Cache all 18 chapters offline (PWA)',
+            dev: 'सर्वान् १८ अध्यायान् ऑफ़लाइन् सञ्चयतु',
+            hi: 'सभी १८ अध्याय ऑफ़लाइन सहेजें (PWA)',
+            kn: 'ಎಲ್ಲಾ ೧೮ ಅಧ್ಯಾಯಗಳನ್ನು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಉಳಿಸಿ',
+          }))}</button> · `
+        : '';
+      fl.innerHTML = `${cacheBtn}<a href="Bhagavad_Gita_Grammar_Offline.html" download="Bhagavad_Gita_Grammar_Offline.html" onclick="downloadOfflineHtml(event, 'Bhagavad_Gita_Grammar_Offline.html')">${escapeHtml(grQ({
         en: 'Download 100% Offline Single-File Edition (All 18 Chapters + Grammar) ⬇',
         dev: 'सम्पूर्णं निःसम्पर्क-एकपृष्ठसंस्करणम् अवतारयतु (सर्वे १८ अध्यायाः) ⬇',
         hi: '१००% ऑफ़लाइन एकल-फ़ाइल संस्करण डाउनलोड करें (सभी १८ अध्याय + व्याकरण) ⬇',
@@ -6997,8 +7366,24 @@ window.addEventListener('error', function (ev) {
 });
 
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape' && state.termStack && state.termStack.length && typeof closeGrammarTerm === 'function') {
+  if (!state.termStack || !state.termStack.length) return;
+  if (e.key === 'Escape' && typeof closeGrammarTerm === 'function') {
     closeGrammarTerm();
+    return;
+  }
+  if (e.key === 'Tab') {
+    const modal = document.querySelector('.gt-modal');
+    if (!modal) return;
+    const focusables = modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 });
 
@@ -8009,24 +8394,42 @@ function chatReset() {
 }
 
 
-/* v2.1 — XHR chat */
-const chatState = { msgs: [], loading: false };
+/* v2.1 — XHR chat (BYOK inline panel) */
+const chatState = { msgs: [], loading: false, showKeyPanel: false };
 
 function getChatApiKey() {
-  try { return (localStorage.getItem('gita_api_key') || '').replace(/\s+/g,''); } catch (e) { return ''; }
-}
-function setChatApiKey(k) {
-  const clean = k.replace(/\s+/g, ''); // strip all whitespace incl newlines
   try {
-    if (clean) localStorage.setItem('gita_api_key', clean);
-    else localStorage.removeItem('gita_api_key');
+    return (sessionStorage.getItem('gita_api_key') || localStorage.getItem('gita_api_key') || '').replace(/\s+/g,'');
+  } catch (e) { return ''; }
+}
+function isChatKeyRemembered() {
+  try { return Boolean(localStorage.getItem('gita_api_key')); } catch (e) { return false; }
+}
+function setChatApiKey(k, remember) {
+  const clean = String(k || '').replace(/\s+/g, '');
+  try {
+    sessionStorage.removeItem('gita_api_key');
+    localStorage.removeItem('gita_api_key');
+    if (clean) {
+      if (remember) localStorage.setItem('gita_api_key', clean);
+      else sessionStorage.setItem('gita_api_key', clean);
+    }
   } catch (e) {}
 }
 function chatToggleKey() {
-  const cur = getChatApiKey();
-  const val = prompt(cur ? 'Update API key (leave blank to remove):' : 'Enter your Anthropic API key:', cur);
-  if (val === null) return;
-  setChatApiKey(val);
+  chatState.showKeyPanel = !chatState.showKeyPanel;
+  renderChat();
+}
+function chatSaveKeyPanel() {
+  const inp = document.getElementById('chat-key-input');
+  const rem = document.getElementById('chat-key-remember');
+  if (inp) setChatApiKey(inp.value, Boolean(rem && rem.checked));
+  chatState.showKeyPanel = false;
+  renderChat();
+}
+function chatClearKeyPanel() {
+  setChatApiKey('', false);
+  chatState.showKeyPanel = false;
   renderChat();
 }
 
@@ -8529,12 +8932,29 @@ function renderChat() {
   ).join('');
 
   const hasKey = !!getChatApiKey();
-  const gearBtn = `<span onclick="chatToggleKey()" title="${hasKey?'API key set — click to change':'Set API key'}" style="position:absolute;top:14px;right:16px;cursor:pointer;font-size:16px;opacity:.5;user-select:none" aria-label="API key settings">${hasKey?'🔑':'⚙️'}</span>`;
+  const remembered = isChatKeyRemembered();
+  const gearBtn = `<button type="button" class="chat-gear-btn" onclick="chatToggleKey()" title="${hasKey?'API key set — click to manage':'Set your Anthropic API key'}" style="position:absolute;top:14px;right:16px;background:none;border:none;cursor:pointer;font-size:16px;opacity:.65;padding:4px" aria-label="API key settings">${hasKey?'🔑':'⚙️'}</button>`;
+
+  const keyPanelHTML = chatState.showKeyPanel ? `<div class="chat-key-panel" role="region" aria-label="API key settings" style="margin:42px 16px 8px;padding:14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper-2);font-size:13px">
+    <div style="font-weight:600;margin-bottom:6px">${escapeHtml(grQ({ en: 'Bring Your Own Anthropic API Key', dev: 'स्वकीया एन्थ्रोपिक् एपीआइ कुञ्चिका', hi: 'अपनी एंथ्रोपिक एपीआई कुंजी जोड़ें', kn: 'ನಿಮ್ಮ ಸ್ವಂತ ಆಂಥ್ರೊಪಿಕ್ ಕೀಲಿ ಸೇರಿಸಿ' }))}</div>
+    <div style="font-size:12px;color:var(--ink-fade);margin-bottom:8px">${escapeHtml(grQ({ en: 'Stored only in your browser and sent directly to api.anthropic.com.', dev: 'केवलं भवतः ब्राउज़र्-मध्ये सुरक्षिता भवति।', hi: 'केवल आपके ब्राउज़र में सुरक्षित रहती है।', kn: 'ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.' }))}</div>
+    <input id="chat-key-input" type="password" autocomplete="off" value="${escapeHtml(getChatApiKey())}" placeholder="sk-ant-..." style="width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);margin-bottom:8px" />
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:10px;cursor:pointer">
+      <input id="chat-key-remember" type="checkbox"${remembered?' checked':''} />
+      <span>${escapeHtml(grQ({ en: 'Remember on this device (unchecked = this tab only)', dev: 'अस्मिन् यन्त्रे स्मरतु', hi: 'इस डिवाइस पर याद रखें', kn: 'ಈ ಸಾಧನದಲ್ಲಿ ನೆನಪಿಡಿ (ಗುರುತು ಇಲ್ಲದಿದ್ದರೆ ಈ ಟ್ಯಾಬ್‌ಗೆ ಮಾತ್ರ)' }))}</span>
+    </label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button type="button" class="lr-pill-btn active" onclick="chatSaveKeyPanel()">${escapeHtml(grQ({ en: 'Save Key', dev: 'सुरक्षितं कुरु', hi: 'सहेजें', kn: 'ಉಳಿಸಿ' }))}</button>
+      ${hasKey ? `<button type="button" class="lr-pill-btn" onclick="chatClearKeyPanel()">${escapeHtml(grQ({ en: 'Remove Key', dev: 'अपनय', hi: 'हटाएँ', kn: 'ತೆಗೆದುಹಾಕಿ' }))}</button>` : ''}
+      <button type="button" class="lr-pill-btn" onclick="chatToggleKey()">${escapeHtml(grQ({ en: 'Cancel', dev: 'निरस्यतु', hi: 'रद्द करें', kn: 'ರದ್ದುಮಾಡಿ' }))}</button>
+    </div>
+  </div>` : '';
 
   const noKeyMsg = `<div style="margin:auto;text-align:center;padding:24px 16px;color:var(--ink-soft);font-size:14px;line-height:1.8">
-    <div style="font-size:32px;margin-bottom:12px">🔒</div>
-    <div style="font-weight:600;margin-bottom:8px">Chat not available</div>
-    <div>This feature requires an Anthropic API key.<br>Contact the app owner for access.</div>
+    <div style="font-size:32px;margin-bottom:12px">🔑</div>
+    <div style="font-weight:600;margin-bottom:8px">${escapeHtml(grQ({ en: 'Optional AI Chat (BYOK)', dev: 'ऐच्छिकः एआइ संवादः', hi: 'वैकल्पिक एआई चैट', kn: 'ಐಚ್ಛಿಕ ಎಐ ಸಂವಾದ' }))}</div>
+    <div style="margin-bottom:12px">${escapeHtml(grQ({ en: 'Bring your own Anthropic API key — stored only in your browser.', dev: 'स्वकीयाम् एपीआइ कुञ्चिकां प्रयुज्यताम् — केवलं भवतः ब्राउज़र्-मध्ये सुरक्षिता।', hi: 'अपनी स्वयं की एंथ्रोपिक एपीआई कुंजी उपयोग करें — केवल आपके ब्राउज़र में संग्रहीत।', kn: 'ನಿಮ್ಮ ಸ್ವಂತ ಆಂಥ್ರೊಪಿಕ್ ಕೀಲಿಯನ್ನು ಬಳಸಿ — ಅದು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.' }))}</div>
+    <button type="button" class="lr-pill-btn active" onclick="chatToggleKey()">${escapeHtml(grQ({ en: 'Add API Key', dev: 'कुञ्चिकां योजयतु', hi: 'कुंजी जोड़ें', kn: 'ಕೀಲಿ ಸೇರಿಸಿ' }))}</button>
   </div>`;
 
   const emptyHTML = chatState.msgs.length === 0
@@ -8555,6 +8975,7 @@ function renderChat() {
   root.style.position = 'relative';
   root.innerHTML = `
     ${gearBtn}
+    ${keyPanelHTML}
     <div class="chat-msgs" id="chat-msgs">
       ${emptyHTML}${msgsHTML}${typingHTML}
     </div>

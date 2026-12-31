@@ -5,6 +5,8 @@ import json
 # Set stdout to UTF-8
 sys.stdout.reconfigure(encoding='utf-8')
 
+import re
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 def check_file_exists(p):
@@ -34,89 +36,85 @@ def parse_js_var(p, var_name):
         js_data = js_data[:export_idx].strip()
     if js_data.endswith(';'):
         js_data = js_data[:-1].strip()
+    # Allow JS trailing comma before closing object brace (present in bannanje_kn.js)
+    js_data = re.sub(r',\s*\}$', '\n}', js_data)
         
     try:
         data = json.loads(js_data)
-        print(f"Parsed private file '{p}': {len(data)} entries successfully verified.")
+        print(f"Parsed commentary file '{p}': {len(data)} entries successfully verified.")
         return data
     except Exception as e:
         print(f"[Error] Failed to parse JSON in '{p}': {e}")
         return None
 
-def verify_mirror():
-    print("\nVerifying viewer-src.html <-> index.html sync (informational only)...")
-    src_path = os.path.join(ROOT, 'viewer-src.html')
+def verify_redirect():
+    print("\nVerifying index.html -> viewer.html redirect...")
     index_path = os.path.join(ROOT, 'index.html')
-    if not os.path.exists(src_path) or not os.path.exists(index_path):
-        print("[Warning] viewer-src.html or index.html missing")
-        return True
-    
-    with open(src_path, 'r', encoding='utf-8') as f:
-        src_text = f.read()
+    if not os.path.exists(index_path):
+        print("[Error] index.html missing")
+        return False
     with open(index_path, 'r', encoding='utf-8') as f:
-        index_text = f.read()
-        
-    # Replace private tag differences to check if they are otherwise structured similarly
-    src_normalized = src_text.replace('_private.js', '.js')
-    if src_normalized == index_text:
-        print("✅ viewer-src.html (normalized) and index.html are identical.")
-    else:
-        print("ℹ️ viewer-src.html (normalized) and index.html have minor differences (e.g. concept stubs/formatting).")
+        txt = f.read()
+    if 'viewer.html' not in txt or 'location.search' not in txt or 'location.hash' not in txt:
+        print("[Error] index.html redirect must target viewer.html and preserve location.search & location.hash")
+        return False
+    print("✅ index.html redirects cleanly to viewer.html with query/hash preservation.")
     return True
 
 def verify_bundle():
-    print("\nVerifying viewer.html bundle integrity...")
+    print("\nVerifying viewer.html & Bhagavad_Gita_Grammar_Offline.html bundle integrity...")
+    errors = []
+
     bundle_path = os.path.join(ROOT, 'viewer.html')
     if not os.path.exists(bundle_path):
-        print("[Error] viewer.html missing")
-        return False
-        
-    with open(bundle_path, 'r', encoding='utf-8') as f:
-        content = f.read()
-        
-    errors = []
-    # 1. Ends with </html>
-    if not content.strip().endswith('</html>'):
-        errors.append("viewer.html does not end with </html> (truncated)")
-        
-    # 2. Check script blocks are inlined
-    scripts = [
-        ('kn', 'bannanje_kn.js'),
-        ('en', 'bannanje_en.js'),
-        ('hi', 'bannanje_hi.js'),
-        ('dev', 'bannanje_dev.js'),
-        ('data', 'data.js'),
-        ('positions', 'positions.js')
-    ]
-    
-    for label, filename in scripts:
-        marker = f"/* === inlined from {filename} === */"
-        if marker not in content:
-            errors.append(f"Could not find inlined block for '{filename}'")
-            
-    # 3. Match script tag counts
-    opens = content.count("<script")
-    closes = content.count("</script>")
-    if opens != closes:
-        errors.append(f"Mismatched script tags: {opens} <script vs {closes} </script>")
-        
+        errors.append("viewer.html missing")
+    else:
+        with open(bundle_path, 'r', encoding='utf-8') as f:
+            content = f.read()
+        if not content.strip().endswith('</html>'):
+            errors.append("viewer.html does not end with </html> (truncated)")
+        for filename in ('data.js', 'positions.js', 'grammar/manifest.js'):
+            if f"/* === inlined from {filename} === */" not in content:
+                errors.append(f"viewer.html missing inlined block for '{filename}'")
+        if "window.BANNANJE_LAZY = true;" not in content:
+            errors.append("viewer.html missing lazy commentary stub (window.BANNANJE_LAZY = true)")
+        if content.count("<script") != content.count("</script>"):
+            errors.append(f"viewer.html mismatched script tags: {content.count('<script')} <script vs {content.count('</script>')} </script>")
+
+    off_path = os.path.join(ROOT, 'Bhagavad_Gita_Grammar_Offline.html')
+    if not os.path.exists(off_path):
+        errors.append("Bhagavad_Gita_Grammar_Offline.html missing")
+    else:
+        with open(off_path, 'r', encoding='utf-8') as f:
+            off_content = f.read()
+        if not off_content.strip().endswith('</html>'):
+            errors.append("Bhagavad_Gita_Grammar_Offline.html does not end with </html> (truncated)")
+        for filename in ('bannanje_kn.js', 'bannanje_en.js', 'bannanje_hi.js', 'bannanje_dev.js', 'data.js', 'positions.js'):
+            if f"/* === inlined from {filename} === */" not in off_content:
+                errors.append(f"Bhagavad_Gita_Grammar_Offline.html missing inlined block for '{filename}'")
+        for ch in range(1, 19):
+            if f"/* === inlined from grammar/ch{ch:02d}.js === */" not in off_content:
+                errors.append(f"Bhagavad_Gita_Grammar_Offline.html missing grammar/ch{ch:02d}.js")
+        if off_content.count("<script") != off_content.count("</script>"):
+            errors.append("Bhagavad_Gita_Grammar_Offline.html mismatched <script> tags")
+
     if errors:
         for err in errors:
             print(f"❌ {err}")
         return False
-        
-    print(f"✅ viewer.html is completely unified ({len(content)} bytes) and all scripts successfully inlined!")
+
+    print(f"✅ viewer.html ({os.path.getsize(bundle_path):,} bytes) & Bhagavad_Gita_Grammar_Offline.html ({os.path.getsize(off_path):,} bytes) verified!")
     return True
 
 def main():
     print("Bhagavad Gita local verification audit\n")
     
-    # Check all four files exist and load successfully
+    # Check all four files exist and load successfully (702 entries incl. 13.0)
     files_ok = True
-    for suffix, var, expected_len in [('kn', 'BANNANJE_VERSE_MEANINGS', 701),
-                                      ('en', 'BANNANJE_VERSE_MEANINGS_EN', 701),
-                                      ('hi', 'BANNANJE_VERSE_MEANINGS_HI', 701),
-                                      ('dev', 'BANNANJE_VERSE_MEANINGS_DEV', 701)]:
+    for suffix, var, expected_len in [('kn', 'BANNANJE_VERSE_MEANINGS', 702),
+                                      ('en', 'BANNANJE_VERSE_MEANINGS_EN', 702),
+                                      ('hi', 'BANNANJE_VERSE_MEANINGS_HI', 702),
+                                      ('dev', 'BANNANJE_VERSE_MEANINGS_DEV', 702)]:
         filename = f'bannanje_{suffix}.js'
         if check_file_exists(filename):
             data = parse_js_var(filename, var)
@@ -126,7 +124,7 @@ def main():
         else:
             files_ok = False
             
-    mirror_ok = verify_mirror()
+    mirror_ok = verify_redirect()
     bundle_ok = verify_bundle()
     
     print("\n" + "="*50)

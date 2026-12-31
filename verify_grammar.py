@@ -170,6 +170,8 @@ def main():
                         errors.append(f"{wlbl}: invalid/missing vibhakti {w.get('vibhakti')!r}")
                     if w.get("vacana") not in VALID_VACANAS:
                         errors.append(f"{wlbl}: invalid/missing vacana {w.get('vacana')!r}")
+                    if w.get("purusha") is not None:
+                        errors.append(f"{wlbl}: subanta must have purusha=null, got {w.get('purusha')!r}")
                 elif cat == "tinganta":
                     if not w.get("lakara"):
                         errors.append(f"{wlbl}: missing lakara")
@@ -182,6 +184,10 @@ def main():
                     if w.get("prayoga") not in VALID_PRAYOGAS:
                         errors.append(f"{wlbl}: invalid/missing prayoga {w.get('prayoga')!r}")
 
+                upas = w.get("upasarga")
+                if upas is not None and not re.match(r"^[\u0900-\u097F]+(\+[\u0900-\u097F]+)*$", str(upas)):
+                    errors.append(f"{wlbl}: invalid upasarga format {upas!r} (expected '+'-separated Devanāgarī)")
+
             for idx, s in enumerate(v.get("sandhis", [])):
                 total_sandhis += 1
                 slbl = f"{vk}.sandhis[{idx}]"
@@ -192,6 +198,8 @@ def main():
                     errors.append(f"{slbl}: invalid group {s.get('group')!r}")
                 if isinstance(s.get("split_dev"), str) and s["split_dev"].count("+") != 1:
                     errors.append(f"{slbl}: split_dev must represent a single junction (exactly one '+'), got {s['split_dev']!r}")
+                if isinstance(s.get("joined_dev"), str) and isinstance(s.get("split_dev"), str) and s["joined_dev"].strip() == s["split_dev"].strip():
+                    errors.append(f"{slbl}: joined_dev equals split_dev ({s['joined_dev']!r})")
                 check_bilingual(s.get("type"), f"{slbl}.type", errors)
                 check_bilingual(s.get("sutra"), f"{slbl}.sutra", errors)
                 check_bilingual(s.get("rule"), f"{slbl}.rule", errors)
@@ -209,6 +217,13 @@ def main():
             for idx, h in enumerate(v.get("highlights", [])):
                 check_bilingual(h, f"{vk}.highlights[{idx}]", errors)
 
+    # Verify index.html redirect preserves deep-link query/hash
+    idx_path = os.path.join(ROOT, "index.html")
+    if os.path.exists(idx_path):
+        itxt = open(idx_path, encoding="utf-8").read()
+        if "location.search" not in itxt or "location.hash" not in itxt:
+            errors.append("index.html redirect does not preserve location.search and location.hash")
+
     # Verify compiled grammar/manifest.js and per-chapter grammar/chNN.js chunks
     manifest_path = os.path.join(ROOT, "grammar", "manifest.js")
     if not os.path.exists(manifest_path):
@@ -222,14 +237,21 @@ def main():
         if not os.path.exists(chunk_path):
             errors.append(f"grammar/ch{ch:02d}.js missing — run python3 build_grammar.py")
 
-    # Verify bundled viewer.html + Bhagavad_Gita_Grammar_Offline.html
+    # Verify bundled viewer.html (lazy commentary + lazy chapters) + Bhagavad_Gita_Grammar_Offline.html (full standalone)
     vhtml_path = os.path.join(ROOT, "viewer.html")
     if not os.path.exists(vhtml_path):
         errors.append("viewer.html missing — run python3 build-bundle.py")
     else:
+        vsize = os.path.getsize(vhtml_path)
+        if vsize >= 6.5 * 1024 * 1024:
+            errors.append(f"viewer.html too large ({vsize/1024/1024:.2f} MiB >= 6.5 MiB) — commentary should be lazy-loaded")
         vtxt = open(vhtml_path, encoding="utf-8").read()
         if not vtxt.strip().endswith("</html>"):
             errors.append("viewer.html does not end with </html>")
+        if "window.BANNANJE_LAZY = true;" not in vtxt:
+            errors.append("viewer.html missing window.BANNANJE_LAZY = true")
+        if "/* === inlined from bannanje_kn.js === */" in vtxt:
+            errors.append("viewer.html should NOT inline bannanje_kn.js (use lazy loading)")
         for mod in ("grammar/manifest.js", "grammar_terms.js", "gita_glossary.js", "gita_reference.js", "amarakosha.js", "word_charts.js", "learn_grammar.js"):
             if f"/* === inlined from {mod} === */" not in vtxt:
                 errors.append(f"viewer.html does not inline {mod}")
@@ -248,6 +270,9 @@ def main():
         for forbidden in ("fonts.googleapis.com", "fonts.gstatic.com", 'rel="manifest"'):
             if forbidden in otxt:
                 errors.append(f"Bhagavad_Gita_Grammar_Offline.html still contains external asset marker: {forbidden}")
+        for bmod in ("bannanje_kn.js", "bannanje_en.js", "bannanje_hi.js", "bannanje_dev.js"):
+            if f"/* === inlined from {bmod} === */" not in otxt:
+                errors.append(f"Bhagavad_Gita_Grammar_Offline.html missing embedded {bmod}")
         for ch in range(1, 19):
             marker = f"/* === inlined from grammar/ch{ch:02d}.js === */"
             if marker not in otxt:
@@ -260,51 +285,202 @@ def main():
         if not os.path.exists(os.path.join(ROOT, rel)):
             errors.append(f"Missing PWA asset: {rel}")
 
-    # Verify grammar_terms.js (68 terms, quad-script, Kannada purity, valid Gita keys)
+    # Deep Node audit: modules, glossary √-guard, term examples in verses, filter counts, & headless Offline HTML smoke test
     import subprocess
-    gt_check = subprocess.run(
-        [
-            "node", "-e",
-            """
-const fs=require('fs'), vm=require('vm');
-const root=process.argv[1];
-const c={window:{},console}; c.window=c;
-for (const f of ['grammar_terms.js','gita_glossary.js','gita_reference.js','amarakosha.js','learn_grammar.js','word_charts.js']) {
-  vm.runInNewContext(fs.readFileSync(root+'/'+f,'utf8'), c, {filename:f});
+    node_script = r"""
+const fs = require('fs'), vm = require('vm');
+const root = process.argv[1];
+const errs = [];
+
+// 1. Standalone module + purity checks
+const mc = { window: {}, console }; mc.window = mc;
+for (const f of ['grammar/manifest.js','grammar_terms.js','gita_glossary.js','gita_reference.js','amarakosha.js','learn_grammar.js','word_charts.js']) {
+  vm.runInNewContext(fs.readFileSync(root + '/' + f, 'utf8'), mc, { filename: f });
 }
-const errs=[];
-if (!Array.isArray(c.GRAMMAR_TERMS) || c.GRAMMAR_TERMS.length < 60) errs.push('Too few GRAMMAR_TERMS');
-if (typeof c.resolveGrammarTermId !== 'function') errs.push('Missing resolveGrammarTermId');
-if (!Array.isArray(c.GITA_GLOSSARY) || c.GITA_GLOSSARY.length < 2000) errs.push('GITA_GLOSSARY missing/small');
-if (typeof c.renderKoshaHub !== 'function') errs.push('Missing renderKoshaHub');
-if (typeof c.getAmarakoshaMatchesForWord !== 'function') errs.push('Missing getAmarakoshaMatchesForWord');
-if (typeof c.openLearnAtStep !== 'function') errs.push('Missing openLearnAtStep');
-const devRe=/[\\u0900-\\u0C7F\\u0D00-\\u0D7F]/, latRe=/[A-Za-z]/;
-const byId=c.GRAMMAR_TERMS_BY_ID||{};
-for (const t of (c.GRAMMAR_TERMS||[])) {
+if (!Array.isArray(mc.GRAMMAR_TERMS) || mc.GRAMMAR_TERMS.length < 60) errs.push('Too few GRAMMAR_TERMS');
+if (typeof mc.resolveGrammarTermId !== 'function') errs.push('Missing resolveGrammarTermId');
+if (!Array.isArray(mc.GITA_GLOSSARY) || mc.GITA_GLOSSARY.length < 2500) errs.push('GITA_GLOSSARY missing/small');
+if (typeof mc.renderKoshaHub !== 'function') errs.push('Missing renderKoshaHub');
+if (typeof mc.getAmarakoshaMatchesForWord !== 'function') errs.push('Missing getAmarakoshaMatchesForWord');
+if (typeof mc.openLearnAtStep !== 'function') errs.push('Missing openLearnAtStep');
+
+const devRe = /[\u0900-\u0C7F\u0D00-\u0D7F]/, latRe = /[A-Za-z]/;
+const byId = mc.GRAMMAR_TERMS_BY_ID || {};
+for (const t of (mc.GRAMMAR_TERMS || [])) {
   for (const fld of ['title','etymology','plain','howToSpot']) {
     for (const lg of ['en','dev','hi','kn']) {
-      const v=t[fld]&&t[fld][lg];
+      const v = t[fld] && t[fld][lg];
       if (!v || !v.trim()) errs.push(`Term ${t.id}.${fld}.${lg} empty`);
-      if (lg==='kn' && v && (devRe.test(v)||latRe.test(v))) errs.push(`Term ${t.id}.${fld}.kn purity leak: ${v.slice(0,50)}`);
+      if (lg === 'kn' && v && (devRe.test(v) || latRe.test(v))) errs.push(`Term ${t.id}.${fld}.kn purity leak: ${v.slice(0,50)}`);
     }
   }
-  for (const r of (t.related||[])) if (!byId[r]) errs.push(`Term ${t.id}: bad related ${r}`);
+  for (const r of (t.related || [])) if (!byId[r]) errs.push(`Term ${t.id}: bad related ${r}`);
 }
-console.log(JSON.stringify({terms:(c.GRAMMAR_TERMS||[]).length, glossary:(c.GITA_GLOSSARY||[]).length, errs}));
-            """,
-            ROOT,
-        ],
-        capture_output=True,
-        text=True,
-    )
+
+// Glossary √-collision guard
+const badGlossSub = mc.GITA_GLOSSARY.filter(g => (g.c === 's' || g.c === 'a') && g.d.startsWith('√'));
+if (badGlossSub.length) errs.push(`Glossary √-collision: ${badGlossSub.length} subanta/avyaya entries start with √`);
+
+// Manifest filter_counts > 0 for every filtered term
+const fc = (mc.GITA_GRAMMAR_META && mc.GITA_GRAMMAR_META.filter_counts) || {};
+let filteredTerms = 0;
+for (const t of mc.GRAMMAR_TERMS) {
+  if (!t.filter) continue;
+  filteredTerms++;
+  const cnt = fc[t.filter.field] && fc[t.filter.field][t.filter.value];
+  if (!cnt || cnt <= 0) errs.push(`Term ${t.id} filter ${t.filter.field}=${t.filter.value} has zero/missing count (${cnt})`);
+}
+
+// 2. Headless runtime boot of Bhagavad_Gita_Grammar_Offline.html
+const html = fs.readFileSync(root + '/Bhagavad_Gita_Grammar_Offline.html', 'utf8');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const noop = () => {};
+const els = {};
+const makeEl = (id = '') => ({
+  id, innerHTML: '', textContent: '', value: '', style: {}, className: '',
+  classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
+  setAttribute: noop, getAttribute: () => null, removeAttribute: noop,
+  addEventListener: noop, removeEventListener: noop, focus: noop, blur: noop,
+  scrollIntoView: noop, scrollTo: noop, querySelector: () => null, querySelectorAll: () => [],
+  getBoundingClientRect: () => ({ top: 0, bottom: 0, left: 0, right: 0, width: 800, height: 600 }),
+  closest: () => null, contains: () => false, dataset: {}, children: [], appendChild: noop, remove: noop
+});
+const doc = {
+  documentElement: makeEl('html'), body: makeEl('body'), head: makeEl('head'),
+  getElementById: id => (els[id] ||= makeEl(id)),
+  querySelector: () => null, querySelectorAll: () => [],
+  createElement: tag => makeEl(tag), addEventListener: noop, activeElement: null
+};
+const ctx = {
+  window: null, document: doc, console, navigator: { userAgent: 'node' },
+  location: { search: '', hash: '', pathname: '/viewer.html', protocol: 'file:', href: 'file:///viewer.html', origin: 'null' },
+  history: { replaceState: noop, pushState: noop, scrollRestoration: 'manual' },
+  localStorage: { getItem: () => null, setItem: noop, removeItem: noop },
+  sessionStorage: { getItem: () => null, setItem: noop, removeItem: noop },
+  setTimeout: noop, clearTimeout: noop, requestAnimationFrame: noop,
+  addEventListener: noop, removeEventListener: noop,
+  scrollTo: noop, innerWidth: 1024, innerHeight: 768,
+  URL, URLSearchParams, Map, Set, Array, Object, String, Number, Boolean, RegExp, Date, Math, JSON, Error,
+  parseInt, parseFloat, isNaN, encodeURIComponent, decodeURIComponent
+};
+ctx.window = ctx; ctx.globalThis = ctx; ctx.self = ctx;
+vm.createContext(ctx);
+for (let i = 0; i < scripts.length; i++) {
+  try { vm.runInContext(scripts[i], ctx); } catch (e) { errs.push(`Offline script[${i}] threw: ${e.message}`); }
+}
+
+const GG = ctx.GITA_GRAMMAR || {};
+const verseCount = Object.keys(GG).length;
+if (verseCount !== 702) errs.push(`Expected 702 verses in Offline HTML, got ${verseCount}`);
+
+// Verify EVERY grammar_terms.js example token appears in cited verse & POS matches
+let exCount = 0;
+for (const t of ctx.GRAMMAR_TERMS) {
+  for (const ex of (t.examples || [])) {
+    exCount++;
+    const v = GG[ex.key];
+    if (!v) { errs.push(`Term ${t.id} example key ${ex.key} not found`); continue; }
+    const blob = [v.padaccheda?.dev||'', v.anvaya?.dev||'', ...(v.words||[]).map(w=>w.dev), ...(v.sandhis||[]).flatMap(s=>[s.joined_dev,s.split_dev]), ...(v.samasas||[]).flatMap(s=>[s.compound_dev,s.vigraha_dev])].join(' ');
+    const main = (ex.dev || '').split(/[=→(]/)[0].trim();
+    const toks = main.replace(/[।॥,·+—–\-!?]+/g,' ').trim().split(/\s+/).filter(x => /[\u0900-\u097F]/.test(x) && x.length >= 2);
+    const miss = toks.filter(x => !blob.includes(x));
+    if (miss.length) errs.push(`Term ${t.id} (${ex.key}) missing tokens ${JSON.stringify(miss)} in "${ex.dev}"`);
+    if (['avyaya','subanta','tinganta'].includes(t.id)) {
+      const mw = (v.words || []).find(w => w.dev === main);
+      if (mw && mw.category !== t.id) errs.push(`Term ${t.id} (${ex.key}) word "${main}" has category ${mw.category}`);
+    }
+  }
+}
+
+// Verify word_charts exact coverage, 0 active-cell mismatches, and 3.3 कर्मयोगेन dental न
+const norm = s => (s || '').replace(/ं/g, 'म्').replace(/ँ/g, '').trim();
+let subTot = 0, subEx = 0, tingTot = 0, tingEx = 0, chartMm = 0;
+for (const [vk, v] of Object.entries(GG)) {
+  for (let i = 0; i < v.words.length; i++) {
+    const w = v.words[i];
+    if (w.category === 'avyaya') continue;
+    const h = ctx.buildWordChartHtml(vk, i, w, null);
+    const isModel = /Model Declension|Model Conjugation/i.test(h);
+    const m = h.match(/<td class="active [^"]*"><span>([^<]*)<\/span>/);
+    const cell = m ? m[1].trim() : '';
+    if (w.category === 'subanta') { subTot++; if (!isModel) subEx++; }
+    else { tingTot++; if (!isModel) tingEx++; }
+    if (!isModel && (!cell || (!cell.split('/').map(norm).includes(norm(w.dev)) && !cell.includes(w.dev)))) {
+      chartMm++;
+    }
+  }
+}
+const subPct = 100 * subEx / subTot;
+const tingPct = 100 * tingEx / tingTot;
+if (subPct < 97.5) errs.push(`Subanta exact chart rate too low: ${subPct.toFixed(1)}% < 97.5%`);
+if (tingPct < 95.0) errs.push(`Tinganta exact chart rate too low: ${tingPct.toFixed(1)}% < 95.0%`);
+if (chartMm > 0) errs.push(`word_charts active-cell mismatches: ${chartMm}`);
+
+const kyIdx = GG['3.3'].words.findIndex(w => w.dev === 'कर्मयोगेन');
+const kyHtml = ctx.buildWordChartHtml('3.3', kyIdx, GG['3.3'].words[kyIdx], null);
+if (/Model Declension/i.test(kyHtml) || kyHtml.includes('कर्मयोगेण') || !kyHtml.includes('कर्मयोगेन')) {
+  errs.push('3.3 कर्मयोगेन chart failed samāsa-aware ṇatva check');
+}
+
+// Smoke test UI views: modal, pagination, 5 Kośa tabs, Grammar across 4 languages + KN purity
+try {
+  ctx.setLang('en');
+  ctx.openGrammarTerm('tatpurusa');
+  if (!els['gt-modal-root'].innerHTML.includes('gt-modal')) errs.push('Modal failed to render for tatpurusa');
+  ctx.applyTermFilter('cat', 'subanta');
+  const gHtml = els['view-grammar'].innerHTML;
+  const matchBtns = (gHtml.match(/class="gr-filter-match"/g) || []).length;
+  if (matchBtns !== 50) errs.push(`Pagination expected 50 .gr-filter-match buttons for subanta, got ${matchBtns}`);
+  if (!gHtml.includes('loadMoreGrammarMatches')) errs.push('Pagination missing loadMoreGrammarMatches button');
+  ctx.resetGrammarFilter();
+
+  for (const tab of ['amarakosha', 'terms', 'glossary', 'appendix', 'aksharamala']) {
+    ctx.setKoshaSubTab(tab);
+    ctx.renderKoshaHub();
+  }
+  for (const lg of ['en', 'dev', 'hi', 'kn']) {
+    ctx.setLang(lg);
+    ctx.setView('grammar', '2.47');
+    ctx.openGrammarTerm('purvarupa');
+    if (lg === 'kn') {
+      const stripTags = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+      const gTxt = stripTags(els['view-grammar'].innerHTML);
+      const mTxt = stripTags(els['gt-modal-root'].innerHTML);
+      if (/[\u0900-\u0963\u0966-\u097F]/.test(gTxt) || /[\u0900-\u0963\u0966-\u097F]/.test(mTxt)) {
+        errs.push('Devanāgarī leak in Kannada rendered grammar/modal text');
+      }
+    }
+    ctx.closeGrammarTerm();
+  }
+} catch (e) {
+  errs.push('Headless UI smoke test threw: ' + e.message);
+}
+
+console.log(JSON.stringify({
+  terms: mc.GRAMMAR_TERMS.length,
+  filteredTerms,
+  examples: exCount,
+  glossary: mc.GITA_GLOSSARY.length,
+  subPct: Number(subPct.toFixed(1)),
+  tingPct: Number(tingPct.toFixed(1)),
+  chartMm,
+  verseCount,
+  errs,
+}));
+"""
+    gt_check = subprocess.run(["node", "-e", node_script, ROOT], capture_output=True, text=True)
     if gt_check.returncode != 0:
-        errors.append(f"JS module verification crashed: {gt_check.stderr.strip()}")
+        errors.append(f"JS module / headless smoke audit crashed: {gt_check.stderr.strip()}")
     else:
-        info = json.loads(gt_check.stdout.strip())
+        info = json.loads(gt_check.stdout.strip().splitlines()[-1])
         for e in info.get("errs", []):
             errors.append(e)
-        print(f"Modules audit: {info['terms']} Paribhāṣākośa terms, {info['glossary']} Gītā Śabdārthakośa stems.")
+        print(
+            f"Modules & smoke audit: {info['terms']} terms ({info['filteredTerms']} filtered, {info['examples']} examples verified), "
+            f"{info['glossary']} clean glossary stems, "
+            f"word_charts exact: subanta={info['subPct']}% tinganta={info['tingPct']}% (mismatches={info['chartMm']}), "
+            f"offline verses={info['verseCount']}."
+        )
 
     print(
         f"Grammar audit: {total_verses} verse(s), {total_words} words, "
@@ -315,7 +491,7 @@ console.log(JSON.stringify({terms:(c.GRAMMAR_TERMS||[]).length, glossary:(c.GITA
         for e in errors:
             print("  -", e)
         sys.exit(1)
-    print("✅ ALL GRAMMAR, KANNADA PURITY, PARIBHĀṢĀKOŚA, PWA & OFFLINE BUNDLE CHECKS PASSED!")
+    print("✅ ALL GRAMMAR, KANNADA PURITY, PARIBHĀṢĀKOŚA, WORD CHARTS, PWA & OFFLINE BUNDLE CHECKS PASSED!")
 
 
 if __name__ == "__main__":

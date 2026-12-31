@@ -8,6 +8,6 @@
 </head>
 <body>
 <p>Redirecting to <a href="viewer.html">the viewer</a>…</p>
-<script>location.replace('viewer.html');</script>
+<script>location.replace('viewer.html' + (location.search || '') + (location.hash || ''));</script>
 </body>
 </html>

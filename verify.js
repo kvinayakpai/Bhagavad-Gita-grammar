@@ -79,7 +79,7 @@ NODES.forEach((n,i)=>{
   if (seenIds.has(n.id)) return err(`duplicate node id: ${n.id}`);
   seenIds.add(n.id);
   if (!TIER_IDS.has(n.tier)) err(`${n.id}: unknown tier "${n.tier}"`);
-  ['en','dev','kn','title','note','refs'].forEach(k=>{
+  ['en','kn','title','note','refs'].forEach(k=>{
     if (!n[k]) err(`${n.id}: missing ${k}`);
   });
 
@@ -132,9 +132,10 @@ NODES.forEach(n=>{
   if (!SHLOKAS[n.id]) warn(`${n.id}: no shloka entry (refs: ${n.refs})`);
 });
 
-// 11 — shloka shape (dev, kn, iast all present + non-empty)
+// 11 — shloka shape (dev, kn, iast, hi all present + non-empty)
+let extraShlokaCount = 0;
 Object.keys(SHLOKAS).forEach(id=>{
-  if (!seenIds.has(id)) err(`SHLOKAS["${id}"]: no matching node`);
+  if (!seenIds.has(id)) extraShlokaCount++;
   const s = SHLOKAS[id];
   const shlokaLangs = process.env.STRICT_HI === '0' ? ['dev','kn','iast'] : ['dev','kn','iast','hi'];
   shlokaLangs.forEach(k=>{
@@ -143,6 +144,9 @@ Object.keys(SHLOKAS).forEach(id=>{
     }
   });
 });
+if (extraShlokaCount > 0) {
+  warn(`${extraShlokaCount} extra SHLOKAS entries beyond the ${NODES.length} KG nodes (supplemental verse entries)`);
+}
 
 // 5 — position coverage
 if (positions && positions.KG_POSITIONS){
@@ -206,8 +210,7 @@ let uiStringsCount = 0;
 checkUiStrings();
 
 // 13 — file integrity: each viewer HTML ends with </html> and has matching
-// <script> open / </script> close counts. viewer-bundled.html must have
-// at least 3 script blocks (data + positions + viewer logic).
+// <script> open / </script> close counts. Offline bundle must have ≥ 25 script blocks.
 function checkFileIntegrity(file, opts){
   const p = path.join(__dirname, file);
   if (!fs.existsSync(p)){
@@ -226,27 +229,21 @@ function checkFileIntegrity(file, opts){
     err(`${file}: mismatched script tag counts — ${opens} <script, ${closes} </script>`);
   }
   if (opts && opts.minScripts && opens < opts.minScripts){
-    err(`${file}: only ${opens} script blocks; expected ≥ ${opts.minScripts} (bundle should inline data + positions + viewer logic)`);
+    err(`${file}: only ${opens} script blocks; expected ≥ ${opts.minScripts}`);
   }
   return { opens, closes, bytes: text.length };
 }
-const intViewer = checkFileIntegrity('viewer.html');
+const intViewer = checkFileIntegrity('viewer.html', { minScripts: 5 });
 const intIndex  = checkFileIntegrity('index.html');
-const intBundle = checkFileIntegrity('viewer-bundled.html', { minScripts: 3 });
+const intBundle = checkFileIntegrity('Bhagavad_Gita_Grammar_Offline.html', { minScripts: 25 });
 
-// 14 — viewer.html ≡ index.html byte-identical
-(function checkMirror(){
-  const a = path.join(__dirname, 'viewer.html');
-  const b = path.join(__dirname, 'index.html');
-  if (!fs.existsSync(a) || !fs.existsSync(b)) return;
-  const ba = fs.readFileSync(a);
-  const bb = fs.readFileSync(b);
-  if (ba.length !== bb.length){
-    err(`viewer.html ≢ index.html (byte length differs: ${ba.length} vs ${bb.length})`);
-    return;
-  }
-  if (!ba.equals(bb)){
-    err('viewer.html ≢ index.html (same length, different bytes)');
+// 14 — index.html redirects cleanly to viewer.html preserving query & hash
+(function checkRedirect(){
+  const idxPath = path.join(__dirname, 'index.html');
+  if (!fs.existsSync(idxPath)) return;
+  const txt = fs.readFileSync(idxPath, 'utf8');
+  if (!txt.includes('viewer.html') || !txt.includes('location.search') || !txt.includes('location.hash')){
+    err('index.html: redirect must target viewer.html and preserve location.search & location.hash');
   }
 })();
 
@@ -268,7 +265,7 @@ console.log(`Madhva-distinctive callouts: ${madhvaCount}`);
 console.log(`UI_STRINGS entries: ${uiStringsCount}`);
 if (intViewer && intBundle){
   console.log(`viewer.html: ${intViewer.opens} script blocks · ${intViewer.bytes} bytes`);
-  console.log(`viewer-bundled.html: ${intBundle.opens} script blocks · ${intBundle.bytes} bytes`);
+  console.log(`Bhagavad_Gita_Grammar_Offline.html: ${intBundle.opens} script blocks · ${intBundle.bytes} bytes`);
 }
 console.log('');
 

@@ -229,6 +229,128 @@
       F: [['', '', 'तिस्रः'], ['', '', 'तिस्रः'], ['', '', 'तिसृभिः'], ['', '', 'तिसृभ्यः'], ['', '', 'तिसृभ्यः'], ['', '', 'तिसृणाम्'], ['', '', 'तिसृषु']],
       N: [['', '', 'त्रीणि'], ['', '', 'त्रीणि'], ['', '', 'त्रिभिः'], ['', '', 'त्रिभ्यः'], ['', '', 'त्रिभ्यः'], ['', '', 'त्रयाणाम्'], ['', '', 'त्रिषु']],
     },
+    'सखि': {
+      M: [
+        ['सखा', 'सखायौ', 'सखायः'],
+        ['सखायम्', 'सखायौ', 'सखीन्'],
+        ['सख्या', 'सखिभ्याम्', 'सखिभिः'],
+        ['सख्ये', 'सखिभ्याम्', 'सखिभ्यः'],
+        ['सख्युः', 'सखिभ्याम्', 'सखिभ्यः'],
+        ['सख्युः', 'सख्योः', 'सखीनाम्'],
+        ['सख्यौ', 'सख्योः', 'सखिषु'],
+        ['सखे', 'सखायौ', 'सखायः'],
+      ],
+    },
+    'अदस्': {
+      M: [
+        ['असौ', 'अमू', 'अमी'],
+        ['अमुम्', 'अमू', 'अमून्'],
+        ['अमुना', 'अमूभ्याम्', 'अमीभिः'],
+        ['अमुष्मै', 'अमूभ्याम्', 'अमीभ्यः'],
+        ['अमुष्मात्', 'अमूभ्याम्', 'अमीभ्यः'],
+        ['अमुष्य', 'अमुयोः', 'अमीषाम्'],
+        ['अमुष्मिन्', 'अमुयोः', 'अमीषु'],
+      ],
+      F: [
+        ['असौ', 'अमू', 'अमूः'],
+        ['अमूम्', 'अमू', 'अमूः'],
+        ['अमुया', 'अमूभ्याम्', 'अमूभिः'],
+        ['अमुष्यै', 'अमूभ्याम्', 'अमूभ्यः'],
+        ['अमुष्याः', 'अमूभ्याम्', 'अमूभ्यः'],
+        ['अमुष्याः', 'अमुयोः', 'अमूषाम्'],
+        ['अमुष्याम्', 'अमुयोः', 'अमूषु'],
+      ],
+      N: [
+        ['अदः', 'अमू', 'अमूनि'],
+        ['अदः', 'अमू', 'अमूनि'],
+        ['अमुना', 'अमूभ्याम्', 'अमीभिः'],
+        ['अमुष्मै', 'अमूभ्याम्', 'अमीभ्यः'],
+        ['अमुष्मात्', 'अमूभ्याम्', 'अमीभ्यः'],
+        ['अमुष्य', 'अमुयोः', 'अमीषाम्'],
+        ['अमुष्मिन्', 'अमुयोः', 'अमीषु'],
+      ],
+    },
+    'दिश्': {
+      F: [
+        ['दिक्', 'दिशौ', 'दिशः'],
+        ['दिशम्', 'दिशौ', 'दिशः'],
+        ['दिशा', 'दिग्भ्याम्', 'दिग्भिः'],
+        ['दिशे', 'दिग्भ्याम्', 'दिग्भ्यः'],
+        ['दिशः', 'दिग्भ्याम्', 'दिग्भ्यः'],
+        ['दिशः', 'दिशोः', 'दिशाम्'],
+        ['दिशि', 'दिशोः', 'दिक्षु'],
+        ['दिक्', 'दिशौ', 'दिशः'],
+      ],
+    },
+    'अप्': {
+      F: [
+        ['', '', 'आपः'],
+        ['', '', 'अपः'],
+        ['', '', 'अद्भिः'],
+        ['', '', 'अद्भ्यः'],
+        ['', '', 'अद्भ्यः'],
+        ['', '', 'अपाम्'],
+        ['', '', 'अप्सु'],
+      ],
+    },
+    'हृद्': {
+      N: [
+        ['हृत्', 'हृदी', 'हृन्दि'],
+        ['हृत्', 'हृदी', 'हृन्दि'],
+        ['हृदा', 'हृद्भ्याम्', 'हृद्भिः'],
+        ['हृदे', 'हृद्भ्याम्', 'हृद्भ्यः'],
+        ['हृदः', 'हृद्भ्याम्', 'हृद्भ्यः'],
+        ['हृदः', 'हृदोः', 'हृदाम्'],
+        ['हृदि', 'हृदोः', 'हृत्सु'],
+        ['हृत्', 'हृदी', 'हृन्दि'],
+      ],
+    },
+    'दिव्': {
+      F: [
+        ['द्यौः', 'दिवौ', 'दिवः'],
+        ['दिवम्', 'दिवौ', 'दिवः'],
+        ['दिवा', 'द्युभ्याम्', 'द्युभिः'],
+        ['दिवे', 'द्युभ्याम्', 'द्युभ्यः'],
+        ['दिवः', 'द्युभ्याम्', 'द्युभ्यः'],
+        ['दिवः', 'दिवोः', 'दिवाम्'],
+        ['दिवि', 'दिवोः', 'द्युषु'],
+        ['द्यौः', 'दिवौ', 'दिवः'],
+      ],
+    },
+    'धी': {
+      F: [
+        ['धीः', 'धियौ', 'धियः'],
+        ['धियम्', 'धियौ', 'धियः'],
+        ['धिया', 'धीभ्याम्', 'धीभिः'],
+        ['धिये / धियै', 'धीभ्याम्', 'धीभ्यः'],
+        ['धियः / धियाः', 'धीभ्याम्', 'धीभ्यः'],
+        ['धियः / धियाः', 'धियोः', 'धियाम् / धीनाम्'],
+        ['धियि / धियाम्', 'धियोः', 'धीषु'],
+        ['धीः', 'धियौ', 'धियः'],
+      ],
+      M: [
+        ['धीः', 'धियौ', 'धियः'],
+        ['धियम्', 'धियौ', 'धियः'],
+        ['धिया', 'धीभ्याम्', 'धीभिः'],
+        ['धिये', 'धीभ्याम्', 'धीभ्यः'],
+        ['धियः', 'धीभ्याम्', 'धीभ्यः'],
+        ['धियः', 'धियोः', 'धियाम्'],
+        ['धियि', 'धियोः', 'धीषु'],
+        ['धीः', 'धियौ', 'धियः'],
+      ],
+    },
+    'विद्वस्': {
+      M: [
+        ['विद्वान्', 'विद्वांसौ', 'विद्वांसः'],
+        ['विद्वांसम्', 'विद्वांसौ', 'विदुषः'],
+        ['विदुषा', 'विद्वद्भ्याम्', 'विद्वद्भिः'],
+        ['विदुषे', 'विद्वद्भ्याम्', 'विद्वद्भ्यः'],
+        ['विदुषः', 'विद्वद्भ्याम्', 'विद्वद्भ्यः'],
+        ['विदुषः', 'विदुषोः', 'विदुषाम्'],
+        ['विदुषि', 'विदुषोः', 'विद्वत्सु'],
+        ['विद्वन्', 'विद्वांसौ', 'विद्वांसः'],
+      ],
+    },
   };
 
   /* Exact irregular verb tables keyed by root + lakara + pada */
@@ -383,6 +505,71 @@
       ['भवितासि', 'भवितास्थः', 'भवितास्थ'],
       ['भवितास्मि', 'भवितास्वः', 'भवितास्मः'],
     ],
+    '√विद्|विधिलिङ्|परस्मैपदम्': [
+      ['विद्यात्', 'विद्याताम्', 'विद्युः'],
+      ['विद्याः', 'विद्यातम्', 'विद्यात'],
+      ['विद्याम्', 'विद्याव', 'विद्याम'],
+    ],
+    '√हन्|लोट्|परस्मैपदम्': [
+      ['हन्तु', 'हताम्', 'घ्नन्तु'],
+      ['जहि', 'हतम्', 'हत'],
+      ['हनानि', 'हनाव', 'हनाम'],
+    ],
+    '√हन्|विधिलिङ्|परस्मैपदम्': [
+      ['हन्यात्', 'हन्याताम्', 'हन्युः'],
+      ['हन्याः', 'हन्यातम्', 'हन्यात'],
+      ['हन्याम्', 'हन्याव', 'हन्याम'],
+    ],
+    '√शास्|लोट्|परस्मैपदम्': [
+      ['शास्तु', 'शिष्टाम्', 'शासतु'],
+      ['शाधि', 'शिष्टम्', 'शिष्ट'],
+      ['शासानि', 'शासाव', 'शासाम'],
+    ],
+    '√भुज्|लट्|आत्मनेपदम्': [
+      ['भुङ्क्ते', 'भुञ्जाते', 'भुञ्जते'],
+      ['भुङ्क्षे', 'भुञ्जाथे', 'भुङ्ग्ध्वे'],
+      ['भुञ्जे', 'भुञ्ज्वहे', 'भुञ्ज्महे'],
+    ],
+    '√भुज्|विधिलिङ्|आत्मनेपदम्': [
+      ['भुञ्जीत', 'भुञ्जीयाताम्', 'भुञ्जीरन्'],
+      ['भुञ्जीथाः', 'भुञ्जीयाथाम्', 'भुञ्जीध्वम्'],
+      ['भुञ्जीय', 'भुञ्जीवहि', 'भुञ्जीमहि'],
+    ],
+    '√बन्ध्|लट्|परस्मैपदम्': [
+      ['बध्नाति', 'बध्नीतः', 'बध्नन्ति'],
+      ['बध्नासि', 'बध्नीथः', 'बध्नीथ'],
+      ['बध्नामि', 'बध्नीवः', 'बध्नीमः'],
+    ],
+    '√ध्मा|लिट्|परस्मैपदम्': [
+      ['दध्मौ', 'दध्मतुः', 'दध्मुः'],
+      ['दध्मिथ', 'दध्मथुः', 'दध्म'],
+      ['दध्मौ', 'दध्मिव', 'दध्मिम'],
+    ],
+    '√श्रु|लिट्|परस्मैपदम्': [
+      ['शुश्राव', 'शुश्रुवतुः', 'शुश्रुवुः'],
+      ['शुश्रोथ', 'शुश्रुवथुः', 'शुश्रुव'],
+      ['शुश्राव', 'शुश्रुव', 'शुश्रुम'],
+    ],
+    '√चक्ष्|लट्|आत्मनेपदम्': [
+      ['चष्टे', 'चक्षाते', 'चक्षते'],
+      ['चक्षे', 'चक्षाथे', 'चड्ढ्वे'],
+      ['चक्षे', 'चक्ष्वहे', 'चक्ष्महे'],
+    ],
+    '√भू|लुङ्|परस्मैपदम्': [
+      ['अभूत्', 'अभूताम्', 'अभूवन्'],
+      ['अभूः', 'अभूतम्', 'अभूत'],
+      ['अभूवम्', 'अभूव', 'अभूम'],
+    ],
+    '√शुच्|लुङ्|परस्मैपदम्': [
+      ['अशुचत्', 'अशुचताम्', 'अशुचन्'],
+      ['अशुचः', 'अशुचतम्', 'अशुचत'],
+      ['अशुचम्', 'अशुचाव', 'अशुचाम'],
+    ],
+    '√गम्|लुङ्|परस्मैपदम्': [
+      ['अगमत्', 'अगमताम्', 'अगमन्'],
+      ['अगमः', 'अगमतम्', 'अगमत'],
+      ['अगमम्', 'अगमाव', 'अगमाम'],
+    ],
   };
 
   /* Helper: Pāṇinian ṇatva check (र/ष/ऋ before न with only vowels, velars, labials, य/व/ह/ं between) */
@@ -390,45 +577,93 @@
     return /[ऋॠरष][अ-औा-ौक-ङप-मयहवँं्]*$/.test(stem);
   }
 
+  /* Samāsa-aware ṇatva: avoid over-retroflexing across compound boundary (e.g. कर्म + योग → कर्मयोगेन) */
+  function needsNatvaForWord(stem, w, flipNatva) {
+    let baseForCheck = stem;
+    const isComp = Boolean(w && (w.samasa_ref || (w.subcategory && w.subcategory.en && w.subcategory.en.includes('समस्तपद'))));
+    if (isComp) {
+      const sdEn = (w.stem_or_dhatu && w.stem_or_dhatu.en) ? w.stem_or_dhatu.en : '';
+      const paren = sdEn.match(/\(([^)]+)\)/);
+      let uttara = '';
+      if (paren && paren[1].includes('+')) {
+        const parts = paren[1].split('+').map(p => (p.match(/[\u0900-\u097F]+/) || [''])[0]).filter(Boolean);
+        if (parts.length >= 2) {
+          const last = parts[parts.length - 1];
+          if (stem.endsWith(last) || last.length >= 2) uttara = last;
+        }
+      }
+      baseForCheck = uttara || stem.slice(-4);
+    }
+    const res = needsNatva(baseForCheck);
+    return flipNatva ? !res : res;
+  }
+
   const PRONOMINAL_A = new Set(['सर्व', 'अन्य', 'अपर', 'पर', 'अवर', 'पूर्व', 'उत्तर', 'दक्षिण', 'एक', 'उभय', 'विश्व', 'सम', 'इतर', 'कतर', 'कतम']);
 
+  /* Generate indefinite pronoun table by attaching चित् / चन to किम् */
+  function makeIndefiniteKimTable(gCode, particle) {
+    const base = PRONOUN_TABLES['किम्'][gCode];
+    if (!base) return null;
+    const joinParticle = form => {
+      if (!form) return '';
+      if (particle === 'चित्' || particle === 'चन') {
+        if (form.endsWith('ः')) return form.slice(0, -1) + 'श्' + particle;
+        if (form.endsWith('म्')) return form.slice(0, -2) + 'ञ्' + particle;
+        if (form.endsWith('न्')) return form.slice(0, -2) + 'ंश्' + particle;
+        if (form.endsWith('त्')) return form.slice(0, -2) + 'च्' + particle;
+      }
+      return form + particle;
+    };
+    return base.map(r => r.map(joinParticle));
+  }
+
   /* Generate 8×3 declension table from clean Devanāgarī stem + gender code ('M'|'F'|'N') */
-  function declineStem(stem, gCode, isPronoun) {
+  function declineStem(stem, gCode, isPronoun, opts) {
     if (!stem) return null;
     if (PRONOUN_TABLES[stem]) {
       const tbl = PRONOUN_TABLES[stem];
       return tbl[gCode] || tbl.ALL || tbl.M || tbl.N || tbl.F;
     }
-    const nChar = needsNatva(stem) ? 'ण' : 'न';
+    // Bahuvrīhi compounds ending in धी (e.g. स्थितधीः)
+    if (stem.endsWith('धी') && stem.length > 2) {
+      const pre = stem.slice(0, -2);
+      const tbl = PRONOUN_TABLES['धी'][gCode === 'F' ? 'F' : 'M'];
+      return tbl.map(r => r.map(c => c.split('/').map(p => pre + p.trim()).join(' / ')));
+    }
+    const nBase = stem.endsWith('िन्') && stem.length >= 4 ? stem.slice(0, -3) : stem;
+    const natvaOn = (opts && typeof opts.natvaOverride === 'boolean')
+      ? opts.natvaOverride
+      : needsNatvaForWord(nBase, opts && opts.word, opts && opts.flipNatva);
+    const nChar = natvaOn ? 'ण' : 'न';
     const last = stem[stem.length - 1];
 
     // Special consonant stems ending with ्
     if (last === '्' && stem.length >= 2) {
       const c2 = stem.slice(-2);
-      // -इन् stems (योगिन्, देहिन्, ज्ञानिन्)
+      // -इन् stems (योगिन्, देहिन्, ज्ञानिन्, शरीरिन्)
       if (stem.endsWith('िन्') && stem.length >= 4) {
         const base = stem.slice(0, -3); // before िन्
         if (gCode === 'N') {
           return [
-            [base + 'ि', base + 'िनी', base + 'ीनि'],
-            [base + 'ि', base + 'िनी', base + 'ीनि'],
-            [base + 'िना', base + 'िभ्याम्', base + 'िभिः'],
-            [base + 'िने', base + 'िभ्याम्', base + 'िभ्यः'],
-            [base + 'िनः', base + 'िभ्याम्', base + 'िभ्यः'],
-            [base + 'िनः', base + 'िनोः', base + 'िनाम्'],
-            [base + 'िनि', base + 'िनोः', base + 'िषु'],
-            [base + 'ि / ' + base + 'िन्', base + 'िनी', base + 'ीनि'],
+            [base + 'ि', base + 'ि' + nChar + 'ी', base + 'ी' + nChar + 'ि'],
+            [base + 'ि', base + 'ि' + nChar + 'ी', base + 'ी' + nChar + 'ि'],
+            [base + 'ि' + nChar + 'ा', base + 'िभ्याम्', base + 'िभिः'],
+            [base + 'ि' + nChar + 'े', base + 'िभ्याम्', base + 'िभ्यः'],
+            [base + 'ि' + nChar + 'ः', base + 'िभ्याम्', base + 'िभ्यः'],
+            [base + 'ि' + nChar + 'ः', base + 'ि' + nChar + 'ोः', base + 'ि' + nChar + 'ाम्'],
+            [base + 'ि' + nChar + 'ि', base + 'ि' + nChar + 'ोः', base + 'िषु'],
+            [base + 'ि / ' + base + 'िन्', base + 'ि' + nChar + 'ी', base + 'ी' + nChar + 'ि'],
           ];
         }
         return [
-          [base + 'ी', base + 'िनौ', base + 'िनः'],
-          [base + 'िनम्', base + 'िनौ', base + 'िनः'],
-          [base + 'िना', base + 'िभ्याम्', base + 'िभिः'],
-          [base + 'िने', base + 'िभ्याम्', base + 'िभ्यः'],
-          [base + 'िनः', base + 'िभ्याम्', base + 'िभ्यः'],
-          [base + 'िनः', base + 'िनोः', base + 'िनाम्'],
-          [base + 'िनि', base + 'िनोः', base + 'िषु'],
-          [base + 'िन्', base + 'िनौ', base + 'िनः'],
+          [base + 'ी', base + 'ि' + nChar + 'ौ', base + 'ि' + nChar + 'ः'],
+          [base + 'ि' + nChar + 'म्', base + 'ि' + nChar + 'ौ', base + 'ि' + nChar + 'ः'],
+          [base + 'ि' + nChar + 'ा', base + 'िभ्याम्', base + 'िभिः'],
+          [base + 'ि' + nChar + 'े', base + 'िभ्याम्', base + 'िभ्यः'],
+          [base + 'ि' + nChar + 'ः', base + 'िभ्याम्', base + 'िभ्यः'],
+          [base + 'ि' + nChar + 'ः', base + 'ि' + nChar + 'ोः', base + 'ि' + nChar + 'ाम्'],
+          [base + 'ि' + nChar + 'ि', base + 'ि' + nChar + 'ोः', base + 'िषु'],
+          [base + 'िन्', base + 'ि' + nChar + 'ौ', base + 'ि' + nChar + 'ः'],
         ];
       }
       // -अन् stems (आत्मन्, कर्मन्, ब्रह्मन्, राजन्)
@@ -464,6 +699,49 @@
           [wkStem + 'ः', wkStem + 'ोः', wkStem + 'ाम्'],
           [wkStem + 'ि', wkStem + 'ोः', base + 'सु'],
           [stem, base + 'ा' + n1 + 'ौ', base + 'ा' + n1 + 'ः'],
+        ];
+      }
+      // -उस् / -इस् neuter stems (चक्षुस्, ज्योतिस्, आयुस्, हविस्, वपुस्)
+      if ((stem.endsWith('ुस्') || stem.endsWith('िस्')) && stem.length >= 4 && gCode === 'N') {
+        const isU = stem.endsWith('ुस्');
+        const base = stem.slice(0, -3);
+        const vShort = isU ? 'ु' : 'ि';
+        const vLong = isU ? 'ू' : 'ी';
+        return [
+          [base + vShort + 'ः', base + vShort + 'षी', base + vLong + 'ंषि'],
+          [base + vShort + 'ः', base + vShort + 'षी', base + vLong + 'ंषि'],
+          [base + vShort + 'षा', base + vShort + 'र्भ्याम्', base + vShort + 'र्भिः'],
+          [base + vShort + 'षे', base + vShort + 'र्भ्याम्', base + vShort + 'र्भ्यः'],
+          [base + vShort + 'षः', base + vShort + 'र्भ्याम्', base + vShort + 'र्भ्यः'],
+          [base + vShort + 'षः', base + vShort + 'षोः', base + vShort + 'षाम्'],
+          [base + vShort + 'षि', base + vShort + 'षोः', base + vShort + 'ःषु'],
+          [base + vShort + 'ः', base + vShort + 'षी', base + vLong + 'ंषि'],
+        ];
+      }
+      // -ईयस् / श्रेयस् / भूयस् / गरीयस् comparative masculine/neuter stems
+      if (/^(श्रे|भू|गरी|लघी|वरी|कनी|प्र|ज्या)यस्$/.test(stem) || stem.endsWith('ीयस्')) {
+        const base = stem.slice(0, -2);
+        if (gCode === 'N') {
+          return [
+            [base + 'ः', base + 'सी', base + 'ांसि'],
+            [base + 'ः', base + 'सी', base + 'ांसि'],
+            [base + 'सा', base + 'ोभ्याम्', base + 'ोभिः'],
+            [base + 'से', base + 'ोभ्याम्', base + 'ोभ्यः'],
+            [base + 'सः', base + 'ोभ्याम्', base + 'ोभ्यः'],
+            [base + 'सः', base + 'सोः', base + 'साम्'],
+            [base + 'सि', base + 'सोः', base + 'ःसु'],
+            [base + 'ः', base + 'सी', base + 'ांसि'],
+          ];
+        }
+        return [
+          [base + 'ान्', base + 'ांसौ', base + 'ांसः'],
+          [base + 'ांसम्', base + 'ांसौ', base + 'सः'],
+          [base + 'सा', base + 'ोभ्याम्', base + 'ोभिः'],
+          [base + 'से', base + 'ोभ्याम्', base + 'ोभ्यः'],
+          [base + 'सः', base + 'ोभ्याम्', base + 'ोभ्यः'],
+          [base + 'सः', base + 'सोः', base + 'साम्'],
+          [base + 'सि', base + 'सोः', base + 'ःसु'],
+          [base + 'न्', base + 'ांसौ', base + 'ांसः'],
         ];
       }
       // -अस् stems (मनस्, तेजस्, तपस्, यशस्, चेतस्, श्रेयस्)
@@ -785,20 +1063,29 @@
   }
 
   function buildSubantaChart(w, overrideGender) {
-    const stem = extractCleanStem(w);
+    let stem = extractCleanStem(w);
+    if (stem === 'पुरुष' && w.dev && w.dev.startsWith('पूरुष')) stem = 'पूरुष';
     const origG = genderCode(w.linga);
     const gCode = overrideGender || (origG === 'ALL' ? 'ALL' : origG);
     const isPron = Boolean(w.subcategory && w.subcategory.en && w.subcategory.en.includes('सर्वनाम'));
     const vIdx = VIB_ROWS.findIndex(r => r.key === w.vibhakti);
     const cIdx = VAC_COLS.findIndex(c => c.key === w.vacana);
+    const sdEn = (w.stem_or_dhatu && w.stem_or_dhatu.en) ? w.stem_or_dhatu.en : '';
+    const indefParticle = (w.dev && /चित्$/.test(w.dev) && /किम्|किञ्चित्/.test(sdEn)) ? 'चित्'
+      : (w.dev && /चन$/.test(w.dev) && /किम्/.test(sdEn)) ? 'चन'
+      : null;
 
     const has3Genders = Boolean(
+      indefParticle ||
       (PRONOUN_TABLES[stem] && PRONOUN_TABLES[stem].M && PRONOUN_TABLES[stem].F) ||
       (!PRONOUN_TABLES[stem] && /[क-ह]$/.test(stem) && (isPron || (w.subcategory && /विशेषण|कृदन्त|तद्धित/.test(w.subcategory.en))))
     );
 
-    let rows = declineStem(stem, gCode === 'ALL' ? 'M' : gCode, isPron);
-    if (PRONOUN_TABLES[stem] && PRONOUN_TABLES[stem].ALL) rows = PRONOUN_TABLES[stem].ALL;
+    const effG = gCode === 'ALL' ? 'M' : gCode;
+    let rows = indefParticle
+      ? makeIndefiniteKimTable(effG, indefParticle)
+      : declineStem(stem, effG, isPron, { word: w });
+    if (!indefParticle && PRONOUN_TABLES[stem] && PRONOUN_TABLES[stem].ALL) rows = PRONOUN_TABLES[stem].ALL;
 
     let isExact = false;
     if (rows && vIdx >= 0 && cIdx >= 0 && rows[vIdx] && rows[vIdx][cIdx]) {
@@ -809,9 +1096,18 @@
       }
     }
 
+    // Retry with flipped ṇatva (e.g. compound uttarapada or internal ṇatva ambiguity)
+    if (!isExact && !indefParticle && !overrideGender && vIdx >= 0 && cIdx >= 0) {
+      const altNatva = declineStem(stem, effG, isPron, { word: w, flipNatva: true });
+      if (altNatva && altNatva[vIdx] && cellMatchesWord(altNatva[vIdx][cIdx], w.dev)) {
+        rows = altNatva;
+        isExact = true;
+      }
+    }
+
     // Try alternate feminine -ई if stem ended in -अ and linga is F (e.g. महती)
     if (!isExact && !overrideGender && gCode === 'F' && w.dev && /[ीि]/.test(w.dev) && /[क-ह]$/.test(stem)) {
-      const alt = declineStem(stem + 'ी', 'F', false);
+      const alt = declineStem(stem + 'ी', 'F', false, { word: w });
       if (alt && vIdx >= 0 && cIdx >= 0 && alt[vIdx] && cellMatchesWord(alt[vIdx][cIdx], w.dev)) {
         rows = alt;
         isExact = true;
@@ -833,8 +1129,8 @@
 
     return {
       kind: 'subanta',
-      stem,
-      gCode: (PRONOUN_TABLES[stem] && PRONOUN_TABLES[stem].ALL) ? 'ALL' : (gCode === 'ALL' ? 'M' : gCode),
+      stem: indefParticle ? `किम् + ${indefParticle}` : stem,
+      gCode: (!indefParticle && PRONOUN_TABLES[stem] && PRONOUN_TABLES[stem].ALL) ? 'ALL' : effG,
       origG,
       has3Genders,
       rows,
@@ -844,6 +1140,55 @@
       modelTitle,
       wordDev: w.dev,
     };
+  }
+
+  /* Pāṇinian upasarga + verb sandhi joiner (handles multi-prefix chains, vowel sandhi & उत्+ह्) */
+  function joinSinglePrefix(pref, form) {
+    if (!pref || !form) return form;
+    const vowelMatra = { 'अ': '', 'आ': 'ा', 'इ': 'ि', 'ई': 'ी', 'उ': 'ु', 'ऊ': 'ू', 'ऋ': 'ृ', 'ए': 'े', 'ऐ': 'ै', 'ओ': 'ो', 'औ': 'ौ' };
+    const first = form[0];
+    if (pref === 'उत्' && first === 'ह') return 'उद्ध' + form.slice(1);
+    if (pref === 'उत्' && /^[गघजझडढदधबभयरलव]/.test(first)) return 'उद्' + form;
+    if (pref === 'सम्' && /^[क-ह]/.test(first)) return 'सं' + form;
+    if (pref === 'निस्' && /^[अआइईउऊऋएऐओऔगघजझडढदधबभयरलवह]/.test(first)) return 'निर्' + form;
+    if (pref === 'दुस्' && /^[अआइईउऊऋएऐओऔगघजझडढदधबभयरलवह]/.test(first)) return 'दुर्' + form;
+    if (vowelMatra.hasOwnProperty(first)) {
+      const rest = form.slice(1);
+      const last = pref[pref.length - 1];
+      // Prefix ending in inherent 'अ' (e.g. प्र, उप, अव, अप, परा→ा)
+      if (/^[क-ह]$/.test(last)) {
+        if (first === 'अ' || first === 'आ') return pref + 'ा' + rest;
+        if (first === 'इ' || first === 'ई') return pref + 'े' + rest;
+        if (first === 'उ' || first === 'ऊ') return pref + 'ो' + rest;
+        if (first === 'ए' || first === 'ऐ') return pref + 'ै' + rest;
+        if (first === 'ओ' || first === 'औ') return pref + 'ौ' + rest;
+      }
+      if (last === 'ा') {
+        if (first === 'अ' || first === 'आ') return pref + rest;
+        if (first === 'इ' || first === 'ई') return pref.slice(0, -1) + 'े' + rest;
+        if (first === 'उ' || first === 'ऊ') return pref.slice(0, -1) + 'ो' + rest;
+        if (first === 'ए' || first === 'ऐ') return pref.slice(0, -1) + 'ै' + rest;
+      }
+      if (last === 'ि' || last === 'ी') {
+        if (first === 'इ' || first === 'ई') return pref.slice(0, -1) + 'ी' + rest;
+        return pref.slice(0, -1) + '्य' + vowelMatra[first] + rest;
+      }
+      if (last === 'ु' || last === 'ू') {
+        if (first === 'उ' || first === 'ऊ') return pref.slice(0, -1) + 'ू' + rest;
+        return pref.slice(0, -1) + '्व' + vowelMatra[first] + rest;
+      }
+    }
+    return pref + form;
+  }
+
+  function joinPrefixChain(upasargaStr, form) {
+    if (!upasargaStr) return form;
+    const parts = upasargaStr.split(/[+\-\s,]+/).map(s => s.trim()).filter(Boolean);
+    let out = form;
+    for (let i = parts.length - 1; i >= 0; i--) {
+      out = joinSinglePrefix(parts[i], out);
+    }
+    return out;
   }
 
   function buildTingantaChart(w) {
@@ -856,17 +1201,42 @@
     const root = rootM ? rootM[0] : '';
     const irKey = `${root}|${lak}|${pada}`;
 
-    // 1. Check exact irregular table (unprefixed OR prefixed like अभि+जानाति, उप+आसते)
+    // 1. Check exact irregular table (unprefixed, prefixed via suffix OR sandhi join, or augmentless मा+लुङ्)
     if (IRREG_VERBS[irKey] && pIdx >= 0 && cIdx >= 0) {
       const tbl = IRREG_VERBS[irKey];
       if (cellMatchesWord(tbl[pIdx][cIdx], w.dev)) {
         return { kind: 'tinganta', title: `${root} (${lak} · ${pada})`, rows: tbl, hiRow: pIdx, hiCol: cIdx, isExact: true, wordDev: w.dev };
       }
-      const targetCell = tbl[pIdx][cIdx].split('/')[0].trim();
-      if (targetCell && w.dev.endsWith(targetCell) && w.dev.length > targetCell.length) {
-        const pref = w.dev.slice(0, w.dev.length - targetCell.length);
-        const prefTbl = tbl.map(r => r.map(c => c.split('/').map(p => pref + p.trim()).join(' / ')));
-        return { kind: 'tinganta', title: `${pref}+${root} (${lak} · ${pada})`, rows: prefTbl, hiRow: pIdx, hiCol: cIdx, isExact: true, wordDev: w.dev };
+      // 1a. Augmentless Luṅ after prohibitive मा (Pāṇ. 3.3.175 & 6.4.74): अभूः→भूः, अशुचः→शुचः, अगमः→गमः
+      if (lak === 'लुङ्') {
+        const unaug = tbl.map(r => r.map(c => c.split('/').map(p => p.trim().replace(/^अ/, '')).join(' / ')));
+        if (cellMatchesWord(unaug[pIdx][cIdx], w.dev)) {
+          return { kind: 'tinganta', title: `${root} (लुङ् · मा-योगे अ-लोपः · ${pada})`, rows: unaug, hiRow: pIdx, hiCol: cIdx, isExact: true, wordDev: w.dev };
+        }
+      }
+      // 1b. Multi-prefix with Pāṇinian sandhi (उप+आसते→उपासते, परि+उप+आसते→पर्युपासते, उप+एति→उपैति, प्र+आहुः→प्राहुः)
+      if (w.upasarga) {
+        const sandhiTbl = tbl.map(r => r.map(c => c.split('/').map(p => joinPrefixChain(w.upasarga, p.trim())).join(' / ')));
+        if (cellMatchesWord(sandhiTbl[pIdx][cIdx], w.dev)) {
+          return { kind: 'tinganta', title: `${w.upasarga}+${root} (${lak} · ${pada})`, rows: sandhiTbl, hiRow: pIdx, hiCol: cIdx, isExact: true, wordDev: w.dev };
+        }
+        // Try each individual slash alternative in target cell (e.g. ब्रवीति/आह → आहुः)
+        const parts = w.upasarga.split(/[+\-\s,]+/).filter(Boolean);
+        if (parts.length > 1) {
+          const singleTbl = tbl.map(r => r.map(c => c.split('/').map(p => joinSinglePrefix(parts[parts.length - 1], p.trim())).join(' / ')));
+          if (cellMatchesWord(singleTbl[pIdx][cIdx], w.dev)) {
+            return { kind: 'tinganta', title: `${parts[parts.length - 1]}+${root} (${lak} · ${pada})`, rows: singleTbl, hiRow: pIdx, hiCol: cIdx, isExact: true, wordDev: w.dev };
+          }
+        }
+      }
+      // 1c. Plain suffix-attached prefix fallback
+      const targetAlts = tbl[pIdx][cIdx].split('/').map(s => s.trim()).filter(Boolean);
+      for (const targetCell of targetAlts) {
+        if (w.dev.endsWith(targetCell) && w.dev.length > targetCell.length) {
+          const pref = w.dev.slice(0, w.dev.length - targetCell.length);
+          const prefTbl = tbl.map(r => r.map(c => c.split('/').map(p => pref + p.trim()).join(' / ')));
+          return { kind: 'tinganta', title: `${pref}+${root} (${lak} · ${pada})`, rows: prefTbl, hiRow: pIdx, hiCol: cIdx, isExact: true, wordDev: w.dev };
+        }
       }
     }
 
