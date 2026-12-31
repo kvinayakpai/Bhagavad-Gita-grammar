@@ -3,7 +3,7 @@
  * and bannanje_*.js chunks on demand (or when user clicks "Cache all 18 chapters offline").
  * CACHE_NAME is auto-stamped by build-bundle.py.
  */
-const CACHE_NAME = 'gita-grammar-offline-1d6b99bd';
+const CACHE_NAME = 'gita-grammar-offline-9a87e350';
 const CORE_ASSETS = [
   './',
   './index.html',

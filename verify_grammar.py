@@ -422,21 +422,34 @@ if (/Model Declension/i.test(kyHtml) || kyHtml.includes('कर्मयोग�
   errs.push('3.3 कर्मयोगेन chart failed samāsa-aware ṇatva check');
 }
 
-// Smoke test Nirukta schema, Kannada purity, valid Nirukta Ch. 1 targets & Gītā match accuracy
-const validNkSecs = new Set(Array.from({ length: 20 }, (_, i) => '1.' + (i + 1)));
+// Smoke test Nirukta schema, Kannada purity, valid Nirukta Ch. 1–12 targets & Gītā match accuracy
+const nkChMax = { 1:20, 2:28, 3:22, 4:27, 5:28, 6:36, 7:31, 8:22, 9:43, 10:47, 11:50, 12:46 };
+const validNkSecs = new Set();
+for (const [ch, mx] of Object.entries(nkChMax)) {
+  for (let s = 1; s <= mx; s++) validNkSecs.add(ch + '.' + s);
+}
 const validNkFocus = new Set([
   'samamnaya','nirukta','nighantu_compilation','recensions','chaturvidha_pada','nama','akhyata',
   'upasarga','nipata','upamartha_nipata','karmopasangraha','padapurana','shad_bhavavikara',
   'bhava_sattva','indriyanitya_vacana','namakhyatajatva','gargya_purvapaksha','yaska_siddhanta',
   'dhatu','kautsa_anarthakya','mantra_arthavattva','padaprakriti_samhita','devata_linga',
-  'vyakaranasya_kartsnya','sthanu_bharahara','vak_darshana','yaska','shakatayana','gargya',
-  'varsyayani_audumbarayana','agrayana','durga_sarup'
+  'vyakaranasya_kartsnya','sthanu_bharahara','vak_darshana','vidya_sukta','nirvacana_niyama',
+  'desha_bhasha','ekapada_anupadesha','gau_bahvartha','vrtra_mimamsa','aditya_ushas_ratrya',
+  'sarasvati_dvividha','devapi_shantanu','vishvamitra_nadya','dayabhaga_putrika','upama_nirukta',
+  'anukarana_shabda','dyavaprthivi_namani','aikapadika_naigama','anavagata_samskara',
+  'jathara_vyutpatti','vishnu_trivikrama','indra_rshi_samvada','bekanata_kusida','daivata_kanda',
+  'mantra_trividha','eka_atma_bahudha','tristhana_devata','devata_akara_mimamsa','chandas_nirukta',
+  'agni_jatavedas_vaishvanara','apri_devatah','prthivisthana_stuti','nadi_stuti',
+  'antarikshasthana_vayu','rudra_brhaspati_yama','soma_chandrama','marut_gana',
+  'madhyama_sthana_devi','dyusthana_ashvinau','savitr_surya_vishnu','saptarshi_devapatni',
+  'yaska','shakatayana','gargya','varsyayani_audumbarayana','agrayana','shakapuni',
+  'aitihasika_nairukta','durga_sarup'
 ]);
 const nkEntries = ctx.NIRUKTA_WORD_ENTRIES || [];
 const nkTerms = ctx.NIRUKTA_TERM_LINKS || {};
 const nkUps = ctx.NIRUKTA_UPASARGA_LINKS || {};
-if (nkEntries.length !== 47) errs.push(`Expected 47 NIRUKTA_WORD_ENTRIES, got ${nkEntries.length}`);
-if (Object.keys(nkTerms).length !== 10) errs.push(`Expected 10 NIRUKTA_TERM_LINKS, got ${Object.keys(nkTerms).length}`);
+if (nkEntries.length !== 119) errs.push(`Expected 119 NIRUKTA_WORD_ENTRIES, got ${nkEntries.length}`);
+if (Object.keys(nkTerms).length !== 15) errs.push(`Expected 15 NIRUKTA_TERM_LINKS, got ${Object.keys(nkTerms).length}`);
 if (Object.keys(nkUps).length !== 22) errs.push(`Expected 22 NIRUKTA_UPASARGA_LINKS, got ${Object.keys(nkUps).length}`);
 for (const e of nkEntries) {
   if (!validNkSecs.has(e.section)) errs.push(`Nirukta entry ${e.id}: invalid section ${e.section}`);
@@ -505,12 +518,28 @@ assertNkHas('1.2', 'आचार्यम्', 'acharya');
 assertNkHas('2.24', 'स्थाणुः', 'sthanu');
 assertNkHas('2.20', 'जायते', 'shad_bhavavikara');
 assertNkNot('1.29', 'जायते', 'shad_bhavavikara');
-assertNkHas('5.18', 'गवि', 'go_hastin');
-assertNkHas('5.18', 'हस्तिनि', 'go_hastin');
+assertNkHas('5.18', 'गवि', 'gau');
+assertNkHas('5.18', 'हस्तिनि', 'hastin');
 assertNkNot('1.39', 'निवर्तितुम्', 'vara');
 assertNkNot('2.32', 'स्वर्गद्वारम्', 'vara');
 assertNkHas('1.4', 'भीमार्जुनसमाः', 'bhima_bhishma');
 assertNkHas('1.8', 'भीष्मः', 'bhima_bhishma');
+assertNkHas('2.47', 'कर्मणि', 'karman');
+assertNkHas('2.55', 'आत्मनि', 'atman');
+assertNkHas('1.1', 'धर्मक्षेत्रे', 'kshetra');
+assertNkHas('10.21', 'विष्णुः', 'vishnu');
+assertNkHas('15.14', 'वैश्वानरः', 'vaishvanara');
+assertNkHas('15.12', 'चन्द्रमसि', 'candramas');
+assertNkHas('15.13', 'सोमः', 'soma');
+assertNkHas('10.29', 'वरुणः', 'varuna');
+assertNkHas('10.29', 'यमः', 'yama');
+assertNkHas('10.24', 'बृहस्पतिम्', 'brihaspati');
+assertNkHas('11.6', 'अश्विनौ', 'ashvin');
+assertNkHas('9.17', 'यजुः', 'yajus');
+assertNkHas('9.17', 'साम', 'saman');
+assertNkHas('15.1', 'छन्दांसि', 'chandas_word');
+assertNkHas('10.35', 'बृहत्साम', 'brihat');
+assertNkHas('10.35', 'बृहत्साम', 'saman');
 // Verify all 22 UPASARGA_22_DATA keys resolve
 const lgSrc = fs.readFileSync(root + '/learn_grammar.js', 'utf8');
 const upM = lgSrc.match(/const UPASARGA_22_DATA = (\[.*?\]);/s);
@@ -561,7 +590,7 @@ try {
     ctx.closeGrammarTerm();
 
     // Nirukta modal layer across all 4 languages
-    for (const nkTid of ['upasarga', 'sandhi', 'pratyaya']) {
+    for (const nkTid of ['upasarga', 'sandhi', 'pratyaya', 'chandas', 'anustup', 'tristup', 'samasa', 'pratipadika']) {
       ctx.openGrammarTerm(nkTid);
       const mHtml = els['gt-modal-root'].innerHTML;
       if (!mHtml.includes('gt-layer nirukta') || !mHtml.includes('kvinayakpai.github.io/Nirukta/#focus:')) {
@@ -574,11 +603,14 @@ try {
     }
   }
 
-  // Nirukta word card badges + toggle + KN purity
-  for (const vk of ['1.2', '2.20', '2.24']) {
+  // Nirukta word card badges + toggle + multi-match badge + KN purity
+  for (const vk of ['1.2', '2.20', '2.24', '10.35']) {
     ctx.setLang('kn');
     ctx.setView('grammar', vk);
     if (!els['view-grammar'].innerHTML.includes('gr-nk-badge')) errs.push(`Verse ${vk} missing .gr-nk-badge`);
+    if (vk === '10.35' && !els['view-grammar'].innerHTML.includes('(+೧)')) {
+      errs.push('Verse 10.35 बृहत्साम multi-match badge missing (+೧)');
+    }
     const targetIdx = GG[vk].words.findIndex(w => ctx.getNiruktaMatchesForWord(vk, w).length > 0);
     if (targetIdx >= 0) {
       const panelHtml = ctx.buildNiruktaWordPanelHtml(vk, targetIdx, GG[vk].words[targetIdx]);
