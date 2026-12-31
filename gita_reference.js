@@ -330,14 +330,20 @@
       return `<div class="ref-sec-box">
         <div class="ref-sec-title"><span>${escapeHtml(T(cat))}</span><span>${escapeHtml(fmtNum(items.length))}</span></div>
         <div class="gt-dict-grid">
-          ${items.map(t => `<button type="button" class="gt-dict-card cat-${t.cat}" onclick="openGrammarTerm('${t.id}', event)">
+          ${items.map(t => {
+            const nkTerm = (typeof window.getNiruktaLinkForTerm === 'function') ? window.getNiruktaLinkForTerm(t.id) : null;
+            const nkPill = nkTerm
+              ? `<span class="gl-nk-pill">${escapeHtml(T({ en: 'Nirukta ' + nkTerm.section, dev: 'नि. ' + fmtNum(nkTerm.section), hi: 'नि. ' + fmtNum(nkTerm.section), kn: 'ನಿ. ' + fmtNum(nkTerm.section) }))}</span>`
+              : '';
+            return `<button type="button" class="gt-dict-card cat-${t.cat}" onclick="openGrammarTerm('${t.id}', event)">
             <div class="gt-dict-top">
               <span class="gt-dict-skt">${escapeHtml(skt(t.dev))}</span>
-              <span class="gt-dict-more">${escapeHtml(T({ en: 'Drill in →', dev: 'विस्तारः →', hi: 'विस्तार से →', kn: 'ವಿವರ ನೋಡಿ →' }))}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px">${nkPill}<span class="gt-dict-more">${escapeHtml(T({ en: 'Drill in →', dev: 'विस्तारः →', hi: 'विस्तार से →', kn: 'ವಿವರ ನೋಡಿ →' }))}</span></span>
             </div>
             <div class="gt-dict-title">${escapeHtml(T(t.title))}</div>
             <div class="gt-dict-plain">${escapeHtml(T(t.plain))}</div>
-          </button>`).join('')}
+          </button>`;
+          }).join('')}
         </div>
       </div>`;
     }).join('');
@@ -384,8 +390,14 @@
       ? T({ en: 'Avyaya', dev: 'अव्ययम्', hi: 'अव्यय', kn: 'ಅವ್ಯಯ' })
       : T({ en: 'Subanta', dev: 'सुबन्तम्', hi: 'सुबंत', kn: 'ಸುಬಂತ' });
 
+    const niruktaTotal = all.filter(it => typeof window.getNiruktaMatchForGlossary === 'function' && window.getNiruktaMatchForGlossary(it.d, it.c)).length;
+
     let items = all.filter(it => {
-      if (refState.glossCat !== 'all' && it.c !== refState.glossCat) return false;
+      if (refState.glossCat === 'nirukta') {
+        if (typeof window.getNiruktaMatchForGlossary !== 'function' || !window.getNiruktaMatchForGlossary(it.d, it.c)) return false;
+      } else if (refState.glossCat !== 'all' && it.c !== refState.glossCat) {
+        return false;
+      }
       if (!q) return true;
       const hay = [
         it.d, devToKn(it.d), devToIast(it.d),
@@ -407,6 +419,13 @@
       const isOpen = refState.openGlossKey === k;
       const catCls = it.c === 't' ? 'tinganta' : it.c === 'a' ? 'avyaya' : 'subanta';
       const meaning = it.m[langIdx] || it.m[0] || '';
+      const nkEntry = (typeof window.getNiruktaMatchForGlossary === 'function') ? window.getNiruktaMatchForGlossary(it.d, it.c) : null;
+      const nkPill = nkEntry
+        ? `<span class="gl-nk-pill">${escapeHtml(T({ en: 'Nirukta ' + nkEntry.section, dev: 'नि. ' + fmtNum(nkEntry.section), hi: 'नि. ' + fmtNum(nkEntry.section), kn: 'ನಿ. ' + fmtNum(nkEntry.section) }))}</span>`
+        : '';
+      const nkBox = (isOpen && nkEntry && typeof window.buildNiruktaGlossaryBoxHtml === 'function')
+        ? window.buildNiruktaGlossaryBoxHtml(nkEntry)
+        : '';
       return `<div class="gl-card ${catCls}${isOpen ? ' open' : ''}" onclick="toggleGlossItem('${escapeHtml(k).replace(/'/g, "\\'")}')">
         <div class="gl-card-top">
           <div class="gl-head-wrap">
@@ -414,11 +433,13 @@
             ${state.lang === 'en' ? `<span class="gl-iast">${escapeHtml(devToIast(it.d))}</span>` : ''}
           </div>
           <div class="gl-badges">
+            ${nkPill}
             <span class="gl-cat-pill ${catCls}">${escapeHtml(catName(it.c))}</span>
             <span class="gl-cnt-pill">${escapeHtml(fmtNum(it.n))}×</span>
           </div>
         </div>
         <div class="gl-def">${escapeHtml(meaning)}</div>
+        ${nkBox}
         ${isOpen && it.r && it.r.length ? `
           <div class="gl-refs" onclick="event.stopPropagation()">
             <div class="gl-refs-hd">${escapeHtml(T({
@@ -485,6 +506,7 @@
             <button type="button" class="lr-step-pill${refState.glossCat==='s'?' active':''}" onclick="setGlossCat('s')">${escapeHtml(T({ en: 'Subanta', dev: 'सुबन्तम्', hi: 'सुबंत', kn: 'ಸುಬಂತ' }))}</button>
             <button type="button" class="lr-step-pill${refState.glossCat==='t'?' active':''}" onclick="setGlossCat('t')">${escapeHtml(T({ en: 'Tiṅanta (Dhātu)', dev: 'तिङन्तम् (धातवः)', hi: 'तिङंत (धातु)', kn: 'ತಿಙಂತ (ಧಾತು)' }))}</button>
             <button type="button" class="lr-step-pill${refState.glossCat==='a'?' active':''}" onclick="setGlossCat('a')">${escapeHtml(T({ en: 'Avyaya', dev: 'अव्ययम्', hi: 'अव्यय', kn: 'ಅವ್ಯಯ' }))}</button>
+            <button type="button" class="lr-step-pill${refState.glossCat==='nirukta'?' active':''}" onclick="setGlossCat('nirukta')">${escapeHtml(T({ en: 'Nirukta', dev: 'निरुक्तम्', hi: 'निरुक्त', kn: 'ನಿರುಕ್ತ' }))} (${escapeHtml(fmtNum(niruktaTotal))})</button>
           </div>
           <div class="gr-seg" role="group">
             <button type="button" class="${refState.glossSort==='freq'?'active':''}" onclick="setGlossSort('freq')">${escapeHtml(T({ en: 'Most Frequent', dev: 'आवृत्तिः', hi: 'सर्वाधिक प्रयुक्त', kn: 'ಹೆಚ್ಚು ಬಳಕೆ' }))}</button>

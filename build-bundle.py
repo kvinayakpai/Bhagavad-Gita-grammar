@@ -67,6 +67,7 @@ for opt_js in (
     'learn_grammar.js',
     'word_charts.js',
     'amarakosha.js',
+    'nirukta_links.js',
     'gita_reference.js',
 ):
     inline_code = strip_cjs_export(read(opt_js)) if os.path.exists(os.path.join(ROOT, opt_js)) else ''

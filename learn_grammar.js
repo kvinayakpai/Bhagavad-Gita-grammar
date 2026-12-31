@@ -972,6 +972,39 @@
             `).join('')}
           </div>
 
+          ${(() => {
+            const nkUp = (typeof window.getNiruktaUpasargaInfo === 'function') ? window.getNiruktaUpasargaInfo(activeUp.u) : null;
+            if (!nkUp) return '';
+            const base = (typeof window.NIRUKTA_BASE_URL === 'string') ? window.NIRUKTA_BASE_URL : 'https://kvinayakpai.github.io/Nirukta/';
+            const secLoc = fmtNum(nkUp.section);
+            return `<div class="lr-nk-up-box">
+              <div class="gr-nk-hd">
+                <span class="gr-nk-kicker">${escapeHtml(T({
+                  en: 'Yāska’s Nirukta ' + nkUp.section + ' · Śākaṭāyana (dyotaka) vs Gārgya (vācaka)',
+                  dev: 'यास्क-निरुक्तम् ' + secLoc + ' · शाकटायनः (द्योतकः) तथा गार्ग्यः (वाचकः)',
+                  hi: 'यास्क का निरुक्त ' + secLoc + ' · शाकटायन (द्योतक) बनाम गार्ग्य (वाचक)',
+                  kn: 'ಯಾಸ್ಕರ ನಿರುಕ್ತ ' + secLoc + ' · ಶಾಕಟಾಯನ (ದ್ಯೋತಕ) ಮತ್ತು ಗಾರ್ಗ್ಯ (ವಾಚಕ)',
+                }))}</span>
+              </div>
+              <div class="gr-nk-mula">“${escapeHtml(sktMain(nkUp.mula))}”</div>
+              <div class="gr-nk-gloss">${escapeHtml(T(nkUp.gloss))}</div>
+              <div class="gr-nk-links">
+                <a class="gr-nk-link primary" href="${escapeHtml(base + '#section:' + nkUp.section)}" target="_blank" rel="noopener noreferrer">${escapeHtml(T({
+                  en: 'Read Nirukta ' + nkUp.section + ' ↗',
+                  dev: 'निरुक्तम् ' + secLoc + ' पठतु ↗',
+                  hi: 'निरुक्त ' + secLoc + ' पढ़ें ↗',
+                  kn: 'ನಿರುಕ್ತ ' + secLoc + ' ಓದಿ ↗',
+                }))}</a>
+                <a class="gr-nk-link" href="${escapeHtml(base + '#focus:' + nkUp.focus)}" target="_blank" rel="noopener noreferrer">${escapeHtml(T({
+                  en: 'Upasarga Concept ↗',
+                  dev: 'उपसर्ग-संकल्पना ↗',
+                  hi: 'उपसर्ग अवधारणा ↗',
+                  kn: 'ಉಪಸರ್ಗ ಪರಿಕಲ್ಪನೆ ↗',
+                }))}</a>
+              </div>
+            </div>`;
+          })()}
+
           <div class="lr-grid-3" style="margin-top:12px">
             ${activeUp.ex.map(e => `
               <div class="lr-up-ex-card">

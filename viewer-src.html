@@ -2436,6 +2436,53 @@ body.lang-kn .sl-meaning {
 }
 .gr-ak-badge:hover{background:#f7e8c8;border-color:var(--rust);color:var(--rust)}
 
+/* Nirukta Etymology & Cross-Link Styles */
+.gr-nk-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid #96bfb8;background:#edf7f5;color:#1b5c54;
+  border-radius:999px;padding:3px 9px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.gr-nk-badge:hover,.gr-nk-badge.open{background:#d9eeea;border-color:#2f6e7a;color:#13423c}
+.gr-nk-panel{
+  margin-top:8px;padding:10px 12px;background:#f4faf9;
+  border:1px solid #b8d8d2;border-left:3.5px solid #2f6e7a;border-radius:8px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.gr-nk-item + .gr-nk-item{padding-top:9px;border-top:1px dashed #b8d8d2}
+.gr-nk-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:4px}
+.gr-nk-kicker{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#1b5c54}
+.gr-nk-head{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:14.5px;font-weight:700;color:var(--ink)}
+.gr-nk-mula{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;
+  font-size:14px;line-height:1.55;color:#173632;
+  background:#ffffff;border:1px solid #cfe4e0;border-radius:6px;padding:6px 9px;margin:3px 0 6px;
+}
+.gr-nk-gloss{font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+.gr-nk-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.gr-nk-link{
+  display:inline-flex;align-items:center;gap:4px;text-decoration:none;
+  border:1px solid #96bfb8;background:#ffffff;color:#1b5c54;
+  border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;
+  transition:background .12s,border-color .12s;
+}
+.gr-nk-link:hover{background:#dff0ed;border-color:#2f6e7a}
+.gr-nk-link.primary{background:#2f6e7a;border-color:#2f6e7a;color:#ffffff}
+.gr-nk-link.primary:hover{filter:brightness(1.08)}
+.gt-layer.nirukta{border-left:4px solid #2f6e7a;background:#f3f9fa;border-color:#b8d8d2}
+.gl-nk-pill{
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;
+  border:1px solid #96bfb8;background:#edf7f5;color:#1b5c54;white-space:nowrap;
+}
+.gl-nk-box{
+  margin-top:8px;padding:9px 11px;background:#f4faf9;
+  border:1px solid #b8d8d2;border-left:3.5px solid #2f6e7a;border-radius:8px;
+}
+.lr-nk-up-box{
+  margin-top:12px;padding:10px 12px;background:#f4faf9;
+  border:1px solid #b8d8d2;border-left:3.5px solid #2f6e7a;border-radius:8px;
+}
+
 /* Footer Offline Link */
 .footer-links{display:block;margin-top:5px;font-size:11.5px;color:var(--ink-soft)}
 .footer-links a, .footer-links button.footer-cache-btn{color:var(--rust);font-weight:600;text-decoration:none;background:none;border:none;padding:0;font:inherit;cursor:pointer}
@@ -2521,6 +2568,7 @@ body.lang-kn .sl-meaning {
 <script src="learn_grammar.js"></script>
 <script src="word_charts.js"></script>
 <script src="amarakosha.js"></script>
+<script src="nirukta_links.js"></script>
 <script src="gita_reference.js"></script>
 <script>
 const FULL_GITA = {
@@ -5471,6 +5519,36 @@ function renderGrammarTermModal() {
     </div>`;
   }
 
+  const nkTerm = (typeof window.getNiruktaLinkForTerm === 'function') ? window.getNiruktaLinkForTerm(curId) : null;
+  const nkBase = (typeof window.NIRUKTA_BASE_URL === 'string') ? window.NIRUKTA_BASE_URL : 'https://kvinayakpai.github.io/Nirukta/';
+  const nkLayerHtml = nkTerm ? (() => {
+    const secLoc = fmtNum(nkTerm.section);
+    return `<div class="gt-layer nirukta">
+      <div class="gt-layer-hd">${escapeHtml(grQ({
+        en: 'Yāska’s Nirukta Parallel · Section ' + nkTerm.section,
+        dev: 'यास्क-निरुक्त-साम्यम् · खण्डः ' + secLoc,
+        hi: 'यास्क का निरुक्त समानांतर · खण्ड ' + secLoc,
+        kn: 'ಯಾಸ್ಕರ ನಿರುಕ್ತ ಸಾಮ್ಯ · ಖಂಡ ' + secLoc,
+      }))}</div>
+      <div class="gr-nk-mula">“${escapeHtml(sktModal(nkTerm.mula))}”</div>
+      <div class="gr-nk-gloss">${escapeHtml(grQ(nkTerm.note))}</div>
+      <div class="gr-nk-links">
+        <a class="gr-nk-link primary" href="${escapeHtml(nkBase + '#section:' + nkTerm.section)}" target="_blank" rel="noopener noreferrer">${escapeHtml(grQ({
+          en: 'Read Nirukta ' + nkTerm.section + ' ↗',
+          dev: 'निरुक्तम् ' + secLoc + ' पठतु ↗',
+          hi: 'निरुक्त ' + secLoc + ' पढ़ें ↗',
+          kn: 'ನಿರುಕ್ತ ' + secLoc + ' ಓದಿ ↗',
+        }))}</a>
+        <a class="gr-nk-link" href="${escapeHtml(nkBase + '#focus:' + nkTerm.focus)}" target="_blank" rel="noopener noreferrer">${escapeHtml(grQ({
+          en: 'Concept: ' + grQ(nkTerm.focusLabel) + ' ↗',
+          dev: 'संकल्पना: ' + grQ(nkTerm.focusLabel) + ' ↗',
+          hi: 'अवधारणा: ' + grQ(nkTerm.focusLabel) + ' ↗',
+          kn: 'ಪರಿಕಲ್ಪನೆ: ' + grQ(nkTerm.focusLabel) + ' ↗',
+        }))}</a>
+      </div>
+    </div>`;
+  })() : '';
+
   root.innerHTML = `<div class="gt-modal-backdrop" onclick="if(event.target===this)closeGrammarTerm()">
     <div class="gt-modal" role="dialog" aria-modal="true" aria-label="${escapeHtml(grQ(t.title))}">
       <div class="gt-modal-top">
@@ -5500,6 +5578,7 @@ function renderGrammarTermModal() {
           <div class="gt-layer-hd">${escapeHtml(grQ({ en: 'Layer 2 · How to Spot It & Rule Pattern', dev: 'स्तरः २ · अभिज्ञानविधिः नियमश्च', hi: 'स्तर २ · पहचानने का तरीका और नियम', kn: 'ಹಂತ ೨ · ಗುರುತಿಸುವ ವಿಧಾನ ಮತ್ತು ನಿಯಮ' }))}</div>
           <div class="gt-plain">${escapeHtml(grQ(t.howToSpot))}</div>
         </div>
+        ${nkLayerHtml}
         ${exHtml}
         ${relHtml}
         ${filterBarHtml}
@@ -5718,6 +5797,14 @@ function buildGrammarDetailHtml(key, opts) {
       });
       return `<button type="button" class="gr-ak-badge" onclick="openAmarakoshaEntry('${escapeHtml(m.id)}','${escapeHtml(m.syn).replace(/'/g, "\\'")}',event)">${escapeHtml(akLbl)}</button>`;
     }).join('');
+    const nkHits = (typeof window.getNiruktaMatchesForWord === 'function') ? window.getNiruktaMatchesForWord(key, w) : [];
+    const nkOpen = nkHits.length && (typeof window.isWordNiruktaOpen === 'function') && window.isWordNiruktaOpen(key, i);
+    const nkBadgeHtml = nkHits.length && typeof window.niruktaWordBtnLabel === 'function'
+      ? `<button type="button" class="gr-nk-badge${nkOpen ? ' open' : ''}" id="${prefix}-nkbtn-${i}" onclick="toggleWordNirukta('${key}', ${i}, event)">${escapeHtml(window.niruktaWordBtnLabel(nkHits, nkOpen))}</button>`
+      : '';
+    const nkBody = (nkOpen && typeof window.buildNiruktaWordPanelHtml === 'function')
+      ? window.buildNiruktaWordPanelHtml(key, i, w)
+      : '';
 
     return `<div class="gr-word-card clickable ${w.category}${hiCls}" id="${prefix}-word-${i}" onclick="toggleWordChart('${key}', ${i}, event)">
       <div class="gr-word-top">
@@ -5734,7 +5821,9 @@ function buildGrammarDetailHtml(key, opts) {
       <div class="gr-word-foot" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
         <button type="button" class="gr-chart-btn" id="${prefix}-chbtn-${i}" onclick="toggleWordChart('${key}', ${i}, event)">${escapeHtml(chBtnLbl)}</button>
         ${akBadgesHtml}
+        ${nkBadgeHtml}
       </div>
+      <div id="${prefix}-nk-${i}">${nkBody}</div>
       <div id="${prefix}-chart-${i}">${chBody}</div>
     </div>`;
   }).join('');

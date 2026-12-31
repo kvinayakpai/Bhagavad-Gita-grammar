@@ -252,7 +252,7 @@ def main():
             errors.append("viewer.html missing window.BANNANJE_LAZY = true")
         if "/* === inlined from bannanje_kn.js === */" in vtxt:
             errors.append("viewer.html should NOT inline bannanje_kn.js (use lazy loading)")
-        for mod in ("grammar/manifest.js", "grammar_terms.js", "gita_glossary.js", "gita_reference.js", "amarakosha.js", "word_charts.js", "learn_grammar.js"):
+        for mod in ("grammar/manifest.js", "grammar_terms.js", "gita_glossary.js", "gita_reference.js", "amarakosha.js", "nirukta_links.js", "word_charts.js", "learn_grammar.js"):
             if f"/* === inlined from {mod} === */" not in vtxt:
                 errors.append(f"viewer.html does not inline {mod}")
         if vtxt.count("<script") != vtxt.count("</script>"):
@@ -294,7 +294,7 @@ const errs = [];
 
 // 1. Standalone module + purity checks
 const mc = { window: {}, console }; mc.window = mc;
-for (const f of ['grammar/manifest.js','grammar_terms.js','gita_glossary.js','gita_reference.js','amarakosha.js','learn_grammar.js','word_charts.js']) {
+for (const f of ['grammar/manifest.js','grammar_terms.js','gita_glossary.js','gita_reference.js','amarakosha.js','nirukta_links.js','learn_grammar.js','word_charts.js']) {
   vm.runInNewContext(fs.readFileSync(root + '/' + f, 'utf8'), mc, { filename: f });
 }
 if (!Array.isArray(mc.GRAMMAR_TERMS) || mc.GRAMMAR_TERMS.length < 60) errs.push('Too few GRAMMAR_TERMS');
@@ -422,7 +422,110 @@ if (/Model Declension/i.test(kyHtml) || kyHtml.includes('कर्मयोग�
   errs.push('3.3 कर्मयोगेन chart failed samāsa-aware ṇatva check');
 }
 
-// Smoke test UI views: modal, pagination, 5 Kośa tabs, Grammar across 4 languages + KN purity
+// Smoke test Nirukta schema, Kannada purity, valid Nirukta Ch. 1 targets & Gītā match accuracy
+const validNkSecs = new Set(Array.from({ length: 20 }, (_, i) => '1.' + (i + 1)));
+const validNkFocus = new Set([
+  'samamnaya','nirukta','nighantu_compilation','recensions','chaturvidha_pada','nama','akhyata',
+  'upasarga','nipata','upamartha_nipata','karmopasangraha','padapurana','shad_bhavavikara',
+  'bhava_sattva','indriyanitya_vacana','namakhyatajatva','gargya_purvapaksha','yaska_siddhanta',
+  'dhatu','kautsa_anarthakya','mantra_arthavattva','padaprakriti_samhita','devata_linga',
+  'vyakaranasya_kartsnya','sthanu_bharahara','vak_darshana','yaska','shakatayana','gargya',
+  'varsyayani_audumbarayana','agrayana','durga_sarup'
+]);
+const nkEntries = ctx.NIRUKTA_WORD_ENTRIES || [];
+const nkTerms = ctx.NIRUKTA_TERM_LINKS || {};
+const nkUps = ctx.NIRUKTA_UPASARGA_LINKS || {};
+if (nkEntries.length !== 47) errs.push(`Expected 47 NIRUKTA_WORD_ENTRIES, got ${nkEntries.length}`);
+if (Object.keys(nkTerms).length !== 10) errs.push(`Expected 10 NIRUKTA_TERM_LINKS, got ${Object.keys(nkTerms).length}`);
+if (Object.keys(nkUps).length !== 22) errs.push(`Expected 22 NIRUKTA_UPASARGA_LINKS, got ${Object.keys(nkUps).length}`);
+for (const e of nkEntries) {
+  if (!validNkSecs.has(e.section)) errs.push(`Nirukta entry ${e.id}: invalid section ${e.section}`);
+  if (e.focus && !validNkFocus.has(e.focus)) errs.push(`Nirukta entry ${e.id}: invalid focus ${e.focus}`);
+  if (!e.mula || !e.mula.trim()) errs.push(`Nirukta entry ${e.id}: empty mula`);
+  for (const lg of ['en','dev','hi','kn']) {
+    const v = e.gloss && e.gloss[lg];
+    if (!v || !v.trim()) errs.push(`Nirukta entry ${e.id}.gloss.${lg} empty`);
+    if (lg === 'kn' && v && (devRe.test(v) || latRe.test(v))) errs.push(`Nirukta entry ${e.id}.gloss.kn purity leak: ${v.slice(0,50)}`);
+    if (e.focusLabel) {
+      const fl = e.focusLabel[lg];
+      if (!fl || !fl.trim()) errs.push(`Nirukta entry ${e.id}.focusLabel.${lg} empty`);
+      if (lg === 'kn' && fl && (devRe.test(fl) || latRe.test(fl))) errs.push(`Nirukta entry ${e.id}.focusLabel.kn purity leak: ${fl}`);
+    }
+  }
+}
+for (const [tid, lk] of Object.entries(nkTerms)) {
+  if (!byId[tid]) errs.push(`NIRUKTA_TERM_LINKS unknown grammar term: ${tid}`);
+  if (!validNkSecs.has(lk.section)) errs.push(`Nirukta term ${tid}: invalid section ${lk.section}`);
+  if (!validNkFocus.has(lk.focus)) errs.push(`Nirukta term ${tid}: invalid focus ${lk.focus}`);
+  if (!lk.mula || !lk.mula.trim()) errs.push(`Nirukta term ${tid}: empty mula`);
+  for (const lg of ['en','dev','hi','kn']) {
+    const v = lk.note && lk.note[lg];
+    if (!v || !v.trim()) errs.push(`Nirukta term ${tid}.note.${lg} empty`);
+    if (lg === 'kn' && v && (devRe.test(v) || latRe.test(v))) errs.push(`Nirukta term ${tid}.note.kn purity leak: ${v.slice(0,50)}`);
+    const fl = lk.focusLabel && lk.focusLabel[lg];
+    if (!fl || !fl.trim()) errs.push(`Nirukta term ${tid}.focusLabel.${lg} empty`);
+    if (lg === 'kn' && fl && (devRe.test(fl) || latRe.test(fl))) errs.push(`Nirukta term ${tid}.focusLabel.kn purity leak: ${fl}`);
+  }
+}
+for (const [u, info] of Object.entries(nkUps)) {
+  if (!validNkSecs.has(info.section)) errs.push(`Nirukta upasarga ${u}: invalid section ${info.section}`);
+  if (!validNkFocus.has(info.focus)) errs.push(`Nirukta upasarga ${u}: invalid focus ${info.focus}`);
+  if (!info.mula || !info.mula.trim()) errs.push(`Nirukta upasarga ${u}: empty mula`);
+  for (const lg of ['en','dev','hi','kn']) {
+    const v = info.gloss && info.gloss[lg];
+    if (!v || !v.trim()) errs.push(`Nirukta upasarga ${u}.gloss.${lg} empty`);
+    if (lg === 'kn' && v && (devRe.test(v) || latRe.test(v))) errs.push(`Nirukta upasarga ${u}.gloss.kn purity leak: ${v.slice(0,50)}`);
+  }
+}
+const nkHitCounts = Object.create(null);
+let nkTotalWordHits = 0;
+for (const [vk, v] of Object.entries(GG)) {
+  for (const w of v.words) {
+    const ms = ctx.getNiruktaMatchesForWord(vk, w);
+    if (ms.length) nkTotalWordHits++;
+    for (const m of ms) nkHitCounts[m.id] = (nkHitCounts[m.id] || 0) + 1;
+  }
+}
+for (const e of nkEntries) {
+  if (!nkHitCounts[e.id]) errs.push(`Nirukta entry ${e.id} matched 0 words across 702 verses`);
+}
+const assertNkHas = (vk, dev, wantId) => {
+  const w = GG[vk] && GG[vk].words.find(x => x.dev === dev);
+  if (!w) { errs.push(`Nirukta check missing word ${vk}:${dev}`); return; }
+  const ids = ctx.getNiruktaMatchesForWord(vk, w).map(m => m.id);
+  if (!ids.includes(wantId)) errs.push(`Nirukta check failed: ${vk}:${dev} expected ${wantId}, got [${ids.join(',')}]`);
+};
+const assertNkNot = (vk, dev, badId) => {
+  const w = GG[vk] && GG[vk].words.find(x => x.dev === dev);
+  if (!w) return;
+  const ids = ctx.getNiruktaMatchesForWord(vk, w).map(m => m.id);
+  if (ids.includes(badId)) errs.push(`Nirukta false positive: ${vk}:${dev} unexpectedly matched ${badId}`);
+};
+assertNkHas('1.2', 'आचार्यम्', 'acharya');
+assertNkHas('2.24', 'स्थाणुः', 'sthanu');
+assertNkHas('2.20', 'जायते', 'shad_bhavavikara');
+assertNkNot('1.29', 'जायते', 'shad_bhavavikara');
+assertNkHas('5.18', 'गवि', 'go_hastin');
+assertNkHas('5.18', 'हस्तिनि', 'go_hastin');
+assertNkNot('1.39', 'निवर्तितुम्', 'vara');
+assertNkNot('2.32', 'स्वर्गद्वारम्', 'vara');
+assertNkHas('1.4', 'भीमार्जुनसमाः', 'bhima_bhishma');
+assertNkHas('1.8', 'भीष्मः', 'bhima_bhishma');
+// Verify all 22 UPASARGA_22_DATA keys resolve
+const lgSrc = fs.readFileSync(root + '/learn_grammar.js', 'utf8');
+const upM = lgSrc.match(/const UPASARGA_22_DATA = (\[.*?\]);/s);
+if (upM) {
+  const up22 = JSON.parse(upM[1]);
+  for (const row of up22) {
+    if (!ctx.getNiruktaUpasargaInfo(row.u)) errs.push(`Missing Nirukta upasarga info for ${row.u}`);
+  }
+} else {
+  errs.push('Could not parse UPASARGA_22_DATA in learn_grammar.js');
+}
+const nkGlossCount = mc.GITA_GLOSSARY.filter(g => ctx.getNiruktaMatchForGlossary(g.d, g.c)).length;
+
+// Smoke test UI views: modal, pagination, 5 Kośa tabs, Grammar across 4 languages + KN purity + Nirukta UI
+const stripTags = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
 try {
   ctx.setLang('en');
   ctx.openGrammarTerm('tatpurusa');
@@ -438,12 +541,17 @@ try {
     ctx.setKoshaSubTab(tab);
     ctx.renderKoshaHub();
   }
+  ctx.setKoshaSubTab('glossary');
+  ctx.setGlossCat('nirukta');
+  ctx.renderKoshaHub();
+  const glSlotHtml = (els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || els['view-kosha'].innerHTML;
+  if (!glSlotHtml.includes('gl-nk-pill')) errs.push('Glossary Nirukta filter missing .gl-nk-pill');
+
   for (const lg of ['en', 'dev', 'hi', 'kn']) {
     ctx.setLang(lg);
     ctx.setView('grammar', '2.47');
     ctx.openGrammarTerm('purvarupa');
     if (lg === 'kn') {
-      const stripTags = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
       const gTxt = stripTags(els['view-grammar'].innerHTML);
       const mTxt = stripTags(els['gt-modal-root'].innerHTML);
       if (/[\u0900-\u0963\u0966-\u097F]/.test(gTxt) || /[\u0900-\u0963\u0966-\u097F]/.test(mTxt)) {
@@ -451,6 +559,52 @@ try {
       }
     }
     ctx.closeGrammarTerm();
+
+    // Nirukta modal layer across all 4 languages
+    for (const nkTid of ['upasarga', 'sandhi', 'pratyaya']) {
+      ctx.openGrammarTerm(nkTid);
+      const mHtml = els['gt-modal-root'].innerHTML;
+      if (!mHtml.includes('gt-layer nirukta') || !mHtml.includes('kvinayakpai.github.io/Nirukta/#focus:')) {
+        errs.push(`Nirukta modal layer missing for ${nkTid} (${lg})`);
+      }
+      if (lg === 'kn' && /[\u0900-\u0963\u0966-\u097F]/.test(stripTags(mHtml))) {
+        errs.push(`Devanāgarī leak in Kannada Nirukta modal for ${nkTid}`);
+      }
+      ctx.closeGrammarTerm();
+    }
+  }
+
+  // Nirukta word card badges + toggle + KN purity
+  for (const vk of ['1.2', '2.20', '2.24']) {
+    ctx.setLang('kn');
+    ctx.setView('grammar', vk);
+    if (!els['view-grammar'].innerHTML.includes('gr-nk-badge')) errs.push(`Verse ${vk} missing .gr-nk-badge`);
+    const targetIdx = GG[vk].words.findIndex(w => ctx.getNiruktaMatchesForWord(vk, w).length > 0);
+    if (targetIdx >= 0) {
+      const panelHtml = ctx.buildNiruktaWordPanelHtml(vk, targetIdx, GG[vk].words[targetIdx]);
+      if (!panelHtml.includes('gr-nk-panel')) errs.push(`Verse ${vk}[${targetIdx}] panel missing .gr-nk-panel`);
+      if (/[\u0900-\u0963\u0966-\u097F]/.test(stripTags(panelHtml))) errs.push(`Devanāgarī leak in KN Nirukta panel ${vk}[${targetIdx}]`);
+      ctx.toggleWordNirukta(vk, targetIdx);
+      ctx.toggleWordNirukta(vk, targetIdx);
+    }
+  }
+
+  // Glossary Nirukta filter KN purity (inspect actual #kosha-sub-body slot + tab bar)
+  ctx.setLang('kn');
+  ctx.setKoshaSubTab('glossary');
+  ctx.setGlossCat('nirukta');
+  ctx.renderKoshaHub();
+  const glKnHtml = els['view-kosha'].innerHTML + ((els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || '');
+  if (/[\u0900-\u0963\u0966-\u097F]/.test(stripTags(glKnHtml))) {
+    errs.push('Devanāgarī leak in KN Glossary Nirukta view');
+  }
+
+  // Learn Step 5 Upasarga Nirukta box + KN purity
+  ctx.setLang('kn');
+  ctx.openLearnAtStep(5);
+  if (!els['view-learn'].innerHTML.includes('lr-nk-up-box')) errs.push('Learn Step 5 missing .lr-nk-up-box');
+  if (/[\u0900-\u0963\u0966-\u097F]/.test(stripTags(els['view-learn'].innerHTML))) {
+    errs.push('Devanāgarī leak in KN Learn Step 5');
   }
 } catch (e) {
   errs.push('Headless UI smoke test threw: ' + e.message);
@@ -465,6 +619,9 @@ console.log(JSON.stringify({
   tingPct: Number(tingPct.toFixed(1)),
   chartMm,
   verseCount,
+  nkEntries: nkEntries.length,
+  nkTotalWordHits,
+  nkGlossCount,
   errs,
 }));
 """
@@ -479,6 +636,7 @@ console.log(JSON.stringify({
             f"Modules & smoke audit: {info['terms']} terms ({info['filteredTerms']} filtered, {info['examples']} examples verified), "
             f"{info['glossary']} clean glossary stems, "
             f"word_charts exact: subanta={info['subPct']}% tinganta={info['tingPct']}% (mismatches={info['chartMm']}), "
+            f"nirukta={info['nkEntries']} entries ({info['nkTotalWordHits']} word cards, {info['nkGlossCount']} glossary stems), "
             f"offline verses={info['verseCount']}."
         )
 
