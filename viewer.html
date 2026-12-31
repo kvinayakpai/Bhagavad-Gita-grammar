@@ -116,7 +116,7 @@ body.lang-kn  .subhead button{
 .search input:focus{outline:0;border-color:var(--ink-soft)}
 
 /* ============ MAIN ============ */
-main{flex:1;padding:8px 0 80px}
+main{flex:1;padding:8px 0 28px}
 #view-map{padding-bottom:24px;min-height:0}
 
 /* ============ BROWSE ============ */
@@ -351,11 +351,11 @@ body.lang-dev .map-empty-title { font-family: 'Tiro Devanagari Sanskrit', 'Noto 
 
 /* ============ FOOTER ============ */
 footer{
-  position:fixed;bottom:0;left:0;right:0;
-  padding:8px 14px max(8px,env(safe-area-inset-bottom,0));
-  background:rgba(244,234,216,.94);backdrop-filter:blur(8px);
+  margin-top:auto;
+  padding:12px 14px max(14px,env(safe-area-inset-bottom,0));
+  background:rgba(244,234,216,.92);
   border-top:1px solid var(--rule);
-  font-size:10px;color:var(--ink-fade);letter-spacing:.06em;text-align:center;
+  font-size:10.5px;line-height:1.5;color:var(--ink-fade);letter-spacing:.04em;text-align:center;
 }
 
 /* ============ CHAT ============ */
@@ -2546,12 +2546,12 @@ body.lang-kn .sl-meaning {
   <div id="view-bridge" hidden></div>
 </main>
 
-</div>
-
 <footer>
   <span id="stats"></span>
   <span id="footer-links" class="footer-links"></span>
 </footer>
+
+</div>
 <div id="gt-modal-root"></div>
 
 <script>
