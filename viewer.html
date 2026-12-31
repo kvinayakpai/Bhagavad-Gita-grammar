@@ -2463,7 +2463,7 @@ body.lang-kn .sl-meaning {
 .gr-nk-link{
   display:inline-flex;align-items:center;gap:4px;text-decoration:none;
   border:1px solid #96bfb8;background:#ffffff;color:#1b5c54;
-  border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;
+  border-radius:999px;padding:4px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
   transition:background .12s,border-color .12s;
 }
 .gr-nk-link:hover{background:#dff0ed;border-color:#2f6e7a}
@@ -2482,6 +2482,64 @@ body.lang-kn .sl-meaning {
   margin-top:12px;padding:10px 12px;background:#f4faf9;
   border:1px solid #b8d8d2;border-left:3.5px solid #2f6e7a;border-radius:8px;
 }
+/* Dedicated Nirukta in Gītā Single-Page View */
+.nk-chap-row{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:6px;padding-top:8px;border-top:1px dashed var(--rule-soft);
+}
+.nk-chap-pills{display:flex;flex-wrap:wrap;gap:5px}
+.nk-chap-pill{
+  border:1px solid var(--rule);background:#fffdf8;color:var(--ink-soft);
+  border-radius:999px;padding:3px 9px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.nk-chap-pill:hover{border-color:#2f6e7a;color:#1b5c54}
+.nk-chap-pill.active{background:#2f6e7a;border-color:#2f6e7a;color:#ffffff}
+.nk-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:680px){ .nk-grid{grid-template-columns:1fr 1fr} }
+.nk-card{
+  background:#fffdf8;border:1px solid var(--rule-soft);border-left:4px solid #2f6e7a;
+  border-radius:11px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;
+  transition:border-color .12s,box-shadow .12s;scroll-margin-top:76px;
+}
+.nk-card.daivata{border-left-color:#a85b18}
+.nk-card.concept{border-left-color:#344e86}
+.nk-card.nipata{border-left-color:#2c6b47}
+.nk-card.open{border-color:#2f6e7a;box-shadow:0 4px 14px rgba(27,92,84,0.09)}
+.nk-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nk-head-wrap{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.nk-head{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:18px;font-weight:700;color:var(--ink)}
+.nk-iast{font-size:12px;font-style:italic;color:var(--ink-fade)}
+.nk-meta-pills{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.nk-kind-pill{
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:#edf7f5;color:#1b5c54;border:1px solid #b8d8d2;white-space:nowrap;
+}
+.nk-kind-pill.daivata{background:#fdf3e6;color:#8a450e;border-color:#e2c39c}
+.nk-kind-pill.concept{background:#eef2fa;color:#2b467a;border-color:#c2cfe6}
+.nk-kind-pill.nipata{background:#ebf5ee;color:#255c3c;border-color:#b7d9c2}
+.nk-stems-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:2px}
+.nk-stem-tag{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;
+  font-size:12px;padding:1px 7px;border-radius:6px;
+  background:var(--paper-2);border:1px solid var(--rule-soft);color:var(--ink-soft);
+}
+.nk-verses-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid #d4b07a;background:#fcf4e3;color:#7a4510;
+  border-radius:999px;padding:4px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+  transition:background .12s,border-color .12s;
+}
+.nk-verses-btn:hover,.nk-verses-btn.open{background:#f5e3be;border-color:var(--rust);color:var(--rust)}
+.nk-up-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){ .nk-up-grid{grid-template-columns:1fr 1fr} }
+.nk-up-card{
+  background:#fffdf8;border:1px solid var(--rule-soft);border-left:3.5px solid #2f6e7a;
+  border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;
+}
+.nk-up-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.nk-up-pre{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:18px;font-weight:700;color:#1b5c54}
+.nk-sec-hd-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 
 /* Footer Offline Link */
 .footer-links{display:block;margin-top:5px;font-size:11.5px;color:var(--ink-soft)}
@@ -15795,6 +15853,14 @@ if (typeof module !== 'undefined' && module.exports) {
             kn: 'ಪರಿಕಲ್ಪನೆ: ' + Q(m.focusLabel) + ' ↗',
           }))}</a>`
         : '';
+      const indexBtnHtml = (typeof window.openNiruktaEntry === 'function')
+        ? `<button type="button" class="gr-nk-link" onclick="openNiruktaEntry('${esc(m.id)}', event)">${esc(Q({
+            en: 'Nirukta in Gītā →',
+            dev: 'गीतायां निरुक्तम् →',
+            hi: 'गीता में निरुक्त →',
+            kn: 'ಗೀತೆಯಲ್ಲಿ ನಿರುಕ್ತ →',
+          }))}</button>`
+        : '';
       return `<div class="gr-nk-item">
         <div class="gr-nk-hd">
           <span class="gr-nk-kicker">${esc(kindLabel(m.kind))} · ${esc(Q({ en: '§' + m.section, dev: '§' + secLoc, hi: '§' + secLoc, kn: 'ಖಂಡ ' + secLoc }))}</span>
@@ -15805,6 +15871,7 @@ if (typeof module !== 'undefined' && module.exports) {
         <div class="gr-nk-links">
           <a class="gr-nk-link primary" href="${esc(sectionUrl(m.section))}" target="_blank" rel="noopener noreferrer">${esc(secLbl)}</a>
           ${focusHtml}
+          ${indexBtnHtml}
         </div>
       </div>`;
     }).join('');
@@ -15873,12 +15940,13 @@ if (typeof module !== 'undefined' && module.exports) {
 <script>
 /* === inlined from gita_reference.js === */
 /* gita_reference.js — Unified Kośa & Grammar Reference Hub for Bhagavad Gītā · Vyākaraṇa
- * Houses 5 sub-tabs under the Kośa view:
+ * Houses 6 sub-tabs under the Kośa view:
  *   1. Amarakośa (delegates to amarakosha.js — 31 verses · 1,153 Gītā hits)
- *   2. Paribhāṣākośa (68 Pāṇinian Grammar Terms — searchable + click-to-drill modal)
- *   3. Gītā Śabdārthakośa (2,238 stems & dhātus from all 702 verses — searchable + verse jump)
- *   4. Grammar Appendix & Practice Drills (Viśeṣaṇa-Viśeṣya, Pronoun-Verb, Top 12 Gītā Dhātus, 16 Interactive Drills)
- *   5. Akṣaramālā (Vowels, Mātrās, 5 Consonant Vargas, 2- & 3-Letter Conjuncts)
+ *   2. Nirukta in Gītā (119 word/deity/concept/nipāta entries across Ch. 1–12 + 15 grammar terms + 22 upasargas)
+ *   3. Paribhāṣākośa (68 Pāṇinian Grammar Terms — searchable + click-to-drill modal)
+ *   4. Gītā Śabdārthakośa (2,591 stems & dhātus from all 702 verses — searchable + verse jump)
+ *   5. Grammar Appendix & Practice Drills (Viśeṣaṇa-Viśeṣya, Pronoun-Verb, Top 12 Gītā Dhātus, 16 Interactive Drills)
+ *   6. Akṣaramālā (Vowels, Mātrās, 5 Consonant Vargas, 2- & 3-Letter Conjuncts)
  * 100% quad-script (EN · DEV · HI · KN) with strict Kannada-lipi purity.
  */
 (function () {
@@ -15887,11 +15955,16 @@ if (typeof module !== 'undefined' && module.exports) {
   const refState = {
     termsQuery: '',
     glossQuery: '',
-    glossCat: 'all', // 'all' | 's' | 't' | 'a'
+    glossCat: 'all', // 'all' | 's' | 't' | 'a' | 'nirukta'
     glossSort: 'freq', // 'freq' | 'alpha'
     glossLimit: 60,
     openGlossKey: '',
     revealedDrills: {},
+    nkQuery: '',
+    nkCat: 'all',   // 'all' | 'etymology' | 'daivata' | 'concept' | 'nipata' | 'terms' | 'upasargas'
+    nkChap: 'all',  // 'all' | '1'..'12'
+    nkSort: 'sec',  // 'sec' | 'alpha'
+    nkOpenId: '',
   };
 
   function T(obj) {
@@ -16179,6 +16252,45 @@ if (typeof module !== 'undefined' && module.exports) {
   window.toggleRefDrill = function (id) {
     refState.revealedDrills[id] = !refState.revealedDrills[id];
     renderKoshaHub();
+  };
+  window.setNiruktaQuery = function (q) {
+    refState.nkQuery = q || '';
+    renderKoshaHub(true, 'nk-search-inp');
+  };
+  window.setNiruktaCat = function (cat) {
+    refState.nkCat = cat || 'all';
+    if (cat === 'terms' || cat === 'upasargas') refState.nkChap = 'all';
+    renderKoshaHub();
+  };
+  window.setNiruktaChap = function (ch) {
+    refState.nkChap = ch || 'all';
+    if (refState.nkCat === 'terms' || refState.nkCat === 'upasargas') refState.nkCat = 'all';
+    renderKoshaHub();
+  };
+  window.setNiruktaSort = function (sort) {
+    refState.nkSort = sort || 'sec';
+    renderKoshaHub();
+  };
+  window.toggleNiruktaEntry = function (id) {
+    refState.nkOpenId = (refState.nkOpenId === id) ? '' : id;
+    renderKoshaHub();
+  };
+  window.openNiruktaEntry = function (entryId, ev) {
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    refState.nkCat = 'all';
+    refState.nkChap = 'all';
+    refState.nkQuery = '';
+    refState.nkOpenId = entryId || '';
+    if (typeof state !== 'undefined') state.koshaSubTab = 'nirukta';
+    if (typeof setView === 'function') setView('kosha');
+    if (entryId) {
+      setTimeout(() => {
+        const card = document.getElementById('nk-card-' + entryId);
+        if (card) {
+          try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+        }
+      }, 60);
+    }
   };
 
   /* ===================== SUB-TAB RENDERERS ===================== */
@@ -16555,11 +16667,455 @@ if (typeof module !== 'undefined' && module.exports) {
     `;
   }
 
+  let nkVerseIndex = null;
+  function getNiruktaEntryHits(entry) {
+    if (!nkVerseIndex) {
+      nkVerseIndex = Object.create(null);
+      const gloss = window.GITA_GLOSSARY || [];
+      const byStem = Object.create(null);
+      for (let i = 0; i < gloss.length; i++) {
+        const g = gloss[i];
+        if (!byStem[g.d]) byStem[g.d] = [];
+        byStem[g.d].push(g);
+      }
+      const allEntries = window.NIRUKTA_WORD_ENTRIES || [];
+      for (let i = 0; i < allEntries.length; i++) {
+        const e = allEntries[i];
+        const stems = [].concat(e.stems || [], e.compounds || []);
+        const catCode = e.cat === 'tinganta' ? 't' : e.cat === 'avyaya' ? 'a' : e.cat === 'subanta' ? 's' : '*';
+        const seenStem = Object.create(null);
+        const matchedStems = [];
+        const seenRef = Object.create(null);
+        const refs = [];
+        let totalUses = 0;
+        for (let j = 0; j < stems.length; j++) {
+          const st = stems[j];
+          if (seenStem[st]) continue;
+          seenStem[st] = true;
+          const glist = byStem[st] || [];
+          for (let k = 0; k < glist.length; k++) {
+            const g = glist[k];
+            if (catCode !== '*' && g.c !== catCode) continue;
+            matchedStems.push({ d: g.d, c: g.c, n: g.n });
+            totalUses += g.n;
+            const gr = g.r || [];
+            for (let r = 0; r < gr.length; r++) {
+              const rk = gr[r][0] + ':' + gr[r][1];
+              if (!seenRef[rk]) {
+                seenRef[rk] = true;
+                refs.push(gr[r]);
+              }
+            }
+          }
+        }
+        const vm = e.verseMatches || [];
+        for (let j = 0; j < vm.length; j++) {
+          const vk = vm[j][0], dev = vm[j][1];
+          const dup = refs.some(x => x[0] === vk && x[2] === dev);
+          if (!dup) {
+            refs.push([vk, null, dev]);
+            totalUses += 1;
+          }
+        }
+        refs.sort((a, b) => {
+          const pa = a[0].split('.').map(Number), pb = b[0].split('.').map(Number);
+          return (pa[0] - pb[0]) || (pa[1] - pb[1]);
+        });
+        nkVerseIndex[e.id] = { stems: matchedStems, refs, totalUses };
+      }
+    }
+    return nkVerseIndex[entry.id] || { stems: [], refs: [], totalUses: 0 };
+  }
+
+  function nkEntryBucket(e) {
+    if (e.kind === 'concept') return 'concept';
+    if (e.kind === 'nipata') return 'nipata';
+    const ch = parseInt(String(e.section).split('.')[0], 10) || 1;
+    return ch >= 7 ? 'daivata' : 'etymology';
+  }
+
+  function nkSecCompare(a, b) {
+    const pa = String(a.section || '0.0').split('.').map(Number);
+    const pb = String(b.section || '0.0').split('.').map(Number);
+    if ((pa[0] || 0) !== (pb[0] || 0)) return (pa[0] || 0) - (pb[0] || 0);
+    if ((pa[1] || 0) !== (pb[1] || 0)) return (pa[1] || 0) - (pb[1] || 0);
+    return String(a.headDev || '').localeCompare(String(b.headDev || ''));
+  }
+
+  function renderNiruktaTab() {
+    const nkBase = window.NIRUKTA_BASE_URL || 'https://kvinayakpai.github.io/Nirukta/';
+    const allWords = window.NIRUKTA_WORD_ENTRIES || [];
+    const termMap = window.NIRUKTA_TERM_LINKS || {};
+    const termIds = Object.keys(termMap);
+    const upMap = window.NIRUKTA_UPASARGA_LINKS || {};
+    const upKeys = Object.keys(upMap);
+    const termsById = window.GRAMMAR_TERMS_BY_ID || {};
+    const glossAll = window.GITA_GLOSSARY || [];
+    const nkGlossTotal = glossAll.filter(it => typeof window.getNiruktaMatchForGlossary === 'function' && window.getNiruktaMatchForGlossary(it.d, it.c)).length;
+
+    const counts = { etymology: 0, daivata: 0, concept: 0, nipata: 0 };
+    const chapCounts = Object.create(null);
+    allWords.forEach(e => {
+      counts[nkEntryBucket(e)]++;
+      const ch = String(e.section || '1.1').split('.')[0];
+      chapCounts[ch] = (chapCounts[ch] || 0) + 1;
+    });
+    const chapList = Object.keys(chapCounts).sort((a, b) => Number(a) - Number(b));
+
+    const q = refState.nkQuery.trim().toLowerCase();
+    const cat = refState.nkCat || 'all';
+    const chap = refState.nkChap || 'all';
+
+    // Filter word entries
+    const showWords = (cat !== 'terms' && cat !== 'upasargas');
+    let wordItems = showWords ? allWords.filter(e => {
+      if (cat !== 'all' && nkEntryBucket(e) !== cat) return false;
+      const ch = String(e.section || '1.1').split('.')[0];
+      if (chap !== 'all' && ch !== chap) return false;
+      if (!q) return true;
+      const hay = [
+        e.id, e.section, e.headDev, devToKn(e.headDev), devToIast(e.headDev),
+        e.mula, devToKn(e.mula),
+        ...(e.stems || []), ...(e.compounds || []),
+        (e.stems || []).map(devToIast).join(' '), (e.stems || []).map(devToKn).join(' '),
+        e.gloss && e.gloss.en, e.gloss && e.gloss.dev, e.gloss && e.gloss.hi, e.gloss && e.gloss.kn,
+        e.focusLabel && e.focusLabel.en, e.focusLabel && e.focusLabel.kn,
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    }) : [];
+
+    wordItems = wordItems.slice().sort(refState.nkSort === 'alpha'
+      ? (a, b) => String(a.headDev || '').localeCompare(String(b.headDev || ''))
+      : nkSecCompare);
+
+    // Filter grammar term parallels
+    const showTerms = (cat === 'terms') || (cat === 'all' && chap === 'all');
+    const termItems = showTerms ? termIds.filter(tid => {
+      if (!q) return true;
+      const link = termMap[tid];
+      const gt = termsById[tid];
+      const hay = [
+        tid, link.section, link.mula, devToKn(link.mula),
+        link.note && link.note.en, link.note && link.note.dev, link.note && link.note.hi, link.note && link.note.kn,
+        link.focusLabel && link.focusLabel.en, link.focusLabel && link.focusLabel.kn,
+        gt && gt.dev, gt && devToKn(gt.dev), gt && gt.iast,
+        gt && gt.title && gt.title.en, gt && gt.title && gt.title.dev, gt && gt.title && gt.title.hi, gt && gt.title && gt.title.kn,
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    }) : [];
+
+    // Filter 22 upasargas
+    const showUps = (cat === 'upasargas') || (cat === 'all' && chap === 'all');
+    const upItems = showUps ? upKeys.filter(u => {
+      if (!q) return true;
+      const info = upMap[u];
+      const hay = [
+        u, devToKn(u), devToIast(u), info.section, info.mula, devToKn(info.mula),
+        info.gloss && info.gloss.en, info.gloss && info.gloss.dev, info.gloss && info.gloss.hi, info.gloss && info.gloss.kn,
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    }) : [];
+
+    const bucketLabel = b => {
+      if (b === 'daivata') return T({ en: 'Daivata · Deity', dev: 'दैवत-निर्वचनम्', hi: 'दैवत निर्वचन', kn: 'ದೈವತ ನಿರ್ವಚನ' });
+      if (b === 'concept') return T({ en: 'Concept', dev: 'संकल्पना', hi: 'अवधारणा', kn: 'ಪರಿಕಲ್ಪನೆ' });
+      if (b === 'nipata')  return T({ en: 'Nipāta', dev: 'निपातः', hi: 'निपात', kn: 'ನಿಪಾತ' });
+      return T({ en: 'Etymology', dev: 'निर्वचनम्', hi: 'निर्वचन', kn: 'ನಿರ್ವಚನ' });
+    };
+
+    const wordCardsHtml = wordItems.map(e => {
+      const b = nkEntryBucket(e);
+      const secLoc = fmtNum(e.section);
+      const hits = getNiruktaEntryHits(e);
+      const isOpen = refState.nkOpenId === e.id;
+      const secUrl = nkBase + '#section:' + encodeURIComponent(String(e.section));
+      const focUrl = e.focus ? (nkBase + '#focus:' + encodeURIComponent(String(e.focus))) : '';
+      const stemsHtml = hits.stems.length
+        ? `<div class="nk-stems-row">${hits.stems.slice(0, 6).map(st =>
+            `<span class="nk-stem-tag">${escapeHtml(skt(st.d))} · ${escapeHtml(fmtNum(st.n))}</span>`
+          ).join('')}${hits.stems.length > 6 ? `<span class="nk-stem-tag">+${escapeHtml(fmtNum(hits.stems.length - 6))}</span>` : ''}</div>`
+        : '';
+      const verseBtnHtml = hits.refs.length
+        ? `<button type="button" class="nk-verses-btn${isOpen ? ' open' : ''}" onclick="toggleNiruktaEntry('${escapeHtml(e.id)}')">${escapeHtml(T({
+            en: `Gītā Verses (${hits.totalUses}) ${isOpen ? '▴' : '▾'}`,
+            dev: `गीताश्लोकाः (${fmtNum(hits.totalUses)}) ${isOpen ? '▴' : '▾'}`,
+            hi: `गीता श्लोक (${fmtNum(hits.totalUses)}) ${isOpen ? '▴' : '▾'}`,
+            kn: `ಗೀತಾ ಶ್ಲೋಕಗಳು (${fmtNum(hits.totalUses)}) ${isOpen ? '▴' : '▾'}`,
+          }))}</button>`
+        : '';
+      const drawerHtml = (isOpen && hits.refs.length) ? `
+        <div class="ak-verse-drawer">
+          <div class="ak-drawer-hd">${escapeHtml(T({
+            en: `Showing ${hits.refs.length}${hits.totalUses > hits.refs.length ? ' of ' + hits.totalUses : ''} Gītā occurrences (tap any verse to inspect grammar):`,
+            dev: `गीतायां ${fmtNum(hits.totalUses)} प्रयोगेषु ${fmtNum(hits.refs.length)} उल्लेखाः (व्याकरणाय श्लोकं नुदतु):`,
+            hi: `गीता के ${fmtNum(hits.totalUses)} प्रयोगों में से ${fmtNum(hits.refs.length)} उल्लेख (व्याकरण देखने के लिए चुनें):`,
+            kn: `ಗೀತೆಯ ${fmtNum(hits.totalUses)} ಬಳಕೆಗಳಲ್ಲಿ ${fmtNum(hits.refs.length)} ಶ್ಲೋಕ ಉಲ್ಲೇಖಗಳು (ವ್ಯಾಕರಣ ನೋಡಲು ಒತ್ತಿ):`,
+          }))}</div>
+          <div class="ak-verse-pills">
+            ${hits.refs.map(hit => {
+              const wiArg = (typeof hit[1] === 'number' && hit[1] >= 0) ? (', ' + hit[1]) : '';
+              return `<button type="button" class="ak-vpill" onclick="openLearnVerse('${hit[0]}'${wiArg})">
+                <strong>${escapeHtml(skt(hit[2]))}</strong>
+                <span>${escapeHtml(fmtVerseRef(hit[0]))}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>` : '';
+
+      return `<article id="nk-card-${escapeHtml(e.id)}" class="nk-card ${b}${isOpen ? ' open' : ''}">
+        <div class="nk-card-top">
+          <div class="nk-head-wrap">
+            <span class="nk-head">${escapeHtml(skt(e.headDev))}</span>
+            ${state.lang === 'en' ? `<span class="nk-iast">${escapeHtml(devToIast(e.headDev))}</span>` : ''}
+          </div>
+          <div class="nk-meta-pills">
+            <span class="nk-kind-pill ${b}">${escapeHtml(bucketLabel(b))}</span>
+            <span class="gl-nk-pill">${escapeHtml(T({ en: 'Nirukta ' + e.section, dev: 'निरुक्तम् ' + secLoc, hi: 'निरुक्त ' + secLoc, kn: 'ನಿರುಕ್ತ ' + secLoc }))}</span>
+          </div>
+        </div>
+        <div class="gr-nk-mula">“${escapeHtml(skt(e.mula))}”</div>
+        <div class="gr-nk-gloss">${escapeHtml(T(e.gloss))}</div>
+        ${stemsHtml}
+        <div class="gr-nk-links">
+          ${verseBtnHtml}
+          <a class="gr-nk-link primary" href="${escapeHtml(secUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(T({
+            en: 'Read Nirukta ' + e.section + ' ↗',
+            dev: 'निरुक्तम् ' + secLoc + ' पठतु ↗',
+            hi: 'निरुक्त ' + secLoc + ' पढ़ें ↗',
+            kn: 'ನಿರುಕ್ತ ' + secLoc + ' ಓದಿ ↗',
+          }))}</a>
+          ${focUrl ? `<a class="gr-nk-link" href="${escapeHtml(focUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(T({
+            en: 'Concept: ' + T(e.focusLabel) + ' ↗',
+            dev: 'संकल्पना: ' + T(e.focusLabel) + ' ↗',
+            hi: 'अवधारणा: ' + T(e.focusLabel) + ' ↗',
+            kn: 'ಪರಿಕಲ್ಪನೆ: ' + T(e.focusLabel) + ' ↗',
+          }))}</a>` : ''}
+        </div>
+        ${drawerHtml}
+      </article>`;
+    }).join('');
+
+    const termsSecHtml = (showTerms && termItems.length) ? `
+      <div class="ref-sec-box" style="margin-top:14px">
+        <div class="ref-sec-title">
+          <span>${escapeHtml(T({
+            en: `Paribhāṣākośa — ${termItems.length} Grammar-Term Parallels in Nirukta`,
+            dev: `परिभाषाकोशः — निरुक्ते ${fmtNum(termItems.length)} व्याकरणसमानताः`,
+            hi: `परिभाषाकोश — निरुक्त में ${fmtNum(termItems.length)} व्याकरण समानांतर`,
+            kn: `ಪರಿಭಾಷಾಕೋಶ — ನಿರುಕ್ತದಲ್ಲಿ ${fmtNum(termItems.length)} ವ್ಯಾಕರಣ ಸಮಾನಾಂತರಗಳು`,
+          }))}</span>
+          <span>${escapeHtml(fmtNum(termItems.length))}</span>
+        </div>
+        <div class="nk-grid">
+          ${termItems.map(tid => {
+            const link = termMap[tid];
+            const gt = termsById[tid];
+            const secLoc = fmtNum(link.section);
+            const secUrl = nkBase + '#section:' + encodeURIComponent(String(link.section));
+            const focUrl = link.focus ? (nkBase + '#focus:' + encodeURIComponent(String(link.focus))) : '';
+            const headTxt = gt ? skt(gt.dev) : T(link.focusLabel);
+            const titleTxt = gt ? T(gt.title) : T(link.focusLabel);
+            return `<article class="nk-card concept">
+              <div class="nk-card-top">
+                <div class="nk-head-wrap">
+                  <span class="nk-head">${escapeHtml(headTxt)}</span>
+                  <span class="nk-iast">${escapeHtml(titleTxt)}</span>
+                </div>
+                <span class="gl-nk-pill">${escapeHtml(T({ en: 'Nirukta ' + link.section, dev: 'निरुक्तम् ' + secLoc, hi: 'निरुक्त ' + secLoc, kn: 'ನಿರುಕ್ತ ' + secLoc }))}</span>
+              </div>
+              <div class="gr-nk-mula">“${escapeHtml(skt(link.mula))}”</div>
+              <div class="gr-nk-gloss">${escapeHtml(T(link.note))}</div>
+              <div class="gr-nk-links">
+                <button type="button" class="nk-verses-btn" onclick="openGrammarTerm('${escapeHtml(tid)}', event)">${escapeHtml(T({
+                  en: 'Inspect Grammar Term →',
+                  dev: 'व्याकरणपदं पश्यतु →',
+                  hi: 'व्याकरण शब्द देखें →',
+                  kn: 'ವ್ಯಾಕರಣ ಪದ ನೋಡಿ →',
+                }))}</button>
+                <a class="gr-nk-link primary" href="${escapeHtml(secUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(T({
+                  en: 'Read Nirukta ' + link.section + ' ↗',
+                  dev: 'निरुक्तम् ' + secLoc + ' पठतु ↗',
+                  hi: 'निरुक्त ' + secLoc + ' पढ़ें ↗',
+                  kn: 'ನಿರುಕ್ತ ' + secLoc + ' ಓದಿ ↗',
+                }))}</a>
+                ${focUrl ? `<a class="gr-nk-link" href="${escapeHtml(focUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(T({
+                  en: T(link.focusLabel) + ' ↗',
+                  dev: T(link.focusLabel) + ' ↗',
+                  hi: T(link.focusLabel) + ' ↗',
+                  kn: T(link.focusLabel) + ' ↗',
+                }))}</a>` : ''}
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+      </div>` : '';
+
+    const upsSecHtml = (showUps && upItems.length) ? `
+      <div class="ref-sec-box" style="margin-top:14px">
+        <div class="ref-sec-title">
+          <span>${escapeHtml(T({
+            en: `Nirukta 1.3 — Yāska’s ${upItems.length} Upasargas (Verbal Prefixes)`,
+            dev: `निरुक्तम् १.३ — यास्कप्रतिपादिताः ${fmtNum(upItems.length)} उपसर्गाः`,
+            hi: `निरुक्त १.३ — यास्क द्वारा निरूपित ${fmtNum(upItems.length)} उपसर्ग`,
+            kn: `ನಿರುಕ್ತ ೧.೩ — ಯಾಸ್ಕರು ವಿವರಿಸಿದ ${fmtNum(upItems.length)} ಉಪಸರ್ಗಗಳು`,
+          }))}</span>
+          <div class="nk-sec-hd-acts">
+            <button type="button" class="lr-jump-btn" onclick="openLearnAtStep(5)">${escapeHtml(T({
+              en: 'Learn Step 5: Upasarga Explorer →',
+              dev: 'सोपानम् ५: उपसर्ग-अभ्यासः →',
+              hi: 'चरण ५: उपसर्ग अभ्यास →',
+              kn: 'ಹಂತ ೫: ಉಪಸರ್ಗ ಅಭ್ಯಾಸ →',
+            }))}</button>
+            <a class="gr-nk-link primary" href="${escapeHtml(nkBase + '#section:1.3')}" target="_blank" rel="noopener noreferrer">${escapeHtml(T({
+              en: 'Read Nirukta 1.3 ↗',
+              dev: 'निरुक्तम् १.३ ↗',
+              hi: 'निरुक्त १.३ ↗',
+              kn: 'ನಿರುಕ್ತ ೧.೩ ↗',
+            }))}</a>
+          </div>
+        </div>
+        <div class="nk-up-grid">
+          ${upItems.map(u => {
+            const info = upMap[u];
+            return `<div class="nk-up-card">
+              <div class="nk-up-hd">
+                <span class="nk-up-pre">${escapeHtml(skt(u))}${state.lang === 'en' ? ` <small class="nk-iast">(${escapeHtml(devToIast(u))})</small>` : ''}</span>
+                <span class="gl-nk-pill">${escapeHtml(T({ en: '§1.3', dev: '§१.३', hi: '§१.३', kn: 'ಖಂಡ ೧.೩' }))}</span>
+              </div>
+              <div class="gr-nk-mula">“${escapeHtml(skt(info.mula))}”</div>
+              <div class="gr-nk-gloss">${escapeHtml(T(info.gloss))}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>` : '';
+
+    const nothingFound = !wordItems.length && !termItems.length && !upItems.length;
+
+    const catPills = [
+      { id: 'all',       label: { en: `All (${allWords.length + termIds.length + upKeys.length})`, dev: `सर्वे (${fmtNum(allWords.length + termIds.length + upKeys.length)})`, hi: `सभी (${fmtNum(allWords.length + termIds.length + upKeys.length)})`, kn: `ಎಲ್ಲಾ (${fmtNum(allWords.length + termIds.length + upKeys.length)})` } },
+      { id: 'etymology', label: { en: `Etymologies · Ch. 1–6 (${counts.etymology})`, dev: `निर्वचनानि · अ. १–६ (${fmtNum(counts.etymology)})`, hi: `निर्वचन · अ. १–६ (${fmtNum(counts.etymology)})`, kn: `ನಿರ್ವಚನಗಳು · ಅ. ೧–೬ (${fmtNum(counts.etymology)})` } },
+      { id: 'daivata',   label: { en: `Deities & Daivata · Ch. 7–12 (${counts.daivata})`, dev: `दैवतकाण्डम् · अ. ७–१२ (${fmtNum(counts.daivata)})`, hi: `देवता व दैवत · अ. ७–१२ (${fmtNum(counts.daivata)})`, kn: `ದೇವತೆ ಮತ್ತು ದೈವತ · ಅ. ೭–೧೨ (${fmtNum(counts.daivata)})` } },
+      { id: 'concept',   label: { en: `Concepts (${counts.concept})`, dev: `संकल्पनाः (${fmtNum(counts.concept)})`, hi: `अवधारणाएँ (${fmtNum(counts.concept)})`, kn: `ಪರಿಕಲ್ಪನೆಗಳು (${fmtNum(counts.concept)})` } },
+      { id: 'nipata',    label: { en: `Nipātas (${counts.nipata})`, dev: `निपाताः (${fmtNum(counts.nipata)})`, hi: `निपात (${fmtNum(counts.nipata)})`, kn: `ನಿಪಾತಗಳು (${fmtNum(counts.nipata)})` } },
+      { id: 'terms',     label: { en: `Grammar Terms (${termIds.length})`, dev: `परिभाषापदानि (${fmtNum(termIds.length)})`, hi: `व्याकरण शब्द (${fmtNum(termIds.length)})`, kn: `ವ್ಯಾಕರಣ ಪದಗಳು (${fmtNum(termIds.length)})` } },
+      { id: 'upasargas', label: { en: `22 Upasargas (1.3)`, dev: `२२ उपसर्गाः (१.३)`, hi: `२२ उपसर्ग (१.३)`, kn: `೨೨ ಉಪಸರ್ಗಗಳು (೧.೩)` } },
+    ];
+
+    const chapRowHtml = showWords ? `
+      <div class="nk-chap-row">
+        <div class="nk-chap-pills">
+          <button type="button" class="nk-chap-pill${chap === 'all' ? ' active' : ''}" onclick="setNiruktaChap('all')">${escapeHtml(T({ en: 'All Ch.', dev: 'सर्वे अध्यायाः', hi: 'सभी अध्याय', kn: 'ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು' }))}</button>
+          ${chapList.map(c => `
+            <button type="button" class="nk-chap-pill${chap === c ? ' active' : ''}" onclick="setNiruktaChap('${c}')">${escapeHtml(T({
+              en: `Ch. ${c} (${chapCounts[c]})`,
+              dev: `अ. ${fmtNum(c)} (${fmtNum(chapCounts[c])})`,
+              hi: `अ. ${fmtNum(c)} (${fmtNum(chapCounts[c])})`,
+              kn: `ಅ. ${fmtNum(c)} (${fmtNum(chapCounts[c])})`,
+            }))}</button>
+          `).join('')}
+        </div>
+        <div class="gr-seg" role="group">
+          <button type="button" class="${refState.nkSort === 'sec' ? 'active' : ''}" onclick="setNiruktaSort('sec')">${escapeHtml(T({ en: 'Nirukta 1–12', dev: 'निरुक्तक्रमः', hi: 'निरुक्त क्रम', kn: 'ನಿರುಕ್ತ ಕ್ರಮ' }))}</button>
+          <button type="button" class="${refState.nkSort === 'alpha' ? 'active' : ''}" onclick="setNiruktaSort('alpha')">${escapeHtml(T({ en: 'A–Z (अ–ह)', dev: 'अकारादिः', hi: 'वर्णक्रम', kn: 'ಅಕಾರಾದಿ' }))}</button>
+        </div>
+      </div>` : '';
+
+    return `
+      <div class="lr-hero" style="margin-bottom:12px">
+        <div>
+          <div class="lr-hero-title">${escapeHtml(T({
+            en: 'Yāska’s Nirukta in the Bhagavad Gītā (Ch. 1–12)',
+            dev: 'भगवद्गीतायां यास्कनिरुक्तम् (अध्यायाः १–१२)',
+            hi: 'भगवद्गीता में यास्क का निरुक्त (अध्याय १–१२)',
+            kn: 'ಭಗವದ್ಗೀತೆಯಲ್ಲಿ ಯಾಸ್ಕರ ನಿರುಕ್ತ (ಅಧ್ಯಾಯ ೧–೧೨)',
+          }))}</div>
+          <div class="lr-hero-sub">${escapeHtml(T({
+            en: 'Every Bhagavad Gītā word, Vedic deity, grammatical foundation, and upasarga linked to Yāska’s Nirukta (Naighaṇṭuka Ch. 1–3, Naigama Ch. 4–6, Daivata Ch. 7–12) on one searchable page — expand any card to jump directly into Gītā verses or open the Nirukta companion.',
+            dev: 'यास्काचार्यविरचितस्य निरुक्तस्य (नैघण्टुक-नैगम-दैवतकाण्डानां १–१२ अध्यायानाम्) भगवद्गीतापदनिर्वचनानि, परिभाषासमानताः, द्वाविंशतिः उपसर्गाश्च एकत्र अन्वेष्याः ।',
+            hi: 'यास्काचार्य के निरुक्त (अध्याय १–१२: नैघण्टुक, नैगम व दैवत काण्ड) से जुड़े सभी गीता शब्द, देवता, व्याकरण सिद्धांत और २२ उपसर्ग एक ही पृष्ठ पर — किसी भी प्रविष्टि से सीधे गीता श्लोक या निरुक्त में जाएँ ।',
+            kn: 'ಯಾಸ್ಕಾಚಾರ್ಯರ ನಿರುಕ್ತದ (ನೈಘಂಟುಕ ಅಧ್ಯಾಯ ೧–೩, ನೈಗಮ ೪–೬, ದೈವತ ೭–೧೨) ಎಲ್ಲಾ ಗೀತಾ ಪದ-ನಿರ್ವಚನಗಳು, ದೇವತೆಗಳು, ವ್ಯಾಕರಣ ಪರಿಕಲ್ಪನೆಗಳು ಮತ್ತು ೨೨ ಉಪಸರ್ಗಗಳು ಒಂದೇ ಪುಟದಲ್ಲಿ — ಯಾವುದೇ ಪದ ಒತ್ತಿ ನೇರವಾಗಿ ಗೀತಾ ಶ್ಲೋಕ ಅಥವಾ ನಿರುಕ್ತ ಕೋಶಕ್ಕೆ ತೆರಳಿ!',
+          }))}</div>
+        </div>
+        <div class="lr-hero-acts">
+          <button type="button" class="lr-pill-btn" onclick="setView('learn')">${escapeHtml(T({ en: '← Back to Visual Guide', dev: '← शिक्षणमार्गदर्शिका', hi: '← दृश्य शिक्षण मार्गदर्शिका', kn: '← ದೃಶ್ಯ ಕಲಿಕಾ ಮಾರ್ಗದರ್ಶಿ' }))}</button>
+          <a class="gr-nk-link primary" style="padding:7px 13px;font-size:12px" href="${escapeHtml(nkBase)}" target="_blank" rel="noopener noreferrer">${escapeHtml(T({
+            en: 'Open Full Nirukta Companion ↗',
+            dev: 'सम्पूर्णं निरुक्तम् उद्घाटयतु ↗',
+            hi: 'संपूर्ण निरुक्त कोष खोलें ↗',
+            kn: 'ಸಂಪೂರ್ಣ ನಿರುಕ್ತ ಕೋಶ ತೆರೆಯಿರಿ ↗',
+          }))}</a>
+        </div>
+      </div>
+
+      <div class="ak-stats-bar">
+        <div class="ak-stat-pill">
+          <strong>${escapeHtml(fmtNum(allWords.length))}</strong>
+          <span>${escapeHtml(T({ en: 'Nirukta Etymologies & Deities', dev: 'निरुक्तनिर्वचनानि', hi: 'निरुक्त निर्वचन व देवता', kn: 'ನಿರುಕ್ತ ನಿರ್ವಚನ ಮತ್ತು ದೇವತೆಗಳು' }))}</span>
+        </div>
+        <div class="ak-stat-pill">
+          <strong>${escapeHtml(fmtNum(nkGlossTotal))}</strong>
+          <span>${escapeHtml(T({ en: 'Linked Gītā Stems', dev: 'सम्बद्धाः गीताशब्दाः', hi: 'जुड़े गीता मूल शब्द', kn: 'ಸಂಪರ್ಕಿತ ಗೀತಾ ಮೂಲಪದಗಳು' }))}</span>
+        </div>
+        <div class="ak-stat-pill">
+          <strong>${escapeHtml(fmtNum(termIds.length))}</strong>
+          <span>${escapeHtml(T({ en: 'Grammar-Term Parallels', dev: 'व्याकरणपरिभाषाः', hi: 'व्याकरण समानांतर', kn: 'ವ್ಯಾಕರಣ ಪರಿಭಾಷಾ ಸಮಾನಾಂತರಗಳು' }))}</span>
+        </div>
+        <div class="ak-stat-pill">
+          <strong>${escapeHtml(fmtNum(upKeys.length))}</strong>
+          <span>${escapeHtml(T({ en: 'Upasargas (Nirukta 1.3)', dev: 'उपसर्गाः (निरुक्तम् १.३)', hi: 'उपसर्ग (निरुक्त १.३)', kn: 'ಉಪಸರ್ಗಗಳು (ನಿರುಕ್ತ ೧.೩)' }))}</span>
+        </div>
+      </div>
+
+      <div class="ak-controls" style="margin-bottom:12px">
+        <input id="nk-search-inp" class="ak-search" type="search"
+          value="${escapeHtml(refState.nkQuery)}"
+          oninput="setNiruktaQuery(this.value)"
+          placeholder="${escapeHtml(T({
+            en: 'Search any Nirukta word, deity, meaning, or section (e.g. आचार्य, विष्णु, आत्मन्, 10.21, upasarga)…',
+            dev: 'निरुक्तपदं देवताम् अर्थं खण्डं वा अन्विष्यतु (यथा — आचार्य, विष्णु, आत्मन्, १०.२१)…',
+            hi: 'कोई भी निरुक्त शब्द, देवता, अर्थ या खंड खोजें (जैसे — आचार्य, विष्णु, आत्मन्, १०.२१)…',
+            kn: 'ಯಾವುದೇ ನಿರುಕ್ತ ಪದ, ದೇವತೆ, ಅರ್ಥ ಅಥವಾ ಖಂಡ ಹುಡುಕಿ (ಉದಾ: ಆಚಾರ್ಯ, ವಿಷ್ಣು, ಆತ್ಮನ್, ೧೦.೨೧)…',
+          }))}" />
+        <div class="ak-cat-bar">
+          ${catPills.map(p => `
+            <button type="button" class="lr-step-pill${cat === p.id ? ' active' : ''}" onclick="setNiruktaCat('${p.id}')">${escapeHtml(T(p.label))}</button>
+          `).join('')}
+        </div>
+        ${chapRowHtml}
+      </div>
+
+      ${showWords && wordItems.length ? `
+        <div class="ref-sec-box">
+          <div class="ref-sec-title">
+            <span>${escapeHtml(T({
+              en: `Nirukta Word Etymologies, Deities & Concepts (${wordItems.length} shown)`,
+              dev: `निरुक्त-पदनिर्वचनानि दैवतकोशश्च (${fmtNum(wordItems.length)} दर्शितानि)`,
+              hi: `निरुक्त शब्द-निर्वचन, देवता व अवधारणाएँ (${fmtNum(wordItems.length)} प्रदर्शित)`,
+              kn: `ನಿರುಕ್ತ ಪದ-ನಿರ್ವಚನಗಳು, ದೇವತೆಗಳು ಮತ್ತು ಪರಿಕಲ್ಪನೆಗಳು (${fmtNum(wordItems.length)} ತೋರಿಸಲಾಗಿದೆ)`,
+            }))}</span>
+            <span>${escapeHtml(fmtNum(wordItems.length))} / ${escapeHtml(fmtNum(allWords.length))}</span>
+          </div>
+          <div class="nk-grid">${wordCardsHtml}</div>
+        </div>` : ''}
+
+      ${termsSecHtml}
+      ${upsSecHtml}
+
+      ${nothingFound ? `<div class="lr-card" style="text-align:center;color:var(--ink-fade)">${escapeHtml(T({
+        en: 'No Nirukta entries match your current filter or search.',
+        dev: 'अस्य अन्वेषणस्य कृते न किमपि निरुक्तपदं प्राप्तम् ।',
+        hi: 'आपकी खोज या फ़िल्टर के अनुसार कोई निरुक्त प्रविष्टि नहीं मिली ।',
+        kn: 'ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ನಿರುಕ್ತ ಪ್ರವೇಶ ಸಿಗಲಿಲ್ಲ.',
+      }))}</div>` : ''}
+    `;
+  }
+
   /* ===================== MAIN KOŚA HUB RENDERER ===================== */
   window.renderKoshaHub = function (preserveFocus, focusInputId) {
     const root = document.getElementById('view-kosha');
     if (!root) return;
     const sub = (typeof state !== 'undefined' && state.koshaSubTab) ? state.koshaSubTab : 'amarakosha';
+    const nkCnt = (window.NIRUKTA_WORD_ENTRIES || []).length;
     const termCnt = (window.GRAMMAR_TERMS || []).length;
     const glossCnt = (window.GITA_GLOSSARY || []).length;
 
@@ -16570,6 +17126,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
     const tabs = [
       { id: 'amarakosha', label: { en: 'Amarakośa (31)', dev: 'अमरकोशः (३१)', hi: 'अमरकोश (३१)', kn: 'ಅಮರಕೋಶ (೩೧)' } },
+      { id: 'nirukta',    label: { en: `Nirukta (${nkCnt})`, dev: `निरुक्तम् (${fmtNum(nkCnt)})`, hi: `निरुक्त (${fmtNum(nkCnt)})`, kn: `ನಿರುಕ್ತ (${fmtNum(nkCnt)})` } },
       { id: 'terms',      label: { en: `? Grammar Terms (${termCnt})`, dev: `? परिभाषाकोशः (${fmtNum(termCnt)})`, hi: `? व्याकरण शब्द (${fmtNum(termCnt)})`, kn: `? ವ್ಯಾಕರಣ ಪದಗಳು (${fmtNum(termCnt)})` } },
       { id: 'glossary',   label: { en: `Gītā Glossary (${glossCnt})`, dev: `शब्दार्थकोशः (${fmtNum(glossCnt)})`, hi: `गीता शब्दकोश (${fmtNum(glossCnt)})`, kn: `ಗೀತಾ ಶಬ್ದಕೋಶ (${fmtNum(glossCnt)})` } },
       { id: 'appendix',   label: { en: 'Appendix & Drills', dev: 'परिशिष्टम् अभ्यासश्च', hi: 'परिशिष्ट व अभ्यास', kn: 'ಅನುಬಂಧ ಮತ್ತು ಅಭ್ಯಾಸ' } },
@@ -16592,6 +17149,8 @@ if (typeof module !== 'undefined' && module.exports) {
         const inp = document.getElementById('ak-search-inp');
         if (inp) { inp.focus(); try { inp.setSelectionRange(akSelStart, akSelStart); } catch (_) {} }
       }
+    } else if (sub === 'nirukta') {
+      slot.innerHTML = renderNiruktaTab();
     } else if (sub === 'terms') {
       slot.innerHTML = renderParibhashaTab();
     } else if (sub === 'glossary') {
@@ -23132,30 +23691,33 @@ function chatReset() {
   renderChat();
 }
 
-/* Initial render (with URL deep-link support: ?view=learn&step=5, ?view=kosha&tab=terms, ?kosha=vishnu, ?term=subanta, ?lang=kn, ?v=2.47) */
+/* Initial render (with URL deep-link support: ?view=learn&step=5, ?view=kosha&tab=nirukta, ?nirukta=vishnu, ?kosha=vishnu, ?term=subanta, ?lang=kn, ?v=2.47) */
 if ('history' in window && 'scrollRestoration' in window) {
   try { history.scrollRestoration = 'manual'; } catch (_) {}
 }
 safeScrollTop(false);
 (function initFromUrl() {
-  let reqTerm = null, reqKosha = null;
+  let reqTerm = null, reqKosha = null, reqNirukta = null;
   try {
     const params = new URLSearchParams(location.search || '');
     const hashView = (location.hash || '').replace(/^#/, '').trim();
     const reqLang = params.get('lang');
     const reqView = params.get('view') || hashView;
     const reqVerse = params.get('v');
-    const reqTab = params.get('tab');
+    const reqTab = params.get('tab') || params.get('sub');
     const reqStep = parseInt(params.get('step') || '0', 10);
     reqTerm = params.get('term');
     reqKosha = params.get('kosha');
+    reqNirukta = params.get('nirukta');
     if (reqLang && ['en', 'dev', 'hi', 'kn'].includes(reqLang)) {
       setLang(reqLang);
     }
-    if (reqTab && ['amarakosha', 'terms', 'glossary', 'appendix', 'aksharamala'].includes(reqTab)) {
+    if (reqTab && ['amarakosha', 'nirukta', 'terms', 'glossary', 'appendix', 'aksharamala'].includes(reqTab)) {
       state.koshaSubTab = reqTab;
     }
-    if (reqKosha && typeof window.openAmarakoshaEntry === 'function') {
+    if (reqNirukta && typeof window.openNiruktaEntry === 'function') {
+      window.openNiruktaEntry(reqNirukta);
+    } else if (reqKosha && typeof window.openAmarakoshaEntry === 'function') {
       window.openAmarakoshaEntry(reqKosha);
     } else if (reqView === 'learn' && reqStep >= 1 && reqStep <= 8 && typeof window.openLearnAtStep === 'function') {
       window.openLearnAtStep(reqStep);

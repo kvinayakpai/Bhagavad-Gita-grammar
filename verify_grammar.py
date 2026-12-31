@@ -217,12 +217,19 @@ def main():
             for idx, h in enumerate(v.get("highlights", [])):
                 check_bilingual(h, f"{vk}.highlights[{idx}]", errors)
 
-    # Verify index.html redirect preserves deep-link query/hash
+    # Verify index.html and nirukta.html redirects preserve deep-link query/hash
     idx_path = os.path.join(ROOT, "index.html")
     if os.path.exists(idx_path):
         itxt = open(idx_path, encoding="utf-8").read()
         if "location.search" not in itxt or "location.hash" not in itxt:
             errors.append("index.html redirect does not preserve location.search and location.hash")
+    nk_html_path = os.path.join(ROOT, "nirukta.html")
+    if not os.path.exists(nk_html_path):
+        errors.append("nirukta.html missing")
+    else:
+        ntxt = open(nk_html_path, encoding="utf-8").read()
+        if "viewer.html?view=kosha&tab=nirukta" not in ntxt:
+            errors.append("nirukta.html does not redirect to viewer.html?view=kosha&tab=nirukta")
 
     # Verify compiled grammar/manifest.js and per-chapter grammar/chNN.js chunks
     manifest_path = os.path.join(ROOT, "grammar", "manifest.js")
@@ -566,10 +573,33 @@ try {
   if (!gHtml.includes('loadMoreGrammarMatches')) errs.push('Pagination missing loadMoreGrammarMatches button');
   ctx.resetGrammarFilter();
 
-  for (const tab of ['amarakosha', 'terms', 'glossary', 'appendix', 'aksharamala']) {
+  for (const tab of ['amarakosha', 'nirukta', 'terms', 'glossary', 'appendix', 'aksharamala']) {
     ctx.setKoshaSubTab(tab);
     ctx.renderKoshaHub();
   }
+  // Dedicated Nirukta single-page checks
+  ctx.setKoshaSubTab('nirukta');
+  ctx.setNiruktaCat('all');
+  ctx.setNiruktaChap('all');
+  ctx.setNiruktaQuery('');
+  ctx.renderKoshaHub();
+  const nkAllHtml = (els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || '';
+  const nkWordCards = (nkAllHtml.match(/id="nk-card-/g) || []).length;
+  const nkUpCards = (nkAllHtml.match(/class="nk-up-card"/g) || []).length;
+  if (nkWordCards !== nkEntries.length) errs.push(`Nirukta tab expected ${nkEntries.length} word cards, got ${nkWordCards}`);
+  if (nkUpCards !== 22) errs.push(`Nirukta tab expected 22 upasarga cards, got ${nkUpCards}`);
+  if (!nkAllHtml.includes('openGrammarTerm(')) errs.push('Nirukta tab missing grammar-term parallel cards');
+  ctx.toggleNiruktaEntry('vishnu');
+  const nkOpenHtml = (els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || '';
+  if (!nkOpenHtml.includes('ak-verse-drawer') || !nkOpenHtml.includes('openLearnVerse(')) {
+    errs.push('Nirukta tab verse drawer failed to open for vishnu');
+  }
+  ctx.setNiruktaCat('daivata');
+  const nkDaivataCards = (((els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || '').match(/id="nk-card-/g) || []).length;
+  if (nkDaivataCards < 25) errs.push(`Nirukta Daivata filter returned too few cards: ${nkDaivataCards}`);
+  ctx.setNiruktaCat('all');
+  ctx.toggleNiruktaEntry('vishnu');
+
   ctx.setKoshaSubTab('glossary');
   ctx.setGlossCat('nirukta');
   ctx.renderKoshaHub();
@@ -620,6 +650,22 @@ try {
       ctx.toggleWordNirukta(vk, targetIdx);
     }
   }
+
+  // Dedicated Nirukta single-page KN purity (Devanāgarī & Latin check)
+  ctx.setLang('kn');
+  ctx.setKoshaSubTab('nirukta');
+  ctx.setNiruktaCat('all');
+  ctx.setNiruktaChap('all');
+  ctx.toggleNiruktaEntry('vishnu');
+  ctx.renderKoshaHub();
+  const nkKnTxt = stripTags(els['view-kosha'].innerHTML + ((els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || ''));
+  if (/[\u0900-\u0963\u0966-\u097F]/.test(nkKnTxt)) {
+    errs.push('Devanāgarī leak in KN Nirukta single-page view');
+  }
+  if (/[A-Za-z]/.test(nkKnTxt)) {
+    errs.push('Latin leak in KN Nirukta single-page view: ' + (nkKnTxt.match(/[A-Za-z]+/g) || []).slice(0, 6).join(', '));
+  }
+  ctx.toggleNiruktaEntry('vishnu');
 
   // Glossary Nirukta filter KN purity (inspect actual #kosha-sub-body slot + tab bar)
   ctx.setLang('kn');

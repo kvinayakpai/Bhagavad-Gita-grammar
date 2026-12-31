@@ -2107,6 +2107,14 @@
             kn: 'ಪರಿಕಲ್ಪನೆ: ' + Q(m.focusLabel) + ' ↗',
           }))}</a>`
         : '';
+      const indexBtnHtml = (typeof window.openNiruktaEntry === 'function')
+        ? `<button type="button" class="gr-nk-link" onclick="openNiruktaEntry('${esc(m.id)}', event)">${esc(Q({
+            en: 'Nirukta in Gītā →',
+            dev: 'गीतायां निरुक्तम् →',
+            hi: 'गीता में निरुक्त →',
+            kn: 'ಗೀತೆಯಲ್ಲಿ ನಿರುಕ್ತ →',
+          }))}</button>`
+        : '';
       return `<div class="gr-nk-item">
         <div class="gr-nk-hd">
           <span class="gr-nk-kicker">${esc(kindLabel(m.kind))} · ${esc(Q({ en: '§' + m.section, dev: '§' + secLoc, hi: '§' + secLoc, kn: 'ಖಂಡ ' + secLoc }))}</span>
@@ -2117,6 +2125,7 @@
         <div class="gr-nk-links">
           <a class="gr-nk-link primary" href="${esc(sectionUrl(m.section))}" target="_blank" rel="noopener noreferrer">${esc(secLbl)}</a>
           ${focusHtml}
+          ${indexBtnHtml}
         </div>
       </div>`;
     }).join('');

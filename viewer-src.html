@@ -2463,7 +2463,7 @@ body.lang-kn .sl-meaning {
 .gr-nk-link{
   display:inline-flex;align-items:center;gap:4px;text-decoration:none;
   border:1px solid #96bfb8;background:#ffffff;color:#1b5c54;
-  border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;
+  border-radius:999px;padding:4px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
   transition:background .12s,border-color .12s;
 }
 .gr-nk-link:hover{background:#dff0ed;border-color:#2f6e7a}
@@ -2482,6 +2482,64 @@ body.lang-kn .sl-meaning {
   margin-top:12px;padding:10px 12px;background:#f4faf9;
   border:1px solid #b8d8d2;border-left:3.5px solid #2f6e7a;border-radius:8px;
 }
+/* Dedicated Nirukta in Gītā Single-Page View */
+.nk-chap-row{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:6px;padding-top:8px;border-top:1px dashed var(--rule-soft);
+}
+.nk-chap-pills{display:flex;flex-wrap:wrap;gap:5px}
+.nk-chap-pill{
+  border:1px solid var(--rule);background:#fffdf8;color:var(--ink-soft);
+  border-radius:999px;padding:3px 9px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.nk-chap-pill:hover{border-color:#2f6e7a;color:#1b5c54}
+.nk-chap-pill.active{background:#2f6e7a;border-color:#2f6e7a;color:#ffffff}
+.nk-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:680px){ .nk-grid{grid-template-columns:1fr 1fr} }
+.nk-card{
+  background:#fffdf8;border:1px solid var(--rule-soft);border-left:4px solid #2f6e7a;
+  border-radius:11px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;
+  transition:border-color .12s,box-shadow .12s;scroll-margin-top:76px;
+}
+.nk-card.daivata{border-left-color:#a85b18}
+.nk-card.concept{border-left-color:#344e86}
+.nk-card.nipata{border-left-color:#2c6b47}
+.nk-card.open{border-color:#2f6e7a;box-shadow:0 4px 14px rgba(27,92,84,0.09)}
+.nk-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nk-head-wrap{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.nk-head{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:18px;font-weight:700;color:var(--ink)}
+.nk-iast{font-size:12px;font-style:italic;color:var(--ink-fade)}
+.nk-meta-pills{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.nk-kind-pill{
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:#edf7f5;color:#1b5c54;border:1px solid #b8d8d2;white-space:nowrap;
+}
+.nk-kind-pill.daivata{background:#fdf3e6;color:#8a450e;border-color:#e2c39c}
+.nk-kind-pill.concept{background:#eef2fa;color:#2b467a;border-color:#c2cfe6}
+.nk-kind-pill.nipata{background:#ebf5ee;color:#255c3c;border-color:#b7d9c2}
+.nk-stems-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:2px}
+.nk-stem-tag{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;
+  font-size:12px;padding:1px 7px;border-radius:6px;
+  background:var(--paper-2);border:1px solid var(--rule-soft);color:var(--ink-soft);
+}
+.nk-verses-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid #d4b07a;background:#fcf4e3;color:#7a4510;
+  border-radius:999px;padding:4px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+  transition:background .12s,border-color .12s;
+}
+.nk-verses-btn:hover,.nk-verses-btn.open{background:#f5e3be;border-color:var(--rust);color:var(--rust)}
+.nk-up-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){ .nk-up-grid{grid-template-columns:1fr 1fr} }
+.nk-up-card{
+  background:#fffdf8;border:1px solid var(--rule-soft);border-left:3.5px solid #2f6e7a;
+  border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;
+}
+.nk-up-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.nk-up-pre{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:18px;font-weight:700;color:#1b5c54}
+.nk-sec-hd-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 
 /* Footer Offline Link */
 .footer-links{display:block;margin-top:5px;font-size:11.5px;color:var(--ink-soft)}
@@ -9092,30 +9150,33 @@ function chatReset() {
   renderChat();
 }
 
-/* Initial render (with URL deep-link support: ?view=learn&step=5, ?view=kosha&tab=terms, ?kosha=vishnu, ?term=subanta, ?lang=kn, ?v=2.47) */
+/* Initial render (with URL deep-link support: ?view=learn&step=5, ?view=kosha&tab=nirukta, ?nirukta=vishnu, ?kosha=vishnu, ?term=subanta, ?lang=kn, ?v=2.47) */
 if ('history' in window && 'scrollRestoration' in window) {
   try { history.scrollRestoration = 'manual'; } catch (_) {}
 }
 safeScrollTop(false);
 (function initFromUrl() {
-  let reqTerm = null, reqKosha = null;
+  let reqTerm = null, reqKosha = null, reqNirukta = null;
   try {
     const params = new URLSearchParams(location.search || '');
     const hashView = (location.hash || '').replace(/^#/, '').trim();
     const reqLang = params.get('lang');
     const reqView = params.get('view') || hashView;
     const reqVerse = params.get('v');
-    const reqTab = params.get('tab');
+    const reqTab = params.get('tab') || params.get('sub');
     const reqStep = parseInt(params.get('step') || '0', 10);
     reqTerm = params.get('term');
     reqKosha = params.get('kosha');
+    reqNirukta = params.get('nirukta');
     if (reqLang && ['en', 'dev', 'hi', 'kn'].includes(reqLang)) {
       setLang(reqLang);
     }
-    if (reqTab && ['amarakosha', 'terms', 'glossary', 'appendix', 'aksharamala'].includes(reqTab)) {
+    if (reqTab && ['amarakosha', 'nirukta', 'terms', 'glossary', 'appendix', 'aksharamala'].includes(reqTab)) {
       state.koshaSubTab = reqTab;
     }
-    if (reqKosha && typeof window.openAmarakoshaEntry === 'function') {
+    if (reqNirukta && typeof window.openNiruktaEntry === 'function') {
+      window.openNiruktaEntry(reqNirukta);
+    } else if (reqKosha && typeof window.openAmarakoshaEntry === 'function') {
       window.openAmarakoshaEntry(reqKosha);
     } else if (reqView === 'learn' && reqStep >= 1 && reqStep <= 8 && typeof window.openLearnAtStep === 'function') {
       window.openLearnAtStep(reqStep);
