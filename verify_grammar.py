@@ -230,6 +230,13 @@ def main():
         ntxt = open(nk_html_path, encoding="utf-8").read()
         if "viewer.html?view=kosha&tab=nirukta" not in ntxt:
             errors.append("nirukta.html does not redirect to viewer.html?view=kosha&tab=nirukta")
+    gc_html_path = os.path.join(ROOT, "grammar-companion.html")
+    if not os.path.exists(gc_html_path):
+        errors.append("grammar-companion.html missing")
+    else:
+        gctxt = open(gc_html_path, encoding="utf-8").read()
+        if "viewer.html?view=kosha&tab=companion" not in gctxt:
+            errors.append("grammar-companion.html does not redirect to viewer.html?view=kosha&tab=companion")
 
     # Verify compiled grammar/manifest.js and per-chapter grammar/chNN.js chunks
     manifest_path = os.path.join(ROOT, "grammar", "manifest.js")
@@ -259,7 +266,7 @@ def main():
             errors.append("viewer.html missing window.BANNANJE_LAZY = true")
         if "/* === inlined from bannanje_kn.js === */" in vtxt:
             errors.append("viewer.html should NOT inline bannanje_kn.js (use lazy loading)")
-        for mod in ("grammar/manifest.js", "grammar_terms.js", "gita_glossary.js", "gita_reference.js", "amarakosha.js", "nirukta_links.js", "word_charts.js", "learn_grammar.js"):
+        for mod in ("grammar/manifest.js", "grammar_terms.js", "gita_glossary.js", "gita_reference.js", "amarakosha.js", "nirukta_links.js", "grammar_companion.js", "word_charts.js", "learn_grammar.js"):
             if f"/* === inlined from {mod} === */" not in vtxt:
                 errors.append(f"viewer.html does not inline {mod}")
         if vtxt.count("<script") != vtxt.count("</script>"):
@@ -301,13 +308,20 @@ const errs = [];
 
 // 1. Standalone module + purity checks
 const mc = { window: {}, console }; mc.window = mc;
-for (const f of ['grammar/manifest.js','grammar_terms.js','gita_glossary.js','gita_reference.js','amarakosha.js','nirukta_links.js','learn_grammar.js','word_charts.js']) {
+for (const f of ['grammar/manifest.js','grammar_terms.js','gita_glossary.js','gita_reference.js','amarakosha.js','nirukta_links.js','grammar_companion.js','learn_grammar.js','word_charts.js']) {
   vm.runInNewContext(fs.readFileSync(root + '/' + f, 'utf8'), mc, { filename: f });
 }
-if (!Array.isArray(mc.GRAMMAR_TERMS) || mc.GRAMMAR_TERMS.length < 60) errs.push('Too few GRAMMAR_TERMS');
+if (!Array.isArray(mc.GRAMMAR_TERMS) || mc.GRAMMAR_TERMS.length < 72) errs.push('Too few GRAMMAR_TERMS');
+for (const reqT of ['taddhita', 'matup', 'tva_tal', 'tarap_tamap']) {
+  if (!(mc.GRAMMAR_TERMS_BY_ID && mc.GRAMMAR_TERMS_BY_ID[reqT])) errs.push(`Missing Taddhita term ${reqT}`);
+}
 if (typeof mc.resolveGrammarTermId !== 'function') errs.push('Missing resolveGrammarTermId');
 if (!Array.isArray(mc.GITA_GLOSSARY) || mc.GITA_GLOSSARY.length < 2500) errs.push('GITA_GLOSSARY missing/small');
+const rfCount = Object.keys(mc.GITA_ROOT_FAMILIES || {}).length;
+if (rfCount < 140) errs.push(`GITA_ROOT_FAMILIES too small: ${rfCount}`);
 if (typeof mc.renderKoshaHub !== 'function') errs.push('Missing renderKoshaHub');
+if (typeof mc.renderGrammarCompanionTab !== 'function') errs.push('Missing renderGrammarCompanionTab');
+if (typeof mc.scanSanskritMeter !== 'function') errs.push('Missing scanSanskritMeter');
 if (typeof mc.getAmarakoshaMatchesForWord !== 'function') errs.push('Missing getAmarakoshaMatchesForWord');
 if (typeof mc.openLearnAtStep !== 'function') errs.push('Missing openLearnAtStep');
 
@@ -684,6 +698,79 @@ try {
   if (/[\u0900-\u0963\u0966-\u097F]/.test(stripTags(els['view-learn'].innerHTML))) {
     errs.push('Devanāgarī leak in KN Learn Step 5');
   }
+
+  // Supplementary Study Companion checks: Chandas scansion, Root Family, 6 modules, Sandhi Lab, KN purity
+  const scanChecks = [
+    ['1.1', '8+8+8+8'],
+    ['2.6', '12+12+11+11'],
+    ['2.20', '11+11+11+11'],
+    ['17.23', '8+8+8+8'],
+    ['13.5', '8+8+8+8'],
+  ];
+  for (const [vk, wantSig] of scanChecks) {
+    const sc = ctx.scanSanskritMeter(ctx.getVerseJoinedDev(vk), GG[vk] && GG[vk].chandas);
+    if (sc.sig !== wantSig) errs.push(`Chandas scan ${vk} expected ${wantSig}, got ${sc.sig}`);
+  }
+  ctx.setLang('en');
+  ctx.setView('grammar', '2.47');
+  if (!els['view-grammar'].innerHTML.includes('gr-sup-badge')) errs.push('Verse 2.47 missing .gr-sup-badge');
+  const scPanel = ctx.buildVerseScansionPanelHtml('2.47', ctx.getVerseJoinedDev('2.47'), GG['2.47'].chandas);
+  if (!scPanel.includes('gr-scan-padas')) errs.push('Verse 2.47 scansion panel missing .gr-scan-padas');
+  ctx.toggleVerseScansion('2.47', 'grfull-2_47');
+  ctx.toggleVerseScansion('2.47', 'grfull-2_47');
+  const rfIdx = GG['2.47'].words.findIndex(w => ctx.getRootFamilyForWord(w));
+  if (rfIdx < 0) errs.push('Verse 2.47 expected at least one word with a Root Family');
+  else {
+    const rfPanel = ctx.buildWordRootFamilyPanelHtml('2.47', rfIdx, GG['2.47'].words[rfIdx]);
+    if (!rfPanel.includes('gr-sup-panel')) errs.push(`Verse 2.47[${rfIdx}] root family panel missing .gr-sup-panel`);
+    ctx.toggleWordRootFamily('2.47', rfIdx);
+    ctx.toggleWordRootFamily('2.47', rfIdx);
+  }
+  // All 6 companion sections + Sandhi Lab reveal/next
+  ctx.setKoshaSubTab('companion');
+  for (const sec of ['all', 'chandas', 'suffixes', 'sandhi', 'correlatives', 'pronunciation', 'lineage']) {
+    ctx.setCompanionSection(sec);
+    const chHtml = (els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || '';
+    if (!chHtml.includes('comp-sec-card')) errs.push(`Companion section ${sec} failed to render`);
+  }
+  ctx.setCompanionSection('sandhi');
+  ctx.revealCompSandhi();
+  if (!((els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || '').includes('comp-sandhi-ans')) {
+    errs.push('Companion Sandhi Lab reveal failed');
+  }
+  ctx.stepCompSandhi(1);
+  // Strict KN purity on companion tab (all 6 modules + Māhātmyam expanded + scansion + root family + Akṣaramālā card)
+  ctx.setLang('kn');
+  ctx.setCompanionSection('all');
+  ctx.toggleCompNyasa();
+  ctx.renderKoshaHub();
+  const compKnTxt = stripTags(els['view-kosha'].innerHTML + ((els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || ''));
+  if (/[\u0900-\u0963\u0966-\u097F]/.test(compKnTxt)) {
+    errs.push('Devanāgarī leak in KN Study Companion: ' + (compKnTxt.match(/[\u0900-\u0963\u0966-\u097F]+/g) || []).slice(0, 6).join(', '));
+  }
+  if (/[A-Za-z]/.test(compKnTxt)) {
+    errs.push('Latin leak in KN Study Companion: ' + (compKnTxt.match(/[A-Za-z]+/g) || []).slice(0, 6).join(', '));
+  }
+  ctx.toggleCompNyasa();
+  // Expanded scansion & root family KN purity
+  const scKnTxt = stripTags(ctx.buildVerseScansionPanelHtml('2.47', ctx.getVerseJoinedDev('2.47'), GG['2.47'].chandas));
+  if (/[\u0900-\u0963\u0966-\u097F]/.test(scKnTxt) || /[A-Za-z]/.test(scKnTxt)) {
+    errs.push('Script leak in KN scansion panel: ' + scKnTxt.slice(0, 80));
+  }
+  if (rfIdx >= 0) {
+    const rfKnTxt = stripTags(ctx.buildWordRootFamilyPanelHtml('2.47', rfIdx, GG['2.47'].words[rfIdx]));
+    if (/[\u0900-\u0963\u0966-\u097F]/.test(rfKnTxt) || /[A-Za-z]/.test(rfKnTxt)) {
+      errs.push('Script leak in KN root family panel: ' + rfKnTxt.slice(0, 80));
+    }
+  }
+  // Akṣaramālā expanded inline card KN purity
+  ctx.setKoshaSubTab('aksharamala');
+  ctx.toggleCompanionInlineCard('akshara');
+  const akKnTxt = stripTags(((els['kosha-sub-body'] && els['kosha-sub-body'].innerHTML) || ''));
+  if (/[\u0900-\u0963\u0966-\u097F]/.test(akKnTxt) || /[A-Za-z]/.test(akKnTxt)) {
+    errs.push('Script leak in KN Akṣaramālā supplementary card: ' + (akKnTxt.match(/[A-Za-z\u0900-\u0963\u0966-\u097F]+/g) || []).slice(0, 6).join(', '));
+  }
+  ctx.toggleCompanionInlineCard('akshara');
 } catch (e) {
   errs.push('Headless UI smoke test threw: ' + e.message);
 }
@@ -693,6 +780,7 @@ console.log(JSON.stringify({
   filteredTerms,
   examples: exCount,
   glossary: mc.GITA_GLOSSARY.length,
+  rfCount,
   subPct: Number(subPct.toFixed(1)),
   tingPct: Number(tingPct.toFixed(1)),
   chartMm,
@@ -712,7 +800,7 @@ console.log(JSON.stringify({
             errors.append(e)
         print(
             f"Modules & smoke audit: {info['terms']} terms ({info['filteredTerms']} filtered, {info['examples']} examples verified), "
-            f"{info['glossary']} clean glossary stems, "
+            f"{info['glossary']} clean glossary stems, {info['rfCount']} root families, "
             f"word_charts exact: subanta={info['subPct']}% tinganta={info['tingPct']}% (mismatches={info['chartMm']}), "
             f"nirukta={info['nkEntries']} entries ({info['nkTotalWordHits']} word cards, {info['nkGlossCount']} glossary stems), "
             f"offline verses={info['verseCount']}."

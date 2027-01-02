@@ -672,6 +672,7 @@
       </div>
 
       ${drillsHtml}
+      ${typeof window.buildAppendixSupCardHtml === 'function' ? window.buildAppendixSupCardHtml() : ''}
     `;
   }
 
@@ -723,6 +724,7 @@
         }))}</span><span>${escapeHtml(fmtNum(ak.conjuncts3.length))}</span></div>
         <div class="akshara-conj-grid">${ak.conjuncts3.map(c => `<span class="akshara-conj-chip">${escapeHtml(skt(c))}</span>`).join('')}</div>
       </div>
+      ${typeof window.buildAksharamalaSupCardHtml === 'function' ? window.buildAksharamalaSupCardHtml() : ''}
     `;
   }
 
@@ -1186,6 +1188,7 @@
     const tabs = [
       { id: 'amarakosha', label: { en: 'Amarakośa (31)', dev: 'अमरकोशः (३१)', hi: 'अमरकोश (३१)', kn: 'ಅಮರಕೋಶ (೩೧)' } },
       { id: 'nirukta',    label: { en: `Nirukta (${nkCnt})`, dev: `निरुक्तम् (${fmtNum(nkCnt)})`, hi: `निरुक्त (${fmtNum(nkCnt)})`, kn: `ನಿರುಕ್ತ (${fmtNum(nkCnt)})` } },
+      { id: 'companion',  label: { en: 'Study Companion', dev: 'अभ्यासकोशः', hi: 'अभ्यास कोश', kn: 'ಅಭ್ಯಾಸ ಕೋಶ' } },
       { id: 'terms',      label: { en: `? Grammar Terms (${termCnt})`, dev: `? परिभाषाकोशः (${fmtNum(termCnt)})`, hi: `? व्याकरण शब्द (${fmtNum(termCnt)})`, kn: `? ವ್ಯಾಕರಣ ಪದಗಳು (${fmtNum(termCnt)})` } },
       { id: 'glossary',   label: { en: `Gītā Glossary (${glossCnt})`, dev: `शब्दार्थकोशः (${fmtNum(glossCnt)})`, hi: `गीता शब्दकोश (${fmtNum(glossCnt)})`, kn: `ಗೀತಾ ಶಬ್ದಕೋಶ (${fmtNum(glossCnt)})` } },
       { id: 'appendix',   label: { en: 'Appendix & Drills', dev: 'परिशिष्टम् अभ्यासश्च', hi: 'परिशिष्ट व अभ्यास', kn: 'ಅನುಬಂಧ ಮತ್ತು ಅಭ್ಯಾಸ' } },
@@ -1210,6 +1213,10 @@
       }
     } else if (sub === 'nirukta') {
       slot.innerHTML = renderNiruktaTab();
+    } else if (sub === 'companion') {
+      if (typeof window.renderGrammarCompanionTab === 'function') {
+        slot.innerHTML = window.renderGrammarCompanionTab();
+      }
     } else if (sub === 'terms') {
       slot.innerHTML = renderParibhashaTab();
     } else if (sub === 'glossary') {
